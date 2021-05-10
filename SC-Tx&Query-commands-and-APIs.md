@@ -1,4 +1,4 @@
-## SC Tx/Query commands and APIs 
+## SC Tx&Query commands and APIs 
 
 
 
