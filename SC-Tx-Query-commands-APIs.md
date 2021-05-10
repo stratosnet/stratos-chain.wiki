@@ -1,0 +1,401 @@
+## SC Tx/Query commands and APIs 
+
+
+
+### Proof of Traffic(PoT) report transaction
+
+PoT report transaction  triggers the distribution of rewards and the detail report is stored on SDS with a reference hash in the report msg.
+
+#### Transaction commands: 
+
+Create and sign a PoT report	
+
+````go
+stratos-chaincli tx pot report <reporter> <epoch> <report_reference> <nodes_volume>
+````
+
+ 		transaction prefix: stratos-chaincli tx
+
+- module prefix: pot
+
+- command: report 
+
+- parameters: 
+  1. *reporter*(required): the PoT report sender, in the format of account address. Reporter is also the message signer.
+  2. *epoch*(required): the epoch when this PoT message reported, in the format of int64.
+  3. *report_reference*(required): a hash that is used as a reference to this PoT report.
+  4. *nodes_volume*(required): a string of list(slice) of KEY-VALUE pairs. The KEY is *node_address* and the VALUE is the proof of traffic(Byte?) of this *node_address*. 
+- return: After signing, it returns the details of this transaction including a *txhash*.
+
+Example:
+
+````go
+stratos-chaincli tx pot report st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he 11 760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F "[{\"node_address\":\"st15pk7yym0psgmcctxck2eh426tdmh0xtjakfm9z\",\"node_volume\":\"200\"}]"
+````
+
+
+
+#### Query commands:
+
+Query a PoT report hash by reporter address
+
+```go
+stratos-chaincli query pot report <reporter>
+```
+
+- query  prefix: stratos-chaincli query
+
+- module prefix: pot
+
+- command: report 
+
+- parameters: 
+  1. *reporter(required)*: the PoT report sender, in the format of address. 
+
+- return: the return is the *report_reference* of this transaction. 
+
+Example:
+
+```go
+stratos-chaincli query pot report st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he
+```
+
+Return:
+
+````go
+"760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"
+````
+
+
+
+#### Transaction API:
+
+POST: http://localhost:1317/pot/volume/report
+
+Body(in Json format)
+
+- [ ] To-do: currently,  this API can only create unsigned transactions. Next, we will create signed transactions and return the transaction hash. 
+
+  
+
+Example:
+
+````go
+{   
+    "base_req": {
+        "from": "st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he",
+        "chain_id": "stratoschain"
+    },
+    "nodes_volume": [{"node_address":"st15pk7yym0psgmcctxck2eh426tdmh0xtjakfm9z","node_volume":"100"}],
+    "report_epoch": "22",
+    "report_reference": "760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"
+    
+}
+````
+
+Return:
+
+````go
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "pot/MsgVolumeReport",
+                "value": {
+                    "nodes_volume": [
+                        {
+                            "node_address": "st15pk7yym0psgmcctxck2eh426tdmh0xtjakfm9z",
+                            "node_volume": "100"
+                        }
+                    ],
+                    "reporter": "st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he",
+                    "report_epoch": "22",
+                    "report_reference": "760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": ""
+    }
+}
+````
+
+
+
+### SDS file upload transaction
+
+SDS file upload transaction...
+
+#### Transaction commands: 
+
+Create and sign a file upload transaction
+
+````go
+stratos-chaincli tx sds upload <from_address> <file_hash>
+````
+
+- transaction prefix: stratos-chaincli tx
+
+- module prefix: sds
+
+- command: upload
+
+- parameters: 
+  1. *from_address*(required): the file upload message sender, in the format of address. *from_address* is also the message signer.
+  2. *file_hash*(required): the hash that refers to this file upload transaction.
+
+- return: After signing, it returns the details of this transaction including a *txhash*.
+
+Example:
+
+````go
+stratos-chaincli tx sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 c03661732294feb49caf6dc16c7cbb2534986d73
+````
+
+
+
+#### Query commands:
+
+Query a sds file upload transaction hash by *sender_addr*
+
+```go
+stratos-chaincli query sds upload <sender_addr>
+```
+
+- query  prefix: stratos-chaincli query
+
+- module prefix: sds
+
+- command: upload
+
+- parameters: 
+  1. *sender_addr*(required): the sender address of this file upload msg which is also the signer of this message.
+
+- return: the return is a  hexadecimal string. When decode it to string, it will be the *file_hash* of this transaction.
+
+Example:
+
+```go
+stratos-chaincli query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4
+```
+
+
+
+#### Transaction API:
+
+POST: 
+
+Body(in Json format)
+
+- [ ] *To-do*: currently,  this API can only create unsigned transactions. Next, we will create signed transactions and return the transaction hash. 
+
+  
+
+### SDS prepay transaction
+
+SDS prepay  transaction...
+
+#### Transaction commands: 
+
+Create and sign a prepay transaction
+
+````go
+stratos-chaincli tx sds prepay <from_address> <coins>
+````
+
+- transaction prefix: stratos-chaincli tx
+
+- module prefix: sds
+
+- command: prepay
+
+- parameters: 
+  1. *from_address*(required): from whom is this message sent, in the format of address. *from_address* is also the message signer.
+  2. *coins*(required): the amount of coins being sent as a prepayment in this transaction.
+
+- return: After signing, it returns the details of this transaction including a *txhash*.
+
+Example:
+
+````go
+stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 3stos
+````
+
+
+
+#### Query commands:
+
+Query the balance of prepayment in *volume-pool*
+
+```go
+stratos-chaincli query sds prepay <sender_addr>
+```
+
+- query  prefix: stratos-chaincli query
+
+- module prefix: sds
+
+- command: prepay 
+
+- parameters: 
+  1. *sender_addr*(required): the sender address of this query.
+
+- return: 
+
+Example:
+
+```go
+stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4
+```
+
+
+
+#### Transaction API:
+
+POST: 
+
+Body(in Json format)
+
+- [ ] To-do: currently,  this API can only create unsigned transactions. Next, we will create signed transactions and return the transaction hash. 
+
+  
+
+### Register create-resource-node transaction
+
+create a new resource node transaction.
+
+#### Transaction commands: 
+
+Create and sign a new resource node transaction
+
+````go
+stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <network-addr> [moniker] [identity] [website][security_contact] [details]
+````
+
+- transaction prefix: stratos-chaincli tx
+
+- module prefix: register
+
+- command: create-resource-node
+
+- parameters: 
+  1. *from*(required): the sender(owner) address of this message. The *from* is also the message signer.
+  2. *pubKey*(required): the Bech32 encoded PubKey of the node. 
+  3. *amount*(required): the amount of coins to bond).
+  4. *network-addr*(required): the network address of the node.
+  5. *moniker*(optional): the node's names.
+  6. *identity*(optional): the optional identity signature (ex. UPort or Keybase).
+  7. *website*(optional): the node's website.
+  8. *security_contact*(optional): the node's security contact email.
+  9. *details*(optional): the node's details.
+- return: No return
+
+Example:
+
+````go
+stratos-chaincli tx register create-resource-node --network-addr="sds://resourcenode1" --amount=100reg --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+````
+
+
+
+### Register remove-resource-node transaction
+
+Remove a resource node transaction.
+
+#### Transaction commands: 
+
+Remove a resource node by owner_address
+
+````go
+stratos-chaincli tx register remove-resource-node <resource_node_addr> <owner_addr>
+````
+
+- transaction prefix: stratos-chaincli tx
+
+- module prefix: register
+
+- command: remove-resource-node
+
+- parameters: 
+  1. *resource_node_addr*(required): the address  of the resource node, in the format of Bech32 encoded, that will be removed. 
+  2. *owner_addr*(required): the owner address of this resource node to be removed, in the format of Bech32 encoded. The owner is also the signer of this transaction.
+- return: No return.
+
+Example:
+
+````go
+stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f" "st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+````
+
+
+
+### Register create-indexing-node transaction
+
+Create a new indexing node transaction.
+
+#### Transaction commands: 
+
+Create a new indexing node transaction
+
+````go
+stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <network-addr> [moniker] [identity] [website][security_contact] [details]
+````
+
+- transaction prefix: stratos-chaincli tx
+
+- module prefix: register
+
+- command: create-indexing-node
+
+- parameters: 
+  1. *from*(required): the sender address of this message. The *from* is also the message signer.
+  2. *pubKey*(required): the Bech32 encoded PubKey of the node. 
+  3. *amount*(required): the amount of coins to bond).
+  4. *network-addr*(required): the network address of the node.
+  5. *moniker*(optional): the node's names.
+  6. *identity*(optional): the optional identity signature (ex. UPort or Keybase).
+  7. *website*(optional): the node's website.
+  8. *security_contact*(optional): the node's security contact email.
+  9. *details*(optional): the node's details.
+- return: No return.
+
+Example:
+
+````go
+stratos-chaincli tx register create-indexing-node --network-addr="sds://indexingnode1" --amount=100reg --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+````
+
+
+
+### Register remove-indexing-node transaction
+
+Remove an indexing node transaction.
+
+#### Transaction commands: 
+
+Remove an indexing node by owner_address.
+
+````go
+stratos-chaincli tx register remove-indexing-node <indexing_node_addr> <owner_addr>
+````
+
+- transaction prefix: stratos-chaincli tx
+
+- module prefix: register
+
+- command: remove-indexing-node
+
+- parameters: 
+  1. *indexing_node_addr*(required): the address  of the indexing node that will be removed. 
+  2. *owner_addr*(required): the owner address of this indexing node to be removed. The owner is also the signer of this transaction.
+- return: No return
+
+````go
+stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3
+````
+
