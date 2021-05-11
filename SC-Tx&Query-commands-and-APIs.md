@@ -10,12 +10,16 @@
 
 [SDS file upload transaction](#sds_upload)
 > [Transaction commands](#sds_upload_tx)
+
 > [Query commands](#sds_upload_qu)
+
 > [Transaction API](#sds_upload_api)
 
 [SDS prepay transaction](#sds_prepay)
 > [Transaction commands](#sds_prepay_tx)
+
 > [Query commands](#sds_prepay_qu)
+
 > [Transaction API](#sds_prepay_api) 
 
 [Register create-resource-node transaction](#reg_resource)
