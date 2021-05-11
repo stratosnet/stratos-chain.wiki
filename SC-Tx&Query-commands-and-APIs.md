@@ -1,4 +1,6 @@
-## SC Tx&Query commands and APIs 
+## SC Transaction commands and APIs 
+
+[TOC]
 
 
 
@@ -14,7 +16,7 @@ Create and sign a PoT report
 stratos-chaincli tx pot report <reporter> <epoch> <report_reference> <nodes_volume>
 ````
 
- * transaction prefix: stratos-chaincli tx
+-  transaction prefix: stratos-chaincli tx
 
 - module prefix: pot
 
