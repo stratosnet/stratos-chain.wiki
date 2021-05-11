@@ -1,12 +1,46 @@
 ## SC Transaction commands and APIs 
 
-[TOC]
+### Table of Contents  
+[Proof of Traffic(PoT) report transaction](#pot)
+> [Transaction commands](#pot_tx)
 
+> [Query commands](#pot_qu)
 
+> [Transaction API](#pot_api)
+
+[SDS file upload transaction](#sds_upload)
+> [Transaction commands](#sds_upload_tx)
+> [Query commands](#sds_upload_qu)
+> [Transaction API](#sds_upload_api)
+
+[SDS prepay transaction](#sds_prepay)
+> [Transaction commands](#sds_prepay_tx)
+> [Query commands](#sds_prepay_qu)
+> [Transaction API](#sds_prepay_api) 
+
+[Register create-resource-node transaction](#reg_resource)
+> [Transaction commands](#reg_resource_tx)
+
+[Register remove-resource-node transaction](#reg_rm_resource)
+> [Transaction commands](#reg_rm_resource_tx)
+
+[Register create-indexing-node transaction](#reg_indexing)
+
+> [Transaction commands](#reg_indexing_tx)
+
+[Register remove-indexing-node transaction](#reg_rm_indexing)
+> [Transaction commands](#reg_rm_indexing_tx)
+
+  
+
+<a name="pot"/>
 
 ### Proof of Traffic(PoT) report transaction
 
 PoT report transaction  triggers the distribution of rewards and the detail report is stored on SDS with a reference hash in the report msg.
+
+
+<a name="pot_tx"/>
 
 #### Transaction commands: 
 
@@ -35,7 +69,7 @@ Example:
 stratos-chaincli tx pot report st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he 11 760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F "[{\"node_address\":\"st15pk7yym0psgmcctxck2eh426tdmh0xtjakfm9z\",\"node_volume\":\"200\"}]"
 ````
 
-
+<a name="pot_qu"/>
 
 #### Query commands:
 
@@ -69,6 +103,7 @@ Return:
 ````
 
 
+<a name="pot_api"/>
 
 #### Transaction API:
 
@@ -128,10 +163,13 @@ Return:
 ````
 
 
+<a name="sds_upload"/>
 
 ### SDS file upload transaction
 
 SDS file upload transaction...
+
+<a name="sds_upload_tx"/>
 
 #### Transaction commands: 
 
@@ -160,6 +198,7 @@ stratos-chaincli tx sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 c036617
 ````
 
 
+<a name="sds_upload_qu"/>
 
 #### Query commands:
 
@@ -186,7 +225,7 @@ Example:
 stratos-chaincli query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4
 ```
 
-
+<a name="sds_upload_api"/>
 
 #### Transaction API:
 
@@ -196,11 +235,14 @@ Body(in Json format)
 
 - [ ] *To-do*: currently,  this API can only create unsigned transactions. Next, we will create signed transactions and return the transaction hash. 
 
-  
+
+<a name="sds_prepay"/>  
 
 ### SDS prepay transaction
 
 SDS prepay  transaction...
+
+<a name="sds_prepay_tx"/> 
 
 #### Transaction commands: 
 
@@ -228,7 +270,7 @@ Example:
 stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 3stos
 ````
 
-
+<a name="sds_prepay_qu"/> 
 
 #### Query commands:
 
@@ -255,7 +297,7 @@ Example:
 stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4
 ```
 
-
+<a name="sds_prepay_api"/> 
 
 #### Transaction API:
 
@@ -266,10 +308,13 @@ Body(in Json format)
 - [ ] To-do: currently,  this API can only create unsigned transactions. Next, we will create signed transactions and return the transaction hash. 
 
   
+<a name="reg_resource"/>
 
 ### Register create-resource-node transaction
 
 create a new resource node transaction.
+
+<a name="reg_resource_tx"/>
 
 #### Transaction commands: 
 
@@ -300,14 +345,16 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 Example:
 
 ````go
-stratos-chaincli tx register create-resource-node --network-addr="sds://resourcenode1" --amount=100reg --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+stratos-chaincli tx register create-resource-node --network-addr="sds://resourcenode1" --amount=100stos --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
 ````
 
-
+<a name="reg_rm_resource"/>
 
 ### Register remove-resource-node transaction
 
 Remove a resource node transaction.
+
+<a name="reg_rm_resource_tx"/>
 
 #### Transaction commands: 
 
@@ -333,12 +380,13 @@ Example:
 ````go
 stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f" "st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
 ````
-
-
+<a name="reg_indexing"/>
 
 ### Register create-indexing-node transaction
 
 Create a new indexing node transaction.
+
+<a name="reg_indexing_tx"/>
 
 #### Transaction commands: 
 
@@ -369,14 +417,16 @@ stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <netw
 Example:
 
 ````go
-stratos-chaincli tx register create-indexing-node --network-addr="sds://indexingnode1" --amount=100reg --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+stratos-chaincli tx register create-indexing-node --network-addr="sds://indexingnode1" --amount=100stos --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
 ````
 
-
+<a name="reg_rm_indexing"/>
 
 ### Register remove-indexing-node transaction
 
 Remove an indexing node transaction.
+
+<a name="reg_rm_indexing_tx"/>
 
 #### Transaction commands: 
 
