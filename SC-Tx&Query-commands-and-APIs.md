@@ -76,7 +76,11 @@ stratos-chaincli tx pot report <reporter> <epoch> <report_reference> <nodes_volu
 Example:
 
 ````go
-stratos-chaincli tx pot report st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he 11 760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F "[{\"node_address\":\"st15pk7yym0psgmcctxck2eh426tdmh0xtjakfm9z\",\"node_volume\":\"200\"}]"
+./stratos-chaincli tx pot report --from="st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw" --epoch=11 --reference="760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F" --nodes-volume="[{\"node_address\":\"st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3\",\"node_volume\":\"100\"}]" --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+Return:
+````go
+{"chain_id":"test-chain-localnet","account_number":"2","sequence":"1","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"pot/MsgVolumeReport","value":{"nodes_volume":[{"node_address":"st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3","node_volume":"100"}],"reporter":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","report_epoch":"11","report_reference":"760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"}}],"memo":""}
 ````
 
 <a name="pot_qu"/>
@@ -86,7 +90,7 @@ stratos-chaincli tx pot report st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he 11 760A
 Query a PoT report hash by reporter address
 
 ```go
-stratos-chaincli query pot report <reporter>
+./stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
 
 - query  prefix: stratos-chaincli query
