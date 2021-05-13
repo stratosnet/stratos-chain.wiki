@@ -352,7 +352,6 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
   7. *website*(optional): the node's website.
   8. *security_contact*(optional): the node's security contact email.
   9. *details*(optional): the node's details.
-- return: No return
 
 Example:
 
@@ -364,55 +363,59 @@ Example:
 
 #### Query commands:
 
-Query resource node by network address(es), separated by";"
+Query resource node by network address(es)
 
-```go
-./stratos-chaincli query register get-resource-nodes --network-addr="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-```
-
-return:
-
-```go
-'[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
-```
-
-Query resource node by node name(es), separated by";"
-
-```go
-./stratos-chaincli query register get-resource-nodes --network-addr="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-```
-
-return:
-
-```go
-'[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
-```
-
+````go
+stratos-chaincli query register get-resource-nodes [network-addr1;network-addr2]
+````
 - query  prefix: stratos-chaincli query
 
-- module prefix: pot
+- module prefix: register
 
-- command: report 
+- command: get-resource-nodes 
 
 - parameters: 
-  1. *reporter(required)*: the PoT report sender, in the format of node address. 
+  1. *network-addr*: find all resource nodes with this network-address. Multiple network addresses can be added, , separated by ";"   
 
-- return: the return is the *report_reference* of this transaction. 
+- return: the return is the *resource node(s)* with these network-addresses. 
 
 Example:
 
 ```go
-./stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+./stratos-chaincli query register get-resource-nodes --network-addr="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
 
-Return:
+return:
+
+```go
+'[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
+```
+
+Query resource node by node name(s)
 
 ````go
-"760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"
+stratos-chaincli query register get-resource-nodes [moniker1;moniker2]
 ````
+- query  prefix: stratos-chaincli query
 
+- module prefix: register
 
+- command: get-resource-nodes 
 
+- parameters: 
+  1. *moniker*: find all resource nodes with this name. Multiple monikers can be added, separated by ";"   
 
+- return: the return is the *resource node(s)* with these monikers(names). 
+
+```go
+./stratos-chaincli query register get-resource-nodes --moniker="r1;r9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
+
+return:
+
+```go
+'[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
+```
 
 
 
