@@ -27,11 +27,10 @@
 
 > [Resource node query](#reg_resource_qu)
 
-> [Network address query](#reg_resource_qu)
+> [Network address query](#reg_network_addr_qu)
 
 [Register remove-resource-node transaction](#reg_rm_resource)
 > [Transaction commands](#reg_rm_resource_tx)
-
 
 [Register create-indexing-node transaction](#reg_indexing)
 > [Transaction commands](#reg_indexing_tx)
@@ -57,7 +56,7 @@ PoT report transaction  triggers the distribution of rewards and the detail repo
 Create and sign a PoT report	
 
 ````go
-stratos-chaincli tx pot report <reporter> <epoch> <report_reference> <nodes_volume>
+stratos-chaincli tx pot report <from> <epoch> <report_reference> <nodes_volume>
 ````
 
 -  transaction prefix: stratos-chaincli tx
@@ -67,9 +66,9 @@ stratos-chaincli tx pot report <reporter> <epoch> <report_reference> <nodes_volu
 - command: report 
 
 - parameters: 
-  1. *reporter*(required): the PoT report sender, in the format of account address. Reporter is also the message signer.
+  1. *from*(required): the PoT report sender, in the format of account address. It is the message signer.
   2. *epoch*(required): the epoch when this PoT message reported, in the format of int64.
-  3. *report_reference*(required): a hash that is used as a reference to this PoT report.
+  3. *reference*(required): a hash that is used as a reference to this PoT report.
   4. *nodes_volume*(required): a string of list(slice) of KEY-VALUE pairs. The KEY is *node_address* and the VALUE is the proof of traffic(Byte?) of this *node_address*. 
 - return: After signing, it returns the details of this transaction including a *txhash*.
 
@@ -90,7 +89,7 @@ Return:
 Query a PoT report hash by reporter address
 
 ```go
-./stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+./stratos-chaincli query pot report <reporter>
 ```
 
 - query  prefix: stratos-chaincli query
@@ -100,15 +99,14 @@ Query a PoT report hash by reporter address
 - command: report 
 
 - parameters: 
-  1. *reporter(required)*: the PoT report sender, in the format of address. 
+  1. *reporter(required)*: the PoT report sender, in the format of node address. 
 
 - return: the return is the *report_reference* of this transaction. 
 
 Example:
 
 ```go
-stratos-chaincli query pot report st1a8g6wxkvalaaq90gr4dwphmxycwz05wap7k8he
-```
+./stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 
 Return:
 
@@ -359,8 +357,66 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 Example:
 
 ````go
-stratos-chaincli tx register create-resource-node --network-addr="sds://resourcenode1" --amount=100stos --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+./stratos-chaincli tx register create-resource-node --network-addr="sds://resourcenode1" --amount=10000000stos --pubkey=stvalconspub1zcjduepqqvzqward2mj5tufcanyqu5k0jyrgmwx5rcj5zg2y94k56ysehrxq20y06g --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --node-type=7 --moniker=r1 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
 ````
+
+<a name="reg_resource_qu"/>
+
+#### Query commands:
+
+Query resource node by network address(es), separated by";"
+
+```go
+./stratos-chaincli query register get-resource-nodes --network-addr="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
+
+return:
+
+```go
+'[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
+```
+
+Query resource node by node name(es), separated by";"
+
+```go
+./stratos-chaincli query register get-resource-nodes --network-addr="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
+
+return:
+
+```go
+'[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
+```
+
+- query  prefix: stratos-chaincli query
+
+- module prefix: pot
+
+- command: report 
+
+- parameters: 
+  1. *reporter(required)*: the PoT report sender, in the format of node address. 
+
+- return: the return is the *report_reference* of this transaction. 
+
+Example:
+
+```go
+./stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+Return:
+
+````go
+"760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"
+````
+
+
+
+
+
+
+
+
 
 <a name="reg_rm_resource"/>
 
@@ -387,13 +443,13 @@ stratos-chaincli tx register remove-resource-node <resource_node_addr> <owner_ad
 - parameters: 
   1. *resource_node_addr*(required): the address  of the resource node, in the format of Bech32 encoded, that will be removed. 
   2. *owner_addr*(required): the owner address of this resource node to be removed, in the format of Bech32 encoded. The owner is also the signer of this transaction.
-- return: No return.
 
 Example:
 
 ````go
 stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f" "st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
 ````
+
 <a name="reg_indexing"/>
 
 ### Register create-indexing-node transaction
