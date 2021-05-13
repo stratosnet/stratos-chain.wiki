@@ -363,7 +363,7 @@ Example:
 
 #### Query commands:
 
-Query resource node by network address(es)
+Query resource nodes by network address(es)
 
 ````go
 stratos-chaincli query register get-resource-nodes [network-addr1;network-addr2]
@@ -375,7 +375,7 @@ stratos-chaincli query register get-resource-nodes [network-addr1;network-addr2]
 - command: get-resource-nodes 
 
 - parameters: 
-  1. *network-addr*: find all resource nodes with this network-address. Multiple network addresses can be added, , separated by ";"   
+  1. *network-addr*: find all resource nodes with this network-address. Multiple network addresses can be added, separated by ";"   
 
 - return: the return is the *resource node(s)* with these network-addresses. 
 
@@ -391,7 +391,8 @@ return:
 '[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
 ```
 
-Query resource node by node name(s)
+
+Query resource nodes by node name(s)
 
 ````go
 stratos-chaincli query register get-resource-nodes [moniker1;moniker2]
@@ -407,6 +408,8 @@ stratos-chaincli query register get-resource-nodes [moniker1;moniker2]
 
 - return: the return is the *resource node(s)* with these monikers(names). 
 
+Example:
+
 ```go
 ./stratos-chaincli query register get-resource-nodes --moniker="r1;r9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
@@ -416,10 +419,6 @@ return:
 ```go
 '[{"network_address":"sds://resourcenode1","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r1","identity":"","website":"","security_contact":"","details":""},"node_type":"7: computation/database/storage"}];null'
 ```
-
-
-
-
 
 <a name="reg_rm_resource"/>
 
@@ -485,13 +484,72 @@ stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <netw
   7. *website*(optional): the node's website.
   8. *security_contact*(optional): the node's security contact email.
   9. *details*(optional): the node's details.
-- return: No return.
 
 Example:
 
 ````go
-stratos-chaincli tx register create-indexing-node --network-addr="sds://indexingnode1" --amount=100stos --pubkey="stvalconspub1zcjduepqfqag9tm308kv6ajh3dx8z2s27gepthdxsg57jscwafj9qa7ar35qg4kvpz" --from="st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+./stratos-chaincli tx register create-indexing-node --network-addr="sds://resourcenode2" --amount=10000000stos --pubkey=stvalconspub1zcjduepqqvzqward2mj5tufcanyqu5k0jyrgmwx5rcj5zg2y94k56ysehrxq20y06g --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --moniker=r2 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync --broadcast-mode=sync
 ````
+
+<a name="reg_resource_qu"/>
+
+#### Query commands:
+
+Query indexing nodes by network address(es)
+
+````go
+./stratos-chaincli query register get-indexing-nodes [network-addr]
+````
+- query  prefix: stratos-chaincli query
+
+- module prefix: register
+
+- command: get-indexing-nodes 
+
+- parameters: 
+  1. *network-addr*: find all indexing nodes with this network-address. Multiple network addresses can be added, separated by ";"   
+
+- return: the return is the *indexing node(s)* with these network-addresses. 
+
+Example:
+
+```go
+./stratos-chaincli query register get-indexing-nodes --network-addr="sds://resourcenode2" --home=node0/stratos-chaincli --chain-id=test-chain-localnetnet
+```
+
+return:
+
+```go
+'[{"network_address":"sds://resourcenode2","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r2","identity":"","website":"","security_contact":"","details":""}}]'
+```
+
+Query resource nodes by node name(s)
+
+````go
+stratos-chaincli query register get-indexing-nodes [moniker]
+````
+- query  prefix: stratos-chaincli query
+
+- module prefix: register
+
+- command: get-indexing-nodes 
+
+- parameters: 
+  1. *moniker*: find all indexing nodes with this name. Multiple monikers can be added, separated by ";"   
+
+- return: the return is the *indexing node(s)* with these monikers(names). 
+
+Example:
+
+```go
+./stratos-chaincli query register get-resource-nodes --moniker="r2" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
+
+return:
+
+```go
+'[{"network_address":"sds://resourcenode2","pubkey":{"type":"tendermint/PubKeyEd25519","value":"AwQHdG1W5UXxOOzIDlLPkQaNuNQeJUEhRC1tTRIZuMw="},"suspend":false,"status":2,"tokens":"10000000","owner_address":"st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw","description":{"moniker":"r2","identity":"","website":"","security_contact":"","details":""}}]'
+```
 
 <a name="reg_rm_indexing"/>
 
@@ -518,7 +576,9 @@ stratos-chaincli tx register remove-indexing-node <indexing_node_addr> <owner_ad
 - parameters: 
   1. *indexing_node_addr*(required): the address  of the indexing node that will be removed. 
   2. *owner_addr*(required): the owner address of this indexing node to be removed. The owner is also the signer of this transaction.
-- return: No return
+
+
+Example:
 
 ````go
 stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3
