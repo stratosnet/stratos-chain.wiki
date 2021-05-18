@@ -2,10 +2,12 @@
 
 ### Table of Contents  
 
-[delegate Transaction](#delegate)
+[Delegate Transactions](#delegate)
 > [Transaction commands](#delegate_tx)
 
-> [Query commands](#delegate_qu)
+> [Delegation Query](#delegate_qu_single)
+
+> [Delegations Query](#delegate_qu_all)
 
 > [Transaction API](#delegatet_api)
 
@@ -53,7 +55,7 @@
 
 <a name="delegate"/>
 
-### Delegate transaction
+### Delegate transactions
 
 Delegate liquid tokens to a validator.
 
@@ -83,9 +85,9 @@ Example:
 ````go
 staking delegate from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 
-<a name="delegate_qu"/>
+<a name="delegate_qu_single"/>
 
-#### Query commands:
+#### Delegation Query:
 
 Query a delegation based on address and validator address
 
@@ -110,6 +112,8 @@ stratos-chaincli query staking delegation from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3
 ```
 
 <a name="delegation_api"/>
+
+
 
 #### Transaction API:
 
