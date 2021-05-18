@@ -1,4 +1,4 @@
-## SC Transaction commands and APIs 
+## SC Tx and Query Commands with REST APIs 
 
 ### Table of Contents
 
