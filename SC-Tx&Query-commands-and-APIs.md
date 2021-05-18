@@ -2,16 +2,17 @@
 
 ### Table of Contents
 
-[Node self-staking Transaction](#selfstaking)
-
-> [Transaction command](#selfstaking_tx)  
-
 
 [Transfer Transaction](#transfer)
 
 > [Transaction command](#transfer_tx)
 
 > [Transaction API](#transfer_api)
+
+
+[Node self-staking Transaction](#selfstaking)
+
+> [Transaction command](#selfstaking_tx)
 
 
 [WithdrawRewards Transactions](#withdrawrewards )
