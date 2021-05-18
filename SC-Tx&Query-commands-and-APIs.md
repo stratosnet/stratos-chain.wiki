@@ -6,9 +6,11 @@
 
 > [Transaction commands](#delegate_tx)
 
-> [Delegation Query](#delegate_qu_single)
+> [Query commands](#delegate_qu)
 
-> [Delegations Query](#delegate_qu_all)
+> > [Delegation Query](#delegate_qu_single)
+
+> > [Delegations Query](#delegate_qu_all)
 
 > [Transaction API](#delegate_api)
 
@@ -54,6 +56,8 @@
 > [Transaction commands](#reg_rm_indexing_tx)
 
 
+***
+
 <a name="delegate"/>
 
 ### Delegate transactions
@@ -87,9 +91,14 @@ Example:
 stratos-chaincli tx staking delegate from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
+<a name="delegate_qu"/>
+
+##### Query Commands:
+
+
 <a name="delegate_qu_single"/>
 
-#### Delegation Query:
+##### Delegation Query:
 
 Query a delegation based on address and validator address
 
@@ -115,7 +124,7 @@ stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8w
 
 <a name="delegate_qu_all"/>
 
-#### Delegations Query:
+##### Delegations Query:
 
 Query all delegations made by one delegator
 
@@ -155,6 +164,8 @@ Body(in Json format)
 
 
   
+
+***
 
 <a name="pot"/>
 
@@ -221,12 +232,13 @@ Example:
 
 ```go
 ./stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
 
 Return:
 
-````go
+```go
 "760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F"
-````
+```
 
 
 <a name="pot_api"/>
@@ -288,6 +300,8 @@ Return:
 }
 ````
 
+
+***
 
 <a name="sds_upload"/>
 
@@ -433,6 +447,9 @@ Body(in Json format)
 
 - [ ] To-do: currently,  this API can only create unsigned transactions. Next, we will create signed transactions and return the transaction hash. 
 
+
+
+***
   
 <a name="reg_resource"/>
 
