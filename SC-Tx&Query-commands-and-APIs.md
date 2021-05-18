@@ -4,7 +4,11 @@
 
 [Delegate Transactions](#delegate)
 
-> [Transaction commands](#delegate_tx)
+> [Transaction commands](#delegate_txs)
+
+> > [Delegate Transaction](#delegate_tx)
+
+> > [Redelegate Transaction](#redelegate_tx)
 
 > [Query commands](#delegate_qu)
 
@@ -65,9 +69,13 @@
 Delegate liquid tokens to a validator.
 
 
-<a name="delegate_tx"/>
+<a name="delegate_txs"/>
 
 #### Transaction commands: 
+
+<a name="delegate_tx"/>
+
+#### Delegate transaction: 
 
 Delegate an amount of liquid coins to a validator from your wallet.	
 
@@ -84,11 +92,38 @@ stratos-chaincli tx staking delegate <validator-addr> <amount>
 - parameters: 
   1. *validator-addr*: the validator address.
   2. *amount*: the amount of liquid coins to a validator.
+   
+Example:
+
+````go
+stratos-chaincli tx staking delegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+<a name="redelegate_tx"/>
+
+#### Redelegate transaction: 
+
+Redelegate an amount of illiquid staking tokens from one validator to another.	
+
+```go
+stratos-chaincli tx staking redelegate <src-validator-addr> <dst-validator-addr> <amount>
+```
+
+-  transaction prefix: stratos-chaincli tx
+
+- module prefix: staking 
+
+- command: redelegate
+
+- parameters: 
+  1. *src-validator-addr*: the source validator address.
+  2. *dst-validator-addr*: the destination validator address.
+  3. *amount*: the amount of liquid coins to a validator.
   
 Example:
 
 ````go
-stratos-chaincli tx staking delegate from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
 <a name="delegate_qu"/>
@@ -126,7 +161,7 @@ stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8w
 
 ##### Delegations Query:
 
-Query all delegations made by one delegator
+Query delegations for an individual delegator on all validators.
 
 ```go
 stratos-chaincli query staking delegations <delegator-addr>
