@@ -1,14 +1,17 @@
 ## SC Transaction commands and APIs 
 
-### Table of Contents  
+### Table of Contents
+
+[Node self-staking Transaction](#selfstaking)
+
+> [Transaction command](#selfstaking_tx)  
+
 
 [Transfer Transaction](#transfer)
 
 > [Transaction command](#transfer_tx)
 
 > [Transaction API](#transfer_api)
-
-
 
 
 [WithdrawRewards Transactions](#withdrawrewards )
@@ -20,8 +23,6 @@
 > > [WithdrawRewardsAll Transaction](#withdrawrewardsall_tx)
 
 > [Transaction API](#withdrawrewards_api)
-
-
 
 
 [Delegate Transactions](#delegate)
@@ -49,6 +50,7 @@
 
 > [Transaction API](#pot_api)
 
+
 [SDS file upload transaction](#sds_upload)
 > [Transaction commands](#sds_upload_tx)
 
@@ -62,6 +64,7 @@
 > [Query commands](#sds_prepay_qu)
 
 > [Transaction API](#sds_prepay_api) 
+
 
 [Register create-resource-node transaction](#reg_resource)
 > [Transaction commands](#reg_resource_tx)
@@ -81,8 +84,8 @@
 [Register remove-indexing-node transaction](#reg_rm_indexing)
 > [Transaction commands](#reg_rm_indexing_tx)
 
-***
 
+***
 
 <a name="transfer"/>
 
@@ -113,14 +116,41 @@ Example:
 stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100stos --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
-<a name="transfer_api"/>
 
-#### Transaction API:
 
-POST: http://localhost:1317/pot/volume/report
 
-Body(in Json format)
 
+***
+
+<a name="selfstaking"/>
+
+#### Transfer Transaction:
+ 
+Create and sign a send tx.
+
+<a name="selfstaking_tx"/>
+
+#### Transaction command: 
+
+```go
+./stratos-chaind gentx [flags]
+```
+
+-  transaction prefix: stratos-chaincli 
+
+- command: gentx
+
+- flags (required): 
+    1. *name*: the node name for self-staking.
+    2. *ip*: the IP address exposed.
+    3. *amount*: the amount of coins for self-staking.
+    4. *output-document*: define the path to save the output json file.
+    
+Example:
+
+````go
+stratos-chaind gentx --home node0/stratos-chaind --keyring-backend test --name user0 --ip 192.168.11.2 --output-document gentxs/node0.json --home-client node0/stratos-chaincli --amount 100000000stos
+````
 
 ***
 
