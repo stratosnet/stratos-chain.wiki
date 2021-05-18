@@ -3,13 +3,14 @@
 ### Table of Contents  
 
 [Delegate Transactions](#delegate)
+
 > [Transaction commands](#delegate_tx)
 
 > [Delegation Query](#delegate_qu_single)
 
 > [Delegations Query](#delegate_qu_all)
 
-> [Transaction API](#delegatet_api)
+> [Transaction API](#delegate_api)
 
 
 
@@ -66,9 +67,9 @@ Delegate liquid tokens to a validator.
 
 Delegate an amount of liquid coins to a validator from your wallet.	
 
-````go
+```go
 stratos-chaincli tx staking delegate <validator-addr> <amount>
-````
+```
 
 -  transaction prefix: stratos-chaincli tx
 
@@ -83,7 +84,8 @@ stratos-chaincli tx staking delegate <validator-addr> <amount>
 Example:
 
 ````go
-staking delegate from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stratos-chaincli tx staking delegate from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
 
 <a name="delegate_qu_single"/>
 
@@ -108,12 +110,37 @@ stratos-chaincli query staking delegation <delegator-addr> <validator-addr>
 Example:
 
 ```go
-stratos-chaincli query staking delegation from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
+stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
+```
+
+<a name="delegate_qu_all"/>
+
+#### Delegations Query:
+
+Query all delegations made by one delegator
+
+```go
+stratos-chaincli query staking delegations <delegator-addr>
+```
+
+- query  prefix: stratos-chaincli query
+
+- module prefix: staking
+
+- command: delegations
+
+- parameters: 
+  1. *delegator-addr*: the delegator address.
+
+Example:
+
+```go
+stratos-chaincli query staking delegations st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
 ```
 
 <a name="delegation_api"/>
 
-
+<a name="delegation_api"/>
 
 #### Transaction API:
 
