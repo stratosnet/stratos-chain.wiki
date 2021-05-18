@@ -1,6 +1,16 @@
 ## SC Transaction commands and APIs 
 
 ### Table of Contents  
+
+[delegate Transaction](#delegate)
+> [Transaction commands](#delegate_tx)
+
+> [Query commands](#delegate_qu)
+
+> [Transaction API](#delegatet_api)
+
+
+
 [Proof of Traffic(PoT) report transaction](#pot)
 > [Transaction commands](#pot_tx)
 
@@ -39,6 +49,79 @@
 
 [Register remove-indexing-node transaction](#reg_rm_indexing)
 > [Transaction commands](#reg_rm_indexing_tx)
+
+
+<a name="delegate"/>
+
+### Delegate transaction
+
+Delegate liquid tokens to a validator.
+
+
+<a name="delegate_tx"/>
+
+#### Transaction commands: 
+
+Delegate an amount of liquid coins to a validator from your wallet.	
+
+````go
+stratos-chaincli tx staking delegate <validator-addr> <amount>
+````
+
+-  transaction prefix: stratos-chaincli tx
+
+- module prefix: staking 
+
+- command: delegate
+
+- parameters: 
+  1. *validator-addr*: the validator address.
+  2. *amount*: the amount of liquid coins to a validator.
+  
+Example:
+
+````go
+staking delegate from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+
+<a name="delegate_qu"/>
+
+#### Query commands:
+
+Query a delegation based on address and validator address
+
+```go
+stratos-chaincli query staking delegation <delegator-addr> <validator-addr>
+```
+
+- query  prefix: stratos-chaincli query
+
+- module prefix: staking
+
+- command: delegation
+
+- parameters: 
+  1. *delegator-addr*: the delegator address.
+  2. *validator-addr*: the validator address.
+
+Example:
+
+```go
+stratos-chaincli query staking delegation from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
+```
+
+<a name="delegation_api"/>
+
+#### Transaction API:
+
+POST: http://localhost:1317/pot/volume/report
+
+Body(in Json format)
+
+
+  
+
+
+
 
   
 
