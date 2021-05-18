@@ -182,7 +182,7 @@ Example:
 ````go
 stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 or
-tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from mykey --commission --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from mykey --commission --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 
 ````
 
