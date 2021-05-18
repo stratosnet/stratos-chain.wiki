@@ -2,7 +2,7 @@
 
 ### Table of Contents  
 
-[Transfer Transactions](#transfer)
+[Transfer Transaction](#transfer)
 
 > [Transaction commands](#transfer_tx)
 
@@ -88,7 +88,7 @@
 
 #### Transfer Transaction:
  
-Create and sign a send tx
+Create and sign a send tx.
 
 <a name="transfer_tx"/>
 
@@ -104,8 +104,8 @@ stratos-chaincli tx send <from_key_or_address> <to_address> <amount>
 
 - parameters: 
     1. *from_key_or_address*: the key or address of the sender.
-    1. *to_address*: the address of receiver.
-    1. *amount*: the amount of coins from a sender to a receiver.
+    2. *to_address*: the address of receiver.
+    3. *amount*: the amount of coins from a sender to a receiver.
     
 Example:
 
