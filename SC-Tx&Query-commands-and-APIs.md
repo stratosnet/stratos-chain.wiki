@@ -122,10 +122,8 @@ stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7
 
 <a name="selfstaking"/>
 
-#### Transfer Transaction:
+#### Node self-staking Transaction:
  
-Create and sign a send tx.
-
 <a name="selfstaking_tx"/>
 
 #### Transaction command: 
