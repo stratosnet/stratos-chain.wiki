@@ -118,9 +118,6 @@ stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7
 ````
 
 
-
-
-
 ***
 
 <a name="selfstaking"/>
@@ -145,7 +142,7 @@ Create and sign a send tx.
     1. *name*: the node name for self-staking.
     2. *ip*: the IP address exposed.
     3. *amount*: the amount of coins for self-staking.
-    4. *output-document*: define the path to save the output json file.
+    4. *output-document*: the path to save the output json file.
     
 Example:
 
