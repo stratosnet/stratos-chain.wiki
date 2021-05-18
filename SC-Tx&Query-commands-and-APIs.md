@@ -10,12 +10,6 @@
 
 > > [WithdrawRewardsAll Transaction](#withdrawrewardsall_tx)
 
-> [Query commands](#withdrawrewards_qu)
-
-> > [WithdrawRewards  Query](#withdrawrewards_qu_single)
-
-> > [WithdrawRewardsAll Query](#withdrawrewardsall_qu_all)
-
 > [Transaction API](#withdrawrewards_api)
 
 
@@ -140,73 +134,11 @@ Example:
 stratos-chaincli tx distribution withdraw-all-rewards --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
-<a name="withdrawrewards_qu"/>
-
-##### Query Commands:
-
-<a name="withdrawrewards_qu_single"/>
-
-##### WithdrawRewards Query:
-
-Query a delegation based on address and validator address
-
-```go
-stratos-chaincli query staking delegation <delegator-addr> <validator-addr>
-```
-
-- query  prefix: stratos-chaincli query
-
-- module prefix: staking
-
-- command: delegation
-
-- parameters: 
-  1. *delegator-addr*: the delegator address.
-  2. *validator-addr*: the validator address.
-
-Example:
-
-```go
-stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
-```
-
-<a name="delegate_qu_all"/>
-
-##### Delegations Query:
-
-Query delegations for an individual delegator on all validators.
-
-```go
-stratos-chaincli query staking delegations <delegator-addr>
-```
-
-- query  prefix: stratos-chaincli query
-
-- module prefix: staking
-
-- command: delegations
-
-- parameters: 
-  1. *delegator-addr*: the delegator address.
-
-Example:
-
-```go
-stratos-chaincli query staking delegations st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
-```
-
-<a name="delegation_api"/>
-
-<a name="delegation_api"/>
-
 #### Transaction API:
 
 POST: http://localhost:1317/pot/volume/report
 
 Body(in Json format)
-
-
-
 
 
 
