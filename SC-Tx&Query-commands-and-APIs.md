@@ -4,7 +4,7 @@
 
 [Transfer Transaction](#transfer)
 
-> [Transaction commands](#transfer_tx)
+> [Transaction command](#transfer_tx)
 
 > [Transaction API](#transfer_api)
 
