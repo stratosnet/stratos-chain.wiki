@@ -660,7 +660,7 @@ create a new resource node transaction.
 Create and sign a new resource node transaction
 
 ````go
-stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <network-addr> [moniker] [identity] [website][security_contact] [details]
+stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <network-id> <node-type> <moniker> [identity] [website][security_contact] [details]
 ````
 
 - transaction prefix: stratos-chaincli tx
@@ -673,7 +673,7 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
   1. *from*(required): the sender(owner) address of this message. The *from* is also the message signer.
   2. *pubKey*(required): the Bech32 encoded PubKey of the node. 
   3. *amount*(required): the amount of coins to bond).
-  4. *network-addr*(required): the network address of the node.
+  4. *network-id*(required): the network address of the node.
   5. *moniker*(optional): the node's names.
   6. *identity*(optional): the optional identity signature (ex. UPort or Keybase).
   7. *website*(optional): the node's website.
@@ -683,17 +683,17 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 Example:
 
 ````go
-./stratos-chaincli tx register create-resource-node --network-addr="sds://resourcenode1" --amount=10000000stos --pubkey=stvalconspub1zcjduepqqvzqward2mj5tufcanyqu5k0jyrgmwx5rcj5zg2y94k56ysehrxq20y06g --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --node-type=7 --moniker=r1 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
+./stratos-chaincli tx register create-resource-node --network-id="sds://resourcenode1" --amount=10000000stos --pubkey=stpub1addwnpepqf8gwzx32nt7fstqy7k6dlj6a923a80cccz3pkuhmhz7lv7qg00wzvrqzru --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --node-type=7 --moniker=r1 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
 ````
 
 <a name="reg_resource_qu"/>
 
 #### Resource node query commands:
 
-Query resource nodes by network address(es)
+Query resource nodes by network ids
 
 ````go
-stratos-chaincli query register get-resource-nodes [network-addr1;network-addr2]
+stratos-chaincli query register get-resource-nodes [network-id1;network-id2]
 ````
 - query  prefix: stratos-chaincli query
 
@@ -709,7 +709,7 @@ stratos-chaincli query register get-resource-nodes [network-addr1;network-addr2]
 Example:
 
 ```go
-./stratos-chaincli query register get-resource-nodes --network-addr="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+./stratos-chaincli query register get-resource-nodes --network-id="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
 
 return:
@@ -824,7 +824,7 @@ Create a new indexing node transaction.
 Create a new indexing node transaction
 
 ````go
-stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <network-addr> [moniker] [identity] [website][security_contact] [details]
+stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <network-id> <moniker> [identity] [website][security_contact] [details]
 ````
 
 - transaction prefix: stratos-chaincli tx
@@ -837,7 +837,7 @@ stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <netw
   1. *from*(required): the sender address of this message. The *from* is also the message signer.
   2. *pubKey*(required): the Bech32 encoded PubKey of the node. 
   3. *amount*(required): the amount of coins to bond).
-  4. *network-addr*(required): the network address of the node.
+  4. *network-id*(required): the network address of the node.
   5. *moniker*(optional): the node's names.
   6. *identity*(optional): the optional identity signature (ex. UPort or Keybase).
   7. *website*(optional): the node's website.
@@ -847,7 +847,7 @@ stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <netw
 Example:
 
 ````go
-./stratos-chaincli tx register create-indexing-node --network-addr="sds://resourcenode2" --amount=10000000stos --pubkey=stvalconspub1zcjduepqqvzqward2mj5tufcanyqu5k0jyrgmwx5rcj5zg2y94k56ysehrxq20y06g --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --moniker=r2 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync --broadcast-mode=sync
+./stratos-chaincli tx register create-indexing-node --network-id="sds://resourcenode2" --amount=10000000stos --pubkey=stpub1addwnpepqf8gwzx32nt7fstqy7k6dlj6a923a80cccz3pkuhmhz7lv7qg00wzvrqzru --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --moniker=r2 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
 ````
 
 <a name="reg_indexing_qu"/>
