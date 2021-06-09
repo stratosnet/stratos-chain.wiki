@@ -1080,3 +1080,97 @@ stratos-chaincli query gov proposals --page=1 --limit=100 --home=node0/stratos-c
 
 stratos-chaincli query gov proposals --status passed --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
+
+
+<a name="gov_vote_qu"/>
+
+#### GOV Single Vote Query Command: 
+
+Query details for a single vote on a proposal given its identifier.
+
+````go
+stratos-chaincli gov vote [proposal-id] [voter-addr]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. voter-addr: address of voter
+   
+
+Example:
+
+````go
+stratos-chaincli query gov vote 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+<a name="gov_votes_qu"/>
+
+#### GOV Votes Query Command: 
+
+Query vote details for a single proposal by its identifier.
+
+````go
+stratos-chaincli gov votes [proposal-id] [flags]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+- flags: 
+  1. page: pagination page of proposals to query for
+  2. limit: pagination limit of proposals to query for
+    
+
+Example:
+
+````go
+stratos-chaincli query gov votes 1 --page=2 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+
+
+<a name="gov_deposit_qu"/>
+
+#### GOV deposit Query Command: 
+
+Query details for a single proposal deposit on a proposal by its identifier.
+
+````go
+stratos-chaincli gov deposit [proposal-id] [depositer-addr]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. address of depositor
+
+Example:
+
+````go
+stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+<a name="gov_deposits_qu"/>
+
+#### GOV deposits Query Command: 
+
+Query details for all deposits on a proposal.
+
+````go
+stratos-chaincli gov deposits [proposal-id]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+
+Example:
+
+````go
+stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
