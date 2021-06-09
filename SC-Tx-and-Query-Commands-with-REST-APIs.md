@@ -1029,4 +1029,54 @@ stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k
 ````
 
 
+<a name="gov_singleproposal_qu"/>
 
+#### GOV Single Proposal Query Command: 
+
+Query details of a single proposal.
+
+````go
+stratos-chaincli gov proposal [proposal-id]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+ 
+
+Example:
+
+````go
+stratos-chaincli query gov proposals 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+<a name="gov_proposals_qu"/>
+
+#### GOV Single Proposal Query Command: 
+
+Query proposals with optional filters.
+
+````go
+stratos-chaincli gov proposal [flags]
+````
+
+- flags: 
+  1. depositor: filter by proposals deposited on by depositor
+  2. voter: filter by proposals voted on by voted
+  3. status: filter proposals by proposal status, status: deposit_period/voting_period/passed/rejected
+  4. page: pagination page of proposals to query for
+  5. limit: pagination limit of proposals to query for
+ 
+
+Example:
+
+````go
+stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --depositor st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --voter st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --page=1 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --status passed --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
