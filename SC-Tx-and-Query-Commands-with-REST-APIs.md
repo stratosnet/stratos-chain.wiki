@@ -949,7 +949,7 @@ stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz
 
 <a name="gov_submitproposal_tx"/>
 
-#### GOV submit-proposal Transaction commands: 
+#### GOV submit-proposal Transaction command: 
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
 
@@ -963,8 +963,6 @@ stratos-chaincli tx gov submit-proposal <from> [flags]
   3. type: proposalType of proposal, types: text/parameter_change/software_upgrade
   4. deposit: deposit of proposal
   5. proposal: proposal file path (if this path is given, other proposal flags are ignored)
-
-
 
 
 Example:
@@ -985,3 +983,50 @@ stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --fro
   "deposit": "1000000ustos"
 }
 ````
+
+
+<a name="gov_deposit_tx"/>
+
+#### GOV Deposit Transaction command: 
+
+Deposit tokens for an active proposal.	
+
+````go
+stratos-chaincli tx gov deposit [proposal-id] [deposit]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. deposit: deposit of proposal.
+
+
+Example:
+
+````go
+./stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+<a name="gov_vote_tx"/>
+
+#### GOV Vote Transaction command: 
+
+Vote for an active proposal, options: yes/no/no_with_veto/abstain.
+
+````go
+stratos-chaincli tx gov vote [proposal-id] [option]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. option: yes/no/no_with_veto/abstain.
+
+
+Example:
+
+````go
+stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg--home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+
