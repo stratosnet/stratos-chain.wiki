@@ -957,21 +957,31 @@ Submit a proposal along with an initial deposit. Proposal title, description, ty
 stratos-chaincli tx gov submit-proposal <from> [flags]
 ````
 
+- flags: 
+  1. title: title of proposal.
+  2. description: description of proposal.
+  3. type: proposalType of proposal, types: text/parameter_change/software_upgrade
+  4. deposit: deposit of proposal
+  5. proposal: proposal file path (if this path is given, other proposal flags are ignored)
+
+
+
+
 Example:
 
 ````go
 stratos-chaincli tx gov submit-proposal --title="test1" --description="test1" --type="text" --deposit=1000000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
-OR: 
+or: 
 ````go
 stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 
 # Where proposal.json contains:
 {
-  "title": "Test Proposal",
-  "description": "My awesome proposal",
-  "type": "Text",
-  "deposit": "10test"
+  "title": "test1",
+  "description": "test1",
+  "type": "test",
+  "deposit": "1000000ustos"
 }
 ````
