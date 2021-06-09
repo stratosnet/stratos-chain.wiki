@@ -365,7 +365,7 @@ Body(in Json format)
 
 <a name="pot"/>
 
-### Proof of Traffic(PoT) report transaction
+### Proof of Traffic(PoT) Module
 
 PoT report transaction  triggers the distribution of rewards and the detail report is stored on SDS with a reference hash in the report msg.
 
@@ -943,3 +943,35 @@ Example:
 stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3
 ````
 
+
+### Governance(GOV) Module
+
+
+<a name="gov_submitproposal_tx"/>
+
+#### GOV submit-proposal Transaction commands: 
+
+Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
+
+````go
+stratos-chaincli tx gov submit-proposal <from> [flags]
+````
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal --title="test1" --description="test1" --type="text" --deposit=1000000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+OR: 
+````go
+stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+
+# Where proposal.json contains:
+{
+  "title": "Test Proposal",
+  "description": "My awesome proposal",
+  "type": "Text",
+  "deposit": "10test"
+}
+````
