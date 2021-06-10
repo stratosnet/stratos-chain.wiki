@@ -1202,3 +1202,27 @@ Example:
 ````go
 stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --upgrade-height=3500 --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --description="test1" --title="test1" --deposit=100000ustos --info="testinfo" --broadcast-mode=sync
 ````
+
+
+<a name="cancelsoftwareupgrade_tx"/>
+
+#### Upgrade Cancel-Software-Upgrade Transaction Command: 
+
+Cancel a software upgrade along with an initial deposit.
+
+````go
+stratos-chaincli tx gov submit-proposal cancel-software-upgrade [flags]
+````
+
+- flags: 
+  1. title: title of proposal.
+  2. description: description of proposal.
+  3. deposit: deposit of proposal
+
+
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade_1" --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --title="test1" --deposit=100000ustos --description="test1" --broadcast-mode=sync
+````
