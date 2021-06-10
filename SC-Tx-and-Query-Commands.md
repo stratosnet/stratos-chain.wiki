@@ -27,6 +27,39 @@
 >> [Deposits Query](#gov_deposits_qu)
 
 
+
+[SDS Module](#sds)
+
+> [Transactions](#upgrade_tx)
+
+>> [file upload](#upgrade_software_upgrade_tx)
+
+>> [Cancel Software Upgrade](#upgrade_cancel_software_upgrade_tx)
+
+
+> [Queries](#upgrade_qu)
+
+>> [Plan Query](#upgrade_plan_qu)
+
+>> [Applied Query](#upgrade_applied_qu)
+
+
+[SDS file upload transaction](#sds_upload)
+> [Transaction commands](#sds_upload_tx)
+
+> [Query commands](#sds_upload_qu)
+
+> [Transaction API](#sds_upload_api)
+
+[SDS prepay transaction](#sds_prepay)
+> [Transaction commands](#sds_prepay_tx)
+
+> [Query commands](#sds_prepay_qu)
+
+> [Transaction API](#sds_prepay_api) 
+
+
+
 [Upgrade Module](#upgrade)
 
 > [Transactions](#upgrade_tx)
@@ -93,19 +126,7 @@
 > [Transaction API](#pot_api)
 
 
-[SDS file upload transaction](#sds_upload)
-> [Transaction commands](#sds_upload_tx)
 
-> [Query commands](#sds_upload_qu)
-
-> [Transaction API](#sds_upload_api)
-
-[SDS prepay transaction](#sds_prepay)
-> [Transaction commands](#sds_prepay_tx)
-
-> [Query commands](#sds_prepay_qu)
-
-> [Transaction API](#sds_prepay_api) 
 
 
 [Register create-resource-node transaction](#reg_resource)
@@ -377,7 +398,7 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 
 <a name="upgrade_software_upgrade_tx"/>
 
-#### Upgrade SoftwareUpgrade Transaction Command: 
+#### Upgrade Software Upgrade Transaction Command: 
 
 Submit a software upgrade along with an initial deposit. This is a child command of GOV submit-proposal command.
 
@@ -445,8 +466,6 @@ Example:
 stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
 
-
-
 <a name="upgrade_applied_qu"/>
 
 #### Upgrade Applied Query Command: 
@@ -458,13 +477,47 @@ stratos-chaincli query upgrade applied [upgrade-name]
 ````
 
 - params: 
-
-  ​	1. upgrade-name: the name of software
+  ​  1. upgrade-name: the name of software
 
 Example:
 
 ````go
 stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+<a name="sds"/>
+
+## SDS Module
+
+<a name="sds_prepay"/>  
+
+### SDS Transactions:
+
+<a name="sds_file_upload_tx"/>
+
+#### SDS Prepay Transaction Command: 
+
+SDS prepay transaction...
+
+<a name="sds_prepay_tx"/> 
+
+#### Transaction commands: 
+
+Create and sign a prepay transaction.
+
+````go
+stratos-chaincli tx sds prepay [from_address] [coins]
+````
+
+- params: 
+  1. from_address: from whom is this message sent, in the format of address. *from_address* is also the message signer.
+  2. coins: the amount of coins being sent as a prepayment in this transaction.
+
+Example:
+
+````go
+stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100ustos  --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
 
