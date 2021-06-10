@@ -374,11 +374,11 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 
 ````
 
+***
+
 <a name="sds"/>
 
 ## SDS Module
-
-
 
 <a name="sds_tx"/>  
 
@@ -389,8 +389,6 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 #### SDS File Upload Transaction Command: 
 
 Create and sign a file upload transaction.
-
-
 
 ````go
 stratos-chaincli tx sds upload [from_address] [file_hash]
@@ -405,8 +403,6 @@ Example:
 ````go
 stratos-chaincli tx sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
-
 
 <a name="sds_prepay_tx"/> 
 
@@ -427,8 +423,6 @@ Example:
 ````go
 stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100ustos --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
-
 
 <a name="sds_qu"/> 
 
@@ -455,8 +449,6 @@ Example:
 stratos-chaincli tx query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
 
-
-
 <a name="sds_prepay_qu"/>
 
 #### SDS Prepay Query Command: 
@@ -481,11 +473,7 @@ Example:
 stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
 
-
-
-
-
-
+***
 
 <a name="upgrade"/>
 
@@ -557,7 +545,6 @@ Gets the currently scheduled upgrade plan, if one exists.
 ````go
 stratos-chaincli query upgrade plan
 ````
-
 
 Example:
 
