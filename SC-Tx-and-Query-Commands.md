@@ -1,6 +1,31 @@
-## SC Tx and Query Commands with REST APIs 
+# SC Tx and Query Commands
 
-### Table of Contents
+## Table of Contents
+
+[Governance(GOV) Module](#gov)
+
+> [Transactions](#gov_tx)
+
+>> [Submit Proposal](#gov_submitproposal_tx)
+
+>> [Deposit](#gov_deposit_tx)
+
+>> [Vote](#gov_vote_tx)
+
+> [Queries](#gov_qu)
+
+>> [Single Proposal Query](#gov_single_proposal_qu)
+
+>> [Proposals Query](#gov_proposals_qu)
+
+>> [Single Vote Query](#gov_single_vote_qu)
+
+>> [Votes Query](#gov_votes_qu)
+
+>> [Single deposit Query](#gov_single_deposit_qu)
+
+>> [Deposit Query](#gov_deposits_qu)
+
 
 
 [Transfer Transaction](#transfer)
@@ -88,8 +113,13 @@
 
 ***
 
-### Governance(GOV) Module
+<a name="gov"/>
 
+## Governance(GOV) Module
+
+<a name="gov_tx"/>
+
+### GOV  Transactions:
 
 <a name="gov_submitproposal_tx"/>
 
