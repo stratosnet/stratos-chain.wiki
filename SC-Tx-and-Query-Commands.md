@@ -27,6 +27,22 @@
 >> [Deposits Query](#gov_deposits_qu)
 
 
+[Upgrade Module](#upgrade)
+
+> [Transactions](#upgrade_tx)
+
+>> [Software Upgrade](#upgrade_software_upgrade_tx)
+
+>> [Cancel Software Upgrade](#upgrade_cancel_software_upgrade_tx)
+
+
+> [Queries](#upgrade_qu)
+
+>> [Plan Query](#upgrade_plan_qu)
+
+>> [Applied Query](#upgrade_applied_qu)
+
+
 
 [Transfer Transaction](#transfer)
 
@@ -351,24 +367,31 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 ````
 
 
+<a name="upgrade"/>
+
 ## Upgrade Module
 
+<a name="upgrade_tx"/>
 
-<a name="upgrade_softwareupgrade_tx"/>
+### Upgrade Transactions:
+
+<a name="upgrade_software_upgrade_tx"/>
 
 #### Upgrade SoftwareUpgrade Transaction Command: 
 
-Submit a software upgrade along with an initial deposit. This is a child command of GOV submit-proposal command
+Submit a software upgrade along with an initial deposit. This is a child command of GOV submit-proposal command.
 
 ````go
 stratos-chaincli tx gov submit-proposal software-upgrade [name] (--upgrade-height [height] | --upgrade-time [time]) (--info [info])
 ````
 
+- params: 
+  1. name:  the name of software
 - flags: 
   1. title: title of proposal.
   2. description: description of proposal.
-  3. upgrade-height: The future height at which the upgrade must happen (not to be used together with --upgrade-time)
-  4. upgrade-time: The future time at which the upgrade must happen (not to be used together with --upgrade-height)
+  3. upgrade-height: a future height at which the upgrade must happen (not to be used together with --upgrade-time)
+  4. upgrade-time: a future time at which the upgrade must happen (not to be used together with --upgrade-height)
   5. deposit: deposit of proposal
   6. info: Optional info for the planned upgrade such as commit hash, etc.
 
@@ -380,7 +403,7 @@ stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --u
 ````
 
 
-<a name="cancelsoftwareupgrade_tx"/>
+<a name="upgrade_cancel_software_upgrade_tx"/>
 
 #### Upgrade Cancel-Software-Upgrade Transaction Command: 
 
@@ -395,13 +418,59 @@ stratos-chaincli tx gov submit-proposal cancel-software-upgrade [flags]
   2. description: description of proposal.
   3. deposit: deposit of proposal
 
-
-
 Example:
 
 ````go
 stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade_1" --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --title="test1" --deposit=100000ustos --description="test1" --broadcast-mode=sync
 ````
+
+<a name="upgrade_qu"/>
+
+### Upgrade  Queries:
+
+<a name="upgrade_plan_qu"/>
+
+#### Upgrade Plan Query Command: 
+
+Gets the currently scheduled upgrade plan, if one exists.
+
+````go
+stratos-chaincli query upgrade plan
+````
+
+
+Example:
+
+````go
+stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+
+<a name="upgrade_applied_qu"/>
+
+#### Upgrade Applied Query Command: 
+
+If upgrade-name was previously executed on the chain, this returns the header for the block at which it was applied. This helps a client determine which binary was valid over a given range of blocks, as well as more context to understand past migrations.
+
+````go
+stratos-chaincli query upgrade applied [upgrade-name]
+````
+
+- params: 
+
+  ​	1. upgrade-name: the name of software
+
+Example:
+
+````go
+stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+
+
+
 
 
 
