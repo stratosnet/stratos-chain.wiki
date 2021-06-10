@@ -35,7 +35,7 @@
 
 >> [Remove Resource Node](#register_remove_resource_node_tx)
 
->> [Create Indexing Node](#register_create_indexing_node_tx)
+>> [Create Indexing Node](#register_create-indexing-node_tx)
 
 >> [Remove Indexing Node](#register_remove_indexing_node_tx)
 
