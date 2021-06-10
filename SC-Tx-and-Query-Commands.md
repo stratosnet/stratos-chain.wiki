@@ -24,7 +24,7 @@
 
 >> [Single deposit Query](#gov_single_deposit_qu)
 
->> [Deposit Query](#gov_deposits_qu)
+>> [Deposits Query](#gov_deposits_qu)
 
 
 
@@ -123,7 +123,7 @@
 
 <a name="gov_submitproposal_tx"/>
 
-#### GOV submit-proposal Transaction Command: 
+#### GOV Submit-proposal Transaction Command: 
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
 
@@ -158,10 +158,9 @@ stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --fro
 }
 ````
 
-
 <a name="gov_deposit_tx"/>
 
-#### GOV Deposit Transaction command: 
+#### GOV Deposit Transaction Command: 
 
 Deposit tokens for an active proposal.	
 
@@ -180,10 +179,9 @@ Example:
 ./stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
-
 <a name="gov_vote_tx"/>
 
-#### GOV Vote Transaction command: 
+#### GOV Vote Transaction Command: 
 
 Vote for an active proposal, options: yes/no/no_with_veto/abstain.
 
@@ -203,7 +201,11 @@ stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k
 ````
 
 
-<a name="gov_singleproposal_qu"/>
+<a name="gov_qu"/>
+
+### GOV  Queries:
+
+<a name="gov_single_proposal_qu"/>
 
 #### GOV Single Proposal Query Command: 
 
@@ -256,7 +258,7 @@ stratos-chaincli query gov proposals --status passed --home=node0/stratos-chainc
 ````
 
 
-<a name="gov_vote_qu"/>
+<a name="gov_single_vote_qu"/>
 
 #### GOV Single Vote Query Command: 
 
@@ -307,9 +309,9 @@ stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  
 
 
 
-<a name="gov_deposit_qu"/>
+<a name="gov_single_deposit_qu"/>
 
-#### GOV deposit Query Command: 
+#### GOV Single Deposit Query Command: 
 
 Query details for a single proposal deposit on a proposal by its identifier.
 
@@ -330,10 +332,9 @@ stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  
 
 <a name="gov_deposits_qu"/>
 
-#### GOV deposits Query Command: 
+#### GOV Deposits Query Command: 
 
 Query details for all deposits on a proposal.
-
 ````go
 stratos-chaincli gov deposits [proposal-id]
 ````
@@ -349,7 +350,8 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 
 ````
 
-### Upgrade Module
+
+## Upgrade Module
 
 
 <a name="upgrade_softwareupgrade_tx"/>
