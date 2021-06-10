@@ -949,7 +949,7 @@ stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz
 
 <a name="gov_submitproposal_tx"/>
 
-#### GOV submit-proposal Transaction command: 
+#### GOV submit-proposal Transaction Command: 
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
 
@@ -1173,4 +1173,32 @@ Example:
 ````go
 stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 
+````
+
+### Upgrade Module
+
+
+<a name="upgrade_softwareupgrade_tx"/>
+
+#### Upgrade SoftwareUpgrade Transaction Command: 
+
+Submit a software upgrade along with an initial deposit. This is a child command of GOV submit-proposal command
+
+````go
+stratos-chaincli tx gov submit-proposal software-upgrade [name] (--upgrade-height [height] | --upgrade-time [time]) (--info [info])
+````
+
+- flags: 
+  1. title: title of proposal.
+  2. description: description of proposal.
+  3. upgrade-height: The future height at which the upgrade must happen (not to be used together with --upgrade-time)
+  4. upgrade-time: The future time at which the upgrade must happen (not to be used together with --upgrade-height)
+  5. deposit: deposit of proposal
+  6. info: Optional info for the planned upgrade such as commit hash, etc.
+
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --upgrade-height=3500 --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --description="test1" --title="test1" --deposit=100000ustos --info="testinfo" --broadcast-mode=sync
 ````
