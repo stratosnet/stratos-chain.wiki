@@ -132,30 +132,6 @@
 
 > [Query commands](#pot_qu)
 
-> [Transaction API](#pot_api)
-
-
-
-
-
-[Register create-resource-node transaction](#reg_resource)
-> [Transaction commands](#reg_resource_tx)
-
-> [Resource node query](#reg_resource_qu)
-
-> [Network address query](#reg_network_addr_qu)
-
-[Register remove-resource-node transaction](#reg_rm_resource)
-> [Transaction commands](#reg_rm_resource_tx)
-
-[Register create-indexing-node transaction](#reg_indexing)
-> [Transaction commands](#reg_indexing_tx)
-
-> [Indexing node query](#reg_indexing_qu)
-
-[Register remove-indexing-node transaction](#reg_rm_indexing)
-> [Transaction commands](#reg_rm_indexing_tx)
-
 
 ***
 
