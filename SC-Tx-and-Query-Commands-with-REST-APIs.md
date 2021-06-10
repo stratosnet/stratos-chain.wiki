@@ -1051,12 +1051,12 @@ stratos-chaincli query gov proposals 1 --home=node0/stratos-chaincli --chain-id=
 
 <a name="gov_proposals_qu"/>
 
-#### GOV Single Proposal Query Command: 
+#### GOV Proposals Query Command: 
 
 Query proposals with optional filters.
 
 ````go
-stratos-chaincli gov proposal [flags]
+stratos-chaincli gov proposals [flags]
 ````
 
 - flags: 
