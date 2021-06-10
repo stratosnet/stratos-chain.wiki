@@ -30,33 +30,20 @@
 
 [SDS Module](#sds)
 
-> [Transactions](#upgrade_tx)
+> [Transactions](#sds_tx)
 
->> [file upload](#upgrade_software_upgrade_tx)
+>> [File Upload](#sds_file_upload_tx)
 
->> [Cancel Software Upgrade](#upgrade_cancel_software_upgrade_tx)
-
-
-> [Queries](#upgrade_qu)
-
->> [Plan Query](#upgrade_plan_qu)
-
->> [Applied Query](#upgrade_applied_qu)
+>> [Prepay ](#sds_prepay_tx)
 
 
-[SDS file upload transaction](#sds_upload)
-> [Transaction commands](#sds_upload_tx)
+> [Queries](#sds_qu)
 
-> [Query commands](#sds_upload_qu)
+>> [Upload Query](#sds_upload_qu)
 
-> [Transaction API](#sds_upload_api)
+>> [Prepay Query](#sds_prepay_qu)
 
-[SDS prepay transaction](#sds_prepay)
-> [Transaction commands](#sds_prepay_tx)
 
-> [Query commands](#sds_prepay_qu)
-
-> [Transaction API](#sds_prepay_api) 
 
 
 
@@ -387,6 +374,118 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 
 ````
 
+<a name="sds"/>
+
+## SDS Module
+
+
+
+<a name="sds_tx"/>  
+
+### Transactions:
+
+<a name="sds_file_upload_tx"/>
+
+#### SDS File Upload Transaction Command: 
+
+Create and sign a file upload transaction.
+
+
+
+````go
+stratos-chaincli tx sds upload [from_address] [file_hash]
+````
+
+- params: 
+  1. from_address: from whom is this message sent, in the format of address. *from_address* is also the message signer.
+  2. file_hash: the hash of file.
+
+Example:
+
+````go
+stratos-chaincli tx sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+
+<a name="sds_prepay_tx"/> 
+
+#### SDS Prepay Transaction Command: 
+
+Create and sign a prepay transaction.
+
+````go
+stratos-chaincli tx sds prepay [from_address] [coins]
+````
+
+- params: 
+  1. from_address: from whom is this message sent, in the format of address. *from_address* is also the message signer.
+  2. coins: the amount of tokens being sent as a prepayment in this transaction.
+
+Example:
+
+````go
+stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100ustos --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+
+<a name="sds_qu"/> 
+
+#### Queries:
+
+<a name="sds_upload_qu"/>
+
+#### SDS Upload Query Command: 
+
+Query uploaded file's hash by sender addr, optionally restrict to rewards from a single validator.
+
+
+
+````go
+stratos-chaincli tx query sds upload [sender_addr]
+````
+
+- params: 
+  1. sender_addr: the sender address of prepay transaction.
+
+Example:
+
+````go
+stratos-chaincli tx query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+
+<a name="sds_prepay_qu"/>
+
+#### SDS Prepay Query Command: 
+
+Query uploaded file's hash by sender addr, optionally restrict to rewards from a single validator.
+
+
+
+```go
+stratos-chaincli query sds prepay [sender_addr]
+```
+
+- params: 
+
+  1. sender_addr: the sender address of prepay transaction.
+
+  
+
+Example:
+
+```go
+stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
+
+
+
+
+
+
 
 <a name="upgrade"/>
 
@@ -486,39 +585,7 @@ stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-
 ````
 
 
-<a name="sds"/>
 
-## SDS Module
-
-<a name="sds_prepay"/>  
-
-### SDS Transactions:
-
-<a name="sds_file_upload_tx"/>
-
-#### SDS Prepay Transaction Command: 
-
-SDS prepay transaction...
-
-<a name="sds_prepay_tx"/> 
-
-#### Transaction commands: 
-
-Create and sign a prepay transaction.
-
-````go
-stratos-chaincli tx sds prepay [from_address] [coins]
-````
-
-- params: 
-  1. from_address: from whom is this message sent, in the format of address. *from_address* is also the message signer.
-  2. coins: the amount of coins being sent as a prepayment in this transaction.
-
-Example:
-
-````go
-stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100ustos  --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
 
 
 
