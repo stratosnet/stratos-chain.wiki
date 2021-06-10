@@ -27,6 +27,28 @@
 >> [Deposits Query](#gov_deposits_qu)
 
 
+[Register Module](#register)
+
+> [Transactions](#register_tx)
+
+>> [Create Resource Node](#register_create_resource_node_tx)
+
+>> [Remove Resource Node](#register_remove_resource_node_tx)
+
+>> [Create Indexing Node](#register_create_indexing_node_tx)
+
+>> [Remove Indexing Node](#register_remove_indexing_node_tx)
+
+
+> [Queries](#register_qu)
+
+>> [Get Resource Nodes](#register_get_resource_nodes_qu)
+
+>> [Get Indexing Nodes](#register_get_indexing_nodes_qu)
+
+>> [Get Network Ids](#register_get_network_ids_qu)
+
+
 
 [SDS Module](#sds)
 
@@ -375,6 +397,250 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 ````
 
 ***
+
+<a name="register"/>
+
+## Register Module
+
+
+
+<a name="register_tx"/>  
+
+### Transactions:
+
+<a name="register_create_resource_node_tx"/>
+
+#### Register  Create Resource Node Transaction Command: 
+
+Create and sign a new resource node.
+
+
+
+````go
+stratos-chaincli tx register create-resource-node [from] [pubKey] [amount] [network-id] [node-type] [moniker] [identity] [website][security_contact] [details]
+
+````
+
+- params and flags: 
+
+  1. from: the sender(owner) address. The *from* is also the message signer.
+
+  2. pubKey: the Bech32 encoded PubKey of the node.
+
+  3. amount: the amount of coins to bond.
+
+  4. network-id: the network address of the node.
+
+  5. moniker: the node's name.
+
+  6. identity: the optional identity signature (ex. UPort or Keybase).
+
+  7. website: the node's website.
+
+  8. security_contact: the node's security contact email.
+
+  9. details: the node's details.
+
+  10. type: the value of node_type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations:
+
+      1:  "computation",
+      	
+
+      2:  "database",
+      	
+
+      3:  "computation/database",
+      	
+
+      4:  "storage",
+      	
+
+      5:  "computation/storage",
+      	
+
+      6:  "database/storage",
+      	
+
+      7:  "computation/database/storage"
+
+Example:
+
+````go
+stratos-chaincli tx register create-resource-node --network-id="sds://resourcenode1" --amount=10000000ustos --pubkey=stpub1addwnpepqf8gwzx32nt7fstqy7k6dlj6a923a80cccz3pkuhmhz7lv7qg00wzvrqzru --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --node-type=7 --moniker=r1 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
+
+````
+
+
+
+<a name="register_remove_resource_node_tx"/>
+
+#### Register  Remove Resource Node Transaction Command: 
+
+Remove an existing resource node transaction.
+
+
+
+````go
+stratos-chaincli tx register remove-resource-node [resource_node_addr] [owner_addr]
+
+````
+
+- params: 
+  1. resource_node_addr: the address of the resource node, in the format of Bech32 encoded, that will be removed.
+  2. owner_addr: the owner address of this resource node to be removed, in the format of Bech32 encoded. The owner is also the signer of this transaction.
+
+Example:
+
+````go
+stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f" "st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
+ --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
+
+````
+
+
+
+<a name="register_create-indexing-node_tx"/>
+
+#### Register  Create Indexing Node Transaction Command: 
+
+Create a new indexing node transaction.
+
+
+
+````go
+stratos-chaincli tx register create-indexing-node [from] [pubKey] [amount] [network-id] [moniker] [identity] [website][security_contact] [details]
+
+````
+
+- params: 
+  1. params and flags: 
+     1. from: the sender(owner) address. The *from* is also the message signer.
+     2. pubKey: the Bech32 encoded PubKey of the node.
+     3. amount: the amount of coins to bond.
+     4. network-id: the network address of the node.
+     5. moniker: the node's name.
+     6. identity: the optional identity signature (ex. UPort or Keybase).
+     7. website: the node's website.
+     8. security_contact: the node's security contact email.
+     9. details: the node's details.
+
+Example:
+
+````go
+stratos-chaincli tx register create-indexing-node --network-id="sds://resourcenode2" --amount=10000000ustos --pubkey=stpub1addwnpepqf8gwzx32nt7fstqy7k6dlj6a923a80cccz3pkuhmhz7lv7qg00wzvrqzru --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --moniker=r2 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
+````
+
+
+
+<a name="register_remove_indexing_node_tx"/>
+
+#### Register  Remove Indexing Node Transaction Command: 
+
+Remove an existing indexing node transaction.
+
+
+
+````go
+stratos-chaincli tx register remove-indexing-node [resource_node_addr] [owner_addr]
+
+````
+
+- params: 
+  1. resource_node_addr: the address of the resource node, in the format of Bech32 encoded, that will be removed.
+  2. owner_addr: the owner address of this resource node to be removed, in the format of Bech32 encoded. The owner is also the signer of this transaction.
+
+Example:
+
+````go
+stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
+
+````
+
+
+
+<a name="register_qu"/>
+
+### Queries:
+
+<a name="register_get_resource_nodes_qu"/>
+
+#### Register Get Resource Nodes Command: 
+
+Query all resource nodes by network id(s) or name(s).
+
+````go
+stratos-chaincli query register get-resource-nodes [network-id1;network-id2 | moniker1;moniker2]
+````
+
+- parameters:
+  1. network-id: find all resource nodes with this  network-id. Multiple network ids can be provided, separated by ";"
+  2.  moniker: find all resource nodes with this name. Multiple monikers can be added, separated by ";"
+
+
+
+Example:
+
+````go
+stratos-chaincli query register get-resource-nodes --network-id="sds://resourcenode1;sds://resourcenode9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+or 
+stratos-chaincli query register get-resource-nodes --moniker="r1;r9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+
+
+<a name="register_get_indexing_nodes_qu"/>
+
+#### Register Get Indexing Nodes Command: 
+
+Query all indexing nodes by network id(s) or name(s).
+
+````go
+stratos-chaincli query register get-indexing-nodes [network-id1;network-id2 | moniker1;moniker2]
+````
+
+- parameters:
+  1. network-id: find all resource nodes with this  network-id. Multiple network ids can be provided, separated by ";"
+  2.  moniker: find all resource nodes with this name. Multiple monikers can be added, separated by ";"
+
+
+
+Example:
+
+````go
+stratos-chaincli query register get-indexing-nodes --network-id="sds://resourcenode2" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+or 
+stratos-chaincli query register get-indexing-nodes --moniker="r2" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+
+
+<a name="register_get_network_ids_qu"/>
+
+#### Register Get Network Ids Command: 
+
+Query all network ids  of registered nodes.
+
+````go
+stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+
+Example:
+
+````go
+stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+***
+
+
+
+
 
 <a name="sds"/>
 
