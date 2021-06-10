@@ -88,6 +88,293 @@
 
 ***
 
+### Governance(GOV) Module
+
+
+<a name="gov_submitproposal_tx"/>
+
+#### GOV submit-proposal Transaction Command: 
+
+Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
+
+````go
+stratos-chaincli tx gov submit-proposal <from> [flags]
+````
+
+- flags: 
+  1. title: title of proposal.
+  2. description: description of proposal.
+  3. type: proposalType of proposal, types: text/parameter_change/software_upgrade
+  4. deposit: deposit of proposal
+  5. proposal: proposal file path (if this path is given, other proposal flags are ignored)
+
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal --title="test1" --description="test1" --type="text" --deposit=1000000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+or: 
+````go
+stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+
+# Where proposal.json contains:
+{
+  "title": "test1",
+  "description": "test1",
+  "type": "test",
+  "deposit": "1000000ustos"
+}
+````
+
+
+<a name="gov_deposit_tx"/>
+
+#### GOV Deposit Transaction command: 
+
+Deposit tokens for an active proposal.	
+
+````go
+stratos-chaincli tx gov deposit [proposal-id] [deposit]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. deposit: deposit of proposal.
+
+
+Example:
+
+````go
+./stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+<a name="gov_vote_tx"/>
+
+#### GOV Vote Transaction command: 
+
+Vote for an active proposal, options: yes/no/no_with_veto/abstain.
+
+````go
+stratos-chaincli tx gov vote [proposal-id] [option]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. option: yes/no/no_with_veto/abstain.
+
+
+Example:
+
+````go
+stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg--home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+<a name="gov_singleproposal_qu"/>
+
+#### GOV Single Proposal Query Command: 
+
+Query details of a single proposal.
+
+````go
+stratos-chaincli gov proposal [proposal-id]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+ 
+
+Example:
+
+````go
+stratos-chaincli query gov proposals 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+<a name="gov_proposals_qu"/>
+
+#### GOV Proposals Query Command: 
+
+Query proposals with optional filters.
+
+````go
+stratos-chaincli gov proposals [flags]
+````
+
+- flags: 
+  1. depositor: filter by proposals deposited on by depositor
+  2. voter: filter by proposals voted on by voted
+  3. status: filter proposals by proposal status, status: deposit_period/voting_period/passed/rejected
+  4. page: pagination page of proposals to query for
+  5. limit: pagination limit of proposals to query for
+ 
+
+Example:
+
+````go
+stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --depositor st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --voter st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --page=1 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov proposals --status passed --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+<a name="gov_vote_qu"/>
+
+#### GOV Single Vote Query Command: 
+
+Query details for a single vote on a proposal given its identifier.
+
+````go
+stratos-chaincli gov vote [proposal-id] [voter-addr]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. voter-addr: address of voter
+   
+
+Example:
+
+````go
+stratos-chaincli query gov vote 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+<a name="gov_votes_qu"/>
+
+#### GOV Votes Query Command: 
+
+Query vote details for a single proposal by its identifier.
+
+````go
+stratos-chaincli gov votes [proposal-id] [flags]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+- flags: 
+  1. page: pagination page of proposals to query for
+  2. limit: pagination limit of proposals to query for
+    
+
+Example:
+
+````go
+stratos-chaincli query gov votes 1 --page=2 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+
+
+<a name="gov_deposit_qu"/>
+
+#### GOV deposit Query Command: 
+
+Query details for a single proposal deposit on a proposal by its identifier.
+
+````go
+stratos-chaincli gov deposit [proposal-id] [depositer-addr]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+  2. address of depositor
+
+Example:
+
+````go
+stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+<a name="gov_deposits_qu"/>
+
+#### GOV deposits Query Command: 
+
+Query details for all deposits on a proposal.
+
+````go
+stratos-chaincli gov deposits [proposal-id]
+````
+
+- params: 
+  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+
+Example:
+
+````go
+stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+````
+
+### Upgrade Module
+
+
+<a name="upgrade_softwareupgrade_tx"/>
+
+#### Upgrade SoftwareUpgrade Transaction Command: 
+
+Submit a software upgrade along with an initial deposit. This is a child command of GOV submit-proposal command
+
+````go
+stratos-chaincli tx gov submit-proposal software-upgrade [name] (--upgrade-height [height] | --upgrade-time [time]) (--info [info])
+````
+
+- flags: 
+  1. title: title of proposal.
+  2. description: description of proposal.
+  3. upgrade-height: The future height at which the upgrade must happen (not to be used together with --upgrade-time)
+  4. upgrade-time: The future time at which the upgrade must happen (not to be used together with --upgrade-height)
+  5. deposit: deposit of proposal
+  6. info: Optional info for the planned upgrade such as commit hash, etc.
+
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --upgrade-height=3500 --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --description="test1" --title="test1" --deposit=100000ustos --info="testinfo" --broadcast-mode=sync
+````
+
+
+<a name="cancelsoftwareupgrade_tx"/>
+
+#### Upgrade Cancel-Software-Upgrade Transaction Command: 
+
+Cancel a software upgrade along with an initial deposit.
+
+````go
+stratos-chaincli tx gov submit-proposal cancel-software-upgrade [flags]
+````
+
+- flags: 
+  1. title: title of proposal.
+  2. description: description of proposal.
+  3. deposit: deposit of proposal
+
+
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade_1" --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --title="test1" --deposit=100000ustos --description="test1" --broadcast-mode=sync
+````
+
+
+
+
+
 <a name="transfer"/>
 
 #### Transfer Transaction:
@@ -944,285 +1231,3 @@ stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz
 ````
 
 
-### Governance(GOV) Module
-
-
-<a name="gov_submitproposal_tx"/>
-
-#### GOV submit-proposal Transaction Command: 
-
-Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
-
-````go
-stratos-chaincli tx gov submit-proposal <from> [flags]
-````
-
-- flags: 
-  1. title: title of proposal.
-  2. description: description of proposal.
-  3. type: proposalType of proposal, types: text/parameter_change/software_upgrade
-  4. deposit: deposit of proposal
-  5. proposal: proposal file path (if this path is given, other proposal flags are ignored)
-
-
-Example:
-
-````go
-stratos-chaincli tx gov submit-proposal --title="test1" --description="test1" --type="text" --deposit=1000000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-or: 
-````go
-stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-
-# Where proposal.json contains:
-{
-  "title": "test1",
-  "description": "test1",
-  "type": "test",
-  "deposit": "1000000ustos"
-}
-````
-
-
-<a name="gov_deposit_tx"/>
-
-#### GOV Deposit Transaction command: 
-
-Deposit tokens for an active proposal.	
-
-````go
-stratos-chaincli tx gov deposit [proposal-id] [deposit]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-  2. deposit: deposit of proposal.
-
-
-Example:
-
-````go
-./stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-
-<a name="gov_vote_tx"/>
-
-#### GOV Vote Transaction command: 
-
-Vote for an active proposal, options: yes/no/no_with_veto/abstain.
-
-````go
-stratos-chaincli tx gov vote [proposal-id] [option]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-  2. option: yes/no/no_with_veto/abstain.
-
-
-Example:
-
-````go
-stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg--home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-
-<a name="gov_singleproposal_qu"/>
-
-#### GOV Single Proposal Query Command: 
-
-Query details of a single proposal.
-
-````go
-stratos-chaincli gov proposal [proposal-id]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
- 
-
-Example:
-
-````go
-stratos-chaincli query gov proposals 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-````
-
-<a name="gov_proposals_qu"/>
-
-#### GOV Proposals Query Command: 
-
-Query proposals with optional filters.
-
-````go
-stratos-chaincli gov proposals [flags]
-````
-
-- flags: 
-  1. depositor: filter by proposals deposited on by depositor
-  2. voter: filter by proposals voted on by voted
-  3. status: filter proposals by proposal status, status: deposit_period/voting_period/passed/rejected
-  4. page: pagination page of proposals to query for
-  5. limit: pagination limit of proposals to query for
- 
-
-Example:
-
-````go
-stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-stratos-chaincli query gov proposals --depositor st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-stratos-chaincli query gov proposals --voter st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-stratos-chaincli query gov proposals --page=1 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-stratos-chaincli query gov proposals --status passed --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-````
-
-
-<a name="gov_vote_qu"/>
-
-#### GOV Single Vote Query Command: 
-
-Query details for a single vote on a proposal given its identifier.
-
-````go
-stratos-chaincli gov vote [proposal-id] [voter-addr]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-  2. voter-addr: address of voter
-   
-
-Example:
-
-````go
-stratos-chaincli query gov vote 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-````
-
-
-<a name="gov_votes_qu"/>
-
-#### GOV Votes Query Command: 
-
-Query vote details for a single proposal by its identifier.
-
-````go
-stratos-chaincli gov votes [proposal-id] [flags]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-
-- flags: 
-  1. page: pagination page of proposals to query for
-  2. limit: pagination limit of proposals to query for
-    
-
-Example:
-
-````go
-stratos-chaincli query gov votes 1 --page=2 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-````
-
-
-
-<a name="gov_deposit_qu"/>
-
-#### GOV deposit Query Command: 
-
-Query details for a single proposal deposit on a proposal by its identifier.
-
-````go
-stratos-chaincli gov deposit [proposal-id] [depositer-addr]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-  2. address of depositor
-
-Example:
-
-````go
-stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-````
-
-<a name="gov_deposits_qu"/>
-
-#### GOV deposits Query Command: 
-
-Query details for all deposits on a proposal.
-
-````go
-stratos-chaincli gov deposits [proposal-id]
-````
-
-- params: 
-  1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-
-
-Example:
-
-````go
-stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-````
-
-### Upgrade Module
-
-
-<a name="upgrade_softwareupgrade_tx"/>
-
-#### Upgrade SoftwareUpgrade Transaction Command: 
-
-Submit a software upgrade along with an initial deposit. This is a child command of GOV submit-proposal command
-
-````go
-stratos-chaincli tx gov submit-proposal software-upgrade [name] (--upgrade-height [height] | --upgrade-time [time]) (--info [info])
-````
-
-- flags: 
-  1. title: title of proposal.
-  2. description: description of proposal.
-  3. upgrade-height: The future height at which the upgrade must happen (not to be used together with --upgrade-time)
-  4. upgrade-time: The future time at which the upgrade must happen (not to be used together with --upgrade-height)
-  5. deposit: deposit of proposal
-  6. info: Optional info for the planned upgrade such as commit hash, etc.
-
-
-Example:
-
-````go
-stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --upgrade-height=3500 --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --description="test1" --title="test1" --deposit=100000ustos --info="testinfo" --broadcast-mode=sync
-````
-
-
-<a name="cancelsoftwareupgrade_tx"/>
-
-#### Upgrade Cancel-Software-Upgrade Transaction Command: 
-
-Cancel a software upgrade along with an initial deposit.
-
-````go
-stratos-chaincli tx gov submit-proposal cancel-software-upgrade [flags]
-````
-
-- flags: 
-  1. title: title of proposal.
-  2. description: description of proposal.
-  3. deposit: deposit of proposal
-
-
-
-Example:
-
-````go
-stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade_1" --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --title="test1" --deposit=100000ustos --description="test1" --broadcast-mode=sync
-````
