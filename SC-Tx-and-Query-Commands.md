@@ -27,6 +27,17 @@
 >> [Deposits Query](#gov_deposits_qu)
 
 
+[Proof of Traffic(PoT) Module](#pot)
+
+> [Transactions](#pot_tx)
+
+>> [Volume Report](#pot_volume_report_tx)
+
+> [Queries](#pot_qu)
+
+>> [Report Hash Query](#pot_report_hash_qu)
+
+
 [Register Module](#register)
 
 > [Transactions](#register_tx)
