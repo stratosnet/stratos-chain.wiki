@@ -251,7 +251,7 @@ stratos-chaind gentx --name user0 --ip 192.168.11.2 --output-document gentxs/nod
 
 <a name="gov_tx"/>
 
-### GOV  Transactions:
+### GOV Transactions:
 
 <a name="gov_submitproposal_tx"/>
 
@@ -330,7 +330,7 @@ stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k
 
 <a name="gov_qu"/>
 
-### GOV  Queries:
+### GOV Queries:
 
 <a name="gov_single_proposal_qu"/>
 
@@ -533,7 +533,7 @@ stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5z
 
 <a name="register_tx"/>  
 
-### Transactions:
+### Register Transactions:
 
 <a name="register_create_resource_node_tx"/>
 
@@ -614,7 +614,7 @@ stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgv
 
 <a name="register_create-indexing-node_tx"/>
 
-#### Register  Create Indexing Node Transaction Command: 
+#### Register Create Indexing Node Transaction Command: 
 
 Create a new indexing node transaction.
 
@@ -673,7 +673,7 @@ stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz
 
 <a name="register_qu"/>
 
-### Queries:
+### Register Queries:
 
 <a name="register_get_resource_nodes_qu"/>
 
@@ -747,7 +747,7 @@ stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --
 
 <a name="sds_tx"/>  
 
-### Transactions:
+### SDS Transactions:
 
 <a name="sds_file_upload_tx"/>
 
@@ -791,7 +791,7 @@ stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100usto
 
 <a name="sds_qu"/> 
 
-#### Queries:
+### SDS Queries:
 
 <a name="sds_upload_qu"/>
 
@@ -991,7 +991,7 @@ stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade
 
 <a name="upgrade_qu"/>
 
-### Upgrade  Queries:
+### Upgrade Queries:
 
 <a name="upgrade_plan_qu"/>
 
