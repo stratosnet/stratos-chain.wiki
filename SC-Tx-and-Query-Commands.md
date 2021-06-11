@@ -383,6 +383,66 @@ stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=t
 
 ***
 
+<a name="pot"/>
+
+### Proof of Traffic(PoT) Module
+
+<a name="pot_tx"/>
+
+### PoT Transactions:
+
+<a name="pot_volume_report_tx"/>
+
+#### PoT Volume Report Transaction Command: 
+
+Create and sign a PoT volume report.
+
+````go
+stratos-chaincli tx pot report [from] [epoch] [report_reference] [nodes_volume]
+
+````
+
+- params: 
+  1. from: the PoT volume report sender, in the format of account address. It is the message signer.
+  2. epoch: the epoch when this PoT message reported, in the format of int64.
+  3. reference: a hash that is used as a reference to this PoT report.
+  4. nodes_volume: a list of KEY-VALUE pairs in Json format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) of this *node_address*.
+
+
+Example:
+
+````go
+stratos-chaincli tx pot report --from="st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw" --epoch=11 --reference="760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F" --nodes-volume="[{\"node_address\":\"st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3\",\"node_volume\":\"100\"}]" --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+
+
+<a name="pot_qu"/>
+
+### Pot Queries:
+
+<a name="pot_report_hash_qu"/>
+
+#### Pot Report Hash Query Command: 
+
+Query a PoT report hash by the reporter address.
+
+````go
+stratos-chaincli query pot report [reporter-addr]
+````
+
+- params: 
+  1. reporter-addr: the PoT report sender, in the format of node address.
+
+Example:
+
+````go
+stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+
+***
+
 <a name="register"/>
 
 ## Register Module
