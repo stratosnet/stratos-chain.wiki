@@ -9,6 +9,13 @@
 >> [Transfer](#bank_transfer_tx)
 
 
+[Distribution Module](#distribution)
+
+> [Transactions](#distribution_tx)
+
+>> [Withdraw Rewards](#distribution_withdraw_rewards_tx)
+
+
 [Governance(GOV) Module](#gov)
 
 > [Transactions](#gov_tx)
@@ -172,6 +179,44 @@ Example:
 ````go
 stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100ustos --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
+***
+
+<a name="distribution"/>
+
+### Distribution Module
+
+<a name="distribution_tx"/>
+
+### Distribution Transactions:
+
+<a name="distribution_withdraw_rewards_tx"/>
+
+#### Distribution Withdraw Rewards Transaction Command: 
+
+Withdraw rewards from a given delegation address, and optionally withdraw validator commission if the delegation address given is a validator operator.
+
+````go
+stratos-chaincli tx distribution withdraw-rewards [validator-addr]
+````
+
+- params: 
+
+  1. *validator-addr*: the validator address.
+
+  2. commission: withdraw rewards from a given delegation address,
+     and optionally withdraw validator commission if the delegation address given is a validator operator.
+
+     
+
+
+Example:
+
+````go
+stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+or
+stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 --commission --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
 
 
 ***
@@ -959,41 +1004,6 @@ stratos-chaind gentx --home node0/stratos-chaind --keyring-backend test --name u
 
 ***
 
-<a name="withdrawrewards"/>
-
-### WithdrawRewards transactions
-
-<a name="withdrawrewards_txs"/>
-
-#### Transaction commands: 
-
-<a name="withdrawrewards_tx"/>
-
-#### WithdrawRewards transaction: 
-
-Withdraw rewards from a given delegation address, and optionally withdraw validator commission if the delegation address given is a validator operator.
-
-```go
-stratos-chaincli tx distribution withdraw-rewards <validator-addr>"
-```
-
--  transaction prefix: stratos-chaincli tx
-
-- module prefix: distribution
-
-- command: withdraw-rewards
-
-- parameters: 
-  1. *validator-addr*: the validator address.
-    
-Example:
-
-````go
-stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-or
-stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from mykey --commission --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-
-````
 
 <a name="withdrawrewardsall_tx"/>
 
