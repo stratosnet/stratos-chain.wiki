@@ -566,7 +566,7 @@ stratos-chaincli tx register create-resource-node [from] [pubKey] [amount] [netw
 
   9. details: the node's details.
 
-  10. type: the value of node_type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations:
+  10. node-type: the value of node-type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations:
 
       1:  "computation",
       	
