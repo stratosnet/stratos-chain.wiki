@@ -934,40 +934,6 @@ stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-
 
 
 
-
-
-
-
-<a name="transfer"/>
-
-#### Transfer Transaction:
- 
-Create and sign a send tx.
-
-<a name="transfer_tx"/>
-
-#### Transaction command: 
-
-```go
-stratos-chaincli tx send <from_key_or_address> <to_address> <amount>
-```
-
--  transaction prefix: stratos-chaincli tx
-
-- command: send 
-
-- parameters: 
-    1. *from_key_or_address*: the key or address of the sender.
-    2. *to_address*: the address of receiver.
-    3. *amount*: the amount of coins from a sender to a receiver.
-    
-Example:
-
-````go
-stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100stos --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-
 ***
 
 <a name="selfstaking"/>
