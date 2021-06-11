@@ -130,41 +130,6 @@
 >> [Applied Query](#upgrade_applied_qu)
 
 
-[Node self-staking Transaction](#selfstaking)
-
-> [Transaction command](#selfstaking_tx)
-
-
-[WithdrawRewards Transactions](#withdrawrewards )
-
-> [Transaction commands](#withdrawrewards_txs)
-
-> > [WithdrawRewards Transaction](#withdrawrewards_tx)
-
-> > [WithdrawRewardsAll Transaction](#withdrawrewardsall_tx)
-
-
-[Delegate Transactions](#delegate)
-
-> [Transaction commands](#delegate_txs)
-
-> > [Delegate Transaction](#delegate_tx)
-
-> > [Redelegate Transaction](#redelegate_tx)
-
-> [Query commands](#delegate_qu)
-
-> > [Delegation Query](#delegate_qu_single)
-
-> > [Delegations Query](#delegate_qu_all)
-
-> [Transaction API](#delegate_api)
-
-[Proof of Traffic(PoT) report transaction](#pot)
-> [Transaction commands](#pot_tx)
-
-> [Query commands](#pot_qu)
-
 ***
 
 <a name="bank"/>
