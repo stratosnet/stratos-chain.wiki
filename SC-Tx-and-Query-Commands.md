@@ -15,6 +15,8 @@
 
 >> [Withdraw Rewards](#distribution_withdraw_rewards_tx)
 
+>> [Withdraw All Rewards](#distribution_withdraw_all_rewards_tx)
+
 
 [Governance(GOV) Module](#gov)
 
@@ -122,7 +124,6 @@
 
 > > [WithdrawRewardsAll Transaction](#withdrawrewardsall_tx)
 
-> [Transaction API](#withdrawrewards_api)
 
 
 [Delegate Transactions](#delegate)
@@ -216,6 +217,22 @@ stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5z
 or
 stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 --commission --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
+
+<a name="distribution_withdraw_all_rewards_tx"/>
+
+#### Distribution Withdraw All Rewards Transaction command: 
+
+Withdraw all delegations rewards for a delegator.	
+
+```go
+stratos-chaincli tx distribution withdraw-all-rewards
+```
+Example:
+
+````go
+stratos-chaincli tx distribution withdraw-all-rewards --from st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
 
 
 
