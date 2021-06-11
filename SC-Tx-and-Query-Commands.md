@@ -488,17 +488,16 @@ stratos-chaincli tx register create-indexing-node [from] [pubKey] [amount] [netw
 
 ````
 
-- params: 
-  1. params and flags: 
-     1. from: the sender(owner) address. The *from* is also the message signer.
-     2. pubKey: the Bech32 encoded PubKey of the node.
-     3. amount: the amount of coins to bond.
-     4. network-id: the network address of the node.
-     5. moniker: the node's name.
-     6. identity: the optional identity signature (ex. UPort or Keybase).
-     7. website: the node's website.
-     8. security_contact: the node's security contact email.
-     9. details: the node's details.
+params and flags: 
+  1. from: the sender(owner) address. The *from* is also the message signer.
+  2. pubKey: the Bech32 encoded PubKey of the node.
+  3. amount: the amount of coins to bond.
+  4. network-id: the network address of the node.
+  5. moniker: the node's name.
+  6. identity: the optional identity signature (ex. UPort or Keybase).
+  7. website: the node's website.
+  8. security_contact: the node's security contact email.
+  9. details: the node's details.
 
 Example:
 
@@ -581,7 +580,6 @@ stratos-chaincli query register get-indexing-nodes [network-id1;network-id2 | mo
   2.  moniker: find all resource nodes with this name. Multiple monikers can be added, separated by ";"
 
 
-
 Example:
 
 ````go
@@ -591,8 +589,6 @@ or
 stratos-chaincli query register get-indexing-nodes --moniker="r2" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 
 ````
-
-
 
 <a name="register_get_network_ids_qu"/>
 
