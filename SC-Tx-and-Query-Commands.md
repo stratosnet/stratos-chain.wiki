@@ -83,7 +83,6 @@
 >> [Get Network Ids](#register_get_network_ids_qu)
 
 
-
 [SDS Module](#sds)
 
 > [Transactions](#sds_tx)
@@ -100,6 +99,21 @@
 >> [Prepay Query](#sds_prepay_qu)
 
 
+[Staking Module](#staking)
+
+> [Transactions](#staking_tx)
+
+>> [Delegate](#staking_delegate_tx)
+
+>> [Redelegate](#staking_redelegate_tx)
+
+
+> [Queries](#staking_qu)
+
+>> [Single Delegation Query](#staking_single_delegation_qu)
+
+>> [Delegations Query](#staking_delegations_qu)
+
 
 [Upgrade Module](#upgrade)
 
@@ -109,13 +123,11 @@
 
 >> [Cancel Software Upgrade](#upgrade_cancel_software_upgrade_tx)
 
-
 > [Queries](#upgrade_qu)
 
 >> [Plan Query](#upgrade_plan_qu)
 
 >> [Applied Query](#upgrade_applied_qu)
-
 
 
 [Node self-staking Transaction](#selfstaking)
@@ -130,7 +142,6 @@
 > > [WithdrawRewards Transaction](#withdrawrewards_tx)
 
 > > [WithdrawRewardsAll Transaction](#withdrawrewardsall_tx)
-
 
 
 [Delegate Transactions](#delegate)
@@ -148,8 +159,6 @@
 > > [Delegations Query](#delegate_qu_all)
 
 > [Transaction API](#delegate_api)
-
-
 
 [Proof of Traffic(PoT) report transaction](#pot)
 > [Transaction commands](#pot_tx)
@@ -180,7 +189,6 @@ stratos-chaincli tx send [from_key_or_address] [to_address] [amount]
   1. from_key_or_address: the key or address of the sender.
   2. to_address: the address of receiver.
   3. amount: the amount of coins from a sender to a receiver.
-
 
 Example:
 
@@ -214,10 +222,7 @@ stratos-chaincli tx distribution withdraw-rewards [validator-addr]
   2. commission: withdraw rewards from a given delegation address,
      and optionally withdraw validator commission if the delegation address given is a validator operator.
 
-     
-
-
-Example:
+ Example:
 
 ````go
 stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --from st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
@@ -266,16 +271,12 @@ stratos-chaincli gentx [flags]
   3. amount: the amount of coins for self-staking.
   4. output-document: the path to save the output json file.
 
-
 Example:
 
 ````go
 stratos-chaind gentx --name user0 --ip 192.168.11.2 --output-document gentxs/node0.json --amount 100000000ustos
 --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
-
-
 
 ***
 
@@ -304,13 +305,11 @@ stratos-chaincli tx gov submit-proposal <from> [flags]
   4. deposit: deposit of proposal
   5. proposal: proposal file path (if this path is given, other proposal flags are ignored)
 
-
 Example:
 
 ````go
 stratos-chaincli tx gov submit-proposal --title="test1" --description="test1" --type="text" --deposit=1000000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
 or: 
 ````go
 stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
@@ -338,7 +337,6 @@ stratos-chaincli tx gov deposit [proposal-id] [deposit]
   1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
   2. deposit: deposit of proposal.
 
-
 Example:
 
 ````go
@@ -359,13 +357,11 @@ stratos-chaincli tx gov vote [proposal-id] [option]
   1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
   2. option: yes/no/no_with_veto/abstain.
 
-
 Example:
 
 ````go
 stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg--home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
 
 <a name="gov_qu"/>
 
@@ -384,7 +380,6 @@ stratos-chaincli gov proposal [proposal-id]
 - params: 
   1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
  
-
 Example:
 
 ````go
@@ -408,7 +403,6 @@ stratos-chaincli gov proposals [flags]
   4. page: pagination page of proposals to query for
   5. limit: pagination limit of proposals to query for
  
-
 Example:
 
 ````go
@@ -422,7 +416,6 @@ stratos-chaincli query gov proposals --page=1 --limit=100 --home=node0/stratos-c
 
 stratos-chaincli query gov proposals --status passed --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
-
 
 <a name="gov_single_vote_qu"/>
 
@@ -438,13 +431,11 @@ stratos-chaincli gov vote [proposal-id] [voter-addr]
   1. proposal-id: it can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
   2. voter-addr: address of voter
    
-
 Example:
 
 ````go
 stratos-chaincli query gov vote 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
-
 
 <a name="gov_votes_qu"/>
 
@@ -462,8 +453,7 @@ stratos-chaincli gov votes [proposal-id] [flags]
 - flags: 
   1. page: pagination page of proposals to query for
   2. limit: pagination limit of proposals to query for
-    
-
+   
 Example:
 
 ````go
@@ -472,8 +462,6 @@ stratos-chaincli query gov votes 1 --page=2 --limit=100 --home=node0/stratos-cha
 stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 
 ````
-
-
 
 <a name="gov_single_deposit_qu"/>
 
@@ -543,14 +531,11 @@ stratos-chaincli tx pot report [from] [epoch] [report_reference] [nodes_volume]
   3. reference: a hash that is used as a reference to this PoT report.
   4. nodes_volume: a list of KEY-VALUE pairs in Json format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) of this *node_address*.
 
-
 Example:
 
 ````go
 stratos-chaincli tx pot report --from="st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw" --epoch=11 --reference="760A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F" --nodes-volume="[{\"node_address\":\"st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3\",\"node_volume\":\"100\"}]" --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
-
 
 <a name="pot_qu"/>
 
@@ -575,14 +560,11 @@ Example:
 stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
 
-
 ***
 
 <a name="register"/>
 
 ## Register Module
-
-
 
 <a name="register_tx"/>  
 
@@ -593,8 +575,6 @@ stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5z
 #### Register  Create Resource Node Transaction Command: 
 
 Create and sign a new resource node.
-
-
 
 ````go
 stratos-chaincli tx register create-resource-node [from] [pubKey] [amount] [network-id] [node-type] [moniker] [identity] [website][security_contact] [details]
@@ -625,22 +605,16 @@ stratos-chaincli tx register create-resource-node [from] [pubKey] [amount] [netw
 
       1:  "computation",
       	
-
       2:  "database",
       	
-
       3:  "computation/database",
       	
-
       4:  "storage",
       	
-
       5:  "computation/storage",
       	
-
       6:  "database/storage",
       	
-
       7:  "computation/database/storage"
 
 Example:
@@ -650,15 +624,11 @@ stratos-chaincli tx register create-resource-node --network-id="sds://resourceno
 
 ````
 
-
-
 <a name="register_remove_resource_node_tx"/>
 
 #### Register  Remove Resource Node Transaction Command: 
 
 Remove an existing resource node transaction.
-
-
 
 ````go
 stratos-chaincli tx register remove-resource-node [resource_node_addr] [owner_addr]
@@ -677,15 +647,11 @@ stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgv
 
 ````
 
-
-
 <a name="register_create-indexing-node_tx"/>
 
 #### Register  Create Indexing Node Transaction Command: 
 
 Create a new indexing node transaction.
-
-
 
 ````go
 stratos-chaincli tx register create-indexing-node [from] [pubKey] [amount] [network-id] [moniker] [identity] [website][security_contact] [details]
@@ -718,15 +684,11 @@ Example:
 stratos-chaincli tx register create-indexing-node --network-id="sds://resourcenode2" --amount=10000000ustos --pubkey=stpub1addwnpepqf8gwzx32nt7fstqy7k6dlj6a923a80cccz3pkuhmhz7lv7qg00wzvrqzru --from=st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --moniker=r2 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
 ````
 
-
-
 <a name="register_remove_indexing_node_tx"/>
 
 #### Register  Remove Indexing Node Transaction Command: 
 
 Remove an existing indexing node transaction.
-
-
 
 ````go
 stratos-chaincli tx register remove-indexing-node [resource_node_addr] [owner_addr]
@@ -743,8 +705,6 @@ Example:
 stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3 --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
 
 ````
-
-
 
 <a name="register_qu"/>
 
@@ -764,8 +724,6 @@ stratos-chaincli query register get-resource-nodes [network-id1;network-id2 | mo
   1. network-id: find all resource nodes with this  network-id. Multiple network ids can be provided, separated by ";"
   2.  moniker: find all resource nodes with this name. Multiple monikers can be added, separated by ";"
 
-
-
 Example:
 
 ````go
@@ -775,8 +733,6 @@ or
 stratos-chaincli query register get-resource-nodes --moniker="r1;r9" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 
 ````
-
-
 
 <a name="register_get_indexing_nodes_qu"/>
 
@@ -791,7 +747,6 @@ stratos-chaincli query register get-indexing-nodes [network-id1;network-id2 | mo
 - parameters:
   1. network-id: find all resource nodes with this  network-id. Multiple network ids can be provided, separated by ";"
   2.  moniker: find all resource nodes with this name. Multiple monikers can be added, separated by ";"
-
 
 Example:
 
@@ -813,8 +768,6 @@ Query all network ids  of registered nodes.
 stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
 
-
-
 Example:
 
 ````go
@@ -822,10 +775,6 @@ stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --
 ````
 
 ***
-
-
-
-
 
 <a name="sds"/>
 
@@ -885,8 +834,6 @@ stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100usto
 
 Query uploaded file's hash by sender addr, optionally restrict to rewards from a single validator.
 
-
-
 ````go
 stratos-chaincli tx query sds upload [sender_addr]
 ````
@@ -906,8 +853,6 @@ stratos-chaincli tx query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 -
 
 Query uploaded file's hash by sender addr, optionally restrict to rewards from a single validator.
 
-
-
 ```go
 stratos-chaincli query sds prepay [sender_addr]
 ```
@@ -915,14 +860,110 @@ stratos-chaincli query sds prepay [sender_addr]
 - params: 
 
   1. sender_addr: the sender address of prepay transaction.
-
-  
+ 
 
 Example:
 
 ```go
 stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
+
+***
+
+<a name="staking"/>
+
+### Staking Module
+
+<a name="staking_tx"/>
+
+### Staking Transactions:
+
+<a name="staking_delegate_tx"/>
+
+#### Staking Delegate Transaction Command: 
+
+Delegate liquid tokens to a validator.
+
+````go
+stratos-chaincli tx staking delegate [validator-addr] [amount]
+````
+
+- params: 
+  1. validator-addr: the validator address.
+  2. amount: the amount of liquid coins to a validator.
+
+Example:
+
+````go
+stratos-chaincli tx staking delegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+<a name="staking_redelegate_tx"/>
+
+#### Staking Redelegate Transaction Command: 
+
+Redelegate an amount of illiquid staking tokens from one validator to another.
+
+````go
+stratos-chaincli tx staking redelegate [src-validator-addr] [dst-validator-addr] [amount]
+````
+
+- params: 
+  1. src-validator-addr: the source validator address.
+  2. dst-validator-addr: the destination validator address.
+  3. amount: the amount of liquid coins to a validator.
+
+Example:
+
+````go
+stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100ustos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+
+````
+
+<a name="staking_qu"/>
+
+### Staking Queries:
+
+<a name="staking_single_delegation_qu"/>
+
+#### Staking Single Delegation Query Command: 
+
+Query a delegation based on address and validator address.
+
+````go
+stratos-chaincli query staking delegation [delegator-addr] [validator-addr]
+````
+
+- params: 
+  1. delegator-addr: the delegator address.
+  2. validator-addr: the validator address.
+
+Example:
+
+````go
+stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
+````
+
+<a name="staking_delegations_qu"/>
+
+#### Staking Delegations Query Command: 
+
+Query delegations for an individual delegator on all validators.
+
+````go
+stratos-chaincli query staking delegations [delegator-addr]
+````
+
+- params: 
+
+  1. delegator-addr: the delegator address.
+   
+
+Example:
+
+````go
+stratos-chaincli query staking delegations st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
+````
 
 ***
 
@@ -1021,187 +1062,4 @@ Example:
 ````go
 stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
-
-
-
-
-
-
-
-
-
-***
-
-<a name="withdrawrewardsall_tx"/>
-
-#### WithdrawRewardsAll transaction: 
-
-Withdraw all delegations rewards for a delegator.	
-
-```go
-stratos-chaincli tx distribution withdraw-all-rewards
-```
-
--  transaction prefix: stratos-chaincli tx
-
-- module prefix: distribution
-
-- command: withdraw-all-rewards
-
-
-Example:
-
-````go
-stratos-chaincli tx distribution withdraw-all-rewards --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-<a name="withdrawrewardsall_api"/>
-
-#### Transaction API:
-
-POST: http://localhost:1317/pot/volume/report
-
-Body(in Json format)
-
-
-
-
-
-
-
-
-***
-
-<a name="delegate"/>
-
-### Delegate transactions
-
-Delegate liquid tokens to a validator.
-
-
-<a name="delegate_txs"/>
-
-#### Transaction commands: 
-
-<a name="delegate_tx"/>
-
-#### Delegate transaction: 
-
-Delegate an amount of liquid coins to a validator from your wallet.	
-
-```go
-stratos-chaincli tx staking delegate <validator-addr> <amount>
-```
-
--  transaction prefix: stratos-chaincli tx
-
-- module prefix: staking 
-
-- command: delegate
-
-- parameters: 
-  1. *validator-addr*: the validator address.
-  2. *amount*: the amount of liquid coins to a validator.
-   
-Example:
-
-````go
-stratos-chaincli tx staking delegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1000stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-<a name="redelegate_tx"/>
-
-#### Redelegate transaction: 
-
-Redelegate an amount of illiquid staking tokens from one validator to another.	
-
-```go
-stratos-chaincli tx staking redelegate <src-validator-addr> <dst-validator-addr> <amount>
-```
-
--  transaction prefix: stratos-chaincli tx
-
-- module prefix: staking 
-
-- command: redelegate
-
-- parameters: 
-  1. *src-validator-addr*: the source validator address.
-  2. *dst-validator-addr*: the destination validator address.
-  3. *amount*: the amount of liquid coins to a validator.
-  
-Example:
-
-````go
-stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100stos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-<a name="delegate_qu"/>
-
-##### Query Commands:
-
-
-<a name="delegate_qu_single"/>
-
-##### Delegation Query:
-
-Query a delegation based on address and validator address
-
-```go
-stratos-chaincli query staking delegation <delegator-addr> <validator-addr>
-```
-
-- query  prefix: stratos-chaincli query
-
-- module prefix: staking
-
-- command: delegation
-
-- parameters: 
-  1. *delegator-addr*: the delegator address.
-  2. *validator-addr*: the validator address.
-
-Example:
-
-```go
-stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
-```
-
-<a name="delegate_qu_all"/>
-
-##### Delegations Query:
-
-Query delegations for an individual delegator on all validators.
-
-```go
-stratos-chaincli query staking delegations <delegator-addr>
-```
-
-- query  prefix: stratos-chaincli query
-
-- module prefix: staking
-
-- command: delegations
-
-- parameters: 
-  1. *delegator-addr*: the delegator address.
-
-Example:
-
-```go
-stratos-chaincli query staking delegations st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
-```
-
-<a name="delegation_api"/>
-
-#### Transaction API:
-
-POST: http://localhost:1317/pot/volume/report
-
-Body(in Json format)
- 
-
-***
-
-
-
 
