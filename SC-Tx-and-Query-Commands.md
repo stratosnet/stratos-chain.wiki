@@ -18,6 +18,13 @@
 >> [Withdraw All Rewards](#distribution_withdraw_all_rewards_tx)
 
 
+[Genutil Module](#genutil)
+
+> [Transactions](#genutil_tx)
+
+>> [ Node Self-staking](#genutil_node_self_staking_tx)
+
+
 [Governance(GOV) Module](#gov)
 
 > [Transactions](#gov_tx)
@@ -231,6 +238,40 @@ Example:
 
 ````go
 stratos-chaincli tx distribution withdraw-all-rewards --from st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+***
+
+<a name="genutil"/>
+
+### Genutil Module
+
+<a name="genutil_tx"/>
+
+### Genutil Transactions:
+
+<a name="genutil_node_self_staking_tx"/>
+
+#### Genutil Node Self-staking Transaction Command: 
+
+Generate a genesis tx carrying a self delegation.
+
+````go
+stratos-chaincli gentx [flags]
+````
+
+- params: 
+  1. name: the node name for self-staking.
+  2. ip: the IP address exposed.
+  3. amount: the amount of coins for self-staking.
+  4. output-document: the path to save the output json file.
+
+
+Example:
+
+````go
+stratos-chaind gentx --name user0 --ip 192.168.11.2 --output-document gentxs/node0.json --amount 100000000ustos
+--home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
 
@@ -990,37 +1031,6 @@ stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-
 
 
 ***
-
-<a name="selfstaking"/>
-
-#### Node self-staking Transaction:
- 
-<a name="selfstaking_tx"/>
-
-#### Transaction command: 
-
-```go
-./stratos-chaind gentx [flags]
-```
-
--  transaction prefix: stratos-chaincli 
-
-- command: gentx
-
-- flags (required): 
-    1. *name*: the node name for self-staking.
-    2. *ip*: the IP address exposed.
-    3. *amount*: the amount of coins for self-staking.
-    4. *output-document*: the path to save the output json file.
-    
-Example:
-
-````go
-stratos-chaind gentx --home node0/stratos-chaind --keyring-backend test --name user0 --ip 192.168.11.2 --output-document gentxs/node0.json --home-client node0/stratos-chaincli --amount 100000000stos
-````
-
-***
-
 
 <a name="withdrawrewardsall_tx"/>
 
