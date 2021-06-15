@@ -100,22 +100,7 @@ The minimum proportion of participating voting power to veto (ie. fail) a govern
 
 Though a simple majority 'yes' vote (ie. 50% of participating voting power) is required for a governance proposal vote to pass, a 'no-with-veto' vote of 33.4% of participating voting power or greater can override this outcome and cause the proposal to fail. This enables a minority group representing greater than 1/3 of voting power to fail a proposal that would otherwise pass.
 
-
-# Verify Parameter Values
-## Genesis (aka launch) Parameters
-This is useful if you don't have `gaiacli` installed and don't have a reason to believe that the parameter has changed since the chain launched.
-
-Each parameter may be verified in the chain's genesis file, [found here](https://raw.githubusercontent.com/cosmos/launch/master/genesis.json). These are the parameters that the latest Cosmos Hub chain launched with, and will remain so, unless a governance proposal changes them. I've outlined those original values in the [Technical Specifications section](#technical-specifications).
-
-The genesis file is text-based and large. The genesis parameter naming scheme isn't identical to those listed above, so when I search, I put one underscore between upper and lowercase characters, then convert all characters to lowercase.
-
-For example, if I want to search for `depositparams`, I'll search the [genesis file](https://raw.githubusercontent.com/cosmos/launch/master/genesis.json) for `deposit_params`.
-
-## Current Parameters
-You may verify the current parameter values (in case they were modified via governance proposal post-launch) with the [gaiacli command-line application](/gaiacli). Here are the commands for each:
-1. `depositparams` - `gaiacli q ..` --> **to do** <--
-
-# Technical Specifications
+### Technical Specifications
 
 The `gov` module is responsible for the on-chain governance system. In this system, holders of the native staking token of the chain may vote on proposals on a 1-token per 1-vote basis. Next is a list of features the module currently supports:
 
@@ -128,9 +113,9 @@ The `gov` module contains the following parameters:
 
 | Key           | Type   | cosmoshub-3 genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
-| depositparams | object | {"min_deposit":[{"denom":"uatom","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
+| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
 | **Subkeys** |
-| min_deposit        | array (coins)    | [{"denom":"uatom","amount":"512000000"}] |
+| min_deposit        | array (coins)    | [{"denom":"ustos","amount":"512000000"}] |
 | max_deposit_period | string (time ns) | "1209600000000000"                       |
 
 | Key           | Type   | cosmoshub-3 genesis setting                                                                     |
@@ -150,6 +135,20 @@ The `gov` module contains the following parameters:
 __NOTE__: The governance module contains parameters that are objects unlike other
 modules. If only a subset of parameters are desired to be changed, only they need
 to be included and not the entire parameter object structure.
+
+## Current Parameters
+The current parameter values (in case they were modified via governance proposal post-launch) can be queried with command. Here is the query command for all or some of current parameter values :
+```
+# Query the parameters of the governance process:
+stratos-chaincli query gov params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+
+# Query the parameters (voting|tallying|deposit) of the governance process
+stratos-chaincli query gov param voting --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+stratos-chaincli query gov param tallying --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+stratos-chaincli query gov param deposit --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
+
+
 
 ***
 
