@@ -11,14 +11,14 @@ Modules active in the Stratos-chain Hub with parameters that may be altered via 
 * [`crisis`](#crisis): Halting the blockchain under certain circumstances
 * [`mint`](#mint):  Creation of new units of staking token
 
-For each param-change proposal, there are six components:
+Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. paramchanges.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For each param-change proposal, there are six components:
 
 * [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
 * [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
 * [`subspace`](#subspace): the Stratos-chain Hub module with the parameter that is being changed
 * [`key`](#key): the parameter that will be changed
 * [`value `](#value ): the value of the parameter that will be changed by the governance mechanism
-* [`deposit`](#deposit): the value of the parameter is an array. A simple `deposit` looks like: 
+* [`deposit`](#deposit): the value of the parameter is an array(Coins). A simple `deposit` looks like: 
 ```
   "deposit": [
     {
@@ -31,6 +31,11 @@ For each param-change proposal, there are six components:
 
 > [`amount`](#amount): the amount that will be contributed to the deposit (in micro-STOSs "ustos") from the account submitting the proposal
 
+Then, use the following command to submit this param-change proposal
+
+```
+stratos-chaincli tx gov submit-proposal param-change patn/to/paramchanges.json --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+```
 
 # Stratos-chain Hub - Index of Parameters
 ## The `auth` Module
@@ -136,8 +141,8 @@ __NOTE__: The governance module contains parameters that are objects unlike othe
 modules. If only a subset of parameters are desired to be changed, only they need
 to be included and not the entire parameter object structure.
 
-## Current Parameters
-The current parameter values (in case they were modified via governance proposal post-launch) can be queried with command. Here is the query command for all or some of current parameter values :
+### Current Parameters
+The current parameter values (in case they were modified via governance proposal post-launch) can be queried with command. Here is the query command for all or some of current parameters' values :
 ```
 # Query the parameters of the governance process:
 stratos-chaincli query gov params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
@@ -148,7 +153,82 @@ stratos-chaincli query gov param tallying --home=node0/stratos-chaincli --chain-
 stratos-chaincli query gov param deposit --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
 
+### Example: changing all parameters from the `gov` module
+```
+{
+  "title": "Param-Change All GOV Params",
+  "description": "This is a test to update all param-changes together in GOV Module",
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ],
+  "changes": [
+    {
+      "subspace": "gov",
+      "key": "depositparams",
+      "value": {
+        "max_deposit_period": "100000000000"
+      }
+    },
+    {
+      "subspace": "gov",
+      "key": "depositparams",
+      "value": {
+        "min_deposit": [
+          {
+            "denom": "ustos",
+            "amount": "10000"
+          }
+        ]
+      }
+    },
+    {
+      "subspace": "gov",
+      "key": "votingparams",
+      "value": {
+        "voting_period": "100000000000"
+      }
+    },
 
+    {
+      "subspace": "gov",
+      "key": "votingparams",
+      "value": {
+        "voting_period": "100000000000"
+      }
+    },
+    {
+      "subspace": "gov",
+      "key": "tallyparams",
+      "value": {
+        "quorum": "0.400000000000000000",
+        "threshold": "0.500000000000000000",
+        "veto": "0.334000000000000000"
+      }
+    }
+
+  ]
+}
+```
+
+### Checking the current parameters of the `gov` module
+```
+root@9ea7c19ae1d5:/stratos-chaind# ./stratos-chaincli query gov params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+voting_params:
+  voting_period: 1m40s
+tally_params:
+  quorum: "0.400000000000000000"
+  threshold: "0.500000000000000000"
+  veto: "0.334000000000000000"
+deposit_parmas:
+  min_deposit:
+  - denom: ustos
+    amount: "10000"
+  max_deposit_period: 1m40s
+
+```
 
 ***
 
