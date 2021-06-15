@@ -1,15 +1,15 @@
 # Overview
 
-Modules active in the Stratos-chain Hub with parameters that may be altered via governance proposal
+Modules active in the Stratos-chain Hub with parameters that may be altered via governance proposal:
 
-* auth: Authentication of accounts and transactions
-* bank: Token transfer functionalities
-* gov: On-chain governance proposals and voting
-* staking: Proof-of-stake layer
-* slashing: Validator punishment mechanisms
-* distribution: Fee distribution and staking token provision distribution
-* crisis: Halting the blockchain under certain circumstances
-* mint:  Creation of new units of staking token
+* [`auth`](#auth): Authentication of accounts and transactions
+* [`bank`](#bank): Token transfer functionalities
+* [`gov`](#gov): On-chain governance proposals and voting
+* [`staking`](#staking): Proof-of-stake layer
+* [`slashing`](#slashing): Validator punishment mechanisms
+* [`distribution`](#distribution): Fee distribution and staking token provision distribution
+* [`crisis`](#crisis): Halting the blockchain under certain circumstances
+* [`mint`](#mint):  Creation of new units of staking token
 
 
 # Stratos-chain Hub
