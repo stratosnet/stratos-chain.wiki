@@ -124,7 +124,7 @@ The `gov` module contains the following parameters:
 | **Subkey** |
 | voting_period      | string (time ns) | "1209600000000000" |
 
-| Key           | Type   | cosmoshub-3 genesis setting                                                                     |
+| Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
 | depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
 | **Subkeys** |
