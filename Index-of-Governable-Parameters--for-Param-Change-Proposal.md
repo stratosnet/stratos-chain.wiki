@@ -11,15 +11,25 @@ Modules active in the Stratos-chain Hub with parameters that may be altered via 
 * [`crisis`](#crisis): Halting the blockchain under certain circumstances
 * [`mint`](#mint):  Creation of new units of staking token
 
-For each param-change proposal, there are seven (7) components:
+For each param-change proposal, there are six components:
 
-* [`Title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
-* [`Description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
-* [`Subspace`](#subspace): the Stratos-chain Hub module with the parameter that is being changed
-* [`Key`](#key): the parameter that will be changed
-* [`Value `](#value ): the value of the parameter that will be changed by the governance mechanism
-* [`Denom`](#denom): uatom (micro-STOS) will be the type of asset used as the deposit
-* [`Amount`](#amount): the amount that will be contributed to the deposit (in micro-STOSs "ustos") from the account submitting the proposal
+* [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
+* [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
+* [`subspace`](#subspace): the Stratos-chain Hub module with the parameter that is being changed
+* [`key`](#key): the parameter that will be changed
+* [`value `](#value ): the value of the parameter that will be changed by the governance mechanism
+* [`deposit`](#deposit): the value of the parameter is an array, looks like: 
+```
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+```
+ > [`denom`](#denom): ustos(micro-STOS) will be the type of asset used as the deposit
+
+> [`amount`](#amount): the amount that will be contributed to the deposit (in micro-STOSs "ustos") from the account submitting the proposal
 
 
 # Stratos-chain Hub - Index of Parameters
