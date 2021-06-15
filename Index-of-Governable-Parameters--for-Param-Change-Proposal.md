@@ -111,14 +111,14 @@ The `gov` module is responsible for the on-chain governance system. In this syst
 
 The `gov` module contains the following parameters:
 
-| Key           | Type   | cosmoshub-3 genesis setting                                                                     |
-|---------------|--------|:----------------------------------------------------------------------------------------------------|
-| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
+| Key           | Type     | Stratos-chain genesis setting                                                                     |
+|---------------|--------  |:----------------------------------------------------------------------------------------------------|
+| depositparams | object   | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
 | **Subkeys** |
-| min_deposit        | array (coins)    | [{"denom":"ustos","amount":"512000000"}] |
-| max_deposit_period | string (time ns) | "1209600000000000"                       |
+| min_deposit        | array (coins)      | [{"denom":"ustos","amount":"512000000"}] |
+| max_deposit_period | string (time ns)   | "1209600000000000"                       |
 
-| Key           | Type   | cosmoshub-3 genesis setting                                                                     |
+| Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
 | votingparams  | object | {"voting_period":"1209600000000000"}     |
 | **Subkey** |
@@ -126,7 +126,7 @@ The `gov` module contains the following parameters:
 
 | Key           | Type   | cosmoshub-3 genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
-| depositparams | object | {"min_deposit":[{"denom":"uatom","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
+| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
 | **Subkeys** |
 | quorum             | string (dec)     | "0.400000000000000000" |
 | threshold          | string (dec)     | "0.500000000000000000"                       |
