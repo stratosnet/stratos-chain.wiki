@@ -543,15 +543,13 @@ Delegators can designate a separate withdrawal address (account) that receives s
 ### Notes
 This parameter was set to `false` before transfers were enabled in order to prevent stake-holders from diverting their rewards to other addresses, i.e. to avoid a loophole that would enable STOS transfer via diverting staking rewards to a designated address. This parameter likely is only useful if [`sendenabled`](#1-sendenabled) is set to `false`.
 
-
-## Known Bug
-There is a known bug associated with this module that has reportedly caused a chain to halt. In [this reported case](https://github.com/cosmos/cosmos-sdk/issues/5808), the chain's parameter values were changed to be:
+When setting [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters mentioned above, we need to be very careful about both each parameter and the total amount of them. A [`known bug`](https://github.com/cosmos/cosmos-sdk/issues/5808) associated with this module has been reported that would cause a chain to halt. For example, the chain's parameter values were changed to be:
 ```
 community_tax: "0.020000000000000000"
 base_proposer_reward: "0.999000000000000000"
 bonus_proposer_reward: "0.040000000000000000"
 ```
-Though the system will not allow eg. `baseproposerreward` to be a value greater than 1.0, it will allow the [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters values to total an amount greater than 1.00, which will apparently cause the chain to panic and halt. You can [read more about the reported issue here](https://github.com/cosmos/cosmos-sdk/issues/5808).
+Though the system will not allow eg. `baseproposerreward` to be a value greater than 1.0, it will allow the [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters values to total an amount greater than 1.00, which will apparently lead to panic and halt. 
 
 ## Technical Specifications
 
@@ -568,13 +566,47 @@ The `distribution` module contains the following parameters:
 
 
 
-
-
 ***
 
 ## The `crisis` Module
 The [`crisis` module](#gov) is responsible for halting the Cosmos Hub if an invariant is broken.
 1. [`ConstantFee`](#gov) - 1333000000uatom (micro-ATOM)
+
+# The `crisis` Module
+The `crisis` module is responsible for halting the Cosmos Hub if an invariant is broken. `crisis` is active on Cosmos Hub 3 and currently has one parameter that may be modified by governance proposal:
+1. [`ConstantFee`](#1-ConstantFee) - 1333000000uatom (micro-ATOM)
+
+The launch value for this parameter is outlined above, but you can [verify them yourself](#verify-parameter-values).
+
+If you're technically-inclined, [these are the technical specifications](#technical-specifications). If you're looking to create a proposal to change one or more of these parameters, [check out this section for formatting](https://github.com/gavinly/CosmosParametersWiki/blob/master/submitting.md#formatting-the-json-file-for-the-governance-proposal).
+
+## 1. `ConstantFee`
+### The amount required to send a message to halt the Cosmos Hub chain if an invariant is broken, in micro-ATOM.
+#### `cosmoshub-3` default: `1333000000` `uatom`
+
+A Cosmos account (address) can send a transaction message that will halt the Cosmos Hub chain if an invariant is broken. An example of this would be if all of the account balances in total did not equal the total supply. This kind of transaction could consume excessive amounts of gas to compute, beyond the maximum allowable block gas limit. `ConstantFee` makes it possible to bypass the gas limit in order to process this transaction, while setting a cost to disincentivize using the function to attack the network. The cost of the transaction is `1333000000` `uatom` (1,333 ATOM) and will effectively not be paid if the chain halts due to a broken invariant (which similar to being refunded). If the invariant is not broken, then `ConstantFee` will be paid. All in Bits has published more information about the [crisis module here](https://docs.cosmos.network/master/modules/crisis/).
+
+### Potential implications
+#### Decreasing the value of `ConstantFee`
+Decreasing the value of the `ConstantFee` parameter will reduce the cost of checking an invariant. This will likely make it easier to halt the chain if an invariant is actually broken, but it will lower the cost for an attacker to use this function to slow block production.
+
+#### Increasing the value of `ConstantFee`
+Increasing the value of the `ConstantFee` parameter will increase the cost of checking an invariant. This will likely make it more difficult to halt the chain if an invariant is actually broken, but it will increase the cost for an attacker to use this function to slow block production.
+
+### Notes
+Only [registered invariants](https://github.com/cosmos/cosmos-sdk/blob/master/x/supply/keeper/invariants.go) may be checked with this transaction message. Validators are reportedly performant enough to handle large computations like invariant checks, and the likely outcome of multiple invariant checks would be longer block times. In the code, there is a comment that indicates that the designers were targeting $5000 USD as the required amount of ATOMs to run an invariant check.
+
+
+# Technical Specifications
+
+The `crisis` module is responsible for halting the blockchain under the circumstance that a blockchain invariant is broken. Invariants can be registered with the application during the application initialization process.
+
+The `crisis` module contains the following parameter:
+
+| Key           | Type   | Stratos-chain genesis setting                                                                     |
+|---------------|--------|:----------------------------------------------------------------------------------------------------|
+| ConstantFee | object (coin) | {"denom":"uatom","amount":"1333000000"} |
+
 ***
 
 ## The `mint` Module
