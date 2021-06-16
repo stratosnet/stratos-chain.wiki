@@ -38,6 +38,9 @@ stratos-chaincli tx gov submit-proposal param-change patn/to/paramchanges.json -
 ```
 
 # Stratos-chain Hub - Index of Parameters
+
+<a name="auth"/>
+
 ## The `auth` Module
 The `auth` module is responsible for authenticating accounts and transactions. `auth` currently has five parameters that may be modified by governance proposal:
 1. [`MaxMemoCharacters`](#1-maxmemocharacters) - 512
@@ -89,12 +92,29 @@ The `auth` module contains the following parameters:
 | SigVerifyCostED25519   | string (uint64) | "590"   |
 | SigVerifyCostSecp256k1 | string (uint64) | "1000"  |
 
-
-
 ***
+<a name="bank"/>
+
 ## The `bank` Module
-The [`bank` module](#bank) is responsible for token transfer functionalities.
-1. [`sendenabled`](#bank_sendenabled) - true
+The `bank` module is responsible for token transfer functionalities. `bank` currently has one parameter that may be modified by governance proposal:
+1. [`sendenabled`](#1-sendenabled) - true
+
+### 1. `sendenabled`
+Token transfer functionality. `Stratos-chain` default: `true`
+
+Transfer functionality may be disabled and enabled via governance proposal. Setting the `sendenabled` parameter to `true` will enable STOSs to be transferred between accounts.
+
+### Technical Specifications
+
+The `bank` module is responsible for handling multi-asset coin transfers between accounts and tracking special-case pseudo-transfers, which must work differently with particular kinds of accounts (notably delegating/undelegating for vesting accounts). It exposes several interfaces with varying capabilities for secure interaction with other modules, which must alter user balances.
+
+The `bank` module contains the following parameter:
+
+| Key                    | Type            | Stratos-chain genesis setting|
+|------------------------|-----------------|---------|
+| sendenabled            | bool            | true    |
+
+
 ***
 <a name="gov"/>
 
