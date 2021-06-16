@@ -284,23 +284,89 @@ The `staking` module contains the following parameters:
 | BondDenom         | string           | "ustos"           |
 | HistoricalEntries | uint16           | **not yet applicable**                 |
 
+### Current Parameters
+The current parameter values can be queried with command. Here is the query command for all or some of current parameters' values :
+```
+# Query the parameters of the staking process:
+stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+```
 
-# Verify Parameter Values
-## Genesis (aka launch) Parameters
-This is useful if you don't have `gaiacli` installed and don't have a reason to believe that the parameter has changed since the chain launched.
+### Example: changing all parameters from the `staking` module
+```
+{
+  "title": "Param-Change All GOV Params",
+  "description": "This is a test to update all param-changes together in GOV Module",
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ],
+  "changes": [
+    {
+      "subspace": "gov",
+      "key": "depositparams",
+      "value": {
+        "max_deposit_period": "100000000000"
+      }
+    },
+    {
+      "subspace": "gov",
+      "key": "depositparams",
+      "value": {
+        "min_deposit": [
+          {
+            "denom": "ustos",
+            "amount": "10000"
+          }
+        ]
+      }
+    },
+    {
+      "subspace": "gov",
+      "key": "votingparams",
+      "value": {
+        "voting_period": "100000000000"
+      }
+    },
 
-Each parameter may be verified in the chain's genesis file, [found here](https://raw.githubusercontent.com/cosmos/launch/master/genesis.json). These are the parameters that the latest Cosmos Hub chain launched with, and will remain so, unless a governance proposal changes them. I've outlined those original values in the [Technical Specifications section](#technical-specifications).
+    {
+      "subspace": "gov",
+      "key": "votingparams",
+      "value": {
+        "voting_period": "100000000000"
+      }
+    },
+    {
+      "subspace": "gov",
+      "key": "tallyparams",
+      "value": {
+        "quorum": "0.400000000000000000",
+        "threshold": "0.500000000000000000",
+        "veto": "0.334000000000000000"
+      }
+    }
 
-The genesis file is text-based and large. The genesis parameter naming scheme isn't identical to those listed above, so when I search, I put one underscore between upper and lowercase characters, then convert all characters to lowercase.
+  ]
+}
+```
 
-For example, if I want to search for `UnbondingTime`, I'll search the [genesis file](https://raw.githubusercontent.com/cosmos/launch/master/genesis.json) for `unbonding_time`.
+### Checking the current parameters of the `staking` module
+```
+root@9ea7c19ae1d5:/stratos-chaind# ./stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+voting_params:
+  voting_period: 1m40s
+tally_params:
+  quorum: "0.400000000000000000"
+  threshold: "0.500000000000000000"
+  veto: "0.334000000000000000"
+deposit_parmas:
+  min_deposit:
+  - denom: ustos
+    amount: "10000"
+  max_deposit_period: 1m40s
 
-## Current Parameters
-You may verify the current parameter values (in case they were modified via governance proposal post-launch) with the [gaiacli command-line application](/gaiacli). Here are the commands for each:
-1. `UnbondingTime` - `gaiacli q ..` --> **to do** <--
-
-
-
+```
 ***
 
 ## The `slashing` Module
