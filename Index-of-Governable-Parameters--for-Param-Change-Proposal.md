@@ -85,7 +85,7 @@ Secp256k1 is an elliptic curve domain parameter for cryptographic signatures use
 #### Notes
 There should be a better understanding of what the potential implications are for changing `SigVerifyCostSecp256k1`. For example, gas calculations are important because blocks have a gas limit. Transactions could be rejected for exceeding the block gas limit, breaking application functionality or perhaps preventing addresses controlled by multiple signatures from moving funds.
 
-# Technical Specifications
+### Technical Specifications
 
 The `auth` module is responsible for specifying the base transaction and account types for an application, since the SDK itself is agnostic to these particulars. It contains the ante handler, where all basic transaction validity checks (signatures, nonce, auxiliary fields) are performed, and exposes the account keeper, which allows other modules to read, write, and modify accounts.
 
@@ -568,21 +568,15 @@ The `distribution` module contains the following parameters:
 
 ***
 
+<a name="crisis"/>
+
 ## The `crisis` Module
-The [`crisis` module](#gov) is responsible for halting the Cosmos Hub if an invariant is broken.
-1. [`ConstantFee`](#gov) - 1333000000uatom (micro-ATOM)
 
-# The `crisis` Module
-The `crisis` module is responsible for halting the Cosmos Hub if an invariant is broken. `crisis` is active on Cosmos Hub 3 and currently has one parameter that may be modified by governance proposal:
-1. [`ConstantFee`](#1-ConstantFee) - 1333000000uatom (micro-ATOM)
+The `crisis` module is responsible for halting the Stratos-chain Hub if an invariant is broken. `crisis` currently has one parameter that may be modified by governance proposal:
+1. [`ConstantFee`](#1-ConstantFee) - 1333000000ustos (micro-STOS)
 
-The launch value for this parameter is outlined above, but you can [verify them yourself](#verify-parameter-values).
-
-If you're technically-inclined, [these are the technical specifications](#technical-specifications). If you're looking to create a proposal to change one or more of these parameters, [check out this section for formatting](https://github.com/gavinly/CosmosParametersWiki/blob/master/submitting.md#formatting-the-json-file-for-the-governance-proposal).
-
-## 1. `ConstantFee`
-### The amount required to send a message to halt the Cosmos Hub chain if an invariant is broken, in micro-ATOM.
-#### `cosmoshub-3` default: `1333000000` `uatom`
+### 1. `ConstantFee`
+The amount required to send a message to halt the Cosmos Hub chain if an invariant is broken, in micro-STOS. `Stratos-chai` default: `1333000000ustos`
 
 A Cosmos account (address) can send a transaction message that will halt the Cosmos Hub chain if an invariant is broken. An example of this would be if all of the account balances in total did not equal the total supply. This kind of transaction could consume excessive amounts of gas to compute, beyond the maximum allowable block gas limit. `ConstantFee` makes it possible to bypass the gas limit in order to process this transaction, while setting a cost to disincentivize using the function to attack the network. The cost of the transaction is `1333000000` `uatom` (1,333 ATOM) and will effectively not be paid if the chain halts due to a broken invariant (which similar to being refunded). If the invariant is not broken, then `ConstantFee` will be paid. All in Bits has published more information about the [crisis module here](https://docs.cosmos.network/master/modules/crisis/).
 
