@@ -233,55 +233,42 @@ deposit_parmas:
 
 ***
 
-<a name="gov"/>
+<a name="staking"/>
 
 ## The `staking` Module
 The `staking` module is responsible for the proof of stake (PoS) layer of the Stratos-chain. `staking` currently has four parameters that may be modified by governance proposal:
 1. [`UnbondingTime`](#1-UnbondingTime) - 1814400000000000 (nanoseconds) = 1814400seconds = 21days
 2. [`MaxValidators`](#2-MaxValidators) - 125
 3. [`KeyMaxEntries`](#3-KeyMaxEntries) - 7
-4. [`BondDenom`](#4-BondDenom) - uatom (micro-STOS)
+4. [`BondDenom`](#4-BondDenom) - ustos(micro-STOS)
 
 ### 1. `UnbondingTime`
-The time duration required for bonded ATOMs to unbond and become transferrable, in nanoseconds.  `Stratos-chain` default: `1814400000000000`
+The time duration required for bonded STOSs to unbond and become transferrable, in nanoseconds.  `Stratos-chain` default: `1814400000000000`, 21days.
 
-In order to participate as a Cosmos Hub validator or delegator, ATOMs must be bonded (also known as staking). Once bonded, ATOMs are locked by the protocol and are no longer transferrable. When ATOM unbonding is initiated, the `UnbondingTime` of 1814400000000000 nanoseconds (21 days) duration must pass before the ATOMs will be unlocked and transferrable.
+In order to participate as a Stratos-chain Hub validator or delegator, STOSs must be bonded (also known as staking). Once bonded, STOSs are locked by the protocol and are no longer transferrable. When STOS unbonding is initiated, the `UnbondingTime` of 1814400000000000 nanoseconds (21 days) duration must pass before the STOSs will be unlocked and transferrable.
 
-ATOMs are used as a bond when staking. A bond may be slashed (ie. partially destroyed) when a validator has been proven to have broken protocol rules. Why? Primarily as a solution to the "[nothing-at-stake](https://medium.com/coinmonks/understanding-proof-of-stake-the-nothing-at-stake-theory-1f0d71bc027)" problem. In the scenario of an accidental or malicious attempt to rewrite history and reverse a transaction, a new chain ("fork") may be created in parallel with the primary chain. Without the risk of losing this bond, the optimal strategy for any validator is to validate blocks on both chains so that the validator gets their reward no matter which fork wins. A bond makes it more likely that the optimal strategy for validators will be to only validate blocks for the true ("canonical") chain.
-
-Why is `UnbondingTime` so long? It can take time to discover that a validator has committed equivocation ie. signed two blocks at the same block height. If a validator commits equivocation and then unbonds before being caught, the protocol can no longer slash (ie. partially destroy) the validator's bond.
-
-#### Notes
+#### NOTE:
 The ability to punish a validator for committing equivocation is associated with the strength of the protocol's security guarantees.
 
 ### 2. `MaxValidators`
-The maximum number of validators that may participate in validating blocks, earning rewards, and governance voting. `Stratos-chain` default: `125`
+The maximum number of validators that may participate in validating blocks, earning rewards, and governance voting. `Stratos-chain` default: `100`
 
-Validators are ranked by stake-backing based upon the sum of their delegations, and only the top 125 are designated to be active (aka "the active set"). The active set may change any time delegation amounts change. Only active validators may participate in validating blocks, earning rewards, and governance voting. ATOM-holders may participate in staking by delegating their bonded ATOMs to one or more validators in the active set. Delegators may only earn rewards and have their governance votes count if they are delegating to an active validator, the set of which is capped by `MaxValidators`.
-
-#### Notes
-Prior to `cosmoshub-3`, the Cosmos Hub had a maximum set of 100 active validators. Text-based governance proposal [Prop10](https://hubble.figment.network/cosmos/chains/cosmoshub-2/governance/proposals/10) signalled agreement that the active set be increased to 125 validators. Block times were ~6.94 seconds/block with 100 validators, and are now ~7.08 seconds/block with 125 validators.
-
-It may be argued that after the Cosmos creators, the validator cohort may be the largest group of contributors to the Cosmos Hub community. Changes to the number of active validator participants may also affect the non-validator contributions to the Cosmos Hub.
+Validators are ranked by stake-backing based upon the sum of their delegations, and only the top 100 are designated to be active (aka "the active set"). The active set may change any time delegation amounts change. Only active validators may participate in validating blocks, earning rewards, and governance voting. STOS-holders may participate in staking by delegating their bonded STOSs to one or more validators in the active set. Delegators may only earn rewards and have their governance votes count if they are delegating to an active validator, the set of which is capped by `MaxValidators`.
 
 ### 3. `KeyMaxEntries`
 The maximum number of unbondings between a delegator and validator within the [unbonding period](#1-UnbondingTime).
+
 A delegator's maximum number of simultaneous redelegations from one validator to another validator within the [unbonding period](#1-UnbondingTime). `Stratos-chain` default: `7`
 
-Each delegator has a limited number of times that they may unbond ATOM amounts from a unique validator within the [unbonding period](#1-UnbondingTime). Each delegator also has a limited number of times that they may redelegate from one unique validator to another unique validator within the unbonding period. This limit is set by the parameter `KeyMaxEntries`, which is currently `7`. To be clear, this limit does not apply to a delegator that is redelegating from one validator to different validators.
-
-### Notes
-Aleksandr (All in Bits; Fission Labs) wrote more about `KeyMaxEntries` [here in this article](https://blog.cosmos.network/re-delegations-in-the-cosmos-hub-7d2f5ea59f56).
+Each delegator has a limited number of times that they may unbond STOS amounts from a unique validator within the [unbonding period](#1-UnbondingTime). Each delegator also has a limited number of times that they may redelegate from one unique validator to another unique validator within the unbonding period. This limit is set by the parameter `KeyMaxEntries`, which is currently `7`.
 
 ### 4. `BondDenom`
-The unit and denomination for the asset bonded in the system. `Stratos-chain` default: `uatom`
+The unit and denomination for the asset bonded in the system. `Stratos-chain` default: `ustos`
 
-When using an asset as a bond on the Cosmos Hub, the unit and denomination of the asset is denoted as the `uatom`, or micro-ATOM, where 1 ATOM is considered 1000000uatom. The protocol doesn't use ATOM for bonds, only uatom.
-
-
+When using an asset as a bond on the Stratos-chain Hub, the unit and denomination of the asset is denoted as the `ustos`, or micro-STOS, where 1 STOS is considered 1000000ustos. The protocol doesn't use STOSfor bonds, only ustos.
 
 #### Changing the value of `BondDenom`
-Changing the `BondDenom` parameter will make any bond transactions with `uatom` fail and will require the new `BondDenom` parameter string in order for bond transactions to be successful. Changing this parameter is likely to have breaking changes for applications that offer staking and delegation functionality.
+Changing the `BondDenom` parameter will make any bond transactions with `ustos` fail and will require the new `BondDenom` parameter string in order for bond transactions to be successful. Changing this parameter is likely to have breaking changes for applications that offer staking and delegation functionality.
 
 ### Technical Specifications
 
@@ -289,12 +276,12 @@ The `staking` module is responsible for supporting an advanced Proof of Stake (P
 
 The `staking` module contains the following parameters:
 
-| Key           | Type   | cosmoshub-3 genesis setting                                                                     |
+| Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
 | UnbondingTime     | string (time ns) | "1814400000000000" |
-| MaxValidators     | uint16           | 125               |
+| MaxValidators     | uint16           | 100               |
 | KeyMaxEntries     | uint16           | 7                 |
-| BondDenom         | string           | "uatom"           |
+| BondDenom         | string           | "ustos"           |
 | HistoricalEntries | uint16           | **not yet applicable**                 |
 
 
