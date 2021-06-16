@@ -465,19 +465,19 @@ Minimum proportion of blocks signed per window without being slashed. `Stratos-c
 The threshold-proportion of blocks is determined by this parameter, so the greater that `MinSignedPerWindow` is, the lower the tolerance for missed blocks by the system.
 
 ### 3. `DowntimeJailDuration`
-The suspension time (aka jail time) for a validator that is offline `too long`, in nanoseconds. `Stratos-chain` default: `600000000000`
+The suspension time (aka `jail` time) for a validator that is offline `too long`, in nanoseconds. `Stratos-chain` default: `600000000000`
 
-A validator in the active set that's offline for `too long`, besides being slashed, will be temporarily removed from the active set (aka "jailed") for at least [`DowntimeJailDuration`](#3-DowntimeJailDuration), which is 10 minutes (`600000000000` nanoseconds) in default. During this time, a validator is not able to sign blocks and its delegators will not earn staking rewards. After the `DowntimeJailDuration` period has passed, the validator operator may send an "unjail" transaction to resume validator operations.
+A validator in the active set that's offline for `too long`, besides being slashed, will be temporarily removed from the active set (aka `jailed`) for at least [`DowntimeJailDuration`](#3-DowntimeJailDuration), which is 10 minutes (`600000000000` nanoseconds) in default. During this time, a validator is not able to sign blocks and its delegators will not earn staking rewards. After the `DowntimeJailDuration` period has passed, the validator operator may send an [`unjail]`((https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)) transaction to resume validator operations.
 
 ### 4. `SlashFractionDoubleSign`
-Proportion of stake-backing that is bruned for equivocation (aka double-signing). `Stratos-chain` default: `0.050000000000000000`
+Proportion of stake-backing that is burned for equivocation (aka `double-signing`). `Stratos-chain` default: `0.050000000000000000`
 
-A validator proven to have signed two blocks at the same height is considered to have committed equivocation, and the system will then permanently burn ("slash") that validator's total delegations (aka stake-backing) by `0.050000000000000000` (5%). All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be "[tombstoned](https://docs.cosmos.network/master/modules/slashing/01_concepts.html)," which means the validator will be permanently removed from the active set of validators, and the validator's stake-backing will only be slashed one time (regardless of how many equivocations).
+A validator proven to have signed two blocks at the same height is considered to have committed equivocation, and the system will then permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by `0.050000000000000000` (5%). All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be "[`tombstoned`](https://docs.cosmos.network/master/modules/slashing/01_concepts.html)," which means the validator will be permanently removed from the active set of validators, and the validator's stake-backing will only be slashed one time (regardless of how many equivocations).
 
 ### 5. `SlashFractionDowntime`
 Proportion of stake that is slashed for being offline `too long`. `Stratos-chain` default: `0.000100000000000000`
 
-If a validator in the active set is offline for `too long`, the system will permanently burn ("slash") that validator's total delegations (aka stake-backing) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all STOSs delegated to this validator. At this point the validator will be "[jailed](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)," which means the validator will be temporarily removed from the active set of validators so the validator's stake-backing will only be slashed one time.
+If a validator in the active set is offline for `too long`, the system will permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all STOSs delegated to this validator. At this point the validator will be "[`jailed`](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)," which means the validator will be temporarily removed from the active set of validators so the validator's `stake-backing` will only be slashed one time.
 
 # Technical Specifications
 
