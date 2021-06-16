@@ -238,7 +238,7 @@ deposit_parmas:
 ## The `staking` Module
 The `staking` module is responsible for the proof of stake (PoS) layer of the Stratos-chain. `staking` currently has four parameters that may be modified by governance proposal:
 1. [`UnbondingTime`](#1-UnbondingTime) - 1814400000000000 (nanoseconds) = 1814400seconds = 21days
-2. [`MaxValidators`](#2-MaxValidators) - 125
+2. [`MaxValidators`](#2-MaxValidators) - 100
 3. [`KeyMaxEntries`](#3-KeyMaxEntries) - 7
 4. [`BondDenom`](#4-BondDenom) - ustos(micro-STOS)
 
