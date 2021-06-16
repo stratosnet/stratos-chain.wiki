@@ -502,6 +502,8 @@ The `slashing` module contains the following parameters:
 
 ***
 
+<a name="distribution"/>
+
 ## The `distribution` Module
 
 The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` currently has four parameters that may be modified by governance proposal:
@@ -539,7 +541,7 @@ Determines whether or not delegators may set a separate address for receiving st
 Delegators can designate a separate withdrawal address (account) that receives staking rewards when `withdrawaddrenabled` is set to `true`. When `withdrawaddrenabled` is set to `false`, the delegator can no longer designate a separate address for withdrawals.
 
 ### Notes
-This parameter was set to `false` before transfers were enabled in order to prevent stakers from diverting their rewards to other addresses ie. to avoid a loophole that would enable STOS transfer via diverting staking rewards to a designated address. This parameter likely is only useful if [`sendenabled`](#1-sendenabled) is set to `false`.
+This parameter was set to `false` before transfers were enabled in order to prevent stake-holders from diverting their rewards to other addresses, i.e. to avoid a loophole that would enable STOS transfer via diverting staking rewards to a designated address. This parameter likely is only useful if [`sendenabled`](#1-sendenabled) is set to `false`.
 
 
 ## Known Bug
