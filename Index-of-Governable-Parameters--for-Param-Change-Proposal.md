@@ -472,12 +472,12 @@ A validator in the active set that's offline for `too long`, besides being slash
 ### 4. `SlashFractionDoubleSign`
 Proportion of stake-backing that is burned for equivocation (aka `double-signing`). `Stratos-chain` default: `0.050000000000000000`
 
-A validator proven to have signed two blocks at the same height is considered to have committed equivocation, and the system will then permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by `0.050000000000000000` (5%). All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be "[`tombstoned`](https://docs.cosmos.network/master/modules/slashing/01_concepts.html)," which means the validator will be permanently removed from the active set of validators, and the validator's stake-backing will only be slashed one time (regardless of how many equivocations).
+A validator proven to have signed two blocks at the same height is considered to have committed equivocation, and the system will then permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by `0.050000000000000000` (5%). All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be "[`tombstoned`](https://docs.cosmos.network/master/modules/slashing/01_concepts.html)", which means the validator will be permanently removed from the active set of validators, and the validator's stake-backing will only be slashed one time (regardless of how many equivocations).
 
 ### 5. `SlashFractionDowntime`
 Proportion of stake that is slashed for being offline `too long`. `Stratos-chain` default: `0.000100000000000000`
 
-If a validator in the active set is offline for `too long`, the system will permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all STOSs delegated to this validator. At this point the validator will be "[`jailed`](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)," which means the validator will be temporarily removed from the active set of validators so the validator's `stake-backing` will only be slashed one time.
+If a validator in the active set is offline for `too long`, the system will permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all STOSs delegated to this validator. At this point the validator will be "[`jailed`](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)", which means the validator will be temporarily removed from the active set of validators so the validator's `stake-backing` will only be slashed one time.
 
 # Technical Specifications
 
@@ -503,11 +503,71 @@ The `slashing` module contains the following parameters:
 ***
 
 ## The `distribution` Module
-The [`distribution` module](#gov) is responsible for distributing staking rewards between validators, delegators, and the Community Pool.
-1. [`communitytax`](#gov) - 0.020000000000000000 (proportion)
-2. [`baseproposerreward`](#gov) - 0.010000000000000000 (proportion)
-3. [`bonusproposerreward`](#gov) - 0.040000000000000000 (proportion)
-4. [`withdrawaddrenabled`]((#gov) - true
+
+The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` currently has four parameters that may be modified by governance proposal:
+
+1. [`communitytax`](#1-communitytax) - 0.020000000000000000 (proportion)
+2. [`baseproposerreward`](#2-baseproposerreward) - 0.010000000000000000 (proportion)
+3. [`bonusproposerreward`](#3-bonusproposerreward) - 0.040000000000000000 (proportion)
+4. [`withdrawaddrenabled`](#4-withdrawaddrenabled) - true
+
+### 1. `communitytax`
+The proportion of staking rewards diverted to the community pool. `Stratos-chain` default: `0.020000000000000000`
+
+Staking on the Stratos-chain Hub entitles participants to inflationary (aka `block`) rewards and transaction fees. A portion of these staking rewards is diverted to the community pool, which can be spent with a successful community-spend governance proposal. `communitytax` is the parameter that determines the proportion of staking rewards diverted to the community pool, which is in default `0.020000000000000000` (2%) of all staking rewards.
+
+### 2. `baseproposerreward`
+The fixed base reward bonus for the validator proposing a block, as a proportion of transaction fees. `Stratos-chain` default: `0.010000000000000000`
+
+All validators in the active set share the rewards for producing a block equally, except for the proposer of a valid block: that validator receives a bonus of `0.010000000000000000` (1%) more in transaction fees. The proposer must include a minimum of 2/3 of precommit signatures from the other validators in the active set in order for the block to be valid and to receive the `baseproposerreward` bonus.
+
+#### Notes
+The Cosmos Hub transaction fee volume is proportionally very low in value compared to the inflationary block rewards, and until that changes, this parameter will likely have very little impact on validator behaviors. As fee volumes increase, the `baseproposerreward` bonus may incentivize delegations to the validator(s) with the greatest `stake-backing`.
+
+### 3. `bonusproposerreward`
+The maximum additional reward bonus for the validator proposing a block, as a proportion of transaction fees. `Stratos-chain` default: `0.040000000000000000`
+
+All validators in the active set share the rewards for producing a block equally, except for the proposer of a valid block. If that validator includes more than a minimum of 2/3 of precommit signatures from the other validators in the active set, they are eligible to receive the `bonusproposerreward` of up to 4% (`0.040000000000000000`) in default, beyond the 1% `baseproposerreward`. The bonus proposer reward amount that a validator receives depends upon how many precommit signatures are included in the proposed block (additional to the requisite 2/3).
+
+### Notes
+As fee volumes increase, the `bonusproposerreward` bonus may incentivize delegations to the validator(s) with the greatest `stake-backing`.
+
+
+### 4. `withdrawaddrenabled`
+Determines whether or not delegators may set a separate address for receiving staking rewards. `Stratos-chain` default: `true`.
+
+Delegators can designate a separate withdrawal address (account) that receives staking rewards when `withdrawaddrenabled` is set to `true`. When `withdrawaddrenabled` is set to `false`, the delegator can no longer designate a separate address for withdrawals.
+
+### Notes
+This parameter was set to `false` before transfers were enabled in order to prevent stakers from diverting their rewards to other addresses ie. to avoid a loophole that would enable STOS transfer via diverting staking rewards to a designated address. This parameter likely is only useful if [`sendenabled`](#1-sendenabled) is set to `false`.
+
+
+## Known Bug
+There is a known bug associated with this module that has reportedly caused a chain to halt. In [this reported case](https://github.com/cosmos/cosmos-sdk/issues/5808), the chain's parameter values were changed to be:
+```
+community_tax: "0.020000000000000000"
+base_proposer_reward: "0.999000000000000000"
+bonus_proposer_reward: "0.040000000000000000"
+```
+Though the system will not allow eg. `baseproposerreward` to be a value greater than 1.0, it will allow the [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters values to total an amount greater than 1.00, which will apparently cause the chain to panic and halt. You can [read more about the reported issue here](https://github.com/cosmos/cosmos-sdk/issues/5808).
+
+## Technical Specifications
+
+The `distribution` module enables a simple distribution mechanism that passively distributes rewards between validators and delegators. Collected rewards are pooled globally and divided out passively to validators and delegators. Each validator has the opportunity to charge commission to the delegators on the rewards collected on behalf of the delegators. Fees are collected directly into a global reward pool and validator proposer-reward pool.
+
+The `distribution` module contains the following parameters:
+
+| Key           | Type   | Stratos-chain genesis setting      |
+|---------------------|--------------|------------------------|
+| communitytax        | string (dec) | "0.020000000000000000" |
+| baseproposerreward  | string (dec) | "0.010000000000000000" |
+| bonusproposerreward | string (dec) | "0.040000000000000000" |
+| withdrawaddrenabled | bool         | true                   |
+
+
+
+
+
 ***
 
 ## The `crisis` Module
