@@ -474,19 +474,10 @@ Proportion of stake-backing that is bruned for equivocation (aka double-signing)
 
 A validator proven to have signed two blocks at the same height is considered to have committed equivocation, and the system will then permanently burn ("slash") that validator's total delegations (aka stake-backing) by `0.050000000000000000` (5%). All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be "[tombstoned](https://docs.cosmos.network/master/modules/slashing/01_concepts.html)," which means the validator will be permanently removed from the active set of validators, and the validator's stake-backing will only be slashed one time (regardless of how many equivocations).
 
-## 5. `SlashFractionDowntime`
-### Proportion of stake that is slashed for being offline too long.
-#### `cosmoshub-3` default: `0.000100000000000000`
+### 5. `SlashFractionDowntime`
+Proportion of stake that is slashed for being offline `too long`. `Stratos-chain` default: `0.000100000000000000`
 
-If a validator in the active set is offline for too long, the system will permanently burn ("slash") that validator's total delegations (aka stake-backing) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all ATOMs delegated to this validator. At this point the validator will be "[jailed](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)," which means the validator will be temporarily removed from the active set of validators so the validator's stake-backing will only be slashed one time.
-
-### Potential implications
-#### Decreasing the value of `SlashFractionDowntime`
-Decreasing the value of the `SlashFractionDowntime` parameter will lessen the penalty for liveness violations, and offending validators will have a smaller proportion of their stake-backing burned. This may reduce the motivation for operators to ensure that their validators are online.
-
-#### Increasing the value of `SlashFractionDowntime`
-Increasing the value of the `SlashFractionDowntime` parameter will heighten the penalty for liveness violations, and offending validators will have a larger proportion of their stake-backing burned. This may increase the motivation for operators to ensure that their validators are online.
-
+If a validator in the active set is offline for `too long`, the system will permanently burn ("slash") that validator's total delegations (aka stake-backing) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all STOSs delegated to this validator. At this point the validator will be "[jailed](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)," which means the validator will be temporarily removed from the active set of validators so the validator's stake-backing will only be slashed one time.
 
 # Technical Specifications
 
@@ -500,7 +491,7 @@ Penalties may include, but are not limited to:
 
 The `slashing` module contains the following parameters:
 
-| Key           | Type   | Stratos-chain genesis setting                |
+| Key                     | Type    | Stratos-chain genesis setting   |
 | ----------------------- | ---------------- | ---------------------- |
 | SignedBlocksWindow      | string (int64)   | "10000"                |
 | MinSignedPerWindow      | string (dec)     | "0.050000000000000000" |
