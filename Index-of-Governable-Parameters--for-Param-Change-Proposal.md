@@ -39,12 +39,57 @@ stratos-chaincli tx gov submit-proposal param-change patn/to/paramchanges.json -
 
 # Stratos-chain Hub - Index of Parameters
 ## The `auth` Module
-The [`auth` module](#auth) is responsible for authenticating accounts and transactions.
-1. [`MaxMemoCharacters`](#auth_MaxMemoCharacters) - 512
-2. [`TxSigLimit`](#auth_MaxMemoCharacters) - 7
-3. [`TxSizeCostPerByte`](#auth_MaxMemoCharacters) - 10
-4. [`SigVerifyCostED25519`](#auth_MaxMemoCharacters) - 590
-5. [`SigVerifyCostSecp256k1`](#auth_MaxMemoCharacters) - 1000
+The `auth` module is responsible for authenticating accounts and transactions. `auth` currently has five parameters that may be modified by governance proposal:
+1. [`MaxMemoCharacters`](#1-maxmemocharacters) - 512
+2. [`TxSigLimit`](#2-txsiglimit) - 7
+3. [`TxSizeCostPerByte`](#3-txsizecostperbyte) - 10
+4. [`SigVerifyCostED25519`](#4-sigverifycosted25519) - 590
+5. [`SigVerifyCostSecp256k1`](#5-sigverifycostsecp256k1) - 1000
+
+### 1. `MaxMemoCharacters`
+The character limit for each transaction memo.  `Stratos-chain` default: `512`
+
+There is an option to include a "memo," or additional information (data) to Cosmos Hub transactions, whether sending funds, delegating, voting, or other transaction types. This parameter limits the number of characters that may be included in the memo line of each transaction.
+
+### 2. `TxSigLimit`
+The max number of signatures per transaction. `Stratos-chain` default: `7`
+
+Users and applications may create multisignature (aka multisig) accounts. These accounts require more than one signature to generate a transaction. This parameter limits the number of signatures in a transaction.
+
+### 3. `TxSizeCostPerByte`
+Sets the cost of transactions, in units of gas. It is used to compute the gas-unit consumption for each transaction.`Stratos-chain` default: `10`
+
+### 4. `SigVerifyCostED25519`
+The cost for verifying ED25519 signatures, in units of gas. `Stratos-chain` default: `590`
+
+Ed25519 is the EdDSA cryptographic signature scheme (using SHA-512 (SHA-2) and Curve25519) that is used by Cosmos Hub validators. `SigVerifyCostED25519` is the gas (ie. computational) cost for verifying ED25519 signatures, and ED25519-based transactions are not currently accepted by the Stratos-chain Hub.
+
+#### Notes
+Ed25519 signatures are not currently being accepted by the Cosmos Hub. Ed25519 signatures will be verified and can be considered valid, so the gas to verify them will be consumed. However, the transaction itself will be rejected.
+
+### 5. `SigVerifyCostSecp256k1`
+The cost for verifying Secp256k1 signatures, in units of gas. `Stratos-chain` default: `1000`
+
+Secp256k1 is an elliptic curve domain parameter for cryptographic signatures used by user accounts in the Stratos-chain Hub. `SigVerifyCostSecp256k1` is the gas cost for verifying Secp256k1 signatures. Practically all Stratos-chain Hub transactions require Secp256k1 signature verifications.
+
+#### Notes
+There should be a better understanding of what the potential implications are for changing `SigVerifyCostSecp256k1`. For example, gas calculations are important because blocks have a gas limit. Transactions could be rejected for exceeding the block gas limit, breaking application functionality or perhaps preventing addresses controlled by multiple signatures from moving funds.
+
+# Technical Specifications
+
+The `auth` module is responsible for specifying the base transaction and account types for an application, since the SDK itself is agnostic to these particulars. It contains the ante handler, where all basic transaction validity checks (signatures, nonce, auxiliary fields) are performed, and exposes the account keeper, which allows other modules to read, write, and modify accounts.
+
+The `auth` module contains the following parameters:
+
+| Key                    | Type            | Stratos-chain genesis setting|
+|------------------------|-----------------|---------|
+| MaxMemoCharacters      | string (uint64) | "512"   |
+| TxSigLimit             | string (uint64) | "7"     |
+| TxSizeCostPerByte      | string (uint64) | "10"    |
+| SigVerifyCostED25519   | string (uint64) | "590"   |
+| SigVerifyCostSecp256k1 | string (uint64) | "1000"  |
+
+
 
 ***
 ## The `bank` Module
@@ -282,7 +327,6 @@ The `staking` module contains the following parameters:
 | MaxValidators     | uint16           | 100               |
 | KeyMaxEntries     | uint16           | 7                 |
 | BondDenom         | string           | "ustos"           |
-| HistoricalEntries | uint16           | **not yet applicable**                 |
 
 ### Current Parameters
 The current parameter values can be queried with command. Here is the query command for all or some of current parameters' values :
