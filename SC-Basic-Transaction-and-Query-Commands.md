@@ -1,140 +1,16 @@
-# SC Tx and Query Commands
-
-## Table of Contents
-
-[Bank Module](#bank)
-
-> [Transactions](#bank_tx)
-
->> [Send](#bank_transfer_tx)
-
-
-[Distribution Module](#distribution)
-
-> [Transactions](#distribution_tx)
-
->> [Withdraw Rewards](#distribution_withdraw_rewards_tx)
-
->> [Withdraw All Rewards](#distribution_withdraw_all_rewards_tx)
-
-
-[Genutil Module](#genutil)
-
-> [Transactions](#genutil_tx)
-
->> [ Node Self-staking](#genutil_node_self_staking_tx)
-
-
-[Governance(GOV) Module](#gov)
-
-> [Transactions](#gov_tx)
-
->> [Submit Proposal](#gov_submitproposal_tx)
-
->> [Deposit](#gov_deposit_tx)
-
->> [Vote](#gov_vote_tx)
-
-> [Queries](#gov_qu)
-
->> [Single Proposal Query](#gov_single_proposal_qu)
-
->> [Proposals Query](#gov_proposals_qu)
-
->> [Single Vote Query](#gov_single_vote_qu)
-
->> [Votes Query](#gov_votes_qu)
-
->> [Single deposit Query](#gov_single_deposit_qu)
-
->> [Deposits Query](#gov_deposits_qu)
-
-
-[Params Module](#params)
-
-> [Transactions](#params_tx)
-
->> [Param Change](#params_param-change_tx)
-
-
-[Proof of Traffic(PoT) Module](#pot)
-
-> [Transactions](#pot_tx)
-
->> [Volume Report](#pot_volume_report_tx)
-
-> [Queries](#pot_qu)
-
->> [Report Hash Query](#pot_report_hash_qu)
-
-
-[Register Module](#register)
-
-> [Transactions](#register_tx)
-
->> [Create Resource Node](#register_create_resource_node_tx)
-
->> [Remove Resource Node](#register_remove_resource_node_tx)
-
->> [Create Indexing Node](#register_create-indexing-node_tx)
-
->> [Remove Indexing Node](#register_remove_indexing_node_tx)
-
-
-> [Queries](#register_qu)
-
->> [Get Resource Nodes](#register_get_resource_nodes_qu)
-
->> [Get Indexing Nodes](#register_get_indexing_nodes_qu)
-
->> [Get Network Ids](#register_get_network_ids_qu)
-
-
-[SDS Module](#sds)
-
-> [Transactions](#sds_tx)
-
->> [File Upload](#sds_file_upload_tx)
-
->> [Prepay ](#sds_prepay_tx)
-
-
-> [Queries](#sds_qu)
-
->> [File Upload Query](#sds_upload_qu)
-
->> [Prepay Query](#sds_prepay_qu)
-
-
-[Staking Module](#staking)
-
-> [Transactions](#staking_tx)
-
->> [Delegate](#staking_delegate_tx)
-
->> [Redelegate](#staking_redelegate_tx)
-
-
-> [Queries](#staking_qu)
-
->> [Single Delegation Query](#staking_single_delegation_qu)
-
->> [Delegations Query](#staking_delegations_qu)
-
-
-[Upgrade Module](#upgrade)
-
-> [Transactions](#upgrade_tx)
-
->> [Software Upgrade](#upgrade_software_upgrade_tx)
-
->> [Cancel Software Upgrade](#upgrade_cancel_software_upgrade_tx)
-
-> [Queries](#upgrade_qu)
-
->> [Plan Query](#upgrade_plan_qu)
-
->> [Applied Query](#upgrade_applied_qu)
+# Overview
+
+Stratos-chain Basic Transactions and Queries are classified by the following modules
+
+* [`bank`](#bank): [`send`](#bank_transfer_tx)tx
+* [`distribution`](#distribution): [`withdraw-rewards`](#distribution_withdraw_rewards_tx)tx,  [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx)tx
+* [`genutil`](#genutil): [`gentx`](#genutil_node_self_staking_tx)(node self-staking)tx
+* [`gov`](#gov): [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx), [`vote`](#gov_vote_tx), [`proposal`](#gov_single_proposal_qu)(single proposal query), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(single vote query)
+* [`staking`](#staking): Proof-of-stake layer
+* [`slashing`](#slashing): Validator punishment mechanisms
+* [`distribution`](#distribution): Fee distribution and staking token provision distribution
+* [`crisis`](#crisis): Halting the blockchain under certain circumstances
+* [`mint`](#mint):  Creation of new units of staking token
 
 
 ***
