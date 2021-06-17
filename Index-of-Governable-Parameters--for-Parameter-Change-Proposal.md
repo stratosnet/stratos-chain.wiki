@@ -369,40 +369,57 @@ stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=t
 
 ### Example: changing all parameters from the `staking` module
 ```
-  {
-    "title": "Staking Param Change",
-    "description": "Update max validators",
-    "changes": [
-      {
-        "subspace": "staking",
-        "key": "MaxValidators",
-        "value": 100
-      }
-    ],
-    "deposit": [
-      {
-        "denom": "ustos",
-        "amount": "10000"
-      }
-    ]
-  }
+ {
+  "title": "Param-Change All Staking Params",
+  "description": "UThis is a test to update all param-changes together in Staking Module",
+  "changes": [
+    {
+      "subspace": "staking",
+      "key": "MaxValidators",
+      "value": 4
+    },
+
+    {
+      "subspace": "staking",
+      "key": "UnbondingTime",
+      "value": "1209600000000000"
+    },
+
+    {
+      "subspace": "staking",
+      "key": "KeyMaxEntries",
+      "value": 10
+    },
+
+    {
+      "subspace": "staking",
+      "key": "BondDenom",
+      "value": "ustos"
+    },
+
+    {
+      "subspace": "staking",
+      "key": "HistoricalEntries",
+      "value": 3
+    }
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
 ```
 
 ### Checking the current parameters of the `staking` module
 ```
-root@9ea7c19ae1d5:/stratos-chaind# ./stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-voting_params:
-  voting_period: 1m40s
-tally_params:
-  quorum: "0.400000000000000000"
-  threshold: "0.500000000000000000"
-  veto: "0.334000000000000000"
-deposit_parmas:
-  min_deposit:
-  - denom: ustos
-    amount: "10000"
-  max_deposit_period: 1m40s
-
+root@2cc909b447ef:/stratos-chaind# ./stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+unbonding_time: 336h0m0s  (14days)
+max_validators: 4
+max_entries: 10
+historical_entries: 3
+bond_denom: ustos
 ```
 ***
 
