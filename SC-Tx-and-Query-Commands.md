@@ -159,7 +159,7 @@ stratos-chaincli tx send [from_key_or_address] [to_address] [amount]
 
 - params: 
   1. from_key_or_address: the key or address of the sender.
-  2. to_address: the address of receiver.
+  2. to_address: the address of the receiver.
   3. amount: the amount of coins from a sender to a receiver.
 
 Example:
