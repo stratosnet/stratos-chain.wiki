@@ -36,7 +36,7 @@ Then, use the following command to submit this parameter-change proposal
 ```
 stratos-chaincli tx gov submit-proposal param-change patn/to/paramchanges.json --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ```
-Next, we can get the current `chain state` by dumping the `genesis.json` using the following command(or other specific commands, which will be discussed in each module), where we can find all the details of these parameters to verify the parameter-change proposals.
+Next, we can get the current `chain state` by dumping a the JSON file using the following command(or other specific commands, which will be discussed in each module), where we can find all the details of these parameters to verify the parameter-change proposals.
 
 ```
 stratos-chaind export > dump.json --home=node0/stratos-chaind/
