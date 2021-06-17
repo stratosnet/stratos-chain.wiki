@@ -632,7 +632,7 @@ The effective rate of inflation tends to be different than the set rate of infla
 ### 4. `InflationMin`
 The minimum rate that the Stratos-chain Hub can mint new STOSs, proportional to the supply. `Stratos-chain` default: `0.070000000000000000`
 
-The minimum rate that the Stratos-chain Hub can be set to mint new STOSs is determined by `InflationMin`, which is 7% (`0.070000000000000000`) of the STOS supply per year and based on the assumption that there are 4,855,015 blocks produced per year ([`BlocksPerYear`](#6-BlocksPerYear)). If the Stratos-chain Hub's staking ratio (i.e. the number of STOSs staked vs total supply) remains above [`GoalBonded`](#5-GoalBonded)(67%) for long enough, its inflation setting will eventually reach this minimum.
+The minimum rate that the Stratos-chain Hub can be set to mint new STOSs is determined by `InflationMin`, which is 7% (`0.070000000000000000`) of the STOS supply per year and based on the assumption that there are 4,360,000 blocks produced per year ([`BlocksPerYear`](#6-BlocksPerYear)). If the Stratos-chain Hub's staking ratio (i.e. the number of STOSs staked vs total supply) remains above [`GoalBonded`](#5-GoalBonded)(67%) for long enough, its inflation setting will eventually reach this minimum.
 
 ### 5. `GoalBonded`
 The target proportion of staking participation, relative to the STOS supply. `Stratos-chain` default: `0.670000000000000000`
@@ -653,14 +653,14 @@ In order to best determine the appropriate market rate for inflation rewards, a 
 It can be broken down in the following way:
 
 - If the inflation rate is below the goal %-bonded the inflation rate will increase until a maximum value is reached
-- If the goal % bonded (67% in Cosmos-Hub) is maintained, then the inflation rate will stay constant
+- If the goal % bonded (67% in Stratos-chain Hub) is maintained, then the inflation rate will stay constant
 - If the inflation rate is above the goal %-bonded the inflation rate will decrease until a minimum value is reached
 
 The `mint` module contains the following parameters:
 
 | Key           | Type   | cosmoshub-3 genesis setting                |
 | ----------------------- | ---------------- | ---------------------- |
-| MintDenom           | string          | "uatom"                |
+| MintDenom           | string          | "ustos"                |
 | InflationRateChange | string (dec)    | "0.130000000000000000" |
 | InflationMax        | string (dec)    | "0.200000000000000000" |
 | InflationMin        | string (dec)    | "0.070000000000000000" |
