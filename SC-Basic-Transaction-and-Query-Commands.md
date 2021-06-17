@@ -1,6 +1,6 @@
 # Overview
 
-Stratos-chain Basic Transactions and Queries can be classified by the following modules
+Stratos-chain basic transactions and queries can be classified by the following modules
 
 #### [`bank`](#bank) 
 * transaction: [`send`](#bank_transfer_tx)
@@ -44,15 +44,15 @@ Stratos-chain Basic Transactions and Queries can be classified by the following 
 
 <a name="bank"/>
 
-### Bank Module
+### The [`bank`] Module
 
 <a name="bank_tx"/>
 
-### Bank Transactions:
+### Bank Transactions
 
 <a name="bank_transfer_tx"/>
 
-#### Bank Send Transaction Command: 
+#### Bank Send Transaction
 
 Create and sign a send transaction.
 
@@ -60,9 +60,9 @@ Create and sign a send transaction.
 stratos-chaincli tx send [from_key_or_address] [to_address] [amount]
 ````
 
-  * [`from_key_or_address`](): the key or address of the sender.
-  * [`to_address`](): the address of the receiver, in the format of Bech32 encoded.
-  * [`amount`](): the amount of coins from a sender to a receiver.
+  * [`from_key_or_address`]: the key or address of the sender
+  * [`to_address`]: the address of the receiver, in the format of Bech32 encoded
+  * [`amount`]: the amount of coins from a sender to a receiver
 
 Example:
 
