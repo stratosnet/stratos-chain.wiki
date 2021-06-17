@@ -61,6 +61,15 @@
 >> [Report Hash Query](#pot_report_hash_qu)
 
 
+[Params Module](#params)
+
+> [Transactions](#params_tx)
+
+>> [Param Change](#params_param-change_tx)
+
+> [Queries](#params_qu)
+
+
 [Register Module](#register)
 
 > [Transactions](#register_tx)
@@ -994,6 +1003,75 @@ stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade
 ### Upgrade Queries:
 
 <a name="upgrade_plan_qu"/>
+
+#### Upgrade Plan Query Command: 
+
+Gets the currently scheduled upgrade plan, if one exists.
+
+````go
+stratos-chaincli query upgrade plan
+````
+
+Example:
+
+````go
+stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+<a name="upgrade_applied_qu"/>
+
+#### Upgrade Applied Query Command: 
+
+If upgrade-name was previously executed on the chain, this returns the header for the block at which it was applied. This helps a client determine which binary was valid over a given range of blocks, as well as more context to understand past migrations.
+
+````go
+stratos-chaincli query upgrade applied [upgrade-name]
+````
+
+- params: 
+  ​  1. upgrade-name: the name of software
+
+Example:
+
+````go
+stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+````
+
+***
+
+<a name="params"/>
+
+## Params Module
+
+<a name="params_tx"/>
+
+### Params Transactions:
+
+<a name="params_param-change_tx"/>
+
+#### Params Param Change Transaction Command: 
+
+Submit a parameter proposal along with an initial deposit. The proposal details must be supplied via a JSON file. For values that contains
+objects, only non-empty fields will be updated.
+
+````go
+stratos-chaincli tx gov submit-proposal param-change [proposal-file]
+````
+
+- params: 
+  1. proposal-file:  the path and name of the JSON file which contains proposal details.
+
+Example:
+
+````go
+stratos-chaincli tx gov submit-proposal param-change helpers/paramchanges.json --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+````
+
+<a name="params_qu"/>
+
+### Params Queries:
+
+<a name="params_plan_qu"/>
 
 #### Upgrade Plan Query Command: 
 
