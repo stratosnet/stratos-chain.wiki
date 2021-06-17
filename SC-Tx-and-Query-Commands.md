@@ -6,7 +6,7 @@
 
 > [Transactions](#bank_tx)
 
->> [Transfer](#bank_transfer_tx)
+>> [Send](#bank_transfer_tx)
 
 
 [Distribution Module](#distribution)
@@ -149,7 +149,7 @@
 
 <a name="bank_transfer_tx"/>
 
-#### Bank  Transfer Transaction Command: 
+#### Bank Send Transaction Command: 
 
 Create and sign a send transaction.
 
