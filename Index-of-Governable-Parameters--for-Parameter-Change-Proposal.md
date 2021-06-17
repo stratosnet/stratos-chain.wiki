@@ -11,7 +11,7 @@ Modules active in the Stratos-chain Hub with parameters that may be altered via 
 * [`crisis`](#crisis): Halting the blockchain under certain circumstances
 * [`mint`](#mint):  Creation of new units of staking token
 
-Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. paramchanges.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For each param-change proposal, there are six components:
+Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. paramchanges.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For each parameter-change proposal, there are six components:
 
 * [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
 * [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
@@ -31,12 +31,12 @@ Prior to sending the transaction that submits the proposal on-chain, a JSON file
 
 > [`amount`](#amount): the amount that will be contributed to the deposit (in micro-STOSs "ustos") from the account submitting the proposal
 
-Then, use the following command to submit this param-change proposal
+Then, use the following command to submit this parameter-change proposal
 
 ```
 stratos-chaincli tx gov submit-proposal param-change patn/to/paramchanges.json --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ```
-Next, we can get the current `chain state` by dumping the `genesis.json` using the following command(or other specific commands, which will be discussed in each module), where we can find all the details of these parameters to verify the param-change proposals.
+Next, we can get the current `chain state` by dumping the `genesis.json` using the following command(or other specific commands, which will be discussed in each module), where we can find all the details of these parameters to verify the parameter-change proposals.
 
 ```
 stratos-chaind export > dump.json --home=node0/stratos-chaind/
