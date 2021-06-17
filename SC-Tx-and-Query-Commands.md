@@ -56,8 +56,6 @@
 
 >> [Param Change](#params_param-change_tx)
 
-> [Queries](#params_qu)
-
 
 [Proof of Traffic(PoT) Module](#pot)
 
@@ -1055,7 +1053,7 @@ Submit a parameter proposal along with an initial deposit. The proposal details 
 objects, only non-empty fields will be updated.
 
 ````go
-stratos-chaincli tx gov submit-proposal param-change [proposal-file]
+stratos-chaincli tx gov submit-proposal param-change [path/to/proposal.json] --from=[key_or_address]
 ````
 
 - params: 
@@ -1065,24 +1063,4 @@ Example:
 
 ````go
 stratos-chaincli tx gov submit-proposal param-change helpers/paramchanges.json --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-````
-
-<a name="params_qu"/>
-
-### Params Queries:
-
-<a name="params_plan_qu"/>
-
-#### Params Plan Query Command: 
-
-Gets the currently scheduled upgrade plan, if one exists.
-
-````go
-stratos-chaincli query upgrade plan
-````
-
-Example:
-
-````go
-stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
