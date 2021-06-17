@@ -320,7 +320,7 @@ The time duration required for bonded STOSs to unbond and become transferrable, 
 
 In order to participate as a Stratos-chain Hub validator or delegator, STOSs must be bonded (also known as staking). Once bonded, STOSs are locked by the protocol and are no longer transferrable. When STOS unbonding is initiated, the `UnbondingTime` of 1814400000000000 nanoseconds (21 days) duration must pass before the STOSs will be unlocked and transferrable.
 
-#### NOTE
+#### Notes
 The ability to punish a validator for committing equivocation is associated with the strength of the protocol's security guarantees.
 
 ### 2. `MaxValidators`
