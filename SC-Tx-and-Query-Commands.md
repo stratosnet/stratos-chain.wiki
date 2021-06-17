@@ -101,7 +101,7 @@
 
 > [Queries](#sds_qu)
 
->> [Upload Query](#sds_upload_qu)
+>> [File Upload Query](#sds_upload_qu)
 
 >> [Prepay Query](#sds_prepay_qu)
 
@@ -798,7 +798,7 @@ stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100usto
 
 <a name="sds_upload_qu"/>
 
-#### SDS Upload Query Command: 
+#### SDS File Upload Query Command: 
 
 Query the uploaded file's hash by the sender address, optionally restrict to rewards from a single validator.
 
