@@ -364,62 +364,23 @@ stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=t
 
 ### Example: changing all parameters from the `staking` module
 ```
-{
-  "title": "Param-Change All GOV Params",
-  "description": "This is a test to update all param-changes together in GOV Module",
-  "deposit": [
-    {
-      "denom": "ustos",
-      "amount": "10000"
-    }
-  ],
-  "changes": [
-    {
-      "subspace": "gov",
-      "key": "depositparams",
-      "value": {
-        "max_deposit_period": "100000000000"
+  {
+    "title": "Staking Param Change",
+    "description": "Update max validators",
+    "changes": [
+      {
+        "subspace": "staking",
+        "key": "MaxValidators",
+        "value": 100
       }
-    },
-    {
-      "subspace": "gov",
-      "key": "depositparams",
-      "value": {
-        "min_deposit": [
-          {
-            "denom": "ustos",
-            "amount": "10000"
-          }
-        ]
+    ],
+    "deposit": [
+      {
+        "denom": "ustos",
+        "amount": "10000"
       }
-    },
-    {
-      "subspace": "gov",
-      "key": "votingparams",
-      "value": {
-        "voting_period": "100000000000"
-      }
-    },
-
-    {
-      "subspace": "gov",
-      "key": "votingparams",
-      "value": {
-        "voting_period": "100000000000"
-      }
-    },
-    {
-      "subspace": "gov",
-      "key": "tallyparams",
-      "value": {
-        "quorum": "0.400000000000000000",
-        "threshold": "0.500000000000000000",
-        "veto": "0.334000000000000000"
-      }
-    }
-
-  ]
-}
+    ]
+  }
 ```
 
 ### Checking the current parameters of the `staking` module
