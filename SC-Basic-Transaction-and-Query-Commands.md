@@ -10,14 +10,20 @@ Stratos-chain Basic Transactions and Queries can be classified by the following 
 
 #### [`genutil`](#genutil)
 * transaction: [`gentx`](#genutil_node_self_staking_tx)(`node self-delegation`)
+
 #### [`gov`](#gov)
 * transactions: [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx) and [`vote`](#gov_vote_tx)
 * queries: [`proposal`](#gov_single_proposal_qu)(`single proposal query`), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(`single vote query`), [`votes`](#gov_votes_qu), [`deposit`](#gov_single_deposit_qu)(`single deposit query`) and [`deposits`](#gov_deposits_qu)
-* [`staking`](#staking): Proof-of-stake layer
-* [`slashing`](#slashing): Validator punishment mechanisms
-* [`distribution`](#distribution): Fee distribution and staking token provision distribution
-* [`crisis`](#crisis): Halting the blockchain under certain circumstances
-* [`mint`](#mint):  Creation of new units of staking token
+
+#### [params](#params)
+
+* transaction: [param-change](#params_param-change_tx)
+
+#### [`proof of traffic(pot)`](#pot)(`pot`)
+
+* transaction: [`report`](#pot_volume_report_tx)
+* queries: [`report`](#pot_report_hash_qu)
+
 
 
 ***
