@@ -59,7 +59,7 @@ The `auth` module is responsible for authenticating accounts and transactions. `
 ### 1. `MaxMemoCharacters`
 The character limit for each transaction memo.  `Stratos-chain` default: `512`
 
-There is an option to include a "memo," or additional information (data) to Cosmos Hub transactions, whether sending funds, delegating, voting, or other transaction types. This parameter limits the number of characters that may be included in the memo line of each transaction.
+This parameter limits the number of characters that may be included in the memo line of each transaction.
 
 ### 2. `TxSigLimit`
 The max number of signatures per transaction. `Stratos-chain` default: `7`
@@ -72,10 +72,10 @@ Sets the cost of transactions, in units of gas. It is used to compute the gas-un
 ### 4. `SigVerifyCostED25519`
 The cost for verifying ED25519 signatures, in units of gas. `Stratos-chain` default: `590`
 
-Ed25519 is the EdDSA cryptographic signature scheme (using SHA-512 (SHA-2) and Curve25519) that is used by Cosmos Hub validators. `SigVerifyCostED25519` is the gas (ie. computational) cost for verifying ED25519 signatures, and ED25519-based transactions are not currently accepted by the Stratos-chain Hub.
+`SigVerifyCostED25519` is the gas (i.e. computational) cost for verifying ED25519 signatures, and ED25519-based transactions are not currently accepted by the Stratos-chain Hub.
 
 #### Notes
-Ed25519 signatures are not currently being accepted by the Cosmos Hub. Ed25519 signatures will be verified and can be considered valid, so the gas to verify them will be consumed. However, the transaction itself will be rejected.
+Ed25519 signatures will be verified and can be considered valid, so the gas to verify them will be consumed. However, the transaction itself will be rejected.
 
 ### 5. `SigVerifyCostSecp256k1`
 The cost for verifying Secp256k1 signatures, in units of gas. `Stratos-chain` default: `1000`
@@ -481,8 +481,7 @@ If a validator in the active set is offline for `too long`, the system will perm
 
 # Technical Specifications
 
-The `slashing` module enables Cosmos SDK-based blockchains to dis-incentivize any attributable action
-by a protocol-recognized actor with value at stake by penalizing them("slashing"").
+The `slashing` module enables blockchains to dis-incentivize any attributable action by a protocol-recognized actor with value at stake by penalizing them("slashing"").
 
 Penalties may include, but are not limited to:
 
@@ -524,7 +523,7 @@ The fixed base reward bonus for the validator proposing a block, as a proportion
 All validators in the active set share the rewards for producing a block equally, except for the proposer of a valid block: that validator receives a bonus of `0.010000000000000000` (1%) more in transaction fees. The proposer must include a minimum of 2/3 of precommit signatures from the other validators in the active set in order for the block to be valid and to receive the `baseproposerreward` bonus.
 
 #### Notes
-The Cosmos Hub transaction fee volume is proportionally very low in value compared to the inflationary block rewards, and until that changes, this parameter will likely have very little impact on validator behaviors. As fee volumes increase, the `baseproposerreward` bonus may incentivize delegations to the validator(s) with the greatest `stake-backing`.
+The Stratos-chain Hub transaction fee volume is proportionally very low in value compared to the inflationary block rewards, and until that changes, this parameter will likely have very little impact on validator behaviors. As fee volumes increase, the `baseproposerreward` bonus may incentivize delegations to the validator(s) with the greatest `stake-backing`.
 
 ### 3. `bonusproposerreward`
 The maximum additional reward bonus for the validator proposing a block, as a proportion of transaction fees. `Stratos-chain` default: `0.040000000000000000`
@@ -576,7 +575,7 @@ The `crisis` module is responsible for halting the Stratos-chain Hub if an invar
 1. [`ConstantFee`](#1-ConstantFee) - 1333000000ustos (micro-STOS)
 
 ### 1. `ConstantFee`
-The amount required to send a message to halt the Cosmos Hub chain if an invariant is broken, in micro-STOS. `Stratos-chai` default: `1333000000ustos`
+The amount required to send a message to halt the Stratos-chain if an invariant is broken, in micro-STOS. `Stratos-chai` default: `1333000000ustos`
 
 A Stratos-chain account (address) can send a transaction message that will halt the Stratos-chain if an invariant is broken. An example of this would be if all of the account balances in total did not equal the total supply. This kind of transaction could consume excessive amounts of gas to compute, beyond the maximum allowable block gas limit. `ConstantFee` makes it possible to bypass the gas limit in order to process this transaction, while setting a cost to dis-incentivize using the function to attack the network. The cost of the transaction is `1333000000` `ustos` (1,333 STOS) and will effectively not be paid if the chain halts due to a broken invariant (which similar to being refunded). If the invariant is not broken, then `ConstantFee` will be paid.
 
@@ -658,7 +657,7 @@ It can be broken down in the following way:
 
 The `mint` module contains the following parameters:
 
-| Key           | Type   | cosmoshub-3 genesis setting                |
+| Key           | Type   | Stratos-chain genesis setting                |
 | ----------------------- | ---------------- | ---------------------- |
 | MintDenom           | string          | "ustos"                |
 | InflationRateChange | string (dec)    | "0.130000000000000000" |
