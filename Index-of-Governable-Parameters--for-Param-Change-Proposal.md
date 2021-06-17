@@ -644,7 +644,7 @@ The system's assumed number of blocks that the Stratos-chain Hub will produce in
 
 `BlocksPerYear` is the setting for the system's assumed number of blocks that the Stratos-chain Hub will produce in one year. `BlocksPerYear` is currently set at  `4360000` and the network's inflationary behavior was aligned with its settings when the average block time is 7.24 seconds over one year.
 
-# Technical Specifications
+### Technical Specifications
 
 The `mint` module was designed to allow for a flexible inflation rate determined by market demand, targeting a particular bonded-stake ratio, and effect a balance between market liquidity and staked supply.
 
