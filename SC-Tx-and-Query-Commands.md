@@ -157,9 +157,9 @@ Create and sign a send transaction.
 stratos-chaincli tx send [from_key_or_address] [to_address] [amount]
 ````
 
-  [`from_key_or_address`](): the key or address of the sender.
-  [`to_address`](): the address of the receiver, in the format of Bech32 encoded.
-  [`amount`](): the amount of coins from a sender to a receiver.
+  * [`from_key_or_address`](): the key or address of the sender.
+  * [`to_address`](): the address of the receiver, in the format of Bech32 encoded.
+  * [`amount`](): the amount of coins from a sender to a receiver.
 
 Example:
 
