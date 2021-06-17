@@ -15,15 +15,33 @@ Stratos-chain Basic Transactions and Queries can be classified by the following 
 * transactions: [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx) and [`vote`](#gov_vote_tx)
 * queries: [`proposal`](#gov_single_proposal_qu)(`single proposal query`), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(`single vote query`), [`votes`](#gov_votes_qu), [`deposit`](#gov_single_deposit_qu)(`single deposit query`) and [`deposits`](#gov_deposits_qu)
 
-#### [params](#params)
+#### [`params`](#params)
 
-* transaction: [param-change](#params_param-change_tx)
+* transaction: [`param-change`](#params_param-change_tx)
 
-#### [`proof of traffic(pot)`](#pot)(`pot`)
+#### [`proof of traffic(pot)`](#pot)
 
 * transaction: [`report`](#pot_volume_report_tx)
-* queries: [`report`](#pot_report_hash_qu)
+* query: [`report`](#pot_report_hash_qu)
 
+#### [`register`](#register)
+* transaction: [`create-resource-node`](#register_create_resource_node_tx), [`remove-resource-node`](#register_remove_resource_node_tx), [`create-indexing-node`](#register_create-indexing-node_tx) and [`remove-indexing-node`](#register_remove_indexing_node_tx)
+* queries: [`get-resource-nodes`](#register_get_resource_nodes_qu), [`get-indexing-nodes`](#register_get_indexing_nodes_qu) and [`get-network-ids`](#register_get_network_ids_qu)
+
+[Staking Module](#staking)
+
+> [Transactions](#staking_tx)
+
+>> [Delegate](#staking_delegate_tx)
+
+>> [Redelegate](#staking_redelegate_tx)
+
+
+> [Queries](#staking_qu)
+
+>> [Single Delegation Query](#staking_single_delegation_qu)
+
+>> [Delegations Query](#staking_delegations_qu)
 
 
 ***
