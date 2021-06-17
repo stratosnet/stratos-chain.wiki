@@ -9,10 +9,10 @@ Stratos-chain Basic Transactions and Queries can be classified by the following 
 * transactions: [`withdraw-rewards`](#distribution_withdraw_rewards_tx),  [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx)
 
 #### [`genutil`](#genutil)
-* transaction: [`gentx`](#genutil_node_self_staking_tx)(node self-staking)
+* transaction: [`gentx`](#genutil_node_self_staking_tx)(`node self-delegation`)
 #### [`gov`](#gov)
-* transactions: [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx), [`vote`](#gov_vote_tx)
-* queries:[`proposal`](#gov_single_proposal_qu)(`single proposal query`), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(single vote query)
+* transactions: [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx) and [`vote`](#gov_vote_tx)
+* queries: [`proposal`](#gov_single_proposal_qu)(`single proposal query`), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(`single vote query`), [`votes`](#gov_votes_qu), [`deposit`](#gov_single_deposit_qu)(`single deposit query`) and [`deposits`](#gov_deposits_qu)
 * [`staking`](#staking): Proof-of-stake layer
 * [`slashing`](#slashing): Validator punishment mechanisms
 * [`distribution`](#distribution): Fee distribution and staking token provision distribution
