@@ -2,7 +2,8 @@
 
 Stratos-chain Basic Transactions and Queries are classified by the following modules
 
-* [`bank`](#bank): transaction: [`send`](#bank_transfer_tx)
+* [`bank`](#bank) 
+> transaction: [`send`](#bank_transfer_tx)
 * [`distribution`](#distribution): transactions: [`withdraw-rewards`](#distribution_withdraw_rewards_tx),  [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx)tx
 * [`genutil`](#genutil): transactions: [`gentx`](#genutil_node_self_staking_tx)(node self-staking)tx
 * [`gov`](#gov): [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx), [`vote`](#gov_vote_tx), [`proposal`](#gov_single_proposal_qu)(single proposal query), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(single vote query)
