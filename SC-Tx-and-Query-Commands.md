@@ -50,6 +50,15 @@
 >> [Deposits Query](#gov_deposits_qu)
 
 
+[Params Module](#params)
+
+> [Transactions](#params_tx)
+
+>> [Param Change](#params_param-change_tx)
+
+> [Queries](#params_qu)
+
+
 [Proof of Traffic(PoT) Module](#pot)
 
 > [Transactions](#pot_tx)
@@ -59,15 +68,6 @@
 > [Queries](#pot_qu)
 
 >> [Report Hash Query](#pot_report_hash_qu)
-
-
-[Params Module](#params)
-
-> [Transactions](#params_tx)
-
->> [Param Change](#params_param-change_tx)
-
-> [Queries](#params_qu)
 
 
 [Register Module](#register)
@@ -1049,7 +1049,7 @@ stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-
 
 <a name="params_param-change_tx"/>
 
-#### Params Param Change Transaction Command: 
+#### Param Change Transaction Command: 
 
 Submit a parameter proposal along with an initial deposit. The proposal details must be supplied via a JSON file. For values that contains
 objects, only non-empty fields will be updated.
@@ -1073,7 +1073,7 @@ stratos-chaincli tx gov submit-proposal param-change helpers/paramchanges.json -
 
 <a name="params_plan_qu"/>
 
-#### Upgrade Plan Query Command: 
+#### Params Plan Query Command: 
 
 Gets the currently scheduled upgrade plan, if one exists.
 
@@ -1086,23 +1086,3 @@ Example:
 ````go
 stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
-
-<a name="upgrade_applied_qu"/>
-
-#### Upgrade Applied Query Command: 
-
-If upgrade-name was previously executed on the chain, this returns the header for the block at which it was applied. This helps a client determine which binary was valid over a given range of blocks, as well as more context to understand past migrations.
-
-````go
-stratos-chaincli query upgrade applied [upgrade-name]
-````
-
-- params: 
-  ​  1. upgrade-name: the name of software
-
-Example:
-
-````go
-stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-````
-
