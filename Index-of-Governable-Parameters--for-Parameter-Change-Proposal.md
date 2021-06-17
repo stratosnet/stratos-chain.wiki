@@ -464,7 +464,7 @@ If a validator in the active set is offline for `too long`, the system will perm
 
 # Technical Specifications
 
-The `slashing` module enables blockchains to dis-incentivize any attributable action by a protocol-recognized actor with value at stake by penalizing them("slashing"").
+The `slashing` module enables blockchains to dis-incentivize any attributable action by a protocol-recognized actor with value at stake by penalizing them("slashing").
 
 Penalties may include, but are not limited to:
 
