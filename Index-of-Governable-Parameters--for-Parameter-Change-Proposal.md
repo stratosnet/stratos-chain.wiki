@@ -141,14 +141,14 @@ The `gov` module is responsible for on-chain governance proposals and voting fun
 
 ### 1. `depositparams`
 #### `min_deposit`
-The minimum deposit required for a proposal to enter the [voting period](#votingperiod), in `micro-STOSs`. `Stratos-chain` default: `512000000`
+The minimum deposit required for a proposal to enter the [voting period](#voting_period), in `micro-STOSs`. `Stratos-chain` default: `512000000`
 
-Prior to a governance proposal entering the [voting period](#votingperiod) (ie. for the proposal to be voted upon), there must be at least a minimum number of ATOMs deposited. Anyone may contribute to this deposit. Deposits of passed and failed proposals are returned to the contributors. Deposits are burned when proposals 1) [expire](#maxdepositperiod), 2) fail to reach [quorum](#quorum), or 3) are [vetoed](#veto). This parameter subkey value represents the minimum deposit required for a proposal to enter the [voting period](#votingperiod) in `micro-STOSs`, where `512000000ustos` is equivalent to 512 STOS.
+Prior to a governance proposal entering the [voting period](#voting_period) (ie. for the proposal to be voted upon), there must be at least a minimum number of ATOMs deposited. Anyone may contribute to this deposit. Deposits of passed and failed proposals are returned to the contributors. Deposits are burned when proposals 1) [expire](#maxdepositperiod), 2) fail to reach [quorum](#quorum), or 3) are [vetoed](#veto). This parameter subkey value represents the minimum deposit required for a proposal to enter the [voting period](#voting_period) in `micro-STOSs`, where `512000000ustos` is equivalent to 512 STOS.
 
 #### `max_deposit_period`
 The maximum amount of time that a proposal can accept deposit contributions before expiring, in nanoseconds. `Stratos-chain` default: `1209600000000000`= `14 days`
 
-Prior to a governance proposal entering the [voting period](#votingperiod), there must be at least a minimum number of STOSs deposited. This parameter subkey value represents the maximum amount of time that the proposal has to reach the minimum deposit amount before expiring. The maximum amount of time that a proposal can accept deposit contributions before expiring is currently `1209600000000000` nanoseconds or 14 days. If the proposal expires, any deposit amounts will be burned.
+Prior to a governance proposal entering the [voting period](#voting_period), there must be at least a minimum number of STOSs deposited. This parameter subkey value represents the maximum amount of time that the proposal has to reach the minimum deposit amount before expiring. The maximum amount of time that a proposal can accept deposit contributions before expiring is currently `1209600000000000` nanoseconds or 14 days. If the proposal expires, any deposit amounts will be burned.
 
 
 ### 2. `votingparams`
