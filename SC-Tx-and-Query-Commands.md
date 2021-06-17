@@ -189,7 +189,7 @@ stratos-chaincli tx distribution withdraw-rewards [validator-addr]
 
 - params: 
 
-  1. *validator-addr*: the validator address.
+  1. *validator-addr*: the validator address, in the format of Bech32 encoded.
 
   2. commission: withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
 
@@ -205,7 +205,7 @@ stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5z
 
 #### Distribution Withdraw All Rewards Transaction command: 
 
-Withdraw all delegations' rewards for a delegator.	
+Withdraw all delegation rewards for a delegator.	
 
 ```go
 stratos-chaincli tx distribution withdraw-all-rewards
@@ -274,7 +274,7 @@ stratos-chaincli tx gov submit-proposal <from> [flags]
   2. description: description of the proposal.
   3. type: type of the proposal, including "text/parameter_change/software_upgrade".
   4. deposit: deposit(coins) of the proposal.
-  5. proposal: proposal file path (if this path is given, other proposal flags are ignored).
+  5. proposal: the proposal JSON file path (if this path is given, other proposal flags are ignored).
 
 Example:
 
@@ -307,7 +307,7 @@ stratos-chaincli tx gov deposit [proposal-id] [deposit]
 
 - params: 
   1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. deposit: deposit of the proposal.
+  2. deposit: deposit(coins) of the proposal.
 
 Example:
 
@@ -319,7 +319,7 @@ Example:
 
 #### GOV Vote Transaction Command: 
 
-Vote for an active proposal, options includ "yes/no/no_with_veto/abstain".
+Vote for an active proposal, options include "yes/no/no_with_veto/abstain".
 
 ````go
 stratos-chaincli tx gov vote [proposal-id] [option]
@@ -327,7 +327,7 @@ stratos-chaincli tx gov vote [proposal-id] [option]
 
 - params: 
   1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. option: yes/no/no_with_veto/abstain.
+  2. option: "yes/no/no_with_veto/abstain".
 
 Example:
 
@@ -362,7 +362,7 @@ stratos-chaincli query gov proposals 1 --home=node0/stratos-chaincli --chain-id=
 
 #### GOV Proposals Query Command: 
 
-Query details of proposals with optional filters.
+Query details of all proposals with optional filters(flags).
 
 ````go
 stratos-chaincli gov proposals [flags]
@@ -371,7 +371,7 @@ stratos-chaincli gov proposals [flags]
 - flags: 
   1. depositor: filter by proposals deposited on by depositor.
   2. voter: filter by proposals voted on by voter.
-  3. status: filter proposals by proposal status, status include "deposit_period/voting_period/passed/rejected".
+  3. status: filter by proposal status, the status is one of "deposit_period/voting_period/passed/rejected".
   4. page: pagination page of proposals to query for.
   5. limit: pagination limit of proposals to query for.
  
@@ -401,7 +401,7 @@ stratos-chaincli gov vote [proposal-id] [voter-addr]
 
 - params: 
   1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. voter-addr: address of the voter.
+  2. voter-addr: the address of voter, in the format of Bech32 encoded.
    
 Example:
 
@@ -447,7 +447,7 @@ stratos-chaincli gov deposit [proposal-id] [depositer-addr]
 
 - params: 
   1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. depositer-addr: address of the depositor
+  2. depositer-addr: the address of depositor, in the format of Bech32 encoded.
 
 Example:
 
@@ -498,10 +498,10 @@ stratos-chaincli tx pot report [from] [epoch] [report_reference] [nodes_volume]
 ````
 
 - params: 
-  1. from: the sender of a PoT volume report, in the format of account address. It is the message signer.
-  2. epoch: the block epoch when this PoT volume report message reported, in the format of int64.
-  3. reference: a hash that is used as a reference to this PoT volume report.
-  4. nodes_volume: a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) of this *node_address*.
+  1. from: the sender of a PoT volume report, in the format of Bech32 encoded. It is the message signer.
+  2. epoch: the block epoch when this PoT volume report message sent, in the format of int64.
+  3. reference: a hash used as a reference to this PoT volume report.
+  4. nodes_volume: a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*.
 
 Example:
 
@@ -517,7 +517,7 @@ stratos-chaincli tx pot report --from="st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
 
 #### Pot Report Hash Query Command: 
 
-Query a PoT volume report hash by the reporter(sender) address.
+Query the hash of a PoT volume report by the reporter(sender) address.
 
 ````go
 stratos-chaincli query pot report [reporter-addr]
@@ -608,7 +608,7 @@ stratos-chaincli tx register remove-resource-node [resource_node_addr] [owner_ad
 ````
 
 - params: 
-  1. resource_node_addr: the address of the resource node, in the format of Bech32 encoded, that will be removed.
+  1. resource_node_addr: the address of the resource node to be removed, in the format of Bech32 encoded.
   2. owner_addr: the owner address of this resource node to be removed, in the format of Bech32 encoded. The owner is also the signer of this message.
 
 Example:
@@ -616,7 +616,6 @@ Example:
 ````go
 stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f" "st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
  --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
-
 ````
 
 <a name="register_create-indexing-node_tx"/>
@@ -668,7 +667,7 @@ stratos-chaincli tx register remove-indexing-node [indexing_node_addr] [owner_ad
 ````
 
 - params: 
-  1. indexing_node_addr: the address of the indexing node, in the format of Bech32 encoded, that will be removed.
+  1. indexing_node_addr: the address of the indexing node to be removed, in the format of Bech32 encoded.
   2. owner_addr: the owner address of this indexing node to be removed, in the format of Bech32 encoded. The owner is also the signer of this message.
 
 Example:
@@ -716,7 +715,7 @@ stratos-chaincli query register get-indexing-nodes [network-id1;network-id2 | mo
 
 - parameters:
   1. network-id: find all indexing nodes with this network-id. Multiple network ids can be provided, separated by ";".
-  2.  moniker: find all indexing nodes with this name. Multiple monikers can be added, separated by ";".
+  2. moniker: find all indexing nodes with this name. Multiple monikers can be added, separated by ";".
 
 Example:
 
@@ -731,7 +730,7 @@ stratos-chaincli query register get-indexing-nodes --moniker="r2" --home=node0/s
 
 #### Register Get Network Ids Command: 
 
-Query all network ids  of registered nodes.
+Query all network ids of the registered nodes.
 
 ````go
 stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --chain-id=test-chain-localnet
@@ -764,8 +763,8 @@ stratos-chaincli tx sds upload [from_address] [file_hash]
 ````
 
 - params: 
-  1. from_address: from whom is this message sent, in the format of Bech32 encoded. The sender is also the message signer.
-  2. file_hash: the hash of uploaded file.
+  1. from_address: from whom this message is sent, in the format of Bech32 encoded. The sender is also the message signer.
+  2. file_hash: hash of the uploaded file.
 
 Example:
 
@@ -784,7 +783,7 @@ stratos-chaincli tx sds prepay [from_address] [coins]
 ````
 
 - params: 
-  1. from_address: from whom is this message sent, in the format of address. *from_address* is also the message signer.
+  1. from_address: from whom this message is sent, in the format of Bech32 encoded. The sender is also the message signer.
   2. coins: the amount of tokens being sent as a prepayment in this transaction.
 
 Example:
@@ -801,14 +800,14 @@ stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100usto
 
 #### SDS Upload Query Command: 
 
-Query uploaded file's hash by the sender address, optionally restrict to rewards from a single validator.
+Query the uploaded file's hash by the sender address, optionally restrict to rewards from a single validator.
 
 ````go
 stratos-chaincli tx query sds upload [sender_addr]
 ````
 
 - params: 
-  1. sender_addr: the sender address of the prepay transaction.
+  1. sender_addr: the sender address of this prepay transaction, in the format of Bech32 encoded.
 
 Example:
 
@@ -828,7 +827,7 @@ stratos-chaincli query sds prepay [sender_addr]
 
 - params: 
 
-  1. sender_addr: the sender address of prepay transaction, in the format of Bech32 encoded.
+  1. sender_addr: the sender address of this prepay transaction, in the format of Bech32 encoded.
  
 Example:
 
@@ -879,7 +878,7 @@ stratos-chaincli tx staking redelegate [src-validator-addr] [dst-validator-addr]
 - params: 
   1. src-validator-addr: the source validator address, in the format of Bech32 encoded.
   2. dst-validator-addr: the destination validator address, in the format of Bech32 encoded.
-  3. amount: the amount of liquid coins to a validator, in the format of Bech32 encoded.
+  3. amount: the amount of liquid coins to a validator.
 
 Example:
 
@@ -952,14 +951,14 @@ stratos-chaincli tx gov submit-proposal software-upgrade [name] (--upgrade-heigh
 ````
 
 - params: 
-  1. name:  the name of the software to be upgraded.
+  1. name:  the name of the software to be updated.
 - flags: 
   1. title: title of the proposal.
   2. description: description of the proposal.
   3. upgrade-height: a future block height at which the upgrade must happen (not to be used together with --upgrade-time).
   4. upgrade-time: a future time at which the upgrade must happen (not to be used together with --upgrade-height).
   5. deposit: deposit of the proposal.
-  6. info: Optional info for the planned upgrade, such as commit hash, etc..
+  6. info: optional info for the planned software upgrade, such as commit hash, etc..
 
 
 Example:
@@ -982,7 +981,7 @@ stratos-chaincli tx gov submit-proposal cancel-software-upgrade [flags]
 - flags: 
   1. title: title of the proposal.
   2. description: description of the proposal.
-  3. deposit: deposit of the proposal
+  3. deposit: deposit of the proposal.
 
 Example:
 
@@ -1014,7 +1013,7 @@ stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=tes
 
 #### Upgrade Applied Query Command: 
 
-If the upgrade-name was previously executed on the chain, this query returns the header for the block at which it was applied. This helps a client determine which binary was valid over a given range of blocks, as well as more context to understand past migrations.
+If the "upgrade-name" parameter from this command was previously executed on the chain, this query returns the header for the block at which it was applied. This helps a client determine which binary was valid over a given range of blocks, as well as more context to understand past migrations.
 
 ````go
 stratos-chaincli query upgrade applied [upgrade-name]
@@ -1043,7 +1042,7 @@ stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-
 
 #### Param Change Transaction Command: 
 
-Submit a parameter-change proposal along with an initial deposit. The details of the proposal must be supplied via a JSON file, such as "proposal.json". For values that contain objects, only non-empty fields will be updated.
+Submit a parameter-change proposal along with an initial deposit. The details of the proposal must be supplied via a JSON file, such as a "proposal.json" file. For values that contain objects, only non-empty fields will be updated. This is a child command of GOV submit-proposal command.
 
 ````go
 stratos-chaincli tx gov submit-proposal param-change [path/to/proposal.json] --from=[key_or_address]
