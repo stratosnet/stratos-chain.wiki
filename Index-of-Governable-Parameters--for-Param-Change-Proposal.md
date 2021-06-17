@@ -531,7 +531,7 @@ The maximum additional reward bonus for the validator proposing a block, as a pr
 
 All validators in the active set share the rewards for producing a block equally, except for the proposer of a valid block. If that validator includes more than a minimum of 2/3 of precommit signatures from the other validators in the active set, they are eligible to receive the `bonusproposerreward` of up to 4% (`0.040000000000000000`) in default, beyond the 1% `baseproposerreward`. The bonus proposer reward amount that a validator receives depends upon how many precommit signatures are included in the proposed block (additional to the requisite 2/3).
 
-### Notes
+#### Notes
 As fee volumes increase, the `bonusproposerreward` bonus may incentivize delegations to the validator(s) with the greatest `stake-backing`.
 
 
@@ -540,7 +540,7 @@ Determines whether or not delegators may set a separate address for receiving st
 
 Delegators can designate a separate withdrawal address (account) that receives staking rewards when `withdrawaddrenabled` is set to `true`. When `withdrawaddrenabled` is set to `false`, the delegator can no longer designate a separate address for withdrawals.
 
-### Notes
+#### Notes
 This parameter was set to `false` before transfers were enabled in order to prevent stake-holders from diverting their rewards to other addresses, i.e. to avoid a loophole that would enable STOS transfer via diverting staking rewards to a designated address. This parameter likely is only useful if [`sendenabled`](#1-sendenabled) is set to `false`.
 
 When setting [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters mentioned above, we need to be very careful about both each parameter and the total amount of them. A [`known bug`](https://github.com/cosmos/cosmos-sdk/issues/5808) associated with this module has been reported that would cause a chain to halt. For example, the chain's parameter values were changed to be:
@@ -614,96 +614,41 @@ This is the type of asset (aka coin) that is being minted. The Stratos-chain Hub
 A factor of and limit to the speed at which the Stratos-chain Hub's inflation rate changes. `Stratos-chain` default: `0.130000000000000000`
 
 Stratos-chain Hub's inflation rate can change faster or slower, depending on staking participation, and is limited to a minimum of 7% and maximum of 20%. The inflation rate cannot increase or decrease faster than 13% per year (`InflationRateChange`). The speed that the inflation rate changes depends upon the two factors:
-1. how far away the *current staking participation ratio* is from [`GoalBonded`](#5-GoalBonded) (67%)
-2. the value of `InflationRateChange`, which is `0.130000000000000000` (13%)
+* How far away the *current staking participation ratio* is from [`GoalBonded`](#5-GoalBonded) (67%)
+* The value of `InflationRateChange`, which is `0.130000000000000000` (13%)
 ```
 inflationRateChangePerYear = (1 - bondedRatio/params.GoalBonded) * params.InflationRateChange
 ```
-The inflation rate increases when under 67% of the token supply is staking, and it will take less time to reach the maximum of rate of 20% inflation if (for example) 30% of the token supply is staking than if 50% is staking. 
-
-### Notes
-**Example:** if the current staking participation ratio (aka "bond ratio") is 73%, then this is the calculation for speed that the inflation rate will change:
-
-(1 - 73%/67%) * 13% = -1.16% per year
-
-This means that if the staking participation rate stays the same, the inflation rate will be decrease by 1.16% over the course of one year, during which time the Hub's inflation rate will decrease by about 0.1% per month.
-
-If `InflationRateChange` is 26% and the current staking participation ratio (aka "bond ratio") is 73%, then the inflation will  decrease by 2.33% over the course of one year, during which time inflation will decrease by about 0.19% per month.
-
-The Cosmos Hub's inflation rate is tied to its staking participation ratio in order to make staking more or less desirable, since most of the Hub's inflation is used to fund staking rewards. If the speed of inflation responds more strongly to staking participation, it could be that staking behaviour will also respond more strongly.
+The inflation rate increases when under 67% of the token supply is staking, and it will take less time to reach the maximum of rate of 20% inflation if (for example) 30% of the token supply is staking than if 50% is staking. The Stratos-chain Hub's inflation rate is tied to its staking participation ratio in order to make staking more or less desirable, since most of the Hub's inflation is used to fund staking rewards. If the speed of inflation responds more strongly to staking participation, it could be that staking behavior will also respond more strongly.
 
 ### 3. `InflationMax`
 The maximum rate that the Stratos-chain Hub can mint new STOSs, proportional to the supply. `Stratos-chain` default: `0.200000000000000000`
 
 The maximum rate that the Stratos-chain Hub can be set to mint new STOSs is determined by `InflationMax`, which is 20% (`0.200000000000000000`) of the STOS supply per year and based on the assumption that there are 4,855,015 blocks produced per year ([`BlocksPerYear`](#6-BlocksPerYear)). If the Stratos-chain Hub's staking ratio (i.e. the number of STOSs staked vs total supply) remains below [`GoalBonded`](#5-GoalBonded)(67%) for long enough, its inflation setting will eventually reach this maximum.
 
-### Potential implications
-#### Decreasing the value of `InflationMax`
-Decreasing the value of the `InflationMax` parameter will lower the maximum rate that the Cosmos Hub produces new ATOMs and reduce the rate at which the ATOM supply expands. This will reduce the rate at which token-holders' assets are diluted and may reduce the incentive for staking participation. 
-
-#### Increasing the value of `InflationMax`
-Increasing the value of the `InflationMax` parameter will raise the maximum rate that the Cosmos Hub produces new ATOMs and raise the rate at which the ATOM supply expands. This will increase the rate at which token-holders' assets are diluted and may increase the incentive for staking participation. 
-
-### Notes
+#### Notes
 The effective rate of inflation tends to be different than the set rate of inflation because inflation is dependent upon the number of blocks produced per year. If blocks are produced more slowly than 6.50 seconds per block, then fewer than the assumed 4,855,015 will be produced per year, and effectively inflation will be lower than the set rate. If blocks are produced more quickly than 6.50 seconds per block, then more than the assumed 4,855,015 will be produced per year, and effectively inflation will be higher than the set rate.
 
-## 4. `InflationMin`
-### The minimum rate that the Cosmos Hub can mint new ATOMs, proportional to the supply.
-#### `cosmoshub-3` default: `0.070000000000000000`
+### 4. `InflationMin`
+The minimum rate that the Stratos-chain Hub can mint new STOSs, proportional to the supply. `Stratos-chain` default: `0.070000000000000000`
 
-The minimum rate that the Cosmos Hub can be set to mint new ATOMs is determined by `InflationMin`, which is 7% (`0.070000000000000000`) of the ATOM supply per year and based on the assumption that there are 4,855,015 blocks produced per year (see [`BlocksPerYear`](#6-BlocksPerYear)). If the Cosmos Hub's staking ratio (ie. the number of ATOMs staked vs total supply) remains above [`GoalBonded`](#5-GoalBonded)(67%) for long enough, its inflation setting will eventually reach this minimum.
+The minimum rate that the Stratos-chain Hub can be set to mint new STOSs is determined by `InflationMin`, which is 7% (`0.070000000000000000`) of the STOS supply per year and based on the assumption that there are 4,855,015 blocks produced per year ([`BlocksPerYear`](#6-BlocksPerYear)). If the Stratos-chain Hub's staking ratio (i.e. the number of STOSs staked vs total supply) remains above [`GoalBonded`](#5-GoalBonded)(67%) for long enough, its inflation setting will eventually reach this minimum.
 
-### Potential implications
-#### Decreasing the value of `InflationMin`
-Decreasing the value of the `InflationMin` parameter will lower the minimum rate that the Cosmos Hub produces new ATOMs and reduce the rate at which the ATOM supply expands. This will reduce the rate at which token-holders' assets are diluted and may reduce the incentive for staking participation.
+### 5. `GoalBonded`
+The target proportion of staking participation, relative to the STOS supply. `Stratos-chain` default: `0.670000000000000000`
 
-#### Increasing the value of `InflationMin`
-Increasing the value of the `InflationMin` parameter will raise the minimum rate that the Cosmos Hub produces new ATOMs and raise the rate at which the ATOM supply expands. This will increase the rate at which token-holders' assets are diluted and may increase the incentive for staking participation.  
+`GoalBonded` is the target proportion of staking participation, relative to the STOS supply. Currently the goal of the system's design is to have 67% (`0.670000000000000000`) of the total STOS supply bonded and participating in staking. When over 67% of the supply is staked, the inflation set rate begins decreasing at a maximum yearly rate of [`InflationRateChange`](#2-InflationRateChange) until it reaches and remains at the [`InflationMin`](#4-InflationMin) of 7%. When under 67% of the supply is staked, the inflation set rate begins increasing at a maximum yearly rate of [`InflationRateChange`](#2-InflationRateChange) until it reaches and remains at the [`InflationMax`](#3-InflationMax) of 20%.
 
-### Notes
-The effective rate of inflation tends to be different than the set rate of inflation because inflation is dependent upon the number of blocks produced per year. If blocks are produced more slowly than 6.50 seconds per block, then fewer than the assumed 4,855,015 will be produced per year, and effectively inflation will be lower than the set rate. If blocks are produced more quickly than 6.50 seconds per block, then more than the assumed 4,855,015 will be produced per year, and effectively inflation will be higher than the set rate.
+### 6. `BlocksPerYear`
+The system's assumed number of blocks that the Stratos-chain Hub will produce in one year. `Stratos-chain` default: 4360000
 
-
-## 5. `GoalBonded`
-### The target proportion of staking participation, relative to the ATOM supply.
-#### `cosmoshub-3` default: `0.670000000000000000`
-
-`GoalBonded` is the target proportion of staking participation, relative to the ATOM supply. Currently the goal of the system's design is to have 67% (`0.670000000000000000`) of the total ATOM supply bonded and participating in staking. When over 67% of the supply is staked, the inflation set rate begins decreasing at a maximum yearly rate of [`InflationRateChange`](#2-InflationRateChange) until it reaches and remains at the [`InflationMin`](#4-InflationMin) of 7%. When under 67% of the supply is staked, the inflation set rate begins increasing at a maximum yearly rate of [`InflationRateChange`](#2-InflationRateChange) until it reaches and remains at the [`InflationMax`](#3-InflationMax) of 20%.
-
-### Potential implications
-#### Decreasing the value of `GoalBonded`
-Decreasing the value of the `GoalBonded` parameter will cause the Cosmos Hub's inflation setting to begin decreasing at a lower participation rate, and this may reduce the incentive for staking participation.
-
-#### Increasing the value of `GoalBonded`
-Increasing the value of the `GoalBonded` parameter will cause the Cosmos Hub's inflation setting to begin increasing at a lower participation rate, and this may increase the incentive for staking participation.
-
-
-## 6. `BlocksPerYear`
-### The system's assumed number of blocks that the Cosmos Hub will produce in one year.
-#### `cosmoshub-3` ~~default: `4855015`~~ **modified to:** 4360000
-
-`BlocksPerYear` is the setting for the system's assumed number of blocks that the Cosmos Hub will produce in one year. `BlocksPerYear` was initially set at  `4855015` and the network's inflationary behaviour was aligned with its settings when the average block time is 6.50 seconds over one year. `BlocksPerYear` is most notably used in by the system to determine the rate that new ATOMs are minted, which can vary if block times vary from 6.50 seconds per block, since effectively a different number of blocks will be produced in one year and ATOMs are minted each block.
-
-However, as Cosmos Hub block times slowed down to an average of 7.24s per block, Cosmos Hub Proposal #30 was proposed and passed on 2020-11-17 effectively modifying the `BlocksPerYear` parameter to 4360000 to bring the effective inflation rate to 7%.
-
-### Potential implications
-#### Changing the `BlocksPerYear` parameter
-Changing the `BlocksPerYear` parameter will change the assumption that system makes about how many Cosmos Hub blocks will be produced per year. If block times are greater than 6.50 seconds, then this parameter should be decreased to make the Cosmos Hub's inflationary behaviour more aligned with its settings. If block times are less than 6.50 seconds, then this parameter should be increased to make the Cosmos Hub's behaviour more aligned with its settings.
-
-### Notes
-The calculation for seconds in one year:
-
-365.24 (days) * 24 (hours) * 60 (minutes) * 60 (seconds) = 31556736 seconds
-
-**Example:** If block times are 7.12 seconds per block and 31556736 seconds per year:
-
-31556736 / 7.12 = ~4432126 blocks per year
+`BlocksPerYear` is the setting for the system's assumed number of blocks that the Stratos-chain Hub will produce in one year. `BlocksPerYear` is currently set at  `4360000` and the network's inflationary behavior was aligned with its settings when the average block time is 7.24 seconds over one year.
 
 # Technical Specifications
 
-The `mint` module was designed to allow for a flexible inflation rate determined by market demand targeting a particular bonded-stake ratio, and effect a balance between market liquidity and staked supply.
+The `mint` module was designed to allow for a flexible inflation rate determined by market demand, targeting a particular bonded-stake ratio, and effect a balance between market liquidity and staked supply.
 
-In order to best determine the appropriate market rate for inflation rewards, a moving change rate is used. The moving change rate mechanism ensures that if the % bonded is either over or under the goal %-bonded, the inflation rate will adjust to further incentivize or disincentivize being bonded, respectively. Setting the goal %-bonded at less than 100% encourages the network to maintain some non-staked tokens in order to help provide some liquidity.
+In order to best determine the appropriate market rate for inflation rewards, a moving change rate is used. The moving change rate mechanism ensures that if the % bonded is either over or under the goal %-bonded, the inflation rate will adjust to further incentivize or dis-incentivize being bonded, respectively. Setting the goal %-bonded at less than 100% encourages the network to maintain some non-staked tokens in order to help provide some liquidity.
 
 It can be broken down in the following way:
 
@@ -720,4 +665,4 @@ The `mint` module contains the following parameters:
 | InflationMax        | string (dec)    | "0.200000000000000000" |
 | InflationMin        | string (dec)    | "0.070000000000000000" |
 | GoalBonded          | string (dec)    | "0.670000000000000000" |
-| BlocksPerYear       | string (uint64) | "4855015"              |
+| BlocksPerYear       | string (uint64) | "4360000"              |
