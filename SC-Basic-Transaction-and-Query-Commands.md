@@ -4,6 +4,7 @@ Stratos-chain Basic Transactions and Queries are classified by the following mod
 
 #### [`bank`](#bank) 
 * transaction: [`send`](#bank_transfer_tx)
+
 ####[`distribution`](#distribution)
 * transactions: [`withdraw-rewards`](#distribution_withdraw_rewards_tx),  [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx)tx
 * [`genutil`](#genutil): transactions: [`gentx`](#genutil_node_self_staking_tx)(node self-staking)tx
