@@ -191,20 +191,20 @@ The `gov` module contains the following parameters:
 
 | Key           | Type     | Stratos-chain genesis setting                                                                     |
 |---------------|--------  |:----------------------------------------------------------------------------------------------------|
-| depositparams | object   | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   //14days  |
+| depositparams | object   | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   (14days)  |
 | **Subkeys** |
 | min_deposit        | array (coins)      | [{"denom":"ustos","amount":"512000000"}] |
-| max_deposit_period | string (time ns)   | "1209600000000000"    //14days           |
+| max_deposit_period | string (time ns)   | "1209600000000000"    (14days)           |
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
-| votingparams  | object | {"voting_period":"1209600000000000"}     |
+| votingparams  | object | {"voting_period":"1209600000000000"}  (14days)   |
 | **Subkey** |
-| voting_period      | string (time ns) | "1209600000000000" |
+| voting_period      | string (time ns) | "1209600000000000" (14days) |
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
-| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   //14days  |
+| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   (14days)  |
 | **Subkeys** |
 | quorum             | string (dec)     | "0.400000000000000000" |
 | threshold          | string (dec)     | "0.500000000000000000"                       |
@@ -350,7 +350,7 @@ The `staking` module contains the following parameters:
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
-| UnbondingTime     | string (time ns) | "1814400000000000" |
+| UnbondingTime     | string (time ns) | "1814400000000000" (21days)|
 | MaxValidators     | uint16           | 100               |
 | KeyMaxEntries     | uint16           | 7                 |
 | BondDenom         | string           | "ustos"           |
@@ -455,7 +455,7 @@ The `slashing` module contains the following parameters:
 | ----------------------- | ---------------- | ---------------------- |
 | SignedBlocksWindow      | string (int64)   | "10000"                |
 | MinSignedPerWindow      | string (dec)     | "0.050000000000000000" |
-| DowntimeJailDuration    | string (time ns) | "600000000000"         |
+| DowntimeJailDuration    | string (time ns) | "600000000000"   (10mins)      |
 | SlashFractionDoubleSign | string (dec)     | "0.050000000000000000" |
 | SlashFractionDowntime   | string (dec)     | "0.000100000000000000" |
 
