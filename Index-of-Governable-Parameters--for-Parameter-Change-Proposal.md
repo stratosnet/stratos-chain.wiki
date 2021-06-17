@@ -371,7 +371,7 @@ stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=t
 ```
  {
   "title": "Param-Change All Staking Params",
-  "description": "UThis is a test to update all param-changes together in Staking Module",
+  "description": "This is a test to update all param-changes together in Staking Module",
   "changes": [
     {
       "subspace": "staking",
