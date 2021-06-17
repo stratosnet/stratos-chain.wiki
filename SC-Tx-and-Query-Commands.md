@@ -181,7 +181,7 @@ stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7
 
 #### Distribution Withdraw Rewards Transaction Command: 
 
-Withdraw rewards from a given delegation address, and optionally withdraw validator's commission if the delegation address given is a validator operator.
+Withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
 
 ````go
 stratos-chaincli tx distribution withdraw-rewards [validator-addr]
