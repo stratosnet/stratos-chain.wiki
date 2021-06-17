@@ -191,10 +191,10 @@ The `gov` module contains the following parameters:
 
 | Key           | Type     | Stratos-chain genesis setting                                                                     |
 |---------------|--------  |:----------------------------------------------------------------------------------------------------|
-| depositparams | object   | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
+| depositparams | object   | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   //14days  |
 | **Subkeys** |
 | min_deposit        | array (coins)      | [{"denom":"ustos","amount":"512000000"}] |
-| max_deposit_period | string (time ns)   | "1209600000000000"                       |
+| max_deposit_period | string (time ns)   | "1209600000000000"    //14days           |
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
@@ -204,7 +204,7 @@ The `gov` module contains the following parameters:
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
-| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}     |
+| depositparams | object | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   //14days  |
 | **Subkeys** |
 | quorum             | string (dec)     | "0.400000000000000000" |
 | threshold          | string (dec)     | "0.500000000000000000"                       |
