@@ -1,6 +1,6 @@
 # Overview
 
-Modules active in the Stratos-chain Hub with parameters that may be altered via governance proposal:
+Modules active in the Stratos-chain Hub with parameters that may be altered via governance proposal
 
 * [`auth`](#auth): Authentication of accounts and transactions
 * [`bank`](#bank): Token transfer functionalities
@@ -11,14 +11,14 @@ Modules active in the Stratos-chain Hub with parameters that may be altered via 
 * [`crisis`](#crisis): Halting the blockchain under certain circumstances
 * [`mint`](#mint):  Creation of new units of staking token
 
-Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. paramchanges.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For each parameter-change proposal, there are six components:
+Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. paramchanges.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For each parameter-change proposal, there are six components
 
 * [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
 * [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
 * [`subspace`](#subspace): the Stratos-chain Hub module with the parameter that is being changed
 * [`key`](#key): the parameter that will be changed
 * [`value `](#value ): the value of the parameter that will be changed by the governance mechanism
-* [`deposit`](#deposit): the value of the parameter is an array(Coins). A simple `deposit` looks like: 
+* [`deposit`](#deposit): the value of the parameter is an array(Coins). A simple `deposit` looks like
 ```
   "deposit": [
     {
@@ -49,7 +49,7 @@ Finally, this article refers to [`Cosmos Parameter-Change Documentation`](https:
 <a name="auth"/>
 
 ## The `auth` Module
-The `auth` module is responsible for authenticating accounts and transactions. `auth` currently has five parameters that may be modified by governance proposal:
+The `auth` module is responsible for authenticating accounts and transactions. `auth` currently has five parameters that may be modified by governance proposal
 1. [`MaxMemoCharacters`](#1-maxmemocharacters) - 512
 2. [`TxSigLimit`](#2-txsiglimit) - 7
 3. [`TxSizeCostPerByte`](#3-txsizecostperbyte) - 10
@@ -89,7 +89,7 @@ There should be a better understanding of what the potential implications are fo
 
 The `auth` module is responsible for specifying the base transaction and account types for an application, since the SDK itself is agnostic to these particulars. It contains the ante handler, where all basic transaction validity checks (signatures, nonce, auxiliary fields) are performed, and exposes the account keeper, which allows other modules to read, write, and modify accounts.
 
-The `auth` module contains the following parameters:
+The `auth` module contains the following parameters
 
 | Key                    | Type            | Stratos-chain genesis setting|
 |------------------------|-----------------|---------|
@@ -103,7 +103,7 @@ The `auth` module contains the following parameters:
 <a name="bank"/>
 
 ## The `bank` Module
-The `bank` module is responsible for token transfer functionalities. `bank` currently has one parameter that may be modified by governance proposal:
+The `bank` module is responsible for token transfer functionalities. `bank` currently has one parameter that may be modified by governance proposal
 1. [`sendenabled`](#1-sendenabled) - true
 
 ### 1. `sendenabled`
@@ -115,7 +115,7 @@ Transfer functionality may be disabled and enabled via governance proposal. Sett
 
 The `bank` module is responsible for handling multi-asset coin transfers between accounts and tracking special-case pseudo-transfers, which must work differently with particular kinds of accounts (notably delegating/undelegating for vesting accounts). It exposes several interfaces with varying capabilities for secure interaction with other modules, which must alter user balances.
 
-The `bank` module contains the following parameter:
+The `bank` module contains the following parameter
 
 | Key                    | Type            | Stratos-chain genesis setting|
 |------------------------|-----------------|---------|
@@ -126,7 +126,7 @@ The `bank` module contains the following parameter:
 <a name="gov"/>
 
 ## The `gov` Module
-The `gov` module is responsible for on-chain governance proposals and voting functionality. `gov` currently has three parameters with six subkeys that may be modified by governance proposal:
+The `gov` module is responsible for on-chain governance proposals and voting functionality. `gov` currently has three parameters with six subkeys that may be modified by governance proposal
 1. [`depositparams`](#1-depositparams)
    - [`min_deposit`](#min_deposit) - `512000000` `ustos` (micro-STOSs)
    - [`max_deposit_period`](#max_deposit_period) - `1209600000000000` (nanoseconds) = 1209600seconds = 14days
@@ -167,7 +167,7 @@ Quorum is required for the outcome of a governance proposal vote to be considere
 #### `threshold`
 The minimum proportion of participating voting power required for a governance proposal to pass. `Stratos-chain` default: `0.500000000000000000`
 
-A simple majority 'yes' vote (ie. 50% of participating voting power) is required for a governance proposal vote to pass. Though necessary, a simple majority 'yes' vote may not be sufficient to pass a proposal in two scenarios:
+A simple majority 'yes' vote (ie. 50% of participating voting power) is required for a governance proposal vote to pass. Though necessary, a simple majority 'yes' vote may not be sufficient to pass a proposal in two scenarios
 1. Failure to reach [quorum](#quorum) of 40% network power or
 2. A 'no-with-veto' vote of 33.4% of participating voting power or greater.
 
@@ -180,17 +180,17 @@ Though a simple majority 'yes' vote (i.e. 50% of participating voting power) is 
 
 ### Technical Specifications
 
-The `gov` module is responsible for the on-chain governance system. In this system, holders of the native staking token of the chain may vote on proposals on a 1-token per 1-vote basis. Next is a list of features the module currently supports:
+The `gov` module is responsible for the on-chain governance system. In this system, holders of the native staking token of the chain may vote on proposals on a 1-token per 1-vote basis. Next is a list of features the module currently supports
 
 - **Proposal submission**: Users can submit proposals with a deposit. Once the minimum deposit is reached, proposal enters voting period
 - **Vote**: Participants can vote on proposals that reached MinDeposit
 - **Inheritance and penalties**: Delegators inherit their validator's vote if they don't vote themselves.
 - **Claiming deposit**: Users that deposited on proposals can recover their deposits if the proposal was accepted OR if the proposal never entered voting period.
 
-The `gov` module contains the following parameters:
+The `gov` module contains the following parameters
 
 | Key           | Type     | Stratos-chain genesis setting                                                                     |
-|---------------|--------  |:----------------------------------------------------------------------------------------------------|
+|---------------|--------  |----------------------------------------------------------------------------------------------------|
 | depositparams | object   | {"min_deposit":[{"denom":"ustos","amount":"512000000"}],"max_deposit_period":"1209600000000000"}   (14days)  |
 | **Subkeys** |
 | min_deposit        | array (coins)      | [{"denom":"ustos","amount":"512000000"}] |
@@ -215,9 +215,9 @@ modules. If only a subset of parameters are desired to be changed, only they nee
 to be included and not the entire parameter object structure.
 
 ### Current Parameters
-The current parameter values (in case they were modified via governance proposal post-launch) can be queried with command. Here is the query command for all or some of current parameters' values :
+The current parameter values (in case they were modified via governance proposal post-launch) can be queried with command. Here is the query command for all or some of current parameters' values 
 ```
-# Query the parameters of the governance process:
+# Query the parameters of the governance process
 stratos-chaincli query gov params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 
 # Query the parameters (voting|tallying|deposit) of the governance process
@@ -308,7 +308,7 @@ deposit_parmas:
 <a name="staking"/>
 
 ## The `staking` Module
-The `staking` module is responsible for the proof of stake (PoS) layer of the Stratos-chain. `staking` currently has four parameters that may be modified by governance proposal:
+The `staking` module is responsible for the proof of stake (PoS) layer of the Stratos-chain. `staking` currently has four parameters that may be modified by governance proposal
 1. [`UnbondingTime`](#1-UnbondingTime) - 1814400000000000 (nanoseconds) = 1814400seconds = 21days
 2. [`MaxValidators`](#2-MaxValidators) - 100
 3. [`KeyMaxEntries`](#3-KeyMaxEntries) - 7
@@ -320,7 +320,7 @@ The time duration required for bonded STOSs to unbond and become transferrable, 
 
 In order to participate as a Stratos-chain Hub validator or delegator, STOSs must be bonded (also known as staking). Once bonded, STOSs are locked by the protocol and are no longer transferrable. When STOS unbonding is initiated, the `UnbondingTime` of 1814400000000000 nanoseconds (21 days) duration must pass before the STOSs will be unlocked and transferrable.
 
-#### NOTE:
+#### NOTE
 The ability to punish a validator for committing equivocation is associated with the strength of the protocol's security guarantees.
 
 ### 2. `MaxValidators`
@@ -350,10 +350,10 @@ The `HistoricalInfo` objects will be stored and pruned at each block such that t
 
 The `staking` module is responsible for supporting an advanced Proof of Stake (PoS) system. In this system, holders of the native staking token of the chain can become validators and can delegate tokens to validators, ultimately determining the effective validator set for the system.
 
-The `staking` module contains the following parameters:
+The `staking` module contains the following parameters
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
-|---------------|--------|:----------------------------------------------------------------------------------------------------|
+|---------------|--------|----------------------------------------------------------------------------------------------------|
 | UnbondingTime     | string (time ns) | "1814400000000000" (21days)|
 | MaxValidators     | uint16           | 100               |
 | KeyMaxEntries     | uint16           | 7                 |
@@ -361,9 +361,9 @@ The `staking` module contains the following parameters:
 | HistoricalEntries | uint16           | 0                 |
 
 ### Current Parameters
-The current parameter values can be queried with command. Here is the query command for all or some of current parameters' values :
+The current parameter values can be queried with command. Here is the query command for all or some of current parameters' values
 ```
-# Query the parameters of the staking process:
+# Query the parameters of the staking process
 stratos-chaincli query staking params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
 
@@ -428,7 +428,7 @@ bond_denom: ustos
 ## The `slashing` Module
 The [`slashing` module](#slashing) is responsible for enabling the Stratos-chain Hub to penalize any validator for an attributable violation of protocol rules by slashing (ie. partially destroying) the bonded STOSs of their stake-backing. Penalties may include a) burning some amount of a staked bond and b) removing the ability to vote on future blocks and governance proposals for a period of time.
 
-`slashing` currently has five parameters that may be modified by governance proposal:
+`slashing` currently has five parameters that may be modified by governance proposal
 1. [`SignedBlocksWindow`](#1-SignedBlocksWindow) - 10000 (blocks)
 2. [`MinSignedPerWindow`](#2-MinSignedPerWindow) - 0.050000000000000000 (proportion)
 3. [`DowntimeJailDuration`](#3-DowntimeJailDuration) - 600000000000 (nanoseconds)
@@ -466,12 +466,12 @@ If a validator in the active set is offline for `too long`, the system will perm
 
 The `slashing` module enables blockchains to dis-incentivize any attributable action by a protocol-recognized actor with value at stake by penalizing them("slashing").
 
-Penalties may include, but are not limited to:
+Penalties may include, but are not limited to
 
 - Burning some amount of their stake
 - Removing their ability to vote on future blocks and governance proposals for a period of time.
 
-The `slashing` module contains the following parameters:
+The `slashing` module contains the following parameters
 
 | Key                     | Type    | Stratos-chain genesis setting   |
 | ----------------------- | ---------------- | ---------------------- |
@@ -488,7 +488,7 @@ The `slashing` module contains the following parameters:
 
 ## The `distribution` Module
 
-The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` currently has four parameters that may be modified by governance proposal:
+The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` currently has four parameters that may be modified by governance proposal
 
 1. [`communitytax`](#1-communitytax) - 0.020000000000000000 (proportion)
 2. [`baseproposerreward`](#2-baseproposerreward) - 0.010000000000000000 (proportion)
@@ -525,7 +525,7 @@ Delegators can designate a separate withdrawal address (account) that receives s
 #### Notes
 This parameter was set to `false` before transfers were enabled in order to prevent stake-holders from diverting their rewards to other addresses, i.e. to avoid a loophole that would enable STOS transfer via diverting staking rewards to a designated address. This parameter likely is only useful if [`sendenabled`](#1-sendenabled) is set to `false`.
 
-When setting [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters mentioned above, we need to be very careful about both each parameter and the total amount of them. A [`known bug`](https://github.com/cosmos/cosmos-sdk/issues/5808) associated with this module has been reported that would cause a chain to halt. For example, the chain's parameter values were changed to be:
+When setting [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters mentioned above, we need to be very careful about both each parameter and the total amount of them. A [`known bug`](https://github.com/cosmos/cosmos-sdk/issues/5808) associated with this module has been reported that would cause a chain to halt. For example, the chain's parameter values were changed to be
 ```
 community_tax: "0.020000000000000000"
 base_proposer_reward: "0.999000000000000000"
@@ -537,7 +537,7 @@ Though the system will not allow eg. `baseproposerreward` to be a value greater 
 
 The `distribution` module enables a simple distribution mechanism that passively distributes rewards between validators and delegators. Collected rewards are pooled globally and divided out passively to validators and delegators. Each validator has the opportunity to charge commission to the delegators on the rewards collected on behalf of the delegators. Fees are collected directly into a global reward pool and validator proposer-reward pool.
 
-The `distribution` module contains the following parameters:
+The `distribution` module contains the following parameters
 
 | Key           | Type   | Stratos-chain genesis setting      |
 |---------------------|--------------|------------------------|
@@ -554,7 +554,7 @@ The `distribution` module contains the following parameters:
 
 ## The `crisis` Module
 
-The `crisis` module is responsible for halting the Stratos-chain Hub if an invariant is broken. `crisis` currently has one parameter that may be modified by governance proposal:
+The `crisis` module is responsible for halting the Stratos-chain Hub if an invariant is broken. `crisis` currently has one parameter that may be modified by governance proposal
 1. [`ConstantFee`](#1-ConstantFee) - 1333000000ustos (micro-STOS)
 
 ### 1. `ConstantFee`
@@ -566,7 +566,7 @@ A Stratos-chain account (address) can send a transaction message that will halt 
 
 The `crisis` module is responsible for halting the blockchain under the circumstance that a blockchain invariant is broken. Invariants can be registered with the application during the application initialization process.
 
-The `crisis` module contains the following parameter:
+The `crisis` module contains the following parameter
 
 | Key           | Type   | Stratos-chain genesis setting                                                                     |
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
@@ -578,7 +578,7 @@ The `crisis` module contains the following parameter:
 
 ## The `mint` Module
 
-The `mint` module is responsible for enabling the Stratos-chain Hub to have a flexible inflation rate that depends upon a [bonded stake ratio target](#5-GoalBonded). `mint` currently has six parameters that may be modified by governance proposal:
+The `mint` module is responsible for enabling the Stratos-chain Hub to have a flexible inflation rate that depends upon a [bonded stake ratio target](#5-GoalBonded). `mint` currently has six parameters that may be modified by governance proposal
 
 1. [`MintDenom`](#1-MintDenom) - ustos(micro-STOS)
 2. [`InflationRateChange`](#2-InflationRateChange) - 0.130000000000000000 (proportion)
@@ -595,7 +595,7 @@ This is the type of asset (aka coin) that is being minted. The Stratos-chain Hub
 ### 2. `InflationRateChange`
 A factor of and limit to the speed at which the Stratos-chain Hub's inflation rate changes. `Stratos-chain` default: `0.130000000000000000`
 
-Stratos-chain Hub's inflation rate can change faster or slower, depending on staking participation, and is limited to a minimum of 7% and maximum of 20%. The inflation rate cannot increase or decrease faster than 13% per year (`InflationRateChange`). The speed that the inflation rate changes depends upon the two factors:
+Stratos-chain Hub's inflation rate can change faster or slower, depending on staking participation, and is limited to a minimum of 7% and maximum of 20%. The inflation rate cannot increase or decrease faster than 13% per year (`InflationRateChange`). The speed that the inflation rate changes depends upon the two factors
 * How far away the *current staking participation ratio* is from [`GoalBonded`](#5-GoalBonded) (67%)
 * The value of `InflationRateChange`, which is `0.130000000000000000` (13%)
 ```
@@ -632,13 +632,13 @@ The `mint` module was designed to allow for a flexible inflation rate determined
 
 In order to best determine the appropriate market rate for inflation rewards, a moving change rate is used. The moving change rate mechanism ensures that if the % bonded is either over or under the goal %-bonded, the inflation rate will adjust to further incentivize or dis-incentivize being bonded, respectively. Setting the goal %-bonded at less than 100% encourages the network to maintain some non-staked tokens in order to help provide some liquidity.
 
-It can be broken down in the following way:
+It can be broken down in the following way
 
 - If the inflation rate is below the goal %-bonded the inflation rate will increase until a maximum value is reached
 - If the goal % bonded (67% in Stratos-chain Hub) is maintained, then the inflation rate will stay constant
 - If the inflation rate is above the goal %-bonded the inflation rate will decrease until a minimum value is reached
 
-The `mint` module contains the following parameters:
+The `mint` module contains the following parameters
 
 | Key           | Type   | Stratos-chain genesis setting                |
 | ----------------------- | ---------------- | ---------------------- |
