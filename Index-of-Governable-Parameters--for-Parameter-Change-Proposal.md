@@ -313,6 +313,7 @@ The `staking` module is responsible for the proof of stake (PoS) layer of the St
 2. [`MaxValidators`](#2-MaxValidators) - 100
 3. [`KeyMaxEntries`](#3-KeyMaxEntries) - 7
 4. [`BondDenom`](#4-BondDenom) - ustos(micro-STOS)
+5. [`HistoricalEntries`](#5-HistoricalEntries) - 0
 
 ### 1. `UnbondingTime`
 The time duration required for bonded STOSs to unbond and become transferrable, in nanoseconds.  `Stratos-chain` default: `1814400000000000`, 21days.
@@ -342,6 +343,9 @@ When using an asset as a bond on the Stratos-chain Hub, the unit and denominatio
 #### Changing the value of `BondDenom`
 Changing the `BondDenom` parameter will make any bond transactions with `ustos` fail and will require the new `BondDenom` parameter string in order for bond transactions to be successful. Changing this parameter is likely to have breaking changes for applications that offer staking and delegation functionality.
 
+### 5. `HistoricalEntries`
+The `HistoricalInfo` objects will be stored and pruned at each block such that the staking keeper persists only the `n` most recent historical info entries, defined by this [`HistoricalEntries`](https://github.com/cosmos/cosmos-sdk/blob/master/x/staking/spec/01_state.md#historicalinfo)staking module parameter.
+
 ### Technical Specifications
 
 The `staking` module is responsible for supporting an advanced Proof of Stake (PoS) system. In this system, holders of the native staking token of the chain can become validators and can delegate tokens to validators, ultimately determining the effective validator set for the system.
@@ -354,6 +358,7 @@ The `staking` module contains the following parameters:
 | MaxValidators     | uint16           | 100               |
 | KeyMaxEntries     | uint16           | 7                 |
 | BondDenom         | string           | "ustos"           |
+| HistoricalEntries | uint16           | 0                 |
 
 ### Current Parameters
 The current parameter values can be queried with command. Here is the query command for all or some of current parameters' values :
