@@ -94,9 +94,9 @@ stratos-chaincli tx distribution withdraw-rewards <validator-addr> <from>
 
 <a name="distribution_withdraw_rewards_tx_params"/>
 
-> [`validator-addr`](#distribution_withdraw_rewards_tx_params): the validator address, in the format of Bech32 encoded
+[`validator-addr`](#distribution_withdraw_rewards_tx_params): the validator address, in the format of Bech32 encoded
 
-> [`from`](#distribution_withdraw_rewards_tx_params): the sender address, in the format of Bech32 encoded 
+[`from`](#distribution_withdraw_rewards_tx_params): the sender address, in the format of Bech32 encoded 
 
  Example:
 
@@ -118,7 +118,7 @@ stratos-chaincli tx distribution withdraw-all-rewards <from>
 
 <a name="distribution_withdraw_all_rewards_tx_params"/>
 
-> [`from`](#distribution_withdraw_all_rewards_tx_params): the sender address, in the format of Bech32 encoded
+[`from`](#distribution_withdraw_all_rewards_tx_params): the sender address, in the format of Bech32 encoded
 
 Example:
 
@@ -146,13 +146,13 @@ stratos-chaincli gentx <flags>
 ````
  <a name="genutil_node_self_staking_tx_params"/>
 
-  > [`name`](#genutil_node_self_staking_tx_params): the node name for self-staking
+  [`name`](#genutil_node_self_staking_tx_params): the node name for self-staking
 
-  > [`ip`](#genutil_node_self_staking_tx_params): the IP address exposed
+  [`ip`](#genutil_node_self_staking_tx_params): the IP address exposed
 
-  > [`amount`](#genutil_node_self_staking_tx_params): the amount of coins for self-staking
+  [`amount`](#genutil_node_self_staking_tx_params): the amount of coins for self-staking
 
-  > [`output-document`](#genutil_node_self_staking_tx_params): the path to save the output JSON file
+  [`output-document`](#genutil_node_self_staking_tx_params): the path to save the output JSON file
 
 Example:
 
@@ -181,17 +181,17 @@ stratos-chaincli tx gov submit-proposal <from> <flags>
 ````
 <a name="gov_submitproposal_tx_params"/>
 
-> [`title`](#gov_submitproposal_tx_params): title of the proposal
+[`title`](#gov_submitproposal_tx_params): title of the proposal
 
-> [`description`](#gov_submitproposal_tx_params): description of the proposal
+[`description`](#gov_submitproposal_tx_params): description of the proposal
 
-> [`type`](#gov_submitproposal_tx_params): type of the proposal, including "text/parameter_change/software_upgrade"
+[`type`](#gov_submitproposal_tx_params): type of the proposal, including "text/parameter_change/software_upgrade"
 
-> [`deposit`](#gov_submitproposal_tx_params): deposit(coins) of the proposal
+[`deposit`](#gov_submitproposal_tx_params): deposit(coins) of the proposal
 
-> [`proposal`](#gov_submitproposal_tx_params): the proposal JSON file path (if this path is given, other proposal flags are ignored)
+[`proposal`](#gov_submitproposal_tx_params): the proposal JSON file path (if this path is given, other proposal flags are ignored)
 
-> [`from`](#gov_submitproposal_tx_params): the sender address, in the format of Bech32 encoded
+[`from`](#gov_submitproposal_tx_params): the sender address, in the format of Bech32 encoded
  
 Example:
 
@@ -224,11 +224,11 @@ stratos-chaincli tx gov deposit <proposal-id> <deposit> <from>
 ````
 <a name="gov_deposit_tx_params"/>
 
-> [`proposal-id`](#gov_deposit_tx_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+[`proposal-id`](#gov_deposit_tx_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
 
-> [`deposit`](#gov_deposit_tx_params): deposit(coins) of the proposal
+[`deposit`](#gov_deposit_tx_params): deposit(coins) of the proposal
 
-> [`from`](#gov_deposit_tx_params): the sender address, in the format of Bech32 encoded
+[`from`](#gov_deposit_tx_params): the sender address, in the format of Bech32 encoded
 
 Example:
 
@@ -240,18 +240,18 @@ stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp
 
 #### [`vote`](#gov_vote_tx)
 
-Vote for an active proposal, options include "yes/no/no_with_veto/abstain".
+Vote for an active proposal, options include `yes`/`no`/`no_with_veto`/`abstain`.
 
 ````go
 stratos-chaincli tx gov vote <proposal-id> <option> <from>
 ````
  <a name="gov_vote_tx_params"/>
 
-  > [`proposal-id`](#gov_vote_tx_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+[`proposal-id`](#gov_vote_tx_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
-  > [`option`](#gov_vote_tx_params): "yes/no/no_with_veto/abstain"
+[`option`](#gov_vote_tx_params): `yes`/`no`/`no_with_veto`/`abstain`
 
-  > [`from`](#gov_deposit_tx_params): the sender address, in the format of Bech32 encoded
+[`from`](#gov_deposit_tx_params): the sender address, in the format of Bech32 encoded
 
 Example:
 
@@ -273,7 +273,7 @@ stratos-chaincli query gov proposal <proposal-id>
 ````
 <a name="gov_single_proposal_qu_params"/>
 
-  > [`proposal-id`](#gov_single_proposal_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+[`proposal-id`](#gov_single_proposal_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
  
 Example:
 
@@ -292,15 +292,15 @@ stratos-chaincli query gov proposals [flags]
 ````
 <a name="gov_proposals_qu_params"/>
 
-  > [`depositor`](#gov_proposals_qu_params): filter by proposals deposited on by depositor
+[`depositor`](#gov_proposals_qu_params): filter by proposals deposited on by depositor
 
-  > [`voter`](#gov_proposals_qu_params): filter by proposals voted on by voter
+[`voter`](#gov_proposals_qu_params): filter by proposals voted on by voter
 
-  > [`status`](#gov_proposals_qu_params): filter by proposal status, the status is one of "deposit_period/voting_period/passed/rejected"
+[`status`](#gov_proposals_qu_params): filter by proposal status, the status is one of "deposit_period/voting_period/passed/rejected"
 
-  > [`page`](#gov_proposals_qu_params): pagination page of proposals to query for
+[`page`](#gov_proposals_qu_params): pagination page of proposals to query for
 
-  > [`limit`](#gov_proposals_qu_params): pagination limit of proposals to query for
+[`limit`](#gov_proposals_qu_params): pagination limit of proposals to query for
  
 Example:
 
@@ -327,9 +327,9 @@ stratos-chaincli query gov vote <proposal-id> <voter-addr>
 ````
  <a name="gov_single_vote_qu_params"/>
 
-  > [`proposal-id`](#gov_single_vote_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+[`proposal-id`](#gov_single_vote_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
-  > [`voter-addr`](#gov_single_vote_qu_params): the address of voter, in the format of Bech32 encoded
+[`voter-addr`](#gov_single_vote_qu_params): the address of voter, in the format of Bech32 encoded
    
 Example:
 
@@ -348,11 +348,11 @@ stratos-chaincli query gov votes <proposal-id> [flags]
 ````
 <a name="gov_votes_qu_params"/>
 
-  > [`proposal-id`](#gov_votes_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+[`proposal-id`](#gov_votes_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
-  > [`page`](#gov_votes_qu_params): pagination page of proposals to query for
+[`page`](#gov_votes_qu_params): pagination page of proposals to query for
 
-  > [`limit`](#gov_votes_qu_params): pagination limit of proposals to query for
+[`limit`](#gov_votes_qu_params): pagination limit of proposals to query for
    
 Example:
 
@@ -372,9 +372,9 @@ stratos-chaincli query gov deposit <proposal-id> <depositer-addr>
 
 <a name="gov_single_deposit_qu_params"/>
 
-  > [`proposal-id`](#gov_single_deposit_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+[`proposal-id`](#gov_single_deposit_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
-  > [`depositer-addr`](#gov_single_deposit_qu_params): the address of depositor, in the format of Bech32 encoded.
+[`depositer-addr`](#gov_single_deposit_qu_params): the address of depositor, in the format of Bech32 encoded.
 
 Example:
 
@@ -393,7 +393,7 @@ stratos-chaincli query gov deposits <proposal-id>
 ````
 <a name="gov_deposits_qu_params"/>
 
-  > [`proposal-id`](#gov_deposits_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+[`proposal-id`](#gov_deposits_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
 Example:
 
@@ -422,10 +422,10 @@ stratos-chaincli tx pot report <from> <epoch> <report_reference> <nodes_volume>
 ````
 <a name="pot_volume_report_tx_params"/>
 
-  > [`from`](#pot_volume_report_tx_params): sender of a `pot` volume report, in the format of Bech32 encoded
-  > [`epoch`](#pot_volume_report_tx_params): block epoch when this PoT volume report message sent, in the format of int64
-  > [`reference`](#pot_volume_report_tx_params): hash used as reference to this PoT volume report
-  > [`nodes_volume`](#pot_volume_report_tx_params): a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*
+[`from`](#pot_volume_report_tx_params): sender of a `pot` volume report, in the format of Bech32 encoded
+[`epoch`](#pot_volume_report_tx_params): block epoch when this PoT volume report message sent, in the format of int64
+[`reference`](#pot_volume_report_tx_params): hash used as reference to this PoT volume report
+[`nodes_volume`](#pot_volume_report_tx_params): a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*
 
 Example:
 
@@ -448,7 +448,7 @@ stratos-chaincli query pot report <reporter-addr>
 ````
 <a name="pot_report_hash_qu_params"/>
 
-  > [`reporter-addr`](#pot_report_hash_qu_params): the `pot` report sender, in the format of node address
+[`reporter-addr`](#pot_report_hash_qu_params): the `pot` report sender, in the format of node address
 
 Example:
 
@@ -477,39 +477,39 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 ````
 <a name="register_create_resource_node_tx_params"/>
 
-  > [`from`](#register_create_resource_node_tx_params): the sender address
+[`from`](#register_create_resource_node_tx_params): the sender address
 
-  > [`pubKey`](#register_create_resource_node_tx_params): the Bech32 encoded PubKey of the node
+[`pubKey`](#register_create_resource_node_tx_params): the Bech32 encoded PubKey of the node
 
-  > [`amount`](#register_create_resource_node_tx_params): amount of coins to bond
+[`amount`](#register_create_resource_node_tx_params): amount of coins to bond
 
-  > [`network-id`](#register_create_resource_node_tx_params): network id of the node
+[`network-id`](#register_create_resource_node_tx_params): network id of the node
 
-  > [`moniker`](#register_create_resource_node_tx_params): the node's name
+[`moniker`](#register_create_resource_node_tx_params): the node's name
 
-  > [`identity`](#register_create_resource_node_tx_params): the optional identity signature (ex. UPort or Keybase)
+[`identity`](#register_create_resource_node_tx_params): the optional identity signature (ex. UPort or Keybase)
 
-  > [`website`](#register_create_resource_node_tx_params): the optional node's website
+[`website`](#register_create_resource_node_tx_params): the optional node's website
 
-  > [`security_contact`](#register_create_resource_node_tx_params): the optional node's security contact email
+[`security_contact`](#register_create_resource_node_tx_params): the optional node's security contact email
 
-  > [`details`](#register_create_resource_node_tx_params): the optional node's details
+[`details`](#register_create_resource_node_tx_params): the optional node's details
 
-  > [`node-type`](#register_create_resource_node_tx_params): the value of node-type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations
+[`node-type`](#register_create_resource_node_tx_params): the value of node-type is determined by the three node types(`storage`, `database`, and `computation`) and their arbitrary combinations
 
-      1:  "computation"
+      1:  `computation`
       	
-      2:  "database"
+      2:  `database`
       	
-      3:  "computation/database"
+      3:  `computation`/`database`
       	
-      4:  "storage"
+      4:  `storage`
       	
-      5:  "computation/storage"
+      5:  `computation`/`storage`
       	
-      6:  "database/storage"
+      6:  `database`/`storage`
       	
-      7:  "computation/database/storage"
+      7:  `computation`/`database`/`storage`
 
 Example:
 
