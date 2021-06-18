@@ -634,7 +634,7 @@ stratos-chaincli query register get-resource-nodes --moniker="r1;r9" --home=node
 Query all indexing nodes by network id(s) or name(s).
 
 ````go
-stratos-chaincli query register get-indexing-nodes [network-id1;network-id2 | moniker1;moniker2]
+stratos-chaincli query register get-indexing-nodes <network-id1;network-id2 | moniker1;moniker2>
 ````
 <a name="register_get_indexing_nodes_qu_params"/>
 
@@ -731,7 +731,7 @@ stratos-chaincli query sds upload <sender_addr>
 ````
 <a name="sds_upload_qu_params"/>
 
-[`sender_addr`](#sds_upload_qu_params): sender address of this prepay transaction, in the format of Bech32 encoded.
+[`sender_addr`](#sds_upload_qu_params): sender address of the prepay transaction, in the format of Bech32 encoded.
 
 Example:
 
@@ -750,7 +750,7 @@ stratos-chaincli query sds prepay <sender_addr>
 ```
 <a name="sds_prepay_qu_params"/>
 
-[`sender_addr`](#sds_prepay_qu_params): the sender address of this prepay transaction, in the format of Bech32 encoded
+[`sender_addr`](#sds_prepay_qu_params): the sender address of the prepay transaction, in the format of Bech32 encoded
  
 Example:
 
@@ -778,7 +778,10 @@ stratos-chaincli tx staking delegate <validator-addr> <amount>
 ````
 
 [`validator-addr`](#staking_delegate_tx_params): the validator address, in the format of Bech32 encoded
+
 [`amount`]: the amount of liquid coins to a validator
+
+[`from`](#register_create_indexing_node_tx_params): the sender address
 
 Example:
 
@@ -788,23 +791,24 @@ stratos-chaincli tx staking delegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw 1
 
 <a name="staking_redelegate_tx"/>
 
-#### Staking Redelegate Transaction Command: 
+#### [`redelegate`](#staking_redelegate_tx) 
 
 Redelegate an amount of illiquid staking tokens from one validator to another.
 
 ````go
-stratos-chaincli tx staking redelegate [src-validator-addr] [dst-validator-addr] [amount]
+stratos-chaincli tx staking redelegate <src-validator-addr> <dst-validator-addr> <amount> <from>
 ````
+<a name="staking_redelegate_tx_params"/>
 
-- params: 
-  1. src-validator-addr: the source validator address, in the format of Bech32 encoded.
-  2. dst-validator-addr: the destination validator address, in the format of Bech32 encoded.
-  3. amount: the amount of liquid coins to a validator.
+[`src-validator-addr`](#staking_redelegate_tx_params): source validator address, in the format of Bech32 encoded
+[`dst-validator-addr`](#staking_redelegate_tx_params): destination validator address, in the format of Bech32 encoded
+[`amount`](#staking_redelegate_tx_params): amount of liquid coins to a validator
+[`from`](#register_create_indexing_node_tx_params): the sender address
 
 Example:
 
 ````go
-stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100ustos --from mykey --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 100ustos --from st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3 --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
 <a name="staking_qu"/>
@@ -813,39 +817,36 @@ stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
 
 <a name="staking_single_delegation_qu"/>
 
-#### Staking Single Delegation Query Command: 
+#### [`delegation`](#staking_single_delegation_qu) 
 
 Query a delegation based on delegator address and validator address.
 
 ````go
-stratos-chaincli query staking delegation [delegator-addr] [validator-addr]
+stratos-chaincli query staking delegation <delegator-addr> <validator-addr>
 ````
-
-- params: 
-  1. delegator-addr: the delegator address, in the format of Bech32 encoded.
-  2. validator-addr: the validator address, in the format of Bech32 encoded.
+<a name="staking_single_delegation_qu_params"/>
+ 
+[`delegator-addr`](#staking_single_delegation_qu_params): the delegator address, in the format of Bech32 encoded
+[`validator-addr`](#staking_single_delegation_qu_params): the validator address, in the format of Bech32 encoded
 
 Example:
 
 ````go
 stratos-chaincli query staking delegation st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw st1lc9sg3wq7guvkqv2d8vd2wycvj9fsspxq6qtg3
 ````
-
 <a name="staking_delegations_qu"/>
 
-#### Staking Delegations Query Command: 
+#### [`delegations`](#staking_delegations_qu) 
 
 Query delegations for an individual delegator on all validators.
 
 ````go
-stratos-chaincli query staking delegations [delegator-addr]
+stratos-chaincli query staking delegations <delegator-addr>
 ````
+<a name="staking_delegations_qu_params"/>
 
-- params: 
-
-  1. delegator-addr: the delegator address, in the format of Bech32 encoded.
+[`delegator-addr`](#staking_delegations_qu_params): the delegator address, in the format of Bech32 encoded
    
-
 Example:
 
 ````go
@@ -855,32 +856,38 @@ stratos-chaincli query staking delegations st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8
 
 <a name="upgrade"/>
 
-## Upgrade Module
+## The `upgrade` Module
 
 <a name="upgrade_tx"/>
 
-### Upgrade Transactions:
+### Transactions
 
 <a name="upgrade_software_upgrade_tx"/>
 
-#### Upgrade Software Upgrade Transaction Command: 
+#### [`software-upgrade`](#upgrade_software_upgrade_tx) 
 
 Submit a software upgrade transaction along with an initial deposit. This is a child command of GOV submit-proposal command.
 
 ````go
-stratos-chaincli tx gov submit-proposal software-upgrade [name] (--upgrade-height [height] | --upgrade-time [time]) (--info [info])
+stratos-chaincli tx gov submit-proposal software-upgrade <name> <upgrade-height | upgrade-time> [info]
 ````
+<a name="upgrade_software_upgrade_tx_params"/>
 
-- params: 
-  1. name:  the name of the software to be updated.
-- flags: 
-  1. title: title of the proposal.
-  2. description: description of the proposal.
-  3. upgrade-height: a future block height at which the upgrade must happen (not to be used together with --upgrade-time).
-  4. upgrade-time: a future time at which the upgrade must happen (not to be used together with --upgrade-height).
-  5. deposit: deposit of the proposal.
-  6. info: optional info for the planned software upgrade, such as commit hash, etc..
+[`name`](#upgrade_software_upgrade_tx_params):  the name of the software to be updated
 
+[`title`](#upgrade_software_upgrade_tx_params): title of the proposal
+
+[`description`](#upgrade_software_upgrade_tx_params): description of the proposal
+
+[`upgrade-height`](#upgrade_software_upgrade_tx_params): a future block height at which the upgrade must happen (not to be used together with --upgrade-time)
+
+[`upgrade-time`](#upgrade_software_upgrade_tx_params): a future time at which the upgrade must happen (not to be used together with --upgrade-height)
+
+[`deposit`](#upgrade_software_upgrade_tx_params): deposit of the proposal
+
+[`info`](#upgrade_software_upgrade_tx_params): optional info for the planned software upgrade, such as commit hash, etc.
+
+[`from`](#register_create_indexing_node_tx_params): the sender address
 
 Example:
 
@@ -890,18 +897,22 @@ stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --u
 
 <a name="upgrade_cancel_software_upgrade_tx"/>
 
-#### Upgrade Cancel-Software-Upgrade Transaction Command: 
+#### [`cancel-software-upgrade`](#upgrade_cancel_software_upgrade_tx) 
 
 Cancel a software upgrade transaction along with an initial deposit.
 
 ````go
-stratos-chaincli tx gov submit-proposal cancel-software-upgrade [flags]
+stratos-chaincli tx gov submit-proposal cancel-software-upgrade <flags>
 ````
+<a name="upgrade_cancel_software_upgrade_tx_params"/>
 
-- flags: 
-  1. title: title of the proposal.
-  2. description: description of the proposal.
-  3. deposit: deposit of the proposal.
+[`title`](#upgrade_cancel_software_upgrade_tx_params): title of the proposal
+
+[`description`](#upgrade_cancel_software_upgrade_tx_params): description of the proposal
+
+[`deposit`](#upgrade_cancel_software_upgrade_tx_params): deposit of the proposal
+
+[`from`](#register_create_indexing_node_tx_params): the sender address
 
 Example:
 
@@ -915,7 +926,7 @@ stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade
 
 <a name="upgrade_plan_qu"/>
 
-#### Upgrade Plan Query Command: 
+#### [`plan`](#upgrade_plan_qu)
 
 Get the currently scheduled upgrade plan, if one exists.
 
@@ -931,16 +942,16 @@ stratos-chaincli query upgrade plan --home=node0/stratos-chaincli --chain-id=tes
 
 <a name="upgrade_applied_qu"/>
 
-#### Upgrade Applied Query Command: 
+#### [`applied`](#upgrade_applied_qu)
 
 If the "upgrade-name" parameter from this command was previously executed on the chain, this query returns the header for the block at which it was applied. This helps a client determine which binary was valid over a given range of blocks, as well as more context to understand past migrations.
 
 ````go
-stratos-chaincli query upgrade applied [upgrade-name]
+stratos-chaincli query upgrade applied <upgrade-name>
 ````
+<a name="upgrade_applied_qu_params"/>
 
-- params: 
-  ​  1. upgrade-name: the name of software upgraded.
+[`upgrade-name`](#upgrade_applied_qu_params): the name of software upgraded
 
 Example:
 
@@ -952,24 +963,26 @@ stratos-chaincli query upgrade applied "stratos_upgrade_1" --home=node0/stratos-
 
 <a name="params"/>
 
-## Params Module
+## The `params` Module
 
 <a name="params_tx"/>
 
-### Params Transactions:
+### Transactions
 
 <a name="params_param-change_tx"/>
 
-#### Param Change Transaction Command: 
+#### [`param-change`](#params_param-change_tx) 
 
 Submit a parameter-change proposal along with an initial deposit. The details of the proposal must be supplied via a JSON file, such as a "proposal.json" file. For values that contain objects, only non-empty fields will be updated. This is a child command of GOV submit-proposal command.
 
 ````go
-stratos-chaincli tx gov submit-proposal param-change [path/to/proposal.json] --from=[key_or_address]
+stratos-chaincli tx gov submit-proposal param-change <path/to/proposal.json> <from>
 ````
+<a name="params_param-change_tx_params"/>
 
-- params: 
-  1. proposal-file:  the path and name of the JSON file which contains proposal details.
+[`proposal-file`](#params_param-change_tx_params):  the path and name of the JSON file which contains proposal details
+
+[`from`](#register_create_indexing_node_tx_params): the sender address
 
 Example:
 
