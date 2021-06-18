@@ -447,7 +447,7 @@ stratos-chaincli query pot report <reporter-addr>
 ````
 <a name="pot_report_hash_qu_params"/>
 
-  > [`reporter-addr`](#pot_report_hash_qu_params): the `pot` report sender, in the format of node address.
+  > [`reporter-addr`](#pot_report_hash_qu_params): the `pot` report sender, in the format of node address
 
 Example:
 
@@ -476,23 +476,23 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 ````
 <a name="register_create_resource_node_tx_params"/>
 
-  > [`from`](#register_create_resource_node_tx_params):the sender(reporter) address. It is also the message signer.
+  > [`from`](#register_create_resource_node_tx_params): sender address. It is also the message signer
 
-  > [`pubKey`](#register_create_resource_node_tx_params):  Bech32 encoded PubKey of the node.
+  > [`pubKey`](#register_create_resource_node_tx_params): the Bech32 encoded PubKey of the node
 
-  > [`amount`](#register_create_resource_node_tx_params):  amount of coins to bond.
+  > [`amount`](#register_create_resource_node_tx_params): amount of coins to bond
 
-  > [`network-id`](#register_create_resource_node_tx_params): network id of the node.
+  > [`network-id`](#register_create_resource_node_tx_params): network id of the node
 
-  > [`moniker`](#register_create_resource_node_tx_params): the node's name.
+  > [`moniker`](#register_create_resource_node_tx_params): the node's name
 
-  > [`identity`](#register_create_resource_node_tx_params): the optional identity signature (ex. UPort or Keybase).
+  > [`identity`](#register_create_resource_node_tx_params): the optional identity signature (ex. UPort or Keybase)
 
-  > [`website`](#register_create_resource_node_tx_params): the optional node's website.
+  > [`website`](#register_create_resource_node_tx_params): the optional node's website
 
-  > [`security_contact`](#register_create_resource_node_tx_params): the optional node's security contact email.
+  > [`security_contact`](#register_create_resource_node_tx_params): the optional node's security contact email
 
-  > [`details`](#register_create_resource_node_tx_params): the optional node's details.
+  > [`details`](#register_create_resource_node_tx_params): the optional node's details
 
   > [`node-type`](#register_create_resource_node_tx_params): the value of node-type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations
 
@@ -519,18 +519,18 @@ stratos-chaincli tx register create-resource-node --network-id="sds://resourceno
 
 <a name="register_remove_resource_node_tx"/>
 
-#### Register  Remove Resource Node Transaction Command: 
+#### [`remove-resource-node`](#register_remove_resource_node_tx) 
 
 Remove an existing resource node transaction.
 
 ````go
-stratos-chaincli tx register remove-resource-node [resource_node_addr] [owner_addr]
+stratos-chaincli tx register remove-resource-node <resource_node_addr> <owner_addr>
 
 ````
+ <a name="register_remove_resource_node_tx_params"/>
 
-- params: 
-  1. resource_node_addr: the address of the resource node to be removed, in the format of Bech32 encoded.
-  2. owner_addr: the owner address of this resource node to be removed, in the format of Bech32 encoded. The owner is also the signer of this message.
+  > [`resource_node_addr`](#register_remove_resource_node_tx_params): address of the resource node to be removed, in the format of Bech32 encoded
+  > [`owner_addr`](#register_remove_resource_node_tx_params): owner address of this resource node to be removed, in the format of Bech32 encoded
 
 Example:
 
@@ -538,37 +538,35 @@ Example:
 stratos-chaincli tx register remove-resource-node "st1pad354wrdxtd62tjakyyhutfgvz7eh006zp56f" "st14fm8w7jyf2xcxyxxjdvnwlpaecqau0pjdu59d3"
  --home=node0/stratos-chaincli --keyring-backend=test --chain-id=test-chain-localnet --broadcast-mode=sync
 ````
+<a name="register_create_indexing_node_tx"/>
 
-<a name="register_create-indexing-node_tx"/>
-
-#### Register Create Indexing Node Transaction Command: 
+#### [`create-indexing-node`](#register_create_indexing_node_tx) 
 
 Create and sing a new indexing node transaction.
 
 ````go
-stratos-chaincli tx register create-indexing-node [from] [pubKey] [amount] [network-id] [moniker] [identity] [website][security_contact] [details]
-
+stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <network-id> <moniker> [identity] [website][security_contact] [details]
 ````
 
-- params and flags: 
+<a name="register_create_indexing_node_tx_params"/>
 
-  1. from: the sender(owner) address. The *from* is also the message signer.
+  > [`from`](#register_create_indexing_node_tx_params): sender address. It is also the message signer
 
-  2. pubKey: the Bech32 encoded PubKey of the node.
+  > [`pubKey`](#register_create_indexing_node_tx_params): the Bech32 encoded PubKey of the node
 
-  3. amount: the amount of coins to bond.
+  > [`amount`](#register_create_indexing_node_tx_params): amount of coins to bond
 
-  4. network-id: the network id of the node.
+  > [`network-id`](#register_create_indexing_node_tx_params): network id of the node
 
-  5. moniker: the node's name.
+  > [`moniker`](#register_create_indexing_node_tx_params): the node's name
 
-  6. identity: the optional identity signature (ex. UPort or Keybase).
+  > [`identity`](#register_create_indexing_node_tx_params): the optional identity signature (ex. UPort or Keybase)
 
-  7. website: the node's website.
+  > [`website`](#register_create_indexing_node_tx_params): the optional node's website
 
-  8. security_contact: the node's security contact email.
+  > [`security_contact`](#register_create_indexing_node_tx_params): the optional node's security contact email
 
-  9. details: the node's details.
+  > [`details`](#register_create_indexing_node_tx_params): the optional node's details
 
 Example:
 
@@ -586,10 +584,10 @@ Remove an existing indexing node transaction.
 stratos-chaincli tx register remove-indexing-node [indexing_node_addr] [owner_addr]
 
 ````
+<a name="register_remove_indexing_node_tx_params"/>
 
-- params: 
   1. indexing_node_addr: the address of the indexing node to be removed, in the format of Bech32 encoded.
-  2. owner_addr: the owner address of this indexing node to be removed, in the format of Bech32 encoded. The owner is also the signer of this message.
+  2. owner_addr: the owner address of this indexing node to be removed, in the format of Bech32 encoded
 
 Example:
 
@@ -599,9 +597,7 @@ stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz
 
 <a name="register_qu"/>
 
-### Register Queries:
-
-<a name="register_get_resource_nodes_qu"/>
+### Queries
 
 #### Register Get Resource Nodes Command: 
 
