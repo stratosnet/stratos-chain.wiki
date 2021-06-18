@@ -128,7 +128,7 @@ stratos-chaincli tx distribution withdraw-all-rewards --from st1qr9set2jaayzjjpm
 
 <a name="genutil"/>
 
-## The Genutil Module
+## The `genutil` Module
 
 <a name="genutil_tx"/>
 
@@ -163,7 +163,7 @@ stratos-chaind gentx --name user0 --ip 192.168.11.2 --output-document gentxs/nod
 
 <a name="gov"/>
 
-## Governance(GOV) Module
+## The `governance(gov)` Module
 
 <a name="gov_tx"/>
 
@@ -268,7 +268,7 @@ stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k
 Query details of a single proposal.
 
 ````go
-stratos-chaincli gov proposal <proposal-id>
+stratos-chaincli query gov proposal <proposal-id>
 ````
 <a name="gov_single_proposal_qu_params"/>
 
@@ -287,7 +287,7 @@ stratos-chaincli query gov proposal 1 --home=node0/stratos-chaincli --chain-id=t
 Query details of all proposals with optional filters(flags).
 
 ````go
-stratos-chaincli gov proposals [flags]
+stratos-chaincli query gov proposals [flags]
 ````
 <a name="gov_proposals_qu_params"/>
 
@@ -322,7 +322,7 @@ stratos-chaincli query gov proposals --status passed --home=node0/stratos-chainc
 Query details for a single vote on a proposal given its identifier.
 
 ````go
-stratos-chaincli gov vote <proposal-id> <voter-addr>
+stratos-chaincli query gov vote <proposal-id> <voter-addr>
 ````
  <a name="gov_single_vote_qu_params"/>
 
@@ -343,7 +343,7 @@ stratos-chaincli query gov vote 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --ho
 Query vote details for a single proposal by its identifier.
 
 ````go
-stratos-chaincli gov votes <proposal-id> [flags]
+stratos-chaincli query gov votes <proposal-id> [flags]
 ````
 <a name="gov_votes_qu_params"/>
 
@@ -361,71 +361,70 @@ stratos-chaincli query gov votes 1 --page=2 --limit=100 --home=node0/stratos-cha
 
 <a name="gov_single_deposit_qu"/>
 
-#### GOV Single Deposit Query Command: 
+#### [`deposit`](#gov_single_deposit_qu) 
 
 Query details for a single proposal deposit on a proposal by its identifier.
 
 ````go
-stratos-chaincli gov deposit [proposal-id] [depositer-addr]
+stratos-chaincli query gov deposit <proposal-id> <depositer-addr>
 ````
 
-- params: 
-  1. proposal-id: the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. depositer-addr: the address of depositor, in the format of Bech32 encoded.
+<a name="gov_single_deposit_qu_params"/>
+
+  > [`proposal-id`](#gov_single_deposit_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+  > [`depositer-addr`](#gov_single_deposit_qu_params): the address of depositor, in the format of Bech32 encoded.
 
 Example:
 
 ````go
 stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
 ````
 
 <a name="gov_deposits_qu"/>
 
-#### GOV Deposits Query Command: 
+#### [`deposits`](#gov_deposits_qu) 
 
 Query details for all deposits on a proposal.
+
 ````go
-stratos-chaincli gov deposits [proposal-id]
+stratos-chaincli query gov deposits <proposal-id>
 ````
+<a name="gov_deposits_qu_params"/>
 
-- params: 
-  1. proposal-id: the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
-
+  > [`proposal-id`](#gov_deposits_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
 Example:
 
 ````go
 stratos-chaincli query gov deposits 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
 ````
 
 ***
 
 <a name="pot"/>
 
-### Proof of Traffic(PoT) Module
+### The `proof of traffic(pot)` Module
 
 <a name="pot_tx"/>
 
-### PoT Transactions:
+### Transactions
 
 <a name="pot_volume_report_tx"/>
 
-#### PoT Volume Report Transaction Command: 
+#### [`report`](#pot_volume_report_tx)
 
-Create and sign a PoT volume report.
+Create and sign a `pot` volume report.
 
 ````go
-stratos-chaincli tx pot report [from] [epoch] [report_reference] [nodes_volume]
-
+stratos-chaincli tx pot report <from> <epoch> <report_reference> <nodes_volume>
 ````
+<a name="pot_volume_report_tx_params"/>
 
-- params: 
-  1. from: the sender of a PoT volume report, in the format of Bech32 encoded. It is the message signer.
-  2. epoch: the block epoch when this PoT volume report message sent, in the format of int64.
-  3. reference: a hash used as a reference to this PoT volume report.
-  4. nodes_volume: a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*.
+  > [`from`](#pot_volume_report_tx_params): sender of a `pot` volume report, in the format of Bech32 encoded. It is the message signer
+  > [`epoch`](#pot_volume_report_tx_params): block epoch when this PoT volume report message sent, in the format of int64
+  > [`reference`](#pot_volume_report_tx_params): hash used as reference to this PoT volume report
+  > [`nodes_volume`](#pot_volume_report_tx_params): a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*
 
 Example:
 
@@ -435,20 +434,20 @@ stratos-chaincli tx pot report --from="st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
 
 <a name="pot_qu"/>
 
-### Pot Queries:
+### Queries
 
 <a name="pot_report_hash_qu"/>
 
-#### Pot Report Hash Query Command: 
+#### [`report`](#pot_report_hash_qu)
 
-Query the hash of a PoT volume report by the reporter(sender) address.
+Query the hash of a `pot` volume report by the reporter(sender) address.
 
 ````go
-stratos-chaincli query pot report [reporter-addr]
+stratos-chaincli query pot report <reporter-addr>
 ````
+<a name="pot_report_hash_qu_params"/>
 
-- params: 
-  1. reporter-addr: the PoT report sender, in the format of node address.
+  > [`reporter-addr`](#pot_report_hash_qu_params): the `pot` report sender, in the format of node address.
 
 Example:
 
