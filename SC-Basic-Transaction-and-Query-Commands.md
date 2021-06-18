@@ -76,27 +76,27 @@ stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7
 
 <a name="distribution"/>
 
-##The `distribution` Module
+# The `distribution` Module
 
 <a name="distribution_tx"/>
 
-### Distribution Transactions:
+## The `distribution` transactions
 
 <a name="distribution_withdraw_rewards_tx"/>
 
-#### Distribution Withdraw Rewards Transaction Command: 
+### The [`withdraw-rewards`](#distribution_withdraw_rewards_tx) transaction
 
 Withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
 
 ````go
-stratos-chaincli tx distribution withdraw-rewards [validator-addr]
+stratos-chaincli tx distribution withdraw-rewards <validator-addr> <from>
 ````
 
-- params: 
+<a name="distribution_withdraw_rewards_tx_params"/>
 
-  1. *validator-addr*: the validator address, in the format of Bech32 encoded.
+> [`validator-addr`](#distribution_withdraw_rewards_tx_params): the validator address, in the format of Bech32 encoded
 
-  2. commission: withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
+> [`from`](#distribution_withdraw_rewards_tx_params): the sender address, in the format of Bech32 encoded 
 
  Example:
 
