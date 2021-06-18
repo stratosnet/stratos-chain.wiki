@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 Stratos-chain basic transactions and queries can be classified by the following modules
 
@@ -44,15 +44,15 @@ Stratos-chain basic transactions and queries can be classified by the following 
 
 <a name="bank"/>
 
-# The `bank` Module
+## The `bank` Module
 
 <a name="bank_tx"/>
 
-## Transactions
+### Transactions
 
 <a name="bank_transfer_tx"/>
 
-### [`send`](bank_transfer_tx)
+#### [`send`](bank_transfer_tx)
 
 Create and sign a `send` transaction.
 
@@ -76,15 +76,15 @@ stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7
 
 <a name="distribution"/>
 
-# The `distribution` Module
+## The `distribution` Module
 
 <a name="distribution_tx"/>
 
-## Transactions
+### Transactions
 
 <a name="distribution_withdraw_rewards_tx"/>
 
-### [`withdraw-rewards`](#distribution_withdraw_rewards_tx)
+#### [`withdraw-rewards`](#distribution_withdraw_rewards_tx)
 
 Withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
 
@@ -108,7 +108,7 @@ stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5z
 
 <a name="distribution_withdraw_all_rewards_tx"/>
 
-#### The [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx) transaction: 
+#### [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx) 
 
 Withdraw all delegation rewards for a delegator.	
 
@@ -127,7 +127,7 @@ stratos-chaincli tx distribution withdraw-all-rewards --from st1qr9set2jaayzjjpm
 
 <a name="genutil"/>
 
-### Genutil Module
+## The Genutil Module
 
 <a name="genutil_tx"/>
 
