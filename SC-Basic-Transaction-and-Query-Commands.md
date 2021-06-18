@@ -459,56 +459,54 @@ stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5z
 
 <a name="register"/>
 
-## Register Module
+## The `register` Module
 
 <a name="register_tx"/>  
 
-### Register Transactions:
+### Transaction:
 
 <a name="register_create_resource_node_tx"/>
 
-#### Register  Create Resource Node Transaction Command: 
+#### [`create-resource-node`](#register_create_resource_node_tx) 
 
 Create and sign a new resource node.
 
 ````go
-stratos-chaincli tx register create-resource-node [from] [pubKey] [amount] [network-id] [node-type] [moniker] [identity] [website][security_contact] [details]
-
+stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <network-id> <node-type> <moniker> [identity] [website][security_contact] [details]
 ````
+<a name="register_create_resource_node_tx_params"/>
 
-- params and flags: 
+  > [`from`](#register_create_resource_node_tx_params):the sender(reporter) address. It is also the message signer.
 
-  1. from: the sender(reporter) address. It is also the message signer.
+  > [`pubKey`](#register_create_resource_node_tx_params):  Bech32 encoded PubKey of the node.
 
-  2. pubKey: the Bech32 encoded PubKey of the node.
+  > [`amount`](#register_create_resource_node_tx_params):  amount of coins to bond.
 
-  3. amount: the amount of coins to bond.
+  > [`network-id`](#register_create_resource_node_tx_params): network id of the node.
 
-  4. network-id: the network id of the node.
+  > [`moniker`](#register_create_resource_node_tx_params): the node's name.
 
-  5. moniker: the node's name.
+  > [`identity`](#register_create_resource_node_tx_params): the optional identity signature (ex. UPort or Keybase).
 
-  6. identity: the optional identity signature (ex. UPort or Keybase).
+  > [`website`](#register_create_resource_node_tx_params): the optional node's website.
 
-  7. website: the node's website.
+  > [`security_contact`](#register_create_resource_node_tx_params): the optional node's security contact email.
 
-  8. security_contact: the node's security contact email.
+  > [`details`](#register_create_resource_node_tx_params): the optional node's details.
 
-  9. details: the node's details.
+  > [`node-type`](#register_create_resource_node_tx_params): the value of node-type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations
 
-  10. node-type: the value of node-type is determined by the three node types('storage', 'database'', and 'computation') and their arbitrary combinations:
-
-      1:  "computation",
+      1:  "computation"
       	
-      2:  "database",
+      2:  "database"
       	
-      3:  "computation/database",
+      3:  "computation/database"
       	
-      4:  "storage",
+      4:  "storage"
       	
-      5:  "computation/storage",
+      5:  "computation/storage"
       	
-      6:  "database/storage",
+      6:  "database/storage"
       	
       7:  "computation/database/storage"
 
