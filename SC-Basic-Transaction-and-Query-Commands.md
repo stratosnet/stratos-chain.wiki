@@ -260,7 +260,7 @@ stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k
 ````
 <a name="gov_qu"/>
 
-### Queries:
+### Queries
 
 <a name="gov_single_proposal_qu"/>
 
@@ -422,7 +422,7 @@ stratos-chaincli tx pot report <from> <epoch> <report_reference> <nodes_volume>
 ````
 <a name="pot_volume_report_tx_params"/>
 
-  > [`from`](#pot_volume_report_tx_params): sender of a `pot` volume report, in the format of Bech32 encoded. It is the message signer
+  > [`from`](#pot_volume_report_tx_params): sender of a `pot` volume report, in the format of Bech32 encoded
   > [`epoch`](#pot_volume_report_tx_params): block epoch when this PoT volume report message sent, in the format of int64
   > [`reference`](#pot_volume_report_tx_params): hash used as reference to this PoT volume report
   > [`nodes_volume`](#pot_volume_report_tx_params): a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*
@@ -464,7 +464,7 @@ stratos-chaincli query pot report --reporter-addr=st1qr9set2jaayzjjpm9tw4f3n6f5z
 
 <a name="register_tx"/>  
 
-### Transaction:
+### Transaction
 
 <a name="register_create_resource_node_tx"/>
 
@@ -477,7 +477,7 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 ````
 <a name="register_create_resource_node_tx_params"/>
 
-  > [`from`](#register_create_resource_node_tx_params): sender address. It is also the message signer
+  > [`from`](#register_create_resource_node_tx_params): the sender address
 
   > [`pubKey`](#register_create_resource_node_tx_params): the Bech32 encoded PubKey of the node
 
@@ -551,7 +551,7 @@ stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <netw
 
 <a name="register_create_indexing_node_tx_params"/>
 
-  > [`from`](#register_create_indexing_node_tx_params): sender address. It is also the message signer
+  > [`from`](#register_create_indexing_node_tx_params): the sender address
 
   > [`pubKey`](#register_create_indexing_node_tx_params): the Bech32 encoded PubKey of the node
 
@@ -712,7 +712,7 @@ stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100usto
 
 <a name="sds_qu"/> 
 
-### SDS Queries:
+### Queries
 
 <a name="sds_upload_qu"/>
 
@@ -806,7 +806,7 @@ stratos-chaincli tx staking redelegate st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw
 
 <a name="staking_qu"/>
 
-### Staking Queries:
+### Queries
 
 <a name="staking_single_delegation_qu"/>
 
@@ -909,7 +909,7 @@ stratos-chaincli tx gov submit-proposal cancel-software-upgrade "stratos_upgrade
 
 <a name="upgrade_qu"/>
 
-### Upgrade Queries:
+### Queries
 
 <a name="upgrade_plan_qu"/>
 
