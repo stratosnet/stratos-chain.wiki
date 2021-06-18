@@ -189,7 +189,8 @@ stratos-chaincli tx gov submit-proposal <from> <flags>
 
 > [`proposal`](#gov_submitproposal_tx_params): the proposal JSON file path (if this path is given, other proposal flags are ignored)
 
-> [`from`](#gov_submitproposal_tx_params): the sender address, in the format of Bech32 encoded 
+> [`from`](#gov_submitproposal_tx_params): the sender address, in the format of Bech32 encoded
+ 
 Example:
 
 ````go
@@ -221,7 +222,7 @@ stratos-chaincli tx gov deposit <proposal-id> <deposit> <from>
 ````
 <a name="gov_deposit_tx_params"/>
 
-> [`proposal-id`](#gov_deposit_tx_params): the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+> [`proposal-id`](#gov_deposit_tx_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
 
 > [`deposit`](#gov_deposit_tx_params): deposit(coins) of the proposal
 
@@ -230,68 +231,74 @@ stratos-chaincli tx gov deposit <proposal-id> <deposit> <from>
 Example:
 
 ````go
-./stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stratos-chaincli tx gov deposit 1 100000ustos --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
 
 <a name="gov_vote_tx"/>
 
-#### GOV Vote Transaction Command: 
+#### [`vote`](#gov_vote_tx)
 
 Vote for an active proposal, options include "yes/no/no_with_veto/abstain".
 
 ````go
-stratos-chaincli tx gov vote [proposal-id] [option]
+stratos-chaincli tx gov vote <proposal-id> <option> <from>
 ````
+ <a name="gov_vote_tx_params"/>
 
-- params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. option: "yes/no/no_with_veto/abstain".
+  > [`proposal-id`](#gov_vote_tx_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+  > [`option`](#gov_vote_tx_params): "yes/no/no_with_veto/abstain"
+
+  > [`from`](#gov_deposit_tx_params): the sender address, in the format of Bech32 encoded
 
 Example:
 
 ````go
-stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg--home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stratos-chaincli tx gov vote 1 yes --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
 <a name="gov_qu"/>
 
-### GOV Queries:
+### Queries:
 
 <a name="gov_single_proposal_qu"/>
 
-#### GOV Single Proposal Query Command: 
+#### [`proposal`](#gov_single_proposal_qu)
 
 Query details of a single proposal.
 
 ````go
-stratos-chaincli gov proposal [proposal-id]
+stratos-chaincli gov proposal <proposal-id>
 ````
+<a name="gov_single_proposal_qu_params"/>
 
-- params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+  > [`proposal-id`](#gov_single_proposal_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
  
 Example:
 
 ````go
-stratos-chaincli query gov proposals 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+stratos-chaincli query gov proposal 1 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
 
 <a name="gov_proposals_qu"/>
 
-#### GOV Proposals Query Command: 
+#### [`proposals`](#gov_proposals_qu)
 
 Query details of all proposals with optional filters(flags).
 
 ````go
 stratos-chaincli gov proposals [flags]
 ````
+<a name="gov_proposals_qu_params"/>
 
-- flags: 
-  1. depositor: filter by proposals deposited on by depositor.
-  2. voter: filter by proposals voted on by voter.
-  3. status: filter by proposal status, the status is one of "deposit_period/voting_period/passed/rejected".
-  4. page: pagination page of proposals to query for.
-  5. limit: pagination limit of proposals to query for.
+  > [`depositor`](#gov_proposals_qu_params): filter by proposals deposited on by depositor
+
+  > [`voter`](#gov_proposals_qu_params): filter by proposals voted on by voter
+
+  > [`status`](#gov_proposals_qu_params): filter by proposal status, the status is one of "deposit_period/voting_period/passed/rejected"
+
+  > [`page`](#gov_proposals_qu_params): pagination page of proposals to query for
+
+  > [`limit`](#gov_proposals_qu_params): pagination limit of proposals to query for
  
 Example:
 
@@ -309,17 +316,18 @@ stratos-chaincli query gov proposals --status passed --home=node0/stratos-chainc
 
 <a name="gov_single_vote_qu"/>
 
-#### GOV Single Vote Query Command: 
+#### [`vote`](#gov_single_vote_qu) 
 
 Query details for a single vote on a proposal given its identifier.
 
 ````go
-stratos-chaincli gov vote [proposal-id] [voter-addr]
+stratos-chaincli gov vote <proposal-id> <voter-addr>
 ````
+ <a name="gov_single_vote_qu_params"/>
 
-- params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. voter-addr: the address of voter, in the format of Bech32 encoded.
+  > [`proposal-id`](#gov_single_vote_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
+
+  > [`voter-addr`](#gov_single_vote_qu_params): the address of voter, in the format of Bech32 encoded
    
 Example:
 
@@ -329,28 +337,25 @@ stratos-chaincli query gov vote 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --ho
 
 <a name="gov_votes_qu"/>
 
-#### GOV Votes Query Command: 
+#### [`votes`](#gov_votes_qu) 
 
 Query vote details for a single proposal by its identifier.
 
 ````go
-stratos-chaincli gov votes [proposal-id] [flags]
+stratos-chaincli gov votes <proposal-id> [flags]
 ````
+<a name="gov_votes_qu_params"/>
 
-- params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+  > [`proposal-id`](#gov_votes_qu_params): the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
-- flags: 
-  1. page: pagination page of proposals to query for.
-  2. limit: pagination limit of proposals to query for.
+  > [`page`](#gov_votes_qu_params): pagination page of proposals to query for
+
+  > [`limit`](#gov_votes_qu_params): pagination limit of proposals to query for
    
 Example:
 
 ````go
 stratos-chaincli query gov votes 1 --page=2 --limit=100 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
-stratos-chaincli query gov deposit 1 st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg  --home=node0/stratos-chaincli --chain-id=test-chain-localnet
-
 ````
 
 <a name="gov_single_deposit_qu"/>
@@ -364,7 +369,7 @@ stratos-chaincli gov deposit [proposal-id] [depositer-addr]
 ````
 
 - params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+  1. proposal-id: the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
   2. depositer-addr: the address of depositor, in the format of Bech32 encoded.
 
 Example:
@@ -384,7 +389,7 @@ stratos-chaincli gov deposits [proposal-id]
 ````
 
 - params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+  1. proposal-id: the proposal identity which can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet"
 
 
 Example:
