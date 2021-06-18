@@ -44,7 +44,7 @@ Stratos-chain basic transactions and queries can be classified by the following 
 
 <a name="bank"/>
 
-### The [`bank`] Module
+### The `bank` Module
 
 <a name="bank_tx"/>
 
