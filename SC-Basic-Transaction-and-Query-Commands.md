@@ -57,7 +57,7 @@ Stratos-chain basic transactions and queries can be classified by the following 
 Create and sign a send transaction.
 
 ````go
-stratos-chaincli tx send [`from_key_or_address`](#bank_transfer_tx_params) [`to_address`](#bank_transfer_tx_params) [`amount`](#bank_transfer_tx_params)
+stratos-chaincli tx send <from_key_or_address> <to_address> <amount>
 ````
 <a name="bank_transfer_tx_params"/>
 
