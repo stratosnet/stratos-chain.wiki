@@ -131,23 +131,26 @@ stratos-chaincli tx distribution withdraw-all-rewards --from st1qr9set2jaayzjjpm
 
 <a name="genutil_tx"/>
 
-### Genutil Transactions:
+### Transactions
 
 <a name="genutil_node_self_staking_tx"/>
 
-#### Genutil Node Self-staking Transaction Command: 
+#### [`gentx`](#genutil_node_self_staking_tx)
 
 Generate a genesis transaction carrying a self delegation.
 
 ````go
-stratos-chaincli gentx [flags]
+stratos-chaincli gentx <flags>
 ````
+ <a name="genutil_node_self_staking_tx_params"/>
 
-- params: 
-  1. name: the node name for self-staking.
-  2. ip: the IP address exposed.
-  3. amount: the amount of coins for self-staking.
-  4. output-document: the path and name to save the output JSON file.
+  > [`name`](#genutil_node_self_staking_tx_params): the node name for self-staking
+
+  > [`ip`](#genutil_node_self_staking_tx_params): the IP address exposed
+
+  > [`amount`](#genutil_node_self_staking_tx_params): the amount of coins for self-staking
+
+  > [`output-document`](#genutil_node_self_staking_tx_params): the path to save the output JSON file
 
 Example:
 
@@ -155,7 +158,6 @@ Example:
 stratos-chaind gentx --name user0 --ip 192.168.11.2 --output-document gentxs/node0.json --amount 100000000ustos
 --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
 ***
 
 <a name="gov"/>
@@ -164,25 +166,30 @@ stratos-chaind gentx --name user0 --ip 192.168.11.2 --output-document gentxs/nod
 
 <a name="gov_tx"/>
 
-### GOV Transactions:
+### Transactions
 
 <a name="gov_submitproposal_tx"/>
 
-#### GOV Submit-proposal Transaction Command: 
+#### [`submit-proposal`](#gov_submitproposal_tx) 
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.	
 
 ````go
-stratos-chaincli tx gov submit-proposal <from> [flags]
+stratos-chaincli tx gov submit-proposal <from> <flags>
 ````
+<a name="gov_submitproposal_tx_params"/>
 
-- flags: 
-  1. title: title of the proposal.
-  2. description: description of the proposal.
-  3. type: type of the proposal, including "text/parameter_change/software_upgrade".
-  4. deposit: deposit(coins) of the proposal.
-  5. proposal: the proposal JSON file path (if this path is given, other proposal flags are ignored).
+> [`title`](#gov_submitproposal_tx_params): title of the proposal
 
+> [`description`](#gov_submitproposal_tx_params): description of the proposal
+
+> [`type`](#gov_submitproposal_tx_params): type of the proposal, including "text/parameter_change/software_upgrade"
+
+> [`deposit`](#gov_submitproposal_tx_params): deposit(coins) of the proposal
+
+> [`proposal`](#gov_submitproposal_tx_params): the proposal JSON file path (if this path is given, other proposal flags are ignored)
+
+> [`from`](#gov_submitproposal_tx_params): the sender address, in the format of Bech32 encoded 
 Example:
 
 ````go
@@ -192,8 +199,9 @@ or:
 ````go
 stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --from st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 
-# Where proposal.json contains:
-```
+# Where `proposal.json` contains
+
+```json
 {
   "title": "test1",
   "description": "test1",
@@ -204,17 +212,20 @@ stratos-chaincli tx gov submit-proposal --proposal="path/to/proposal.json" --fro
 
 <a name="gov_deposit_tx"/>
 
-#### GOV Deposit Transaction Command: 
+#### [`deposit`](#gov_deposit_tx) 
 
 Deposit tokens for an active proposal.	
 
 ````go
-stratos-chaincli tx gov deposit [proposal-id] [deposit]
+stratos-chaincli tx gov deposit <proposal-id> <deposit> <from>
 ````
+<a name="gov_deposit_tx_params"/>
 
-- params: 
-  1. proposal-id: the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
-  2. deposit: deposit(coins) of the proposal.
+> [`proposal-id`](#gov_deposit_tx_params): the proposal identity. It can be found by running the query "stratos-chaincli query gov proposals --home=node0/stratos-chaincli --chain-id=test-chain-localnet".
+
+> [`deposit`](#gov_deposit_tx_params): deposit(coins) of the proposal
+
+> [`from`](#gov_deposit_tx_params): the sender address, in the format of Bech32 encoded
 
 Example:
 
