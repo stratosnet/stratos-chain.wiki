@@ -774,7 +774,7 @@ stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --ho
 Delegate liquid tokens to a validator.
 
 ````go
-stratos-chaincli tx staking delegate <validator-addr> <amount>
+stratos-chaincli tx staking delegate <validator-addr> <amount> <from>
 ````
 
 [`validator-addr`](#staking_delegate_tx_params): the validator address, in the format of Bech32 encoded
@@ -869,7 +869,7 @@ stratos-chaincli query staking delegations st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8
 Submit a software upgrade transaction along with an initial deposit. This is a child command of GOV submit-proposal command.
 
 ````go
-stratos-chaincli tx gov submit-proposal software-upgrade <name> <upgrade-height | upgrade-time> [info]
+stratos-chaincli tx gov submit-proposal software-upgrade <name> <upgrade-height | upgrade-time> [info] <from>
 ````
 <a name="upgrade_software_upgrade_tx_params"/>
 
