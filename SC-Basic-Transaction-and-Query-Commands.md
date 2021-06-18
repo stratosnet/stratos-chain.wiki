@@ -44,25 +44,26 @@ Stratos-chain basic transactions and queries can be classified by the following 
 
 <a name="bank"/>
 
-## The `bank` Module
+# The `bank` Module
 
 <a name="bank_tx"/>
 
-### `bank` Transactions
+## `bank` Transactions
 
 <a name="bank_transfer_tx"/>
 
-##### `send` transaction
+### The [`send`](bank_transfer_tx) transaction
 
 Create and sign a send transaction.
 
 ````go
-stratos-chaincli tx send <from_key_or_address> <to_address> <amount>
+stratos-chaincli tx send <[`from_key_or_address`](#bank_transfer_tx_params)> <[`to_address`](#bank_transfer_tx_params)> <[`amount`](#bank_transfer_tx_params)>
 ````
+<a name="bank_transfer_tx_params"/>
 
-  * [`from_key_or_address`]: key or address of the sender
-  * [`to_address`]: address of the receiver, in the format of Bech32 encoded
-  * [`amount`]: amount of coins from a sender to a receiver
+  * `from_key_or_address`: key or address of the sender
+  * `to_address`: address of the receiver, in the format of Bech32 encoded
+  * `amount`: amount of coins from a sender to a receiver
 
 Example:
 
