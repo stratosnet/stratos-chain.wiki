@@ -581,18 +581,18 @@ stratos-chaincli tx register create-indexing-node --network-id="sds://resourceno
 
 <a name="register_remove_indexing_node_tx"/>
 
-#### Register  Remove Indexing Node Transaction Command: 
+#### [`remove-indexing-node`](#register_remove_indexing_node_tx) 
 
 Remove an existing indexing node transaction.
 
 ````go
-stratos-chaincli tx register remove-indexing-node [indexing_node_addr] [owner_addr]
+stratos-chaincli tx register remove-indexing-node <indexing_node_addr> <owner_addr>
 
 ````
 <a name="register_remove_indexing_node_tx_params"/>
 
-  1. indexing_node_addr: the address of the indexing node to be removed, in the format of Bech32 encoded.
-  2. owner_addr: the owner address of this indexing node to be removed, in the format of Bech32 encoded
+[`indexing_node_addr`](#register_remove_indexing_node_tx_params): the address of the indexing node to be removed, in the format of Bech32 encoded
+[`owner_addr`](#register_remove_indexing_node_tx_params): the owner address of this indexing node to be removed, in the format of Bech32 encoded
 
 Example:
 
@@ -604,17 +604,19 @@ stratos-chaincli tx register remove-indexing-node st1pad354wrdxtd62tjakyyhutfgvz
 
 ### Queries
 
-#### Register Get Resource Nodes Command: 
+<a name="register_get_resource_nodes_qu"/>
+
+#### [`get-resource-nodes`](#register_get_resource_nodes_qu) 
 
 Query all resource nodes by network id(s) or name(s).
 
 ````go
-stratos-chaincli query register get-resource-nodes [network-id1;network-id2 | moniker1;moniker2]
+stratos-chaincli query register get-resource-nodes <network-id1;network-id2 | moniker1;moniker2>
 ````
+<a name="register_get_resource_nodes_qu_params"/>
 
-- parameters:
-  1. network-id: find all resource nodes with this network-id. Multiple network ids can be provided, separated by ";".
-  2. moniker: find all resource nodes with this name. Multiple monikers can be added, separated by ";".
+[`network-id`](#register_get_resource_nodes_qu_params): find all resource nodes by network-id. Multiple network ids can be provided, separated by ";"
+[`moniker`](#register_get_resource_nodes_qu_params): find all resource nodes by node name. Multiple monikers can be provided, separated by ";"
 
 Example:
 
@@ -627,17 +629,17 @@ stratos-chaincli query register get-resource-nodes --moniker="r1;r9" --home=node
 
 <a name="register_get_indexing_nodes_qu"/>
 
-#### Register Get Indexing Nodes Command: 
+#### [`get-indexing-nodes`](#register_get_indexing_nodes_qu) 
 
 Query all indexing nodes by network id(s) or name(s).
 
 ````go
 stratos-chaincli query register get-indexing-nodes [network-id1;network-id2 | moniker1;moniker2]
 ````
+<a name="register_get_indexing_nodes_qu_params"/>
 
-- parameters:
-  1. network-id: find all indexing nodes with this network-id. Multiple network ids can be provided, separated by ";".
-  2. moniker: find all indexing nodes with this name. Multiple monikers can be added, separated by ";".
+[`network-id`](#register_get_indexing_nodes_qu_params): find all indexing nodes with this network-id. Multiple network ids can be provided, separated by ";"
+[`moniker`](#register_get_indexing_nodes_qu_params): find all indexing nodes with this name. Multiple monikers can be provided, separated by ";"
 
 Example:
 
@@ -650,7 +652,7 @@ stratos-chaincli query register get-indexing-nodes --moniker="r2" --home=node0/s
 
 <a name="register_get_network_ids_qu"/>
 
-#### Register Get Network Ids Command: 
+#### [`get-network-ids`](#register_get_network_ids_qu) 
 
 Query all network ids of the registered nodes.
 
@@ -672,21 +674,21 @@ stratos-chaincli query register get-network-ids --home=node0/stratos-chaincli --
 
 <a name="sds_tx"/>  
 
-### SDS Transactions:
+### Transactions
 
 <a name="sds_file_upload_tx"/>
 
-#### SDS File Upload Transaction Command: 
+#### [`upload`](#sds_file_upload_tx) 
 
-Create and sign a file upload transaction.
+Create and sign a file `upload` transaction.
 
 ````go
-stratos-chaincli tx sds upload [from_address] [file_hash]
+stratos-chaincli tx sds upload <from_address> <file_hash>
 ````
+<a name="sds_file_upload_tx_params"/>
 
-- params: 
-  1. from_address: from whom this message is sent, in the format of Bech32 encoded. The sender is also the message signer.
-  2. file_hash: hash of the uploaded file.
+[`from_address`](#sds_file_upload_tx_params): from whom this message is sent, in the format of Bech32 encoded
+[`file_hash`](#sds_file_upload_tx_params): hash of the uploaded file
 
 Example:
 
@@ -696,17 +698,17 @@ stratos-chaincli tx sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 760A1FC
 
 <a name="sds_prepay_tx"/> 
 
-#### SDS Prepay Transaction Command: 
+#### [`prepay`](#sds_prepay_tx)
 
-Create and sign a prepay transaction.
+Create and sign a `prepay` transaction.
 
 ````go
-stratos-chaincli tx sds prepay [from_address] [coins]
+stratos-chaincli tx sds prepay <from_address> <coins>
 ````
+<a name="sds_prepay_tx_params"/> 
 
-- params: 
-  1. from_address: from whom this message is sent, in the format of Bech32 encoded. The sender is also the message signer.
-  2. coins: the amount of tokens being sent as a prepayment in this transaction.
+[`from_address`](#sds_prepay_tx_params): from whom this message is sent, in the format of Bech32 encoded
+[`coins`](#sds_prepay_tx_params): the amount of tokens being sent as a prepayment for this transaction
 
 Example:
 
@@ -720,21 +722,21 @@ stratos-chaincli tx sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 100usto
 
 <a name="sds_upload_qu"/>
 
-#### SDS File Upload Query Command: 
+#### [`upload`](#sds_upload_qu)
 
 Query the uploaded file's hash by the sender address, optionally restrict to rewards from a single validator.
 
 ````go
-stratos-chaincli tx query sds upload [sender_addr]
+stratos-chaincli query sds upload <sender_addr>
 ````
+<a name="sds_upload_qu_params"/>
 
-- params: 
-  1. sender_addr: the sender address of this prepay transaction, in the format of Bech32 encoded.
+[`sender_addr`](#sds_upload_qu_params): sender address of this prepay transaction, in the format of Bech32 encoded.
 
 Example:
 
 ````go
-stratos-chaincli tx query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+stratos-chaincli query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ````
 
 <a name="sds_prepay_qu"/>
@@ -744,19 +746,17 @@ stratos-chaincli tx query sds upload st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 -
 Query prepaid info by sender address, optionally restrict to rewards from a single validator.
 
 ```go
-stratos-chaincli query sds prepay [sender_addr]
+stratos-chaincli query sds prepay <sender_addr>
 ```
+<a name="sds_prepay_qu_params"/>
 
-- params: 
-
-  1. sender_addr: the sender address of this prepay transaction, in the format of Bech32 encoded.
+[`sender_addr`](#sds_prepay_qu_params): the sender address of this prepay transaction, in the format of Bech32 encoded
  
 Example:
 
 ```go
 stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 ```
-
 ***
 
 <a name="staking"/>
@@ -769,17 +769,16 @@ stratos-chaincli query sds prepay st1f0fhpk6epymexhwecyzgwnkwalj6y4lq0rakr4 --ho
 
 <a name="staking_delegate_tx"/>
 
-#### Staking Delegate Transaction Command: 
+#### [`delegate`](#staking_delegate_tx)
 
 Delegate liquid tokens to a validator.
 
 ````go
-stratos-chaincli tx staking delegate [validator-addr] [amount]
+stratos-chaincli tx staking delegate <validator-addr> <amount>
 ````
 
-- params: 
-  1. validator-addr: the validator address, in the format of Bech32 encoded.
-  2. amount: the amount of liquid coins to a validator.
+[`validator-addr`](#staking_delegate_tx_params): the validator address, in the format of Bech32 encoded
+[`amount`]: the amount of liquid coins to a validator
 
 Example:
 
@@ -888,7 +887,6 @@ Example:
 ````go
 stratos-chaincli tx gov submit-proposal software-upgrade "stratos_upgrade_1" --upgrade-height=3500 --from=st1y5nj7540xu49tr3zu2gxesdp84gczd38v6k6qg --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --description="test1" --title="test1" --deposit=100000ustos --info="testinfo" --broadcast-mode=sync
 ````
-
 
 <a name="upgrade_cancel_software_upgrade_tx"/>
 
