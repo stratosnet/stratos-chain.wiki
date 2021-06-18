@@ -108,19 +108,21 @@ stratos-chaincli tx distribution withdraw-rewards st1qr9set2jaayzjjpm9tw4f3n6f5z
 
 <a name="distribution_withdraw_all_rewards_tx"/>
 
-#### Distribution Withdraw All Rewards Transaction command: 
+#### The [`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx) transaction: 
 
 Withdraw all delegation rewards for a delegator.	
 
 ```go
-stratos-chaincli tx distribution withdraw-all-rewards
+stratos-chaincli tx distribution withdraw-all-rewards <from>
+
+> [`from`](#distribution_withdraw_rewards_tx_params): the sender address, in the format of Bech32 encoded 
+
 ```
 Example:
 
 ````go
 stratos-chaincli tx distribution withdraw-all-rewards --from st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw --home=node0/stratos-chaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
 ````
-
 ***
 
 <a name="genutil"/>
