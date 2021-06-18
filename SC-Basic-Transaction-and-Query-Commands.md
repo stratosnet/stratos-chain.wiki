@@ -44,15 +44,15 @@ Stratos-chain basic transactions and queries can be classified by the following 
 
 <a name="bank"/>
 
-### The `bank` Module
+## The `bank` Module
 
 <a name="bank_tx"/>
 
-### Bank Transactions
+### `bank` Transactions
 
 <a name="bank_transfer_tx"/>
 
-#### Bank [`send`] transaction
+##### `send` transaction
 
 Create and sign a send transaction.
 
@@ -60,9 +60,9 @@ Create and sign a send transaction.
 stratos-chaincli tx send <from_key_or_address> <to_address> <amount>
 ````
 
-  * [`from_key_or_address`]: the key or address of the sender
-  * [`to_address`]: the address of the receiver, in the format of Bech32 encoded
-  * [`amount`]: the amount of coins from a sender to a receiver
+  * [`from_key_or_address`]: key or address of the sender
+  * [`to_address`]: address of the receiver, in the format of Bech32 encoded
+  * [`amount`]: amount of coins from a sender to a receiver
 
 Example:
 
@@ -73,7 +73,7 @@ stratos-chaincli tx send st1qr9set2jaayzjjpm9tw4f3n6f5zfu3hef8wtaw  st1lc9sg3wq7
 
 <a name="distribution"/>
 
-### Distribution Module
+##The `distribution` Module
 
 <a name="distribution_tx"/>
 
