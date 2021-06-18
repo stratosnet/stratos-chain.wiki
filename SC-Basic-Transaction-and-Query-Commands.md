@@ -6,14 +6,14 @@ Stratos-chain basic transactions and queries can be classified by the following 
 * transaction: [`send`](#bank_transfer_tx)
 
 #### [`distribution`](#distribution)
-* transactions: [`withdraw-rewards`](#distribution_withdraw_rewards_tx)&nbsp;&nbsp;&nbsp;[`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx)
+* transactions: [`withdraw-rewards`](#distribution_withdraw_rewards_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`withdraw-all-rewards`](#distribution_withdraw_all_rewards_tx)
 
 #### [`genutil`](#genutil)
 * transaction: [`gentx`](#genutil_node_self_staking_tx)(`node self-delegation`)
 
 #### [`gov`](#gov)
-* transactions: [`submit-proposal`](#gov_submitproposal_tx), [`deposit`](#gov_deposit_tx) and [`vote`](#gov_vote_tx)
-* queries: [`proposal`](#gov_single_proposal_qu)(`single proposal query`), [`proposals`](#gov_proposals_qu), [`vote`](#gov_single_vote_qu)(`single vote query`), [`votes`](#gov_votes_qu), [`deposit`](#gov_single_deposit_qu)(`single deposit query`) and [`deposits`](#gov_deposits_qu)
+* transactions: [`submit-proposal`](#gov_submitproposal_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposit`](#gov_deposit_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`vote`](#gov_vote_tx)
+* queries: [`proposal`](#gov_single_proposal_qu)(`single proposal query`)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`proposals`](#gov_proposals_qu)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`vote`](#gov_single_vote_qu)(`single vote query`)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`votes`](#gov_votes_qu)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposit`](#gov_single_deposit_qu)(`single deposit query`)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposits`](#gov_deposits_qu)
 
 #### [`params`](#params)
 
@@ -25,20 +25,20 @@ Stratos-chain basic transactions and queries can be classified by the following 
 * query: [`report`](#pot_report_hash_qu)
 
 #### [`register`](#register)
-* transactions: [`create-resource-node`](#register_create_resource_node_tx), [`remove-resource-node`](#register_remove_resource_node_tx), [`create-indexing-node`](#register_create-indexing-node_tx) and [`remove-indexing-node`](#register_remove_indexing_node_tx)
-* queries: [`get-resource-nodes`](#register_get_resource_nodes_qu), [`get-indexing-nodes`](#register_get_indexing_nodes_qu) and [`get-network-ids`](#register_get_network_ids_qu)
+* transactions: [`create-resource-node`](#register_create_resource_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`remove-resource-node`](#register_remove_resource_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`create-indexing-node`](#register_create-indexing-node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`remove-indexing-node`](#register_remove_indexing_node_tx)
+* queries: [`get-resource-nodes`](#register_get_resource_nodes_qu)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`get-indexing-nodes`](#register_get_indexing_nodes_qu) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`get-network-ids`](#register_get_network_ids_qu)
 
 #### [sds](#sds)
-* transactions: [`upload`](#sds_file_upload_tx) and [`prepay`](#sds_prepay_tx)
-* queries: [`upload`](#sds_upload_qu) and [`prepay`](#sds_prepay_qu)
+* transactions: [`upload`](#sds_file_upload_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`prepay`](#sds_prepay_tx)
+* queries: [`upload`](#sds_upload_qu)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`prepay`](#sds_prepay_qu)
 
 #### [`staking`](#staking)
-* transactions: [`delegate`](#staking_delegate_tx) and [`redelegate`](#staking_redelegate_tx)
-* queries: [`delegation`](#staking_single_delegation_qu)(`single delegation query`) and [`delegations`](#staking_delegations_qu)
+* transactions: [`delegate`](#staking_delegate_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegate`](#staking_redelegate_tx)
+* queries: [`delegation`](#staking_single_delegation_qu)(`single delegation query`)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#staking_delegations_qu)
 
 #### [`upgrade`](#upgrade)
-* transactions: [`software-upgrade`](#upgrade_software_upgrade_tx) and [`cancel-software-upgrade`](#upgrade_cancel_software_upgrade_tx)
-* queries: [`plan`](#upgrade_plan_qu) and [`applied`](#upgrade_applied_qu)
+* transactions: [`software-upgrade`](#upgrade_software_upgrade_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`cancel-software-upgrade`](#upgrade_cancel_software_upgrade_tx)
+* queries: [`plan`](#upgrade_plan_qu)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`applied`](#upgrade_applied_qu)
 
 ***
 
