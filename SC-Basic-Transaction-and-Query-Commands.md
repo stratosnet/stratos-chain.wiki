@@ -114,10 +114,11 @@ Withdraw all delegation rewards for a delegator.
 
 ```go
 stratos-chaincli tx distribution withdraw-all-rewards <from>
-
-> [`from`](#distribution_withdraw_rewards_tx_params): the sender address, in the format of Bech32 encoded 
-
 ```
+
+<a name="distribution_withdraw_all_rewards_tx_params"/>
+
+> [`from`](#distribution_withdraw_all_rewards_tx_params): the sender address, in the format of Bech32 encoded 
 Example:
 
 ````go
