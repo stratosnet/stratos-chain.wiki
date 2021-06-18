@@ -25,7 +25,7 @@ Stratos-chain basic transactions and queries can be classified by the following 
 * query: [`report`](#pot_report_hash_qu)
 
 #### [`register`](#register)
-* transactions: [`create-resource-node`](#register_create_resource_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`remove-resource-node`](#register_remove_resource_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`create-indexing-node`](#register_create-indexing-node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`remove-indexing-node`](#register_remove_indexing_node_tx)
+* transactions: [`create-resource-node`](#register_create_resource_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`remove-resource-node`](#register_remove_resource_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`create-indexing-node`](#register_create_indexing_node_tx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`remove-indexing-node`](#register_remove_indexing_node_tx)
 * queries: [`get-resource-nodes`](#register_get_resource_nodes_qu)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`get-indexing-nodes`](#register_get_indexing_nodes_qu) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`get-network-ids`](#register_get_network_ids_qu)
 
 #### [sds](#sds)
