@@ -118,7 +118,8 @@ stratos-chaincli tx distribution withdraw-all-rewards <from>
 
 <a name="distribution_withdraw_all_rewards_tx_params"/>
 
-> [`from`](#distribution_withdraw_all_rewards_tx_params): the sender address, in the format of Bech32 encoded 
+> [`from`](#distribution_withdraw_all_rewards_tx_params): the sender address, in the format of Bech32 encoded
+
 Example:
 
 ````go
