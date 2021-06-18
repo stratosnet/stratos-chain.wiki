@@ -423,8 +423,11 @@ stratos-chaincli tx pot report <from> <epoch> <report_reference> <nodes_volume>
 <a name="pot_volume_report_tx_params"/>
 
 [`from`](#pot_volume_report_tx_params): sender of a `pot` volume report, in the format of Bech32 encoded
+
 [`epoch`](#pot_volume_report_tx_params): block epoch when this PoT volume report message sent, in the format of int64
+
 [`reference`](#pot_volume_report_tx_params): hash used as reference to this PoT volume report
+
 [`nodes_volume`](#pot_volume_report_tx_params): a list of KEY-VALUE pairs in JSON format. The KEY is *node_address* and the VALUE is the proof of traffic(uoz) on this *node_address*
 
 Example:
@@ -497,19 +500,19 @@ stratos-chaincli tx register create-resource-node <from> <pubKey> <amount> <netw
 
 [`node-type`](#register_create_resource_node_tx_params): the value of node-type is determined by the three node types(`storage`, `database`, and `computation`) and their arbitrary combinations
 
-      1:  `computation`
+      1:  computation
       	
-      2:  `database`
+      2:  database
       	
-      3:  `computation`/`database`
+      3:  computation/database
       	
-      4:  `storage`
+      4:  storage
       	
-      5:  `computation`/`storage`
+      5:  computatio`/storage
       	
-      6:  `database`/`storage`
+      6:  database/storage
       	
-      7:  `computation`/`database`/`storage`
+      7:  computation/database/storage
 
 Example:
 
@@ -531,6 +534,7 @@ stratos-chaincli tx register remove-resource-node <resource_node_addr> <owner_ad
  <a name="register_remove_resource_node_tx_params"/>
 
   > [`resource_node_addr`](#register_remove_resource_node_tx_params): address of the resource node to be removed, in the format of Bech32 encoded
+
   > [`owner_addr`](#register_remove_resource_node_tx_params): owner address of this resource node to be removed, in the format of Bech32 encoded
 
 Example:
@@ -551,23 +555,23 @@ stratos-chaincli tx register create-indexing-node <from> <pubKey> <amount> <netw
 
 <a name="register_create_indexing_node_tx_params"/>
 
-  > [`from`](#register_create_indexing_node_tx_params): the sender address
+[`from`](#register_create_indexing_node_tx_params): the sender address
 
-  > [`pubKey`](#register_create_indexing_node_tx_params): the Bech32 encoded PubKey of the node
+[`pubKey`](#register_create_indexing_node_tx_params): the Bech32 encoded PubKey of the node
 
-  > [`amount`](#register_create_indexing_node_tx_params): amount of coins to bond
+[`amount`](#register_create_indexing_node_tx_params): amount of coins to bond
 
-  > [`network-id`](#register_create_indexing_node_tx_params): network id of the node
+[`network-id`](#register_create_indexing_node_tx_params): network id of the node
 
-  > [`moniker`](#register_create_indexing_node_tx_params): the node's name
+[`moniker`](#register_create_indexing_node_tx_params): the node's name
 
-  > [`identity`](#register_create_indexing_node_tx_params): the optional identity signature (ex. UPort or Keybase)
+[`identity`](#register_create_indexing_node_tx_params): the optional identity signature (ex. UPort or Keybase)
 
-  > [`website`](#register_create_indexing_node_tx_params): the optional node's website
+[`website`](#register_create_indexing_node_tx_params): the optional node's website
 
-  > [`security_contact`](#register_create_indexing_node_tx_params): the optional node's security contact email
+[`security_contact`](#register_create_indexing_node_tx_params): the optional node's security contact email
 
-  > [`details`](#register_create_indexing_node_tx_params): the optional node's details
+[`details`](#register_create_indexing_node_tx_params): the optional node's details
 
 Example:
 
