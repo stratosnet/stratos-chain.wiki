@@ -99,6 +99,52 @@ The `auth` module contains the following parameters
 | SigVerifyCostED25519   | string (uint64) | "590"   |
 | SigVerifyCostSecp256k1 | string (uint64) | "1000"  |
 
+
+### Example: changing all parameters from the `auth` module
+```
+{
+  "title": "Param-Change All auth Params",
+  "description": "This is a test to update all param-changes together in auth Module",
+  "changes": [
+    {
+      "subspace": "auth",
+      "key": "MaxMemoCharacters",
+      "value": "512"
+    },
+
+    {
+      "subspace": "auth",
+      "key": "TxSigLimit",
+      "value": "7"
+    },
+
+    {
+      "subspace": "auth",
+      "key": "TxSizeCostPerByte",
+      "value": "10"
+    },
+
+    {
+      "subspace": "auth",
+      "key": "SigVerifyCostED25519",
+      "value": "590"
+    },
+
+    {
+      "subspace": "auth",
+      "key": "SigVerifyCostSecp256k1",
+      "value": 	"1000"
+    }
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
+
+```
 ***
 <a name="bank"/>
 
