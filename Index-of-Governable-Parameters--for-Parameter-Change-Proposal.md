@@ -42,7 +42,7 @@ Next, we can get the current `chain state` by dumping the chain state JSON file 
 stratos-chaind export > dump.json --home=node0/stratos-chaind/
 ```
 
-Different with the chain `genesis.json` file which shows the state that the latest Stratos chain launched with, the `dump.json` indicates the current state of chain. It can be used to verify the parameter-change proposal. Here is an example of the `dump.json` for your reference.
+Different from the `genesis.json` file which shows the state when the latest Stratos chain launched, the `dump.json` indicates the current state of the chain. It can be used to verify the resut of parameter-change proposals. Here is an example of the `dump.json` for your reference.
 
 ```
 {
