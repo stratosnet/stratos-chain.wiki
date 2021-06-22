@@ -1025,7 +1025,6 @@ Different with the chain `genesis.json` file which shows the state that the late
         }
     ]
 }
-
 ```
 
 
