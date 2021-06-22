@@ -764,10 +764,6 @@ The `crisis` module contains the following parameter
 }
 ```
 
-### Checking the current parameters of the `crisis` module
-```
-root@9ea7c19ae1d5:/stratos-chaind# 
-```
 
 ***
 
