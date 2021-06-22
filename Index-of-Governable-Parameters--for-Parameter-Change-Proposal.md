@@ -277,27 +277,27 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"max_deposit_period\": \"100000000000\"\n      }"
+                                    "value": "{"max_deposit_period": "100000000000"}"
                                 },
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                    "value": "{"min_deposit": ["denom": "ustos", "amount": "10000"}]}"
                                 },
                                 {
                                     "key": "votingparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                    "value": "{"voting_period": "100000000000"}"
                                 },
                                 {
                                     "key": "votingparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                    "value": "{"voting_period": "100000000000"}"
                                 },
                                 {
                                     "key": "tallyparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"quorum\": \"0.400000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                    "value": "{"quorum": "0.400000000000000000", "threshold": "0.500000000000000000","veto": "0.334000000000000000"      }"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in GOV Module",
@@ -331,27 +331,27 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"max_deposit_period\": \"100000000000\"\n      }"
+                                    "value": "{"max_deposit_period": "100000000000"}"
                                 },
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                    "value": "{"min_deposit": ["denom": "ustos", "amount": "10000"}]}"
                                 },
                                 {
                                     "key": "votingparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                    "value": "{"voting_period": "100000000000"}"
                                 },
                                 {
                                     "key": "votingparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                    "value": "{"voting_period": "100000000000"}"
                                 },
                                 {
                                     "key": "tallyparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"quorum\": \"0.400000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                    "value": "{"quorum": "0.400000000000000000", "threshold": "0.500000000000000000", "veto": "0.334000000000000000"     }"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in GOV Module",
@@ -385,22 +385,22 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"max_deposit_period\": \"101000000000\"\n      }"
+                                    "value": "{"max_deposit_period": "101000000000"}"
                                 },
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                    "value": "{"min_deposit": ["denom": "ustos", "amount": "10000"}]}"
                                 },
                                 {
                                     "key": "votingparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"voting_period\": \"101000000000\"\n      }"
+                                    "value": "{"voting_period": "101000000000"}"
                                 },
                                 {
                                     "key": "tallyparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"quorum\": \"0.334000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                    "value": "{"quorum": "0.334000000000000000", "threshold": "0.500000000000000000", "veto": "0.334000000000000000"      }"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in GOV Module",
@@ -434,12 +434,12 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"max_deposit_period\": \"101000000000\"\n      }"
+                                    "value": "{"max_deposit_period": "101000000000"}"
                                 },
                                 {
                                     "key": "depositparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                    "value": "{"min_deposit": [{"denom": "ustos", "amount": "10000"}]}"
                                 },
                                 {
                                     "key": "votingparams",
