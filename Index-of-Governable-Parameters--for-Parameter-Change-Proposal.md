@@ -444,12 +444,12 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "votingparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"voting_period\": \"101000000000\"\n      }"
+                                    "value": "{"voting_period": "101000000000"}"
                                 },
                                 {
                                     "key": "tallyparams",
                                     "subspace": "gov",
-                                    "value": "{\n        \"quorum\": \"0.334000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                    "value": "{"quorum": "0.334000000000000000", "threshold": "0.500000000000000000", "veto": "0.334000000000000000"     }"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in GOV Module",
@@ -488,7 +488,7 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "UnbondingTime",
                                     "subspace": "staking",
-                                    "value": "\"1209600000000000\""
+                                    "value": "1209600000000000"
                                 },
                                 {
                                     "key": "KeyMaxEntries",
@@ -498,7 +498,7 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "BondDenom",
                                     "subspace": "staking",
-                                    "value": "\"ustos\""
+                                    "value": "ustos"
                                 },
                                 {
                                     "key": "HistoricalEntries",
@@ -537,27 +537,27 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "SignedBlocksWindow",
                                     "subspace": "slashing",
-                                    "value": "\"10000\""
+                                    "value": "10000"
                                 },
                                 {
                                     "key": "MinSignedPerWindow",
                                     "subspace": "slashing",
-                                    "value": "\"0.050000000000000000\""
+                                    "value": "0.050000000000000000"
                                 },
                                 {
                                     "key": "DowntimeJailDuration",
                                     "subspace": "slashing",
-                                    "value": "\"600000000000\""
+                                    "value": "600000000000"
                                 },
                                 {
                                     "key": "SlashFractionDoubleSign",
                                     "subspace": "slashing",
-                                    "value": "\"0.050000000000000000\""
+                                    "value": "0.050000000000000000"
                                 },
                                 {
                                     "key": "SlashFractionDowntime",
                                     "subspace": "slashing",
-                                    "value": "\"0.000100000000000000\""
+                                    "value": "0.000100000000000000"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in slashing Module",
@@ -591,17 +591,17 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "communitytax",
                                     "subspace": "distribution",
-                                    "value": "\"0.020000000000000000\""
+                                    "value": "0.020000000000000000"
                                 },
                                 {
                                     "key": "baseproposerreward",
                                     "subspace": "distribution",
-                                    "value": "\"0.010000000000000000\""
+                                    "value": "0.010000000000000000"
                                 },
                                 {
                                     "key": "bonusproposerreward",
                                     "subspace": "distribution",
-                                    "value": "\"0.040000000000000000\""
+                                    "value": "0.040000000000000000"
                                 },
                                 {
                                     "key": "withdrawaddrenabled",
@@ -640,32 +640,32 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "MintDenom",
                                     "subspace": "mint",
-                                    "value": "\"ustos\""
+                                    "value": "ustos"
                                 },
                                 {
                                     "key": "InflationRateChange",
                                     "subspace": "mint",
-                                    "value": "\"0.130000000000000000\""
+                                    "value": "0.130000000000000000"
                                 },
                                 {
                                     "key": "InflationMax",
                                     "subspace": "mint",
-                                    "value": "\"0.200000000000000000\""
+                                    "value": "0.200000000000000000"
                                 },
                                 {
                                     "key": "InflationMin",
                                     "subspace": "mint",
-                                    "value": "\"0.070000000000000000\""
+                                    "value": "0.070000000000000000"
                                 },
                                 {
                                     "key": "BlocksPerYear",
                                     "subspace": "mint",
-                                    "value": "\"4360000\""
+                                    "value": "4360000"
                                 },
                                 {
                                     "key": "GoalBonded",
                                     "subspace": "mint",
-                                    "value": "\"0.670000000000000000\""
+                                    "value": "0.670000000000000000"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in mint Module",
@@ -699,7 +699,7 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "ConstantFee",
                                     "subspace": "crisis",
-                                    "value": "{\n        \"denom\": \"ustos\",\n        \"amount\": \"1333000000\"\n      }"
+                                    "value": "{"denom": "ustos","amount": "1333000000"}"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in crisis Module",
@@ -733,27 +733,27 @@ Different from the `genesis.json` file which shows the state when the latest Str
                                 {
                                     "key": "MaxMemoCharacters",
                                     "subspace": "auth",
-                                    "value": "\"512\""
+                                    "value": "512"
                                 },
                                 {
                                     "key": "TxSigLimit",
                                     "subspace": "auth",
-                                    "value": "\"7\""
+                                    "value": "7"
                                 },
                                 {
                                     "key": "TxSizeCostPerByte",
                                     "subspace": "auth",
-                                    "value": "\"10\""
+                                    "value": "10"
                                 },
                                 {
                                     "key": "SigVerifyCostED25519",
                                     "subspace": "auth",
-                                    "value": "\"590\""
+                                    "value": "590"
                                 },
                                 {
                                     "key": "SigVerifyCostSecp256k1",
                                     "subspace": "auth",
-                                    "value": "\"1000\""
+                                    "value": "1000"
                                 }
                             ],
                             "description": "This is a test to update all param-changes together in auth Module",
