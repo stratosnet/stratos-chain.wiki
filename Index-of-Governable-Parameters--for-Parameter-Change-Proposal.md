@@ -167,7 +167,27 @@ The `bank` module contains the following parameter
 |------------------------|-----------------|---------|
 | sendenabled            | bool            | true    |
 
+### Example: changing all parameters from the `bank` module
+```
+{
+  "title": "Param-Change All bank Params",
+  "description": "This is a test to update all param-changes together in bank Module",
+  "changes": [
+    {
+      "subspace": "bank",
+      "key": "sendenabled",
+      "value": true
+    }
 
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
+```
 ***
 <a name="gov"/>
 
