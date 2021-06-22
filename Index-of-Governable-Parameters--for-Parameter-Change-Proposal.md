@@ -481,6 +481,60 @@ The `slashing` module contains the following parameters
 | SlashFractionDoubleSign | string (dec)     | "0.050000000000000000" |
 | SlashFractionDowntime   | string (dec)     | "0.000100000000000000" |
 
+### Example: changing all parameters from the `slashing` module
+```
+{
+  "title": "Param-Change All slashing Params",
+  "description": "This is a test to update all param-changes together in slashing Module",
+  "changes": [
+    {
+      "subspace": "slashing",
+      "key": "SignedBlocksWindow",
+      "value": "10000"
+    },
+
+    {
+      "subspace": "slashing",
+      "key": "MinSignedPerWindow",
+      "value": "0.050000000000000000"
+    },
+
+    {
+      "subspace": "slashing",
+      "key": "DowntimeJailDuration",
+      "value": "600000000000"
+    },
+
+    {
+      "subspace": "slashing",
+      "key": "SlashFractionDoubleSign",
+      "value": "0.050000000000000000"
+    },
+
+    {
+      "subspace": "slashing",
+      "key": "SlashFractionDowntime",
+      "value": "0.000100000000000000"
+    }
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
+```
+
+### Checking the current parameters of the `gov` module
+```
+root@2cc909b447ef:/mnt/hgfs/code/multinodes/stratos-chain$ ./build/stratos-chaincli query slashing params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+signed_blocks_window: 10000
+min_signed_per_window: "0.050000000000000000"
+downtime_jail_duration: 10m0s
+slash_fraction_double_sign: "0.050000000000000000"
+slash_fraction_downtime: "0.000100000000000000"
+```
 
 ***
 
