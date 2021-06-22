@@ -42,7 +42,992 @@ Next, we can get the current `chain state` by dumping the chain state JSON file 
 stratos-chaind export > dump.json --home=node0/stratos-chaind/
 ```
 
-This JSON file is similar to the chain `genesis.json` file. 
+Different with the chain `genesis.json` file which shows the state that the latest Stratos chain launched with, the `dump.json` indicates the current state of chain. It can be used to verify the parameter-change proposal. Here is an example of the `dump.json` for your reference
+
+```
+{
+    "app_hash": "",
+    "app_state": {
+        "auth": {
+            "accounts": [
+                {
+                    "type": "cosmos-sdk/ModuleAccount",
+                    "value": {
+                        "account_number": "2",
+                        "address": "st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2",
+                        "coins": [
+                            {
+                                "amount": "500000000000",
+                                "denom": "ustos"
+                            }
+                        ],
+                        "name": "bonded_tokens_pool",
+                        "permissions": [
+                            "burner",
+                            "staking"
+                        ],
+                        "public_key": "",
+                        "sequence": "0"
+                    }
+                },
+                {
+                    "type": "cosmos-sdk/ModuleAccount",
+                    "value": {
+                        "account_number": "3",
+                        "address": "st1tygms3xhhs3yv487phx3dw4a95jn7t7lakpvw7",
+                        "coins": [],
+                        "name": "not_bonded_tokens_pool",
+                        "permissions": [
+                            "burner",
+                            "staking"
+                        ],
+                        "public_key": "",
+                        "sequence": "0"
+                    }
+                },
+                {
+                    "type": "cosmos-sdk/Account",
+                    "value": {
+                        "account_number": "0",
+                        "address": "st1duwz8q4pgqk420efx6j6mvhfcm5r60nr0t6cer",
+                        "coins": [
+                            {
+                                "amount": "499999990000",
+                                "denom": "ustos"
+                            }
+                        ],
+                        "public_key": {
+                            "type": "tendermint/PubKeySecp256k1",
+                            "value": "AszwG78wch5bPn57c7SECfER2RR6rFV7oTy37wIysvFq"
+                        },
+                        "sequence": "34"
+                    }
+                },
+                {
+                    "type": "cosmos-sdk/ModuleAccount",
+                    "value": {
+                        "account_number": "4",
+                        "address": "st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw",
+                        "coins": [],
+                        "name": "gov",
+                        "permissions": [
+                            "burner"
+                        ],
+                        "public_key": "",
+                        "sequence": "0"
+                    }
+                },
+                {
+                    "type": "cosmos-sdk/ModuleAccount",
+                    "value": {
+                        "account_number": "1",
+                        "address": "st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz",
+                        "coins": [
+                            {
+                                "amount": "13107388",
+                                "denom": "ustos"
+                            }
+                        ],
+                        "name": "distribution",
+                        "permissions": null,
+                        "public_key": "",
+                        "sequence": "0"
+                    }
+                },
+                {
+                    "type": "cosmos-sdk/ModuleAccount",
+                    "value": {
+                        "account_number": "5",
+                        "address": "st1m3h30wlvsf8llruxtpukdvsy0km2kum85un2xa",
+                        "coins": [],
+                        "name": "mint",
+                        "permissions": [
+                            "minter"
+                        ],
+                        "public_key": "",
+                        "sequence": "0"
+                    }
+                },
+                {
+                    "type": "cosmos-sdk/ModuleAccount",
+                    "value": {
+                        "account_number": "6",
+                        "address": "st17xpfvakm2amg962yls6f84z3kell8c5lv5hj2q",
+                        "coins": [],
+                        "name": "fee_collector",
+                        "permissions": null,
+                        "public_key": "",
+                        "sequence": "0"
+                    }
+                }
+            ],
+            "params": {
+                "max_memo_characters": "512",
+                "sig_verify_cost_ed25519": "590",
+                "sig_verify_cost_secp256k1": "1000",
+                "tx_sig_limit": "7",
+                "tx_size_cost_per_byte": "10"
+            }
+        },
+        "bank": {
+            "send_enabled": true
+        },
+        "crisis": {
+            "constant_fee": {
+                "amount": "1333000000",
+                "denom": "ustos"
+            }
+        },
+        "distribution": {
+            "delegator_starting_infos": [
+                {
+                    "delegator_address": "st1duwz8q4pgqk420efx6j6mvhfcm5r60nr0t6cer",
+                    "starting_info": {
+                        "creation_height": "0",
+                        "previous_period": "1",
+                        "stake": "500000000000.000000000000000000"
+                    },
+                    "validator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g"
+                }
+            ],
+            "delegator_withdraw_infos": [],
+            "fee_pool": {
+                "community_pool": [
+                    {
+                        "amount": "262147.760000000000000000",
+                        "denom": "ustos"
+                    }
+                ]
+            },
+            "outstanding_rewards": [
+                {
+                    "outstanding_rewards": [
+                        {
+                            "amount": "12845240.240000000000000000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "validator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g"
+                }
+            ],
+            "params": {
+                "base_proposer_reward": "0.010000000000000000",
+                "bonus_proposer_reward": "0.040000000000000000",
+                "community_tax": "0.020000000000000000",
+                "withdraw_addr_enabled": true
+            },
+            "previous_proposer": "stvalcons1v99lac5dzz73nd8hux6kw4fnqh43ag4q5s2j5v",
+            "validator_accumulated_commissions": [
+                {
+                    "accumulated": [
+                        {
+                            "amount": "1284524.024000000000000000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "validator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g"
+                }
+            ],
+            "validator_current_rewards": [
+                {
+                    "rewards": {
+                        "period": "2",
+                        "rewards": [
+                            {
+                                "amount": "11560716.216000000000000000",
+                                "denom": "ustos"
+                            }
+                        ]
+                    },
+                    "validator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g"
+                }
+            ],
+            "validator_historical_rewards": [
+                {
+                    "period": "1",
+                    "rewards": {
+                        "cumulative_reward_ratio": null,
+                        "reference_count": 2
+                    },
+                    "validator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g"
+                }
+            ],
+            "validator_slash_events": []
+        },
+        "genutil": {
+            "gentxs": []
+        },
+        "gov": {
+            "deposit_params": {
+                "max_deposit_period": "101000000000",
+                "min_deposit": [
+                    {
+                        "amount": "10000",
+                        "denom": "ustos"
+                    }
+                ]
+            },
+            "deposits": null,
+            "proposals": [
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"max_deposit_period\": \"100000000000\"\n      }"
+                                },
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                },
+                                {
+                                    "key": "votingparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                },
+                                {
+                                    "key": "votingparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                },
+                                {
+                                    "key": "tallyparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"quorum\": \"0.400000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in GOV Module",
+                            "title": "Param-Change All GOV Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T01:18:31.198631947Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "1",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T01:16:51.198631947Z",
+                    "total_deposit": [
+                        {
+                            "amount": "100010000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T01:18:46.380273538Z",
+                    "voting_start_time": "2021-06-22T01:17:06.380273538Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"max_deposit_period\": \"100000000000\"\n      }"
+                                },
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                },
+                                {
+                                    "key": "votingparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                },
+                                {
+                                    "key": "votingparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"voting_period\": \"100000000000\"\n      }"
+                                },
+                                {
+                                    "key": "tallyparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"quorum\": \"0.400000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in GOV Module",
+                            "title": "Param-Change All GOV Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T01:42:30.195781063Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "0"
+                    },
+                    "id": "2",
+                    "proposal_status": "Rejected",
+                    "submit_time": "2021-06-22T01:40:50.195781063Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T01:42:30.195781063Z",
+                    "voting_start_time": "2021-06-22T01:40:50.195781063Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"max_deposit_period\": \"101000000000\"\n      }"
+                                },
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                },
+                                {
+                                    "key": "votingparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"voting_period\": \"101000000000\"\n      }"
+                                },
+                                {
+                                    "key": "tallyparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"quorum\": \"0.334000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in GOV Module",
+                            "title": "Param-Change All GOV Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T01:46:41.36744515Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "3",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T01:45:01.36744515Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T01:46:41.36744515Z",
+                    "voting_start_time": "2021-06-22T01:45:01.36744515Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"max_deposit_period\": \"101000000000\"\n      }"
+                                },
+                                {
+                                    "key": "depositparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"min_deposit\": [\n          {\n            \"denom\": \"ustos\",\n            \"amount\": \"10000\"\n          }\n        ]\n      }"
+                                },
+                                {
+                                    "key": "votingparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"voting_period\": \"101000000000\"\n      }"
+                                },
+                                {
+                                    "key": "tallyparams",
+                                    "subspace": "gov",
+                                    "value": "{\n        \"quorum\": \"0.334000000000000000\",\n        \"threshold\": \"0.500000000000000000\",\n        \"veto\": \"0.334000000000000000\"\n      }"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in GOV Module",
+                            "title": "Param-Change All GOV Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T13:51:43.781108497Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "4",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T13:50:02.781108497Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T13:51:43.781108497Z",
+                    "voting_start_time": "2021-06-22T13:50:02.781108497Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "MaxValidators",
+                                    "subspace": "staking",
+                                    "value": "4"
+                                },
+                                {
+                                    "key": "UnbondingTime",
+                                    "subspace": "staking",
+                                    "value": "\"1209600000000000\""
+                                },
+                                {
+                                    "key": "KeyMaxEntries",
+                                    "subspace": "staking",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "BondDenom",
+                                    "subspace": "staking",
+                                    "value": "\"ustos\""
+                                },
+                                {
+                                    "key": "HistoricalEntries",
+                                    "subspace": "staking",
+                                    "value": "3"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in Staking Module",
+                            "title": "Param-Change All Staking Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T14:00:38.133090416Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "5",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T13:58:57.133090416Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T14:00:38.133090416Z",
+                    "voting_start_time": "2021-06-22T13:58:57.133090416Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "SignedBlocksWindow",
+                                    "subspace": "slashing",
+                                    "value": "\"10000\""
+                                },
+                                {
+                                    "key": "MinSignedPerWindow",
+                                    "subspace": "slashing",
+                                    "value": "\"0.050000000000000000\""
+                                },
+                                {
+                                    "key": "DowntimeJailDuration",
+                                    "subspace": "slashing",
+                                    "value": "\"600000000000\""
+                                },
+                                {
+                                    "key": "SlashFractionDoubleSign",
+                                    "subspace": "slashing",
+                                    "value": "\"0.050000000000000000\""
+                                },
+                                {
+                                    "key": "SlashFractionDowntime",
+                                    "subspace": "slashing",
+                                    "value": "\"0.000100000000000000\""
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in slashing Module",
+                            "title": "Param-Change All slashing Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T14:05:42.482243082Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "6",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T14:04:01.482243082Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T14:05:42.482243082Z",
+                    "voting_start_time": "2021-06-22T14:04:01.482243082Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "communitytax",
+                                    "subspace": "distribution",
+                                    "value": "\"0.020000000000000000\""
+                                },
+                                {
+                                    "key": "baseproposerreward",
+                                    "subspace": "distribution",
+                                    "value": "\"0.010000000000000000\""
+                                },
+                                {
+                                    "key": "bonusproposerreward",
+                                    "subspace": "distribution",
+                                    "value": "\"0.040000000000000000\""
+                                },
+                                {
+                                    "key": "withdrawaddrenabled",
+                                    "subspace": "distribution",
+                                    "value": "true"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in distribution Module",
+                            "title": "Param-Change All distribution Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T15:28:07.254822354Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "7",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T15:26:26.254822354Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T15:28:07.254822354Z",
+                    "voting_start_time": "2021-06-22T15:26:26.254822354Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "MintDenom",
+                                    "subspace": "mint",
+                                    "value": "\"ustos\""
+                                },
+                                {
+                                    "key": "InflationRateChange",
+                                    "subspace": "mint",
+                                    "value": "\"0.130000000000000000\""
+                                },
+                                {
+                                    "key": "InflationMax",
+                                    "subspace": "mint",
+                                    "value": "\"0.200000000000000000\""
+                                },
+                                {
+                                    "key": "InflationMin",
+                                    "subspace": "mint",
+                                    "value": "\"0.070000000000000000\""
+                                },
+                                {
+                                    "key": "BlocksPerYear",
+                                    "subspace": "mint",
+                                    "value": "\"4360000\""
+                                },
+                                {
+                                    "key": "GoalBonded",
+                                    "subspace": "mint",
+                                    "value": "\"0.670000000000000000\""
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in mint Module",
+                            "title": "Param-Change All mint Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T15:40:38.855808168Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "8",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T15:38:57.855808168Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T15:40:38.855808168Z",
+                    "voting_start_time": "2021-06-22T15:38:57.855808168Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "ConstantFee",
+                                    "subspace": "crisis",
+                                    "value": "{\n        \"denom\": \"ustos\",\n        \"amount\": \"1333000000\"\n      }"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in crisis Module",
+                            "title": "Param-Change All crisis Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T16:14:29.668637478Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "9",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T16:12:48.668637478Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T16:14:29.668637478Z",
+                    "voting_start_time": "2021-06-22T16:12:48.668637478Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "MaxMemoCharacters",
+                                    "subspace": "auth",
+                                    "value": "\"512\""
+                                },
+                                {
+                                    "key": "TxSigLimit",
+                                    "subspace": "auth",
+                                    "value": "\"7\""
+                                },
+                                {
+                                    "key": "TxSizeCostPerByte",
+                                    "subspace": "auth",
+                                    "value": "\"10\""
+                                },
+                                {
+                                    "key": "SigVerifyCostED25519",
+                                    "subspace": "auth",
+                                    "value": "\"590\""
+                                },
+                                {
+                                    "key": "SigVerifyCostSecp256k1",
+                                    "subspace": "auth",
+                                    "value": "\"1000\""
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in auth Module",
+                            "title": "Param-Change All auth Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T17:51:07.001013599Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "10",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T17:49:26.001013599Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T17:51:07.001013599Z",
+                    "voting_start_time": "2021-06-22T17:49:26.001013599Z"
+                },
+                {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "changes": [
+                                {
+                                    "key": "sendenabled",
+                                    "subspace": "bank",
+                                    "value": "true"
+                                }
+                            ],
+                            "description": "This is a test to update all param-changes together in bank Module",
+                            "title": "Param-Change All bank Params"
+                        }
+                    },
+                    "deposit_end_time": "2021-06-22T18:01:00.346142137Z",
+                    "final_tally_result": {
+                        "abstain": "0",
+                        "no": "0",
+                        "no_with_veto": "0",
+                        "yes": "500000000000"
+                    },
+                    "id": "11",
+                    "proposal_status": "Passed",
+                    "submit_time": "2021-06-22T17:59:19.346142137Z",
+                    "total_deposit": [
+                        {
+                            "amount": "10000",
+                            "denom": "ustos"
+                        }
+                    ],
+                    "voting_end_time": "2021-06-22T18:01:00.346142137Z",
+                    "voting_start_time": "2021-06-22T17:59:19.346142137Z"
+                }
+            ],
+            "starting_proposal_id": "12",
+            "tally_params": {
+                "quorum": "0.334000000000000000",
+                "threshold": "0.500000000000000000",
+                "veto": "0.334000000000000000"
+            },
+            "votes": null,
+            "voting_params": {
+                "voting_period": "101000000000"
+            }
+        },
+        "mint": {
+            "minter": {
+                "annual_provisions": "130005024662.790929308024276853",
+                "inflation": "0.130003325835100343"
+            },
+            "params": {
+                "blocks_per_year": "4360000",
+                "goal_bonded": "0.670000000000000000",
+                "inflation_max": "0.200000000000000000",
+                "inflation_min": "0.070000000000000000",
+                "inflation_rate_change": "0.130000000000000000",
+                "mint_denom": "ustos"
+            }
+        },
+        "pot": {
+            "foundation_account": "",
+            "initial_uoz_price": "10000000000",
+            "mature_epoch": "2016",
+            "params": {
+                "bond_denom": "ustos",
+                "mining_reward_params": [
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "2000",
+                        "mining_reward": "80000000000",
+                        "resource_node_percentage_in_ten_thousand": "6000",
+                        "total_mined_valve_end": "16819200000000000",
+                        "total_mined_valve_start": "0"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1800",
+                        "mining_reward": "40000000000",
+                        "resource_node_percentage_in_ten_thousand": "6200",
+                        "total_mined_valve_end": "25228800000000000",
+                        "total_mined_valve_start": "16819200000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1600",
+                        "mining_reward": "20000000000",
+                        "resource_node_percentage_in_ten_thousand": "6400",
+                        "total_mined_valve_end": "29433600000000000",
+                        "total_mined_valve_start": "25228800000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1400",
+                        "mining_reward": "10000000000",
+                        "resource_node_percentage_in_ten_thousand": "6600",
+                        "total_mined_valve_end": "31536000000000000",
+                        "total_mined_valve_start": "29433600000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1200",
+                        "mining_reward": "5000000000",
+                        "resource_node_percentage_in_ten_thousand": "6800",
+                        "total_mined_valve_end": "32587200000000000",
+                        "total_mined_valve_start": "31536000000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1000",
+                        "mining_reward": "2500000000",
+                        "resource_node_percentage_in_ten_thousand": "7000",
+                        "total_mined_valve_end": "40000000000000000",
+                        "total_mined_valve_start": "32587200000000000"
+                    }
+                ]
+            }
+        },
+        "register": {
+            "indexing_nodes": null,
+            "last_indexing_node_stakes": null,
+            "last_indexing_node_total_stake": "0",
+            "last_resource_node_stakes": null,
+            "last_resource_node_total_stake": "0",
+            "params": {
+                "bond_denom": "ustos"
+            },
+            "resource_nodes": null
+        },
+        "sds": {},
+        "slashing": {
+            "missed_blocks": {
+                "stvalcons1v99lac5dzz73nd8hux6kw4fnqh43ag4q5s2j5v": []
+            },
+            "params": {
+                "downtime_jail_duration": "600000000000",
+                "min_signed_per_window": "0.050000000000000000",
+                "signed_blocks_window": "10000",
+                "slash_fraction_double_sign": "0.050000000000000000",
+                "slash_fraction_downtime": "0.000100000000000000"
+            },
+            "signing_infos": {
+                "stvalcons1v99lac5dzz73nd8hux6kw4fnqh43ag4q5s2j5v": {
+                    "address": "stvalcons1v99lac5dzz73nd8hux6kw4fnqh43ag4q5s2j5v",
+                    "index_offset": "583",
+                    "jailed_until": "1970-01-01T00:00:00Z",
+                    "missed_blocks_counter": "0",
+                    "start_height": "0",
+                    "tombstoned": false
+                }
+            }
+        },
+        "staking": {
+            "delegations": [
+                {
+                    "delegator_address": "st1duwz8q4pgqk420efx6j6mvhfcm5r60nr0t6cer",
+                    "shares": "500000000000.000000000000000000",
+                    "validator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g"
+                }
+            ],
+            "exported": true,
+            "last_total_power": "500000",
+            "last_validator_powers": [
+                {
+                    "Address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g",
+                    "Power": "500000"
+                }
+            ],
+            "params": {
+                "bond_denom": "ustos",
+                "historical_entries": 3,
+                "max_entries": 10,
+                "max_validators": 4,
+                "unbonding_time": "1209600000000000"
+            },
+            "redelegations": null,
+            "unbonding_delegations": null,
+            "validators": [
+                {
+                    "commission": {
+                        "commission_rates": {
+                            "max_change_rate": "0.010000000000000000",
+                            "max_rate": "0.200000000000000000",
+                            "rate": "0.100000000000000000"
+                        },
+                        "update_time": "2021-06-22T01:09:24.359694482Z"
+                    },
+                    "consensus_pubkey": "stvalconspub1zcjduepqsjcjha4q8cyee2rzeyzdlp0p99psy0zkwzlv5jy5paapumz5xmyq6a8r9g",
+                    "delegator_shares": "500000000000.000000000000000000",
+                    "description": {
+                        "details": "",
+                        "identity": "",
+                        "moniker": "node",
+                        "security_contact": "",
+                        "website": ""
+                    },
+                    "jailed": false,
+                    "min_self_delegation": "1",
+                    "operator_address": "stvaloper1duwz8q4pgqk420efx6j6mvhfcm5r60nrc8nc9g",
+                    "status": 2,
+                    "tokens": "500000000000",
+                    "unbonding_height": "0",
+                    "unbonding_time": "1970-01-01T00:00:00Z"
+                }
+            ]
+        },
+        "supply": {
+            "supply": [
+                {
+                    "amount": "1000013097388",
+                    "denom": "ustos"
+                }
+            ]
+        },
+        "upgrade": {}
+    },
+    "chain_id": "test-chain",
+    "consensus_params": {
+        "block": {
+            "max_bytes": "22020096",
+            "max_gas": "-1",
+            "time_iota_ms": "1000"
+        },
+        "evidence": {
+            "max_age_duration": "172800000000000",
+            "max_age_num_blocks": "100000"
+        },
+        "validator": {
+            "pub_key_types": [
+                "ed25519"
+            ]
+        }
+    },
+    "genesis_time": "2021-06-22T01:09:24.359694482Z",
+    "validators": [
+        {
+            "address": "",
+            "name": "node",
+            "power": "500000",
+            "pub_key": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "hLEr9qA+CZyoYskE34XhKUMCPFZwvspIlA96HmxUNsg="
+            }
+        }
+    ]
+}
+
+```
+
 
 Finally, this article refers to [`Cosmos Parameter-Change Documentation`](https://figment.io/resources/cosmos-parameter-change-documentation/), where more details and explanations could be found. 
 
