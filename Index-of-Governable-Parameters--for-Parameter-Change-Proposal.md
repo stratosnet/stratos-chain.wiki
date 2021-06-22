@@ -675,7 +675,27 @@ The `crisis` module contains the following parameter
 
 ### Example: changing all parameters from the `crisis` module
 ```
+{
+  "title": "Param-Change All crisis Params",
+  "description": "This is a test to update all param-changes together in crisis Module",
+  "changes": [
+    {
+      "subspace": "crisis",
+      "key": "ConstantFee",
+      "value": {
+        "denom": "ustos",
+        "amount": "1333000000"
+      }
+    }
 
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
 ```
 
 ### Checking the current parameters of the `crisis` module
