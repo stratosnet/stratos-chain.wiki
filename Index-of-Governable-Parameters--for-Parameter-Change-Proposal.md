@@ -673,6 +673,16 @@ The `crisis` module contains the following parameter
 |---------------|--------|:----------------------------------------------------------------------------------------------------|
 | ConstantFee | object (coin) | {"denom":"ustos","amount":"1333000000"} |
 
+### Example: changing all parameters from the `crisis` module
+```
+
+```
+
+### Checking the current parameters of the `crisis` module
+```
+root@9ea7c19ae1d5:/stratos-chaind# 
+```
+
 ***
 
 <a name="mint"/>
@@ -749,3 +759,65 @@ The `mint` module contains the following parameters
 | InflationMin        | string (dec)    | "0.070000000000000000" |
 | GoalBonded          | string (dec)    | "0.670000000000000000" |
 | BlocksPerYear       | string (uint64) | "4360000"              |
+
+### Example: changing all parameters from the `mint` module
+```
+{
+  "title": "Param-Change All mint Params",
+  "description": "This is a test to update all param-changes together in mint Module",
+  "changes": [
+    {
+      "subspace": "mint",
+      "key": "MintDenom",
+      "value": "ustos"
+    },
+
+    {
+      "subspace": "mint",
+      "key": "InflationRateChange",
+      "value": 	"0.130000000000000000"
+    },
+
+    {
+      "subspace": "mint",
+      "key": "InflationMax",
+      "value": 	"0.200000000000000000"
+    },
+    {
+      "subspace": "mint",
+      "key": "InflationMin",
+      "value": 	"0.070000000000000000"
+    },
+
+    {
+      "subspace": "mint",
+      "key": "BlocksPerYear",
+      "value": 	"4360000"
+    },
+
+    {
+      "subspace": "mint",
+      "key": "GoalBonded",
+      "value": "0.670000000000000000"
+    }
+
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
+```
+
+### Checking the current parameters of the `mint` module
+```
+root@9ea7c19ae1d5:/stratos-chaind# ./build/stratos-chaincli query mint params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+mint_denom: ustos
+inflation_rate_change: "0.130000000000000000"
+inflation_max: "0.200000000000000000"
+inflation_min: "0.070000000000000000"
+goal_bonded: "0.670000000000000000"
+blocks_per_year: 4360000
+```
