@@ -526,7 +526,7 @@ The `slashing` module contains the following parameters
 }
 ```
 
-### Checking the current parameters of the `gov` module
+### Checking the current parameters of the `slashing` module
 ```
 root@2cc909b447ef:/mnt/hgfs/code/multinodes/stratos-chain$ ./build/stratos-chaincli query slashing params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
 signed_blocks_window: 10000
@@ -600,7 +600,54 @@ The `distribution` module contains the following parameters
 | bonusproposerreward | string (dec) | "0.040000000000000000" |
 | withdrawaddrenabled | bool         | true                   |
 
+### Example: changing all parameters from the `distribution` module
+```
+{
+  "title": "Param-Change All distribution Params",
+  "description": "This is a test to update all param-changes together in distribution Module",
+  "changes": [
+    {
+      "subspace": "distribution",
+      "key": "communitytax",
+      "value": "0.020000000000000000"
+    },
 
+    {
+      "subspace": "distribution",
+      "key": "baseproposerreward",
+      "value": "0.010000000000000000"
+    },
+
+    {
+      "subspace": "distribution",
+      "key": "bonusproposerreward",
+      "value": "0.040000000000000000"
+    },
+
+    {
+      "subspace": "distribution",
+      "key": "withdrawaddrenabled",
+      "value": true
+    }
+
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
+```
+
+### Checking the current parameters of the `distribution` module
+```
+root@9ea7c19ae1d5:/stratos-chaind# ./build/stratos-chaincli query distribution params --home=node0/stratos-chaincli --chain-id=test-chain-localnet
+community_tax: "0.020000000000000000"
+base_proposer_reward: "0.010000000000000000"
+bonus_proposer_reward: "0.040000000000000000"
+withdraw_addr_enabled: true
+```
 
 ***
 
