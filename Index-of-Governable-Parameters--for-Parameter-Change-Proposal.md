@@ -42,6 +42,8 @@ Next, we can get the current `chain state` by dumping the chain state JSON file 
 stratos-chaind export > dump.json --home=node0/stratos-chaind/
 ```
 
+This JSON file is similar to the chain `genesis.json` file. 
+
 Finally, this article refers to [`Cosmos Parameter-Change Documentation`](https://figment.io/resources/cosmos-parameter-change-documentation/), where more details and explanations could be found. 
 
 # Stratos-chain Hub - Index of Parameters
