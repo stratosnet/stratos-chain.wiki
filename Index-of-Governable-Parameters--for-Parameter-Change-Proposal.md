@@ -1514,7 +1514,7 @@ Proportion of stake that is slashed for being offline `too long`. `Stratos-chain
 
 If a validator in the active set is offline for `too long`, the system will permanently burn ("slash") that validator's total delegations (aka `stake-backing`) by a `SlashFractionDowntime` of `0.000100000000000000` (0.01%). All delegators to an offending validator will lose 0.01% of all STOSs delegated to this validator. At this point the validator will be "[`jailed`](https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)", which means the validator will be temporarily removed from the active set of validators so the validator's `stake-backing` will only be slashed one time.
 
-# Technical Specifications
+### Technical Specifications
 
 The `slashing` module enables blockchains to dis-incentivize any attributable action by a protocol-recognized actor with value at stake by penalizing them("slashing").
 
@@ -1639,7 +1639,7 @@ bonus_proposer_reward: "0.040000000000000000"
 ```
 Though the system will not allow eg. `baseproposerreward` to be a value greater than 1.0, it will allow the [`communitytax`](#1-communitytax), [`baseproposerreward`](#2-baseproposerreward), and [`bonusproposerreward`](#3-bonusproposerreward) parameters values to total an amount greater than 1.00, which will apparently lead to panic and halt. 
 
-## Technical Specifications
+### Technical Specifications
 
 The `distribution` module enables a simple distribution mechanism that passively distributes rewards between validators and delegators. Collected rewards are pooled globally and divided out passively to validators and delegators. Each validator has the opportunity to charge commission to the delegators on the rewards collected on behalf of the delegators. Fees are collected directly into a global reward pool and validator proposer-reward pool.
 
@@ -1715,7 +1715,7 @@ The amount required to send a message to halt the Stratos-chain if an invariant 
 
 A Stratos-chain account (address) can send a transaction message that will halt the Stratos-chain if an invariant is broken. An example of this would be if all of the account balances in total did not equal the total supply. This kind of transaction could consume excessive amounts of gas to compute, beyond the maximum allowable block gas limit. `ConstantFee` makes it possible to bypass the gas limit in order to process this transaction, while setting a cost to dis-incentivize using the function to attack the network. The cost of the transaction is `1333000000` `ustos` (1,333 STOS) and will effectively not be paid if the chain halts due to a broken invariant (which similar to being refunded). If the invariant is not broken, then `ConstantFee` will be paid.
 
-# Technical Specifications
+### Technical Specifications
 
 The `crisis` module is responsible for halting the blockchain under the circumstance that a blockchain invariant is broken. Invariants can be registered with the application during the application initialization process.
 
@@ -1890,7 +1890,7 @@ goal_bonded: "0.670000000000000000"
 blocks_per_year: 4360000
 ```
 
-## Community-Spend Proposal
+# Community-Spend Proposal
 
 Funds from the Stratos Community Pool may be spent via a governance `community-pool-spend` proposal. When a `community-pool-spend` proposal passes successfully, the number of STOSs encoded in the proposal will be transferred from the community pool to the address encoded in the proposal, and this will happen immediately after the voting period ends.
 
