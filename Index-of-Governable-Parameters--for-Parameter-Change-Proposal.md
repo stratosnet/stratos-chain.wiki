@@ -1894,7 +1894,7 @@ blocks_per_year: 4360000
 
 Funds from the Stratos Community Pool may be spent via a governance `community-pool-spend` proposal. When a `community-pool-spend` proposal passes successfully, the number of STOSs encoded in the proposal will be transferred from the community pool to the address encoded in the proposal, and this will happen immediately after the voting period ends.
 
-Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. communitypoolspend.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For a `community-pool-spend` proposal, there are six components
+Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. `communitypoolspend.json`) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For a `community-pool-spend` proposal, there are six components
 
 * [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
 * [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
@@ -1903,6 +1903,9 @@ Prior to sending the transaction that submits the proposal on-chain, a JSON file
 * [`deposit`](#deposit): the amount that will be contributed to the deposit (in micro-STOS "ustos") from the account submitting the proposal
 
 ### Example: community-spend proposal
+
+`communitypoolspend.json` File
+
 ```
 {
   "title": "Community Pool Spend",
@@ -1922,7 +1925,14 @@ Prior to sending the transaction that submits the proposal on-chain, a JSON file
   ]
 }
 ```
-### verify the result of community pool spend proposal in the `dump.json` file
+
+### Submit a community-pool-spend proposal
+
+```
+./build/stratos-chaincli tx gov submit-proposal community-pool-spend ./build/helpers/communitypoolspend.json --from=st1duwz8q4pgqk420efx6j6mvhfcm5r60nr0t6cer --home=build/node/stratos-chaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
+```
+
+### Verify the result of community pool spend proposal in the `dump.json` file
 ```
 ...
  "gov": {
