@@ -1890,11 +1890,11 @@ goal_bonded: "0.670000000000000000"
 blocks_per_year: 4360000
 ```
 
-# Community-Spend Proposal
+# Community-Pool-Spend Proposal
 
 Funds from the Stratos Community Pool may be spent via a governance `community-pool-spend` proposal. When a `community-pool-spend` proposal passes successfully, the number of STOSs encoded in the proposal will be transferred from the community pool to the address encoded in the proposal, and this will happen immediately after the voting period ends.
 
-Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. `communitypoolspend.json`) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For a `community-pool-spend` proposal, there are six components
+Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. `community_pool_spend.json`) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For a `community-pool-spend` proposal, there are six components
 
 * [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
 * [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
@@ -1904,7 +1904,7 @@ Prior to sending the transaction that submits the proposal on-chain, a JSON file
 
 ### Example: community-spend proposal
 
-`communitypoolspend.json` File
+`community_pool_spend.json` File
 
 ```
 {
