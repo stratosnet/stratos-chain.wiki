@@ -1894,4 +1894,90 @@ blocks_per_year: 4360000
 
 Funds from the Stratos Community Pool may be spent via a governance `community-pool-spend` proposal. When a `community-pool-spend` proposal passes successfully, the number of STOSs encoded in the proposal will be transferred from the community pool to the address encoded in the proposal, and this will happen immediately after the voting period ends.
 
+Prior to sending the transaction that submits the proposal on-chain, a JSON file(eg. communitypoolspend.json) must be created. This file will contain the information that will be stored on-chain as the governance proposal. For a `community-pool-spend` proposal, there are six components
+
+* [`title`](#title): the distinguishing name of the proposal, typically the way the that explorers list proposals
+* [`description`](#description): the body of the proposal that further describes what is being proposed and details surrounding the proposal
+* [`recipient`](#recipient):  the Stratos-chain Hub (hex-based) address that will receive funding from the Community Pool
+* [`amount`](#amount): the amount of funding that the recipient will receive in micro-STOS(ustos)
+* [`deposit`](#deposit): the amount that will be contributed to the deposit (in micro-STOS "ustos") from the account submitting the proposal
+
+### Example: community-spend proposal
+```
+{
+  "title": "Community Pool Spend",
+  "description": "This is a test for Community Pool Spend",
+  "recipient": "st1duwz8q4pgqk420efx6j6mvhfcm5r60nr0t6cer",
+  "amount": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ],
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000"
+    }
+  ]
+}
+```
+### verify the result of community pool spend proposal in the `dump.json` file
+```
+...
+ "gov": {
+        "deposit_params": {
+            "max_deposit_period": "101000000000",
+            "min_deposit": [
+                {
+                    "amount": "10000",
+                    "denom": "ustos"
+                }
+            ]
+        },
+        "deposits": null,
+        "proposals": [
+            ...
+
+           {
+              "content": {
+                  "type": "cosmos-sdk/CommunityPoolSpendProposal",
+                  "value": {
+                      "amount": [
+                         {
+                              "amount": "10000",
+                              "denom": "ustos"
+                         }
+                      ],
+                      "description": "This is a test for Community Pool Spend",
+                      "recipient": "st1duwz8q4pgqk420efx6j6mvhfcm5r60nr0t6cer",
+                      "title": "Community Pool Spend"
+                  }
+              },
+              "deposit_end_time": "2021-06-22T23:06:08.234215267Z",
+              "final_tally_result": {
+                  "abstain": "0",
+                  "no": "0",
+                  "no_with_veto": "0",
+                  "yes": "500000000000"
+              },
+              "id": "12",
+              "proposal_status": "Passed",
+              "submit_time": "2021-06-22T23:04:27.234215267Z",
+              "total_deposit": [
+                  {
+                      "amount": "10000",
+                      "denom": "ustos"
+                  }
+              ],
+              "voting_end_time": "2021-06-22T23:06:08.234215267Z",
+              "voting_start_time": "2021-06-22T23:04:27.234215267Z"
+              }
+          ],
+
+         ...
+    },
+
+
+```
 
