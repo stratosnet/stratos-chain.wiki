@@ -1889,3 +1889,9 @@ inflation_min: "0.070000000000000000"
 goal_bonded: "0.670000000000000000"
 blocks_per_year: 4360000
 ```
+
+## Community-Spend Proposal
+
+Funds from the Stratos Community Pool may be spent via a governance `community-pool-spend` proposal. When a `community-pool-spend` proposal passes successfully, the number of STOSs encoded in the proposal will be transferred from the community pool to the address encoded in the proposal, and this will happen immediately after the voting period ends.
+
+
