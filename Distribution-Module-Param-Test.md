@@ -4,7 +4,7 @@
 The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` parameter test consists of the following sections
 
 1. [`default params`](#default-params) - 0.020000000000000000 (proportion)
-2. [`community_tax`](#communitytax) - 0.020000000000000000 (proportion)
+2. [`community_tax`](#community_tax) - 0.020000000000000000 (proportion)
 3. [`base_proposer_reward`](#base_proposer_reward) - 0.010000000000000000 (proportion)
 4. [`bonus_proposer_reward`](#bonus_proposer_reward) - 0.040000000000000000 (proportion)
 5. [`withdraw_addr_enabled`](#withdraw_addr_enabled) - true
@@ -115,15 +115,15 @@ withdraw_addr_enabled: true
 ```
 
 
-## communitytax 
+## community_tax 
 
-communitytax determines the proportion of staking rewards diverted to the community pool. Its value should be  `0 <= communitytax < 1` by testing
+`communitytax` determines the proportion of staking rewards diverted to the community pool. Its value should be  `0 <= communitytax < 1` by testing
 
-Decreasing the value of the communitytax parameter will decrease the rate that the community pool is funded and will 
+Decreasing the value of the `communitytax` parameter will decrease the rate that the community pool is funded and will 
 increase the staking rewards captured by staking participants. This will make it more likely for the community pool 
 to be exhausted and could potentially increase the motivation for participants to stake.
 
-Increasing the value of the communitytax parameter will increase the rate that the community pool is funded and will 
+Increasing the value of the `communitytax` parameter will increase the rate that the community pool is funded and will 
 decrease the staking rewards captured by staking participants. This will make it more less for the community pool 
 to be exhausted and could potentially decrease the motivation for participants to stake.
 
