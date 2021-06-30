@@ -1,6 +1,19 @@
 # Distribution Module Test
 
-## Normal Params
+# Overview
+
+
+
+* [`default params`](#default): Authentication of accounts and transactions
+* [`bank`](#bank): Token transfer functionalities
+* [`gov`](#gov): On-chain governance proposals and voting
+* [`staking`](#staking): Proof-of-stake layer
+* [`slashing`](#slashing): Validator punishment mechanisms
+* [`distribution`](#distribution): Fee distribution and staking token provision distribution
+* [`crisis`](#crisis): Halting the blockchain under certain circumstances
+* [`mint`](#mint):  Creation of new units of staking token
+
+## Default Params
 
 All Txs are valid 
 
