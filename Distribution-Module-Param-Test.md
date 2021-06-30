@@ -3,12 +3,12 @@
 ## Overview
 The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` parameter test consists of the following sections
 
-1. [`default params`](#default-params) - 0.020000000000000000 (proportion)
-2. [`community_tax`](#community_tax) - 0.020000000000000000 (proportion)
-3. [`base_proposer_reward`](#base_proposer_reward) - 0.010000000000000000 (proportion)
-4. [`bonus_proposer_reward`](#bonus_proposer_reward) - 0.040000000000000000 (proportion)
-5. [`withdraw_addr_enabled`](#withdraw_addr_enabled) - true
-6. [`summary`](#Summary) - true
+1. [`default params`](#default-params) - 0.020000000000000000 (default proportion)
+2. [`community_tax`](#community_tax) - 0.020000000000000000 (default proportion)
+3. [`base_proposer_reward`](#base_proposer_reward) - 0.010000000000000000 (default proportion)
+4. [`bonus_proposer_reward`](#bonus_proposer_reward) - 0.040000000000000000 (default proportion)
+5. [`withdraw_addr_enabled`](#withdraw_addr_enabled) - default as true
+6. [`summary`](#Summary)
 
 
 ### Commands
