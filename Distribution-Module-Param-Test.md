@@ -1,7 +1,7 @@
 # Distribution Module Test
 
 # Overview
-The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` parameter test include the following sections
+The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` parameter test consists of the following sections
 
 1. [`default params`](#default-params) - 0.020000000000000000 (proportion)
 2. [`community_tax`](#communitytax) - 0.020000000000000000 (proportion)
