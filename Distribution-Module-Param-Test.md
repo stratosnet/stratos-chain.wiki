@@ -1,6 +1,6 @@
 # Distribution Module Test
 
-# Overview
+## Overview
 The `distribution` module is responsible for distributing staking rewards between validators, delegators, and the Community Pool. `distribution` parameter test consists of the following sections
 
 1. [`default params`](#default-params) - 0.020000000000000000 (proportion)
@@ -9,6 +9,19 @@ The `distribution` module is responsible for distributing staking rewards betwee
 4. [`bonus_proposer_reward`](#bonus_proposer_reward) - 0.040000000000000000 (proportion)
 5. [`withdraw_addr_enabled`](#withdraw_addr_enabled) - true
 6. [`summary`](#Summary) - true
+
+
+### Commands
+
+```
+./build/stchaincli tx gov submit-proposal param-change ./build/helpers/param_change.json --from=st1hpkwcqd2gcpxcfw3lt3rga0epedh9xyqral48q --home=build/node/stchaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
+
+./build/stchaincli tx gov deposit 1 100000000ustos --from st1hpkwcqd2gcpxcfw3lt3rga0epedh9xyqral48q --home=build/node/stchaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
+
+./build/stchaincli tx gov vote 1 yes --from st1hpkwcqd2gcpxcfw3lt3rga0epedh9xyqral48q  --home=build/node/stchaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
+
+```
+The `param_change.json` will be showed in detail in each testing section.
 
 
 ## default-params
@@ -54,16 +67,7 @@ All Txs are valid
 }
 ```
 
-### Command
 
-```
-./build/stchaincli tx gov submit-proposal param-change ./build/helpers/param_change.json --from=st1hpkwcqd2gcpxcfw3lt3rga0epedh9xyqral48q --home=build/node/stchaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
-
-./build/stchaincli tx gov deposit 1 100000000ustos --from st1hpkwcqd2gcpxcfw3lt3rga0epedh9xyqral48q --home=build/node/stchaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
-
-./build/stchaincli tx gov vote 1 yes --from st1hpkwcqd2gcpxcfw3lt3rga0epedh9xyqral48q  --home=build/node/stchaincli --chain-id=test-chain --keyring-backend=test --broadcast-mode=sync
-
-```
 
 ### Query
 
