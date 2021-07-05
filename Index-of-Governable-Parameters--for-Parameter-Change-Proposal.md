@@ -1502,7 +1502,7 @@ The threshold-proportion of blocks is determined by this parameter, so the great
 ### 3. `DowntimeJailDuration`
 The suspension time (aka `jail` time) for a validator that is offline `too long`, in nanoseconds. `Stratos-chain` default: `600000000000`
 
-A validator in the active set that's offline for `too long`, besides being slashed, will be temporarily removed from the active set (aka `jailed`) for at least [`DowntimeJailDuration`](#3-DowntimeJailDuration), which is 10 minutes (`600000000000` nanoseconds) in default. During this time, a validator is not able to sign blocks and its delegators will not earn staking rewards. After the `DowntimeJailDuration` period has passed, the validator operator may send an [`unjail]`((https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)) transaction to resume validator operations.
+A validator in the active set that's offline for `too long`, besides being slashed, will be temporarily removed from the active set (aka `jailed`) for at least [`DowntimeJailDuration`](#3-DowntimeJailDuration), which is 10 minutes (`600000000000` nanoseconds) in default. During this time, a validator is not able to sign blocks and its delegators will not earn staking rewards. After the `DowntimeJailDuration` period has passed, the validator operator may send an [`unjail`]((https://docs.cosmos.network/master/modules/slashing/03_messages.html#unjail)) transaction to resume validator operations.
 
 ### 4. `SlashFractionDoubleSign`
 Proportion of stake-backing that is burned for equivocation (aka `double-signing`). `Stratos-chain` default: `0.050000000000000000`
