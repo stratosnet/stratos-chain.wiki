@@ -120,8 +120,201 @@ root@0ccf930ae06b:/stchaind# ./stchaincli query account st1nskjcyjwa23t2n2ls7fv0
 5. Initiating the new user
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-localnet --home=node6/stchaind
-  {"app_message":{"auth":{"accounts":[],"params":{"max_memo_characters":"256","sig_verify_cost_ed25519":"590","sig_verify_cost_secp256k1":"1000","tx_sig_limit":"7","tx_size_cost_per_byte":"10"}},"bank":{"send_enabled":true},"crisis":{"constant_fee":{"amount":"1000","denom":"stake"}},"distribution":{"delegator_starting_infos":[],"delegator_withdraw_infos":[],"fee_pool":{"community_pool":[]},"outstanding_rewards":[],"params":{"base_proposer_reward":"0.010000000000000000","bonus_proposer_reward":"0.040000000000000000","community_tax":"0.020000000000000000","withdraw_addr_enabled":true},"previous_proposer":"","validator_accumulated_commissions":[],"validator_current_rewards":[],"validator_historical_rewards":[],"validator_slash_events":[]},"evidence":{"evidence":[],"params":{"max_evidence_age":"120000000000"}},"genutil":{"gentxs":[]},"gov":{"deposit_params":{"max_deposit_period":"172800000000000","min_deposit":[{"amount":"10000000","denom":"stake"}]},"deposits":null,"proposals":null,"starting_proposal_id":"1","tally_params":{"quorum":"0.334000000000000000","threshold":"0.500000000000000000","veto":"0.334000000000000000"},"votes":null,"voting_params":{"voting_period":"172800000000000"}},"mint":{"minter":{"annual_provisions":"0.000000000000000000","inflation":"0.130000000000000000"},"params":{"blocks_per_year":"6311520","goal_bonded":"0.670000000000000000","inflation_max":"0.200000000000000000","inflation_min":"0.070000000000000000","inflation_rate_change":"0.130000000000000000","mint_denom":"stake"}},"params":null,"pot":{"foundation_account":"","initial_uoz_price":"10000000000","params":{"bond_denom":"ustos","mature_epoch":"2016","mining_reward_params":[{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"2000","mining_reward":"80000000000","resource_node_percentage_in_ten_thousand":"6000","total_mined_valve_end":"16819200000000000","total_mined_valve_start":"0"},{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1800","mining_reward":"40000000000","resource_node_percentage_in_ten_thousand":"6200","total_mined_valve_end":"25228800000000000","total_mined_valve_start":"16819200000000000"},{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1600","mining_reward":"20000000000","resource_node_percentage_in_ten_thousand":"6400","total_mined_valve_end":"29433600000000000","total_mined_valve_start":"25228800000000000"},{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1400","mining_reward":"10000000000","resource_node_percentage_in_ten_thousand":"6600","total_mined_valve_end":"31536000000000000","total_mined_valve_start":"29433600000000000"},{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1200","mining_reward":"5000000000","resource_node_percentage_in_ten_thousand":"6800","total_mined_valve_end":"32587200000000000","total_mined_valve_start":"31536000000000000"},{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1000","mining_reward":"2500000000","resource_node_percentage_in_ten_thousand":"7000","total_mined_valve_end":"40000000000000000","total_mined_valve_start":"32587200000000000"}]}},"register":{"indexing_nodes":null,"last_indexing_node_stakes":null,"last_indexing_node_total_stake":"0","last_resource_node_stakes":null,"last_resource_node_total_stake":"0","params":{"bond_denom":"ustos"},"resource_nodes":null},"sds":{},"slashing":{"missed_blocks":{},"params":{"downtime_jail_duration":"600000000000","min_signed_per_window":"0.500000000000000000","signed_blocks_window":"100","slash_fraction_double_sign":"0.050000000000000000","slash_fraction_downtime":"0.010000000000000000"},"signing_infos":{}},"staking":{"delegations":null,"exported":false,"last_total_power":"0","last_validator_powers":null,"params":{"bond_denom":"stake","historical_entries":0,"max_entries":7,"max_validators":100,"unbonding_time":"1814400000000000"},"redelegations":null,"unbonding_delegations":null,"validators":null},"supply":{"supply":[]},"upgrade":{}},"chain_id":"test-chain-localnet","gentxs_dir":"","moniker":"node6","node_id":"eec0a2740a70e163b2dad3783c4ec3eb1288c80e"}
-   
+
+{
+    "app_message": {
+        "auth": {
+            "accounts": [],
+            "params": {
+                "max_memo_characters": "256",
+                "sig_verify_cost_ed25519": "590",
+                "sig_verify_cost_secp256k1": "1000",
+                "tx_sig_limit": "7",
+                "tx_size_cost_per_byte": "10"
+            }
+        },
+        "bank": {
+            "send_enabled": true
+        },
+        "crisis": {
+            "constant_fee": {
+                "amount": "1000",
+                "denom": "stake"
+            }
+        },
+        "distribution": {
+            "delegator_starting_infos": [],
+            "delegator_withdraw_infos": [],
+            "fee_pool": {
+                "community_pool": []
+            },
+            "outstanding_rewards": [],
+            "params": {
+                "base_proposer_reward": "0.010000000000000000",
+                "bonus_proposer_reward": "0.040000000000000000",
+                "community_tax": "0.020000000000000000",
+                "withdraw_addr_enabled": true
+            },
+            "previous_proposer": "",
+            "validator_accumulated_commissions": [],
+            "validator_current_rewards": [],
+            "validator_historical_rewards": [],
+            "validator_slash_events": []
+        },
+        "evidence": {
+            "evidence": [],
+            "params": {
+                "max_evidence_age": "120000000000"
+            }
+        },
+        "genutil": {
+            "gentxs": []
+        },
+        "gov": {
+            "deposit_params": {
+                "max_deposit_period": "172800000000000",
+                "min_deposit": [
+                    {
+                        "amount": "10000000",
+                        "denom": "stake"
+                    }
+                ]
+            },
+            "deposits": null,
+            "proposals": null,
+            "starting_proposal_id": "1",
+            "tally_params": {
+                "quorum": "0.334000000000000000",
+                "threshold": "0.500000000000000000",
+                "veto": "0.334000000000000000"
+            },
+            "votes": null,
+            "voting_params": {
+                "voting_period": "172800000000000"
+            }
+        },
+        "mint": {
+            "minter": {
+                "annual_provisions": "0.000000000000000000",
+                "inflation": "0.130000000000000000"
+            },
+            "params": {
+                "blocks_per_year": "6311520",
+                "goal_bonded": "0.670000000000000000",
+                "inflation_max": "0.200000000000000000",
+                "inflation_min": "0.070000000000000000",
+                "inflation_rate_change": "0.130000000000000000",
+                "mint_denom": "stake"
+            }
+        },
+        "params": null,
+        "pot": {
+            "foundation_account": "",
+            "initial_uoz_price": "10000000000",
+            "params": {
+                "bond_denom": "ustos",
+                "mature_epoch": "2016",
+                "mining_reward_params": [
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "2000",
+                        "mining_reward": "80000000000",
+                        "resource_node_percentage_in_ten_thousand": "6000",
+                        "total_mined_valve_end": "16819200000000000",
+                        "total_mined_valve_start": "0"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1800",
+                        "mining_reward": "40000000000",
+                        "resource_node_percentage_in_ten_thousand": "6200",
+                        "total_mined_valve_end": "25228800000000000",
+                        "total_mined_valve_start": "16819200000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1600",
+                        "mining_reward": "20000000000",
+                        "resource_node_percentage_in_ten_thousand": "6400",
+                        "total_mined_valve_end": "29433600000000000",
+                        "total_mined_valve_start": "25228800000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1400",
+                        "mining_reward": "10000000000",
+                        "resource_node_percentage_in_ten_thousand": "6600",
+                        "total_mined_valve_end": "31536000000000000",
+                        "total_mined_valve_start": "29433600000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1200",
+                        "mining_reward": "5000000000",
+                        "resource_node_percentage_in_ten_thousand": "6800",
+                        "total_mined_valve_end": "32587200000000000",
+                        "total_mined_valve_start": "31536000000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1000",
+                        "mining_reward": "2500000000",
+                        "resource_node_percentage_in_ten_thousand": "7000",
+                        "total_mined_valve_end": "40000000000000000",
+                        "total_mined_valve_start": "32587200000000000"
+                    }
+                ]
+            }
+        },
+        "register": {
+            "indexing_nodes": null,
+            "last_indexing_node_stakes": null,
+            "last_indexing_node_total_stake": "0",
+            "last_resource_node_stakes": null,
+            "last_resource_node_total_stake": "0",
+            "params": {
+                "bond_denom": "ustos"
+            },
+            "resource_nodes": null
+        },
+        "sds": {},
+        "slashing": {
+            "missed_blocks": {},
+            "params": {
+                "downtime_jail_duration": "600000000000",
+                "min_signed_per_window": "0.500000000000000000",
+                "signed_blocks_window": "100",
+                "slash_fraction_double_sign": "0.050000000000000000",
+                "slash_fraction_downtime": "0.010000000000000000"
+            },
+            "signing_infos": {}
+        },
+        "staking": {
+            "delegations": null,
+            "exported": false,
+            "last_total_power": "0",
+            "last_validator_powers": null,
+            "params": {
+                "bond_denom": "stake",
+                "historical_entries": 0,
+                "max_entries": 7,
+                "max_validators": 100,
+                "unbonding_time": "1814400000000000"
+            },
+            "redelegations": null,
+            "unbonding_delegations": null,
+            "validators": null
+        },
+        "supply": {
+            "supply": []
+        },
+        "upgrade": {}
+    },
+    "chain_id": "test-chain-localnet",
+    "gentxs_dir": "",
+    "moniker": "node6",
+    "node_id": "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"
+}
 ```
 
 6. Adding the account info of the newly-created validator to `app_state.accounts` array `build/node0/stchaind/config/genesis.json`.
