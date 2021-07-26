@@ -1,24 +1,24 @@
 ## Overview
 
-### [`gentx`](#gentx)
+### [`gentx`](#gentx-Command)
 
-### [`faucet`](#faucet)
+### [`faucet`](#faucet-Command)
 
-### [`debug`](#debug)
-* sub-commands: [`send`](#send)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`addr`](#addr)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`raw-bytes`](#raw-bytes)
+### [`debug`](#debug-Command)
+* sub-commands: [`pubkey`](#pubkey)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`addr`](#addr)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`raw-bytes`](#raw-bytes)
 
-### [`export`](#export)
+### [`export`](#export-Command)
 
-### [`version`](#version)
+### [`version`](#version-Command)
 
-#### [`tendermint`](#tendermint)
-* sub-commands: [`show-node-id`](#show-node-id)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`show-validator`](#show-validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`show-address`](#show-address)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`version`](#version)
+### [`tendermint`](#tendermint-Command)
+* sub-commands: [`show-node-id`](#show-node-id)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`show-validator`](#show-validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`show-address`](#show-address)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`version`](#-version)
 
 <br>
 
 ***
 
-### `gentx`
+### `gentx` Command
 This command is an alias of the `tx create-validator` command.
 
 ```shell
@@ -379,7 +379,7 @@ Genesis transaction written to "gentxs/node6.json"
 
 ***
 
-### `faucet`
+### `faucet` Command
 This command is an alias of the `tx create-validator` command.
 
 ```shell
@@ -421,7 +421,7 @@ root@4b002c3b1bbd:/stchaind# ./stchaind faucet --amt=1000000 --from=st1fmdh9vf26
 
 ***
 
-### `debug`
+### `debug` Command
 Tool for helping with debugging your application.
 
 ```shell
@@ -538,8 +538,69 @@ root@4b002c3b1bbd:/stchaind# ./stchaind debug raw-bytes '[78 219 114 177 42 210 
 
 ***
 
+### `export` Command
+Export state to JSON.
 
-### `tendermint`
+```shell
+Usage:
+  stchaind export [flags]
+
+Flags:
+      --for-zero-height          Export state to start at height zero (perform preproccessing)
+      --height int               Export state from a particular height (-1 means latest height) (default -1)
+  -h, --help                     help for export
+      --jail-whitelist strings   List of validators to not jail state export
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Command:
+```shell
+stchaind export > dump.json --home=node0/stchaind
+```
+
+</details>
+
+<br>
+
+***
+
+
+### `version` Command
+Print the app version.
+
+```shell
+Usage:
+  stchaind version [flags]
+
+Flags:
+  -h, --help   help for version
+      --long   Print long version information
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Command:
+```shell
+stchaind version
+```
+
+Output:
+````shell
+root@4b002c3b1bbd:/stchaind# ./stchaind version
+  v0.3.0
+````
+
+</details>
+
+<br>
+
+***
+
+
+### `tendermint` Command
 Tendermint subcommands
 
 ```shell
@@ -647,7 +708,7 @@ root@4b002c3b1bbd:/stchaind# ./stchaind tendermint show-address --home=node0/stc
 <br>
 
 
-#### [`version`](#version)
+#### -[`version`](#-version)
 
 Print protocols' and libraries' version numbers against which this app has been compiled.
 
@@ -675,67 +736,6 @@ root@4b002c3b1bbd:/stchaind# ./stchaind tendermint version
    blockprotocol: 10
    p2pprotocol: 7
 ```
-
-</details>
-
-<br>
-
-***
-
-### `export`
-Export state to JSON.
-
-```shell
-Usage:
-  stchaind export [flags]
-
-Flags:
-      --for-zero-height          Export state to start at height zero (perform preproccessing)
-      --height int               Export state from a particular height (-1 means latest height) (default -1)
-  -h, --help                     help for export
-      --jail-whitelist strings   List of validators to not jail state export
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Command:
-```shell
-stchaind export > dump.json --home=node0/stchaind
-```
-
-</details>
-
-<br>
-
-***
-
-
-### `version`
-Print the app version.
-
-```shell
-Usage:
-  stchaind version [flags]
-
-Flags:
-  -h, --help   help for version
-      --long   Print long version information
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Command:
-```shell
-stchaind version
-```
-
-Output:
-````shell
-root@4b002c3b1bbd:/stchaind# ./stchaind version
-  v0.3.0
-````
 
 </details>
 
