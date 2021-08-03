@@ -28,7 +28,6 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 * queries: [`delegation`](#delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`pool`](#pool)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#staking-params)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validator`](#validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validators`](#validators)
 
 #### [`Miscellaneous`](#-Miscellaneous)
-* transactions: [`sign`](#-sign)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`broadcast`](#-broadcast)
 * queries: [`tendermint-validator-set`](#tendermint-validator-set)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`block`](#block)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`txs`](#txs)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tx`](#tx)
 
 #### [`proof of traffic(pot)`](#pot-module) [`To Be Updated`]
@@ -2604,7 +2603,7 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 
 ***
 
-### Miscellaneous
+### [-`Miscellaneous`](#-miscellaneous)
 
 #### [`tendermint-validator-set`](#tendermint-validator-set)
 Get the full tendermint validator set at given height
