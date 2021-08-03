@@ -28,7 +28,7 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 * queries: [`delegation`](#delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`pool`](#pool)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#staking-params)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validator`](#validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validators`](#validators)
 
 #### [`Miscellaneous`](#-Miscellaneous)
-* queries: [`tendermint-validator-set`](#tendermint-validator-set)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`block`](#block)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`txs`](#txs)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tx`](#tx)
+* queries: [`account`](#account)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tendermint-validator-set`](#tendermint-validator-set)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`block`](#block)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`txs`](#txs)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tx`](#tx)
 
 #### [`proof of traffic(pot)`](#pot-module) [`To Be Updated`]
 
@@ -2604,6 +2604,56 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 ***
 
 ### [-`Miscellaneous`](#-miscellaneous)
+
+#### [`account`](#account)
+
+Query account balance.
+
+```shell
+Usage:
+  stchaincli query account [address] [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for account
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+ ./stchaincli query account st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+```
+Output:
+```shell
+root@d209e2a7d6a3:/stchaind# ./stchaincli query account st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+|
+  address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
+  coins:
+  - denom: ustos
+    amount: "49999043185135473"
+  public_key: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
+  account_number: 0
+  sequence: 52
+```
+
+</details>
+
+<br>
+
+
+
+
+
+
+
+
+
 
 #### [`tendermint-validator-set`](#tendermint-validator-set)
 Get the full tendermint validator set at given height
