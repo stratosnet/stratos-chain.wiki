@@ -2605,6 +2605,8 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 
 ### [-`Miscellaneous`](#-miscellaneous)
 
+### Queries
+
 #### [`account`](#account)
 
 Query account balance.
@@ -2645,15 +2647,6 @@ root@d209e2a7d6a3:/stchaind# ./stchaincli query account st1fmdh9vf262qxe5ehmp9jv
 </details>
 
 <br>
-
-
-
-
-
-
-
-
-
 
 #### [`tendermint-validator-set`](#tendermint-validator-set)
 Get the full tendermint validator set at given height
