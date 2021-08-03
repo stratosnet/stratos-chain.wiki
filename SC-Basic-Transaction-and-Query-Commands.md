@@ -2002,7 +2002,7 @@ Flags:
 
 Query command:
 ```shell
-stchaincli query staking params --chain-id=test-chain-localnet
+stchaincli query slashing params --chain-id=test-chain-localnet
 ```
 Output:
 ````shell
