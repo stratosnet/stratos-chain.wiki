@@ -1460,9 +1460,17 @@ http://127.0.0.1:1317/gov/parameters/voting
 </details>
 <br>
 
-## Register<sup>*</sup> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <sup>*</sup> To be updated
-## Proof of Traffic PoT<sup>*</sup> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <sup>*</sup>To be updated
-## SDS<sup>*</sup> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <sup>*</sup>To be updated
+***
+
+## Register &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>To be updated</code>
+
+***
+
+## Proof of Traffic (PoT) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>To be updated</code>
+
+***
+
+## SDS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>To be updated</code>
 
 
 
