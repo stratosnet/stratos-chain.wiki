@@ -1,9 +1,138 @@
 
-# Stratos Chain REST APIs
-A REST interface to communicate with Stratos-chain for state queries and transaction actions.
+## Stratos Chain REST APIs
+A REST interface to communicate with Stratos-chain for state queries and transaction operations.
+
+## Overview
+Generally, all the APIs provided here could be grouped into HTTP `GET` and `POST` requests. 
+We classified these APIs into sections based on their modules or their operations for an in-depth analysis.
+
+### `GET` Request 
+The response content type is `application/json`
+
+### `POST` Request
+The response content type is `application/json`. If it has a request body, the request content is also in `application/json` format.
+
+A `POST` request  will return an **unsigned** transaction, which equals to its equivalent `stchaincli` command with a `--generate-only` flag.
+
+<details>
+    <summary><code> A Comparison between REST API and its equivalent `stchaincli` command</code> </summary>
+
+Suppose a `send` transaction that transfers tokens from one account to another.
+The following comparison demonstrates we can get the same response in both methods. 
+
+#### REST API
+Http `POST` request
+```http request
+http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
+```
+Request body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Send Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "amount": [
+    {
+      "denom": "ustos",
+      "amount": "1000000"
+    }
+  ]
+}
+```
+Response
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgSend",
+                "value": {
+                    "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+                    "amount": [
+                        {
+                            "denom": "ustos",
+                            "amount": "1000000"
+                        }
+                    ]
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Send Tx Example"
+    }
+}
+```
+
+#### `stchaincli` command.
+```shell
+root@ubuntu:/stratos-chain$ ./build/stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 1000000ustos --fees 100ustos --home=./build/node/stchaincli --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only
+```
+Output
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgSend",
+                "value": {
+                    "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+                    "amount": [
+                        {
+                            "denom": "ustos",
+                            "amount": "1000000"
+                        }
+                    ]
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Send Tx Example"
+    }
+}
+```
+
+</details>
+
+<br>
+
+***
 
 ## Tendermint RPC
-Tendermint APIs, such as query blocks, transactions and validatorset
+Tendermint APIs, such as query blocks, transactions and validator set
 
 <details>
     <summary><code>GET /node_info</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get information about the connected node</summary>
@@ -240,9 +369,84 @@ http://127.0.0.1:1317/bank/balances/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 </details>
 <br>
 
+<details>
+    <summary><code>POST /bank/accounts/{address}/transfers</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send coins from one account to another</summary>
 
+#### Request Example:
+```http request
+http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
+```
+
+##### Request Body
+
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Send Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "amount": [
+    {
+      "denom": "ustos",
+      "amount": "1000000"
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgSend",
+        "value": {
+          "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+          "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+          "amount": [
+            {
+              "denom": "ustos",
+              "amount": "1000000"
+            }
+          ]
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Send Tx Example"
+  }
+}
+```
+
+</details>
+<br>
+
+***
 
 ## Supply
+
 `supply` module APIs
 <details>
     <summary><code>GET /supply/total</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of coins in the chain</summary>
@@ -399,6 +603,62 @@ http://127.0.0.1:1317/slashing/parameters
     "downtime_jail_duration": "600000000000",
     "slash_fraction_double_sign": "0.050000000000000000",
     "slash_fraction_downtime": "0.010000000000000000"
+  }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /slashing/validators/{validatorAddr}/unjail</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to unjail a jailed validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/unjail
+```
+##### Request Body
+```shell
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Unjail a Jailed Validator Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgUnjail",
+        "value": {
+          "address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Unjail a Jailed Validator Tx Example"
   }
 }
 ```
@@ -926,6 +1186,245 @@ http://127.0.0.1:1317/distribution/parameters
         "base_proposer_reward": "0.010000000000000000",
         "bonus_proposer_reward": "0.040000000000000000",
         "withdraw_addr_enabled": true
+    }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw all the delegator's delegation rewards</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Withdraw Rewards Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "1000"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "1000"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Withdraw Rewards Tx Example"
+    }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw a delegator's delegation reward from a single validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Withdraw Rewards From a Single Validator Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Withdraw Rewards From a Single Validator Tx Example"
+    }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Replace the delegations' rewards withdrawal address for a new one.</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f/withdraw_address
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f",
+    "memo": "Replace the Rewards Withdrawal Address Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgModifyWithdrawAddress",
+                "value": {
+                    "delegator_address": "st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f",
+                    "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Replace the Rewards Withdrawal Address Tx Example"
+    }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw the validator's self-delegation and commissions rewards</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/rewards
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Withdraw the Validator's Rewards Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgWithdrawValidatorCommission",
+                "value": {
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            },
+            {
+                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Withdraw the Validator's Rewards Tx Example"
     }
 }
 ```
@@ -1462,15 +1961,18 @@ http://127.0.0.1:1317/gov/parameters/voting
 
 ***
 
-## Register &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>To be updated</code>
+## Register 
+<code>To be updated</code>
 
 ***
 
-## Proof of Traffic (PoT) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>To be updated</code>
+## Proof of Traffic (PoT)  
+<code>To be updated</code>
 
 ***
 
-## SDS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>To be updated</code>
+## SDS 
+<code>To be updated</code>
 
 
 
