@@ -15,7 +15,7 @@ The response content type is `application/json`. If it has a request body, the r
 A `POST` request  will return an **unsigned** transaction, which equals to its equivalent `stchaincli` command with a `--generate-only` flag.
 
 <details>
-    <summary><code> A Comparison between REST API and its equivalent `stchaincli` command</code> </summary>
+    <summary><code>Comparison between REST API and its equivalent `stchaincli` command</code> </summary>
 
 Suppose a `send` transaction that transfers tokens from one account to another.
 The following comparison demonstrates we can get the same response in both methods. 
