@@ -175,7 +175,7 @@ http://127.0.0.1:1317/node_info
             "github.com/99designs/keyring@v1.1.6",
             "github.com/ChainSafe/go-schnorrkel@v0.0.0-20200405005733-88cbf1b4c40d",
             "github.com/Workiva/go-datastructures@v1.0.52",
-            ...,
+            "..."
         ]
     }
 }
@@ -983,6 +983,128 @@ http://127.0.0.1:1317/staking/parameters
 </details>
 <br>
 
+<!--
+
+<details>
+    <summary><code>POST /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit delegation</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr/delegations
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Submit Delegation Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "delegator_address": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+  "delegation": {
+    "denom": "ustos",
+    "amount": "10000000"
+  }
+}
+```
+
+#### Response Example:
+```json
+
+```
+</details>
+<br>
+
+
+<details>
+    <summary><code>POST /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit an unbonding delegation</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr/unbonding_delegations
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Submit Unbonding Delegation Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "delegator_address": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+  "shares": "100"
+
+}
+```
+
+#### Response Example:
+```json
+
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /staking/delegators/{delegatorAddr}/redelegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit a redelegation</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr/redelegations
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Submit Unbonding Delegation Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "delegator_address": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "validator_src_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+  "validator_dst_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+  "shares": "100"
+
+}
+```
+
+#### Response Example:
+```json
+
+```
+</details>
+<br>
+
+-->
+
 ***
 
 ## Distribution
@@ -1544,15 +1666,14 @@ http://127.0.0.1:1317/txs/0CA946EBB823903004056BEA3CFAFE4F184EF616D72F3843376300
     <summary><code>GET /txs</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Search transactions.</summary>
 
 parameters
-```shell
-message.action      transaction events such as 'message.action=send' which results in the following endpoint: 'GET /txs?message.action=send'.
-message.sender      transaction tags with sender: 'GET /txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s'
-page                page number
-limit               maximum number of items per page
-tx.minheight        transactions on blocks with height greater or equal this value
-tx.maxheight        transactions on blocks with height less than or equal this value
+```diff
++ message.action      transaction events such as 'message.action=send' which results in the following endpoint: 'GET /txs?message.action=send'.
++ message.sender      transaction tags with sender: 'GET /txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s'
++ page                page number
++ limit               maximum number of items per page
++ tx.minheight        transactions on blocks with height greater or equal this value
++ tx.maxheight        transactions on blocks with height less than or equal this value
 ```
-
 
 #### Request Example:
 ```http request
@@ -1658,6 +1779,369 @@ http://127.0.0.1:1317/txs?message.action=send&message.sender=st1l76s0ukw0r77fydh
       "timestamp": "2021-08-05T03:16:39Z"
     }
   ]
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /txs</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Broadcast a signed tx to a full node</summary>
+
+The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return afer CheckTx) and "async"(return right away).
+#### Request Example:
+```http request
+http://127.0.0.1:1317/txs
+```
+#### Request Body:
+```json
+{
+  "tx": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgSend",
+        "value": {
+          "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+          "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+          "amount": [
+            {
+              "denom": "ustos",
+              "amount": "2000000"
+            }
+          ]
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": [
+      {
+        "pub_key": {
+          "type": "tendermint/PubKeySecp256k1",
+          "value": "AolrbtnyTqnxmIjQJTmQfo/Gb2LlN9XPO/Qb2tSI/eRh"
+        },
+        "signature": "THrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWw=="
+      }
+    ],
+    "memo": "Send Tx Example"
+  },
+  "mode": "block"
+}
+```
+
+#### Response Example:
+
+```json
+{
+    "height": "3495",
+    "txhash": "3F96F021622ED95820D425522319FBE9C4510200FB18A2E18D75A209ABF05323",
+    "raw_log": "[{\"msg_index\":0,\"log\":\"\",\"events\":[{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"send\"},{\"key\":\"sender\",\"value\":\"st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2\"},{\"key\":\"module\",\"value\":\"bank\"}]},{\"type\":\"transfer\",\"attributes\":[{\"key\":\"recipient\",\"value\":\"st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6\"},{\"key\":\"sender\",\"value\":\"st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2\"},{\"key\":\"amount\",\"value\":\"2000000ustos\"}]}]}]",
+    "logs": [
+        {
+            "msg_index": 0,
+            "log": "",
+            "events": [
+                {
+                    "type": "message",
+                    "attributes": [
+                        {
+                            "key": "action",
+                            "value": "send"
+                        },
+                        {
+                            "key": "sender",
+                            "value": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+                        },
+                        {
+                            "key": "module",
+                            "value": "bank"
+                        }
+                    ]
+                },
+                {
+                    "type": "transfer",
+                    "attributes": [
+                        {
+                            "key": "recipient",
+                            "value": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6"
+                        },
+                        {
+                            "key": "sender",
+                            "value": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+                        },
+                        {
+                            "key": "amount",
+                            "value": "2000000ustos"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "gas_wanted": "200000",
+    "gas_used": "63379"
+}
+```
+
+Block log
+```shell
+I[2021-08-08|14:53:19.215] Executed block                               module=state height=3495 validTxs=1 invalidTxs=0
+I[2021-08-08|14:53:19.220] Committed state                              module=state height=3495 txs=1 appHash=FA3D11545126DED06F31890C4B0E83B985AEB54DE7FC2
+```
+
+Check this Tx
+```http request
+http://127.0.0.1:1317/txs/3F96F021622ED95820D425522319FBE9C4510200FB18A2E18D75A209ABF05323
+```
+
+Response
+```json
+{
+    "height": "3495",
+    "txhash": "3F96F021622ED95820D425522319FBE9C4510200FB18A2E18D75A209ABF05323",
+    "raw_log": "[{\"msg_index\":0,\"log\":\"\",\"events\":[{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"send\"},{\"key\":\"sender\",\"value\":\"st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2\"},{\"key\":\"module\",\"value\":\"bank\"}]},{\"type\":\"transfer\",\"attributes\":[{\"key\":\"recipient\",\"value\":\"st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6\"},{\"key\":\"sender\",\"value\":\"st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2\"},{\"key\":\"amount\",\"value\":\"2000000ustos\"}]}]}]",
+    "logs": [
+        {
+            "msg_index": 0,
+            "log": "",
+            "events": [
+                {
+                    "type": "message",
+                    "attributes": [
+                        {
+                            "key": "action",
+                            "value": "send"
+                        },
+                        {
+                            "key": "sender",
+                            "value": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+                        },
+                        {
+                            "key": "module",
+                            "value": "bank"
+                        }
+                    ]
+                },
+                {
+                    "type": "transfer",
+                    "attributes": [
+                        {
+                            "key": "recipient",
+                            "value": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6"
+                        },
+                        {
+                            "key": "sender",
+                            "value": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+                        },
+                        {
+                            "key": "amount",
+                            "value": "2000000ustos"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "gas_wanted": "200000",
+    "gas_used": "63379",
+    "tx": {
+        "type": "cosmos-sdk/StdTx",
+        "value": {
+            "msg": [
+                {
+                    "type": "cosmos-sdk/MsgSend",
+                    "value": {
+                        "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                        "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+                        "amount": [
+                            {
+                                "denom": "ustos",
+                                "amount": "2000000"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "fee": {
+                "amount": [
+                    {
+                        "denom": "ustos",
+                        "amount": "100"
+                    }
+                ],
+                "gas": "200000"
+            },
+            "signatures": [
+                {
+                    "pub_key": {
+                        "type": "tendermint/PubKeySecp256k1",
+                        "value": "AolrbtnyTqnxmIjQJTmQfo/Gb2LlN9XPO/Qb2tSI/eRh"
+                    },
+                    "signature": "THrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWw=="
+                }
+            ],
+            "memo": "Send Tx Example"
+        }
+    },
+    "timestamp": "2021-08-08T18:53:14Z"
+}
+```
+
+Check this block
+```http request
+http://127.0.0.1:1317/blocks/3495
+```
+
+Response
+```json
+{
+    "block_id": {
+        "hash": "082FD6C7397FD7F298D36289678242F0CDE2737DB4D9630B1AE62919A08057D0",
+        "parts": {
+            "total": "1",
+            "hash": "DFB4268FAB528270752EB30FC3A8FFD67BB87B46856B3596A57057E01254A2DF"
+        }
+    },
+    "block": {
+        "header": {
+            "version": {
+                "block": "10",
+                "app": "0"
+            },
+            "chain_id": "test-chain",
+            "height": "3495",
+            "time": "2021-08-08T18:53:14.172144192Z",
+            "last_block_id": {
+                "hash": "AE9834662BBEE22FC3C5E4F10CEEC64564AB9401A950BCC3AA795EA42F7612C0",
+                "parts": {
+                    "total": "1",
+                    "hash": "AA0A15014CAE1BC085E104EEEDB06399205932B2E82551477EB10D8BF33190FE"
+                }
+            },
+            "last_commit_hash": "EBB097637FF021777AAAA233064FE0E2B3F5BF1E63FF2D92DC06C8422F6441E6",
+            "data_hash": "86B32C45FDF5B55C1B4BD6B943AE7BA86B1D03E4B7220280A51918389B6CD097",
+            "validators_hash": "46DA95672ADBB099305219FB1C2B4A07A536984F94B9FD800DE0E3216ED375E5",
+            "next_validators_hash": "46DA95672ADBB099305219FB1C2B4A07A536984F94B9FD800DE0E3216ED375E5",
+            "consensus_hash": "048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F",
+            "app_hash": "5FFFD8BD063FBFDD6F3C30D75212AC4E13527948E757F491BF1488E396B5E217",
+            "last_results_hash": "",
+            "evidence_hash": "",
+            "proposer_address": "38DD39B8E028C18399B21BD8CE78B433D3B61C0D"
+        },
+        "data": {
+            "txs": [
+                "2QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyIPU2VuZCBUeCBFeGFtcGxl"
+            ]
+        },
+        "evidence": {
+            "evidence": null
+        },
+        "last_commit": {
+            "height": "3494",
+            "round": "0",
+            "block_id": {
+                "hash": "AE9834662BBEE22FC3C5E4F10CEEC64564AB9401A950BCC3AA795EA42F7612C0",
+                "parts": {
+                    "total": "1",
+                    "hash": "AA0A15014CAE1BC085E104EEEDB06399205932B2E82551477EB10D8BF33190FE"
+                }
+            },
+            "signatures": [
+                {
+                    "block_id_flag": 2,
+                    "validator_address": "38DD39B8E028C18399B21BD8CE78B433D3B61C0D",
+                    "timestamp": "2021-08-08T18:53:14.172144192Z",
+                    "signature": "MSNnYWdyczRWkYGuuoiD4G2XaezOzJZfsfNQsh/yfEI+ky191BSDj/Avn1gGEJIZ9k66lHCy+krqp8YyUX9LAw=="
+                }
+            ]
+        }
+    }
+}
+```
+```diff
+- Note: Steps to get the above 'Request Body'
+```
+1. Use 
+```http request
+http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
+```
+Or:
+```shell
+./build/stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 2000000ustos --fees 100ustos --home=./build/node/stchaincli --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only > unsigned_send_tx.json`
+```
+    
+to get the same `unsigned_send_tx.json`
+
+2. Use 
+```shell
+./build/stchaincli tx sign ./unsigned_send_tx.json --signature-only --output-document=./signed_send_tx.json --from st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./build/node/stchaincli --keyring-backend=test --chain-id=test-chain --sequence 6 --account-number 0
+```
+
+to get the same `signed_send_tx.json`
+
+3. Merge `unsigned_send_tx.json` and `signed_send_tx.json`
+    
+</details>
+<br>
+
+<details>
+    <summary><code>POST /txs/decode</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Decode a transaction from the Amino wire format</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/txs/decode
+```
+#### Request Body:
+```json
+{"tx":"3QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyITRW5jb2RpbmcgVHggRXhhbXBsZQ=="}
+```
+
+#### Response Example:
+```json
+{
+  "height": "0",
+  "result": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgSend",
+        "value": {
+          "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+          "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+          "amount": [
+            {
+              "denom": "ustos",
+              "amount": "2000000"
+            }
+          ]
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": [
+      {
+        "pub_key": {
+          "type": "tendermint/PubKeySecp256k1",
+          "value": "AolrbtnyTqnxmIjQJTmQfo/Gb2LlN9XPO/Qb2tSI/eRh"
+        },
+        "signature": "THrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWw=="
+      }
+    ],
+    "memo": "Encoding Tx Example"
+  }
 }
 ```
 </details>
@@ -1954,6 +2438,312 @@ http://127.0.0.1:1317/gov/parameters/voting
   "result": {
     "voting_period": "100000000000"
   }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to submit a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Submit Proposal Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "title": "Text Proposal",
+  "description": "This is a text proposal example",
+  "proposal_type": "text",
+  "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "initial_deposit": [
+    {
+      "denom": "ustos",
+      "amount": "1000000"
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgSubmitProposal",
+        "value": {
+          "content": {
+            "type": "cosmos-sdk/TextProposal",
+            "value": {
+              "title": "Text Proposal",
+              "description": "This is a text proposal example"
+            }
+          },
+          "initial_deposit": [
+            {
+              "denom": "ustos",
+              "amount": "1000000"
+            }
+          ],
+          "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr"
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Submit Proposal Tx Example"
+  }
+}
+```
+</details>
+<br>
+
+
+<details>
+    <summary><code>POST /gov/proposals/param_change</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Generate a parameter change proposal transaction</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/param_change
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Generate a parameter-change proposal Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "title": "Param-Change Staking MaxValidators to 100",
+  "description": "This is a test to update MaxValidators to 100 in staking Module",
+  "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000000"
+    }
+  ],
+  "changes": [
+    {
+      "subspace": "staking",
+      "key": "MaxValidators",
+      "value": 100
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgSubmitProposal",
+                "value": {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "title": "Param-Change Staking MaxValidators to 100",
+                            "description": "This is a test to update MaxValidators to 100 in staking Module",
+                            "changes": [
+                                {
+                                    "subspace": "staking",
+                                    "key": "MaxValidators",
+                                    "value": "100"
+                                }
+                            ]
+                        }
+                    },
+                    "initial_deposit": [
+                        {
+                            "denom": "ustos",
+                            "amount": "10000000"
+                        }
+                    ],
+                    "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Generate a parameter-change proposal Tx Example"
+    }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deposit tokens to a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/deposits
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Deposit tokens to Proposal 1 Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+   "depositor": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "amount": [
+    {
+      "denom": "ustos",
+      "amount": "10000000"
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgDeposit",
+                "value": {
+                    "proposal_id": "1",
+                    "depositor": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+                    "amount": [
+                        {
+                            "denom": "ustos",
+                            "amount": "10000000"
+                        }
+                    ]
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Deposit tokens to Proposal 1 Tx Example"
+    }
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>POST /gov/proposals/{proposalId}/votes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to vote a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/votes
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Vote Proposal 1 Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "voter": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "option": "yes"
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgVote",
+                "value": {
+                    "proposal_id": "1",
+                    "voter": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+                    "option": "Yes"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Vote Proposal 1 Tx Example"
+    }
 }
 ```
 </details>
