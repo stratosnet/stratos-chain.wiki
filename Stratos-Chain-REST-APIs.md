@@ -8,10 +8,10 @@ A REST interface to communicate with Stratos-chain for state queries and transac
 Generally, all the APIs provided here could be grouped into HTTP `GET` and `POST` requests.
 We classified these APIs into sections based on their modules or their operations for an in-depth analysis.
 
-### `GET` Request
+#### `GET` Request
 The response content type is `application/json`
 
-### `POST` Request
+#### `POST` Request
 The response content type is `application/json`. If it has a request body, the request content is also in `application/json` format.
 
 A `POST` request  will return an **unsigned** transaction, which equals to its equivalent `stchaincli` command with a `--generate-only` flag.
