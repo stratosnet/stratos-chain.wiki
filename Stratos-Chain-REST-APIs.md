@@ -2,11 +2,13 @@
 ## Stratos Chain REST APIs
 A REST interface to communicate with Stratos-chain for state queries and transaction operations.
 
+***
+
 ## Overview
-Generally, all the APIs provided here could be grouped into HTTP `GET` and `POST` requests. 
+Generally, all the APIs provided here could be grouped into HTTP `GET` and `POST` requests.
 We classified these APIs into sections based on their modules or their operations for an in-depth analysis.
 
-### `GET` Request 
+### `GET` Request
 The response content type is `application/json`
 
 ### `POST` Request
@@ -18,7 +20,7 @@ A `POST` request  will return an **unsigned** transaction, which equals to its e
     <summary>Comparison between REST API and its equivalent <code>stchaincli`</code> command</summary>
 
 Suppose a `send` transaction that transfers tokens from one account to another.
-The following comparison demonstrates we can get the same response in both methods. 
+The following comparison demonstrates we can get the same response in both methods.
 
 #### REST API
 Http `POST` request
@@ -131,6 +133,1999 @@ Output
 
 ***
 
+## Auth
+`auth` module APIs
+<details>
+    <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/auth/accounts/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
+```
+
+#### Response Example:
+```json
+{
+  "height": "2536",
+  "result": {
+    "type": "cosmos-sdk/Account",
+    "value": {
+      "address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
+      "coins": [
+        {
+          "denom": "ustos",
+          "amount": "999500000000000"
+        }
+      ],
+      "public_key": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "A4oRGeSYDImfg5OhXPPOQ1p0Sepc5PkxhCV3sDe5uNao"
+      },
+      "account_number": "0",
+      "sequence": "1"
+    }
+  }
+}
+```
+</details>
+
+<br>
+
+***
+
+## Bank
+`bank` module APIs
+<details>
+    <summary><code>GET /bank/balances/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account balances</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/bank/balances/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
+```
+
+#### Response Example:
+```json
+{
+  "height": "614",
+  "result": [
+    {
+      "denom": "ustos",
+      "amount": "999500000000000"
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /bank/accounts/{address}/transfers</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send coins from one account to another</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
+```
+
+##### Request Body
+
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Send Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "amount": [
+    {
+      "denom": "ustos",
+      "amount": "1000000"
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgSend",
+        "value": {
+          "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+          "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+          "amount": [
+            {
+              "denom": "ustos",
+              "amount": "1000000"
+            }
+          ]
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Send Tx Example"
+  }
+}
+```
+
+</details>
+
+<br>
+
+***
+
+## Distribution
+
+`distribution` module APIs
+
+<details>
+    <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the total rewards balance from all delegations</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
+```
+
+#### Response Example:
+```json
+{
+  "height": "2267",
+  "result": {
+    "rewards": [
+      {
+        "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+        "reward": [
+          {
+            "denom": "ustos",
+            "amount": "41192446491.504000000000000000"
+          }
+        ]
+      }
+    ],
+    "total": [
+      {
+        "denom": "ustos",
+        "amount": "41192446491.504000000000000000"
+      }
+    ]
+  }
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a delegation reward</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+```
+
+#### Response Example:
+```json
+{
+    "height": "2304",
+    "result": [
+        {
+            "denom": "ustos",
+            "amount": "41864892292.314000000000000000"
+        }
+    ]
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>GET /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the rewards withdrawal address</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/withdraw_address
+```
+
+#### Response Example:
+```json
+{
+    "height": "2327",
+    "result": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s"
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /distribution/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Validator distribution information</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+```
+
+#### Response Example:
+```json
+{
+    "height": "2368",
+    "result": {
+        "operator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
+        "self_bond_rewards": [
+            {
+                "denom": "ustos",
+                "amount": "43028052291.252000000000000000"
+            }
+        ],
+        "val_commission": [
+            {
+                "denom": "ustos",
+                "amount": "4780894699.028000000000000000"
+            }
+        ]
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /distribution/validators/{validatorAddr}/outstanding_rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fee distribution outstanding rewards of a single validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/outstanding_rewards
+```
+
+#### Response Example:
+```json
+{
+    "height": "2392",
+    "result": [
+        {
+            "denom": "ustos",
+            "amount": "48293600804.120000000000000000"
+        }
+    ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Commission and self-delegation rewards of a single validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/rewards
+```
+
+#### Response Example:
+```json
+{
+    "height": "2445",
+    "result": [
+        {
+            "denom": "ustos",
+            "amount": "44427496811.796000000000000000"
+        }
+    ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /distribution/community_pool</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Community pool parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/community_pool
+```
+
+#### Response Example:
+```json
+{
+    "height": "2479",
+    "result": [
+        {
+            "denom": "ustos",
+            "amount": "1021438537.140000000000000000"
+        }
+    ]
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>GET /distribution/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fee distribution parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/parameters
+```
+
+#### Response Example:
+```json
+{
+    "height": "2496",
+    "result": {
+        "community_tax": "0.020000000000000000",
+        "base_proposer_reward": "0.010000000000000000",
+        "bonus_proposer_reward": "0.040000000000000000",
+        "withdraw_addr_enabled": true
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw all the delegator's delegation rewards</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Withdraw Rewards Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "1000"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "1000"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Withdraw Rewards Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw a delegator's delegation reward from a single validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Withdraw Rewards From a Single Validator Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Withdraw Rewards From a Single Validator Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Replace the delegations' rewards withdrawal address for a new one.</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f/withdraw_address
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f",
+    "memo": "Replace the Rewards Withdrawal Address Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgModifyWithdrawAddress",
+                "value": {
+                    "delegator_address": "st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f",
+                    "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Replace the Rewards Withdrawal Address Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw the validator's self-delegation and commissions rewards</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/rewards
+```
+##### Request Body
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Withdraw the Validator's Rewards Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgWithdrawValidatorCommission",
+                "value": {
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            },
+            {
+                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Withdraw the Validator's Rewards Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+***
+
+## Gov
+
+`gov` module APIs
+
+<details>
+    <summary><code>GET /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query proposals information with parameters</summary>
+
+#### Parameters:
+```diff
++ voter               voter address
++ depositor           depositor addressvoter address
++ status              proposal status, valid values can be "deposit_period", "voting_period", "passed", "rejected"
++ limit               maximum number of items per page
++ tx.minheight        transactions on blocks with height greater or equal this value
++ tx.maxheight        transactions on blocks with height less than or equal this value
+```
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals?status=passed
+```
+
+#### Response Example:
+```json
+{
+  "height": "42",
+  "result": [
+    {
+      "content": {
+        "type": "cosmos-sdk/ParameterChangeProposal",
+        "value": {
+          "title": "Param-Change Staking MaxValidators to 100",
+          "description": "This is a test to update MaxValidators to 100 in staking Module",
+          "changes": [
+            {
+              "subspace": "staking",
+              "key": "MaxValidators",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "proposal_status": "Passed",
+      "final_tally_result": {
+        "yes": "500000000000",
+        "abstain": "0",
+        "no": "0",
+        "no_with_veto": "0"
+      },
+      "submit_time": "2021-08-05T20:09:08.402925192Z",
+      "deposit_end_time": "2021-08-05T20:10:48.402925192Z",
+      "total_deposit": [
+        {
+          "denom": "ustos",
+          "amount": "12010000"
+        }
+      ],
+      "voting_start_time": "2021-08-05T20:09:43.640293657Z",
+      "voting_end_time": "2021-08-05T20:11:23.640293657Z"
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a proposal by id</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1
+```
+
+#### Response Example:
+```json
+{
+  "height": "57",
+  "result": {
+    "content": {
+      "type": "cosmos-sdk/ParameterChangeProposal",
+      "value": {
+        "title": "Param-Change Staking MaxValidators to 100",
+        "description": "This is a test to update MaxValidators to 100 in staking Module",
+        "changes": [
+          {
+            "subspace": "staking",
+            "key": "MaxValidators",
+            "value": "100"
+          }
+        ]
+      }
+    },
+    "id": "1",
+    "proposal_status": "Passed",
+    "final_tally_result": {
+      "yes": "500000000000",
+      "abstain": "0",
+      "no": "0",
+      "no_with_veto": "0"
+    },
+    "submit_time": "2021-08-05T20:09:08.402925192Z",
+    "deposit_end_time": "2021-08-05T20:10:48.402925192Z",
+    "total_deposit": [
+      {
+        "denom": "ustos",
+        "amount": "12010000"
+      }
+    ],
+    "voting_start_time": "2021-08-05T20:09:43.640293657Z",
+    "voting_end_time": "2021-08-05T20:11:23.640293657Z"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}/proposer</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query for the proposer for a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/proposer
+```
+
+#### Response Example:
+```json
+{
+    "height": "0",
+    "result": {
+        "proposal_id": "1",
+        "proposer": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+    }
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposits by proposalId</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/deposits
+```
+
+#### Response Example:
+```json
+{
+  "height": "0",
+  "result": [
+    {
+      "proposal_id": "1",
+      "depositor": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "12000000"
+        }
+      ]
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}/deposits/{depositor}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposit by proposalId and depositor address</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/deposits/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
+```
+
+#### Response Example:
+```json
+{
+    "height": "0",
+    "result": {
+        "proposal_id": "1",
+        "depositor": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+        "amount": [
+            {
+                "denom": "ustos",
+                "amount": "12000000"
+            }
+        ]
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}/tally</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a proposal's tally result at the current time</summary>
+
+```diff
+- Note: If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result.
+```
+
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/tally
+```
+
+#### Response Example:
+```json
+{
+  "height": "211",
+  "result": {
+    "yes": "500000000000",
+    "abstain": "0",
+    "no": "0",
+    "no_with_veto": "0"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /gov/parameters/deposit</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query gov deposit parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/parameters/deposit
+```
+
+#### Response Example:
+```json
+{
+  "height": "217",
+  "result": {
+    "min_deposit": [
+      {
+        "denom": "ustos",
+        "amount": "10000000"
+      }
+    ],
+    "max_deposit_period": "100000000000"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /gov/parameters/tallying</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query governance tally parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/parameters/tallying
+```
+
+#### Response Example:
+```json
+{
+  "height": "222",
+  "result": {
+    "quorum": "0.334000000000000000",
+    "threshold": "0.500000000000000000",
+    "veto": "0.334000000000000000"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /gov/parameters/voting</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query governance voting parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/parameters/voting
+```
+
+#### Response Example:
+```json
+{
+  "height": "227",
+  "result": {
+    "voting_period": "100000000000"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to submit a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Submit Proposal Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "title": "Text Proposal",
+  "description": "This is a text proposal example",
+  "proposal_type": "text",
+  "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "initial_deposit": [
+    {
+      "denom": "ustos",
+      "amount": "1000000"
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgSubmitProposal",
+        "value": {
+          "content": {
+            "type": "cosmos-sdk/TextProposal",
+            "value": {
+              "title": "Text Proposal",
+              "description": "This is a text proposal example"
+            }
+          },
+          "initial_deposit": [
+            {
+              "denom": "ustos",
+              "amount": "1000000"
+            }
+          ],
+          "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr"
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Submit Proposal Tx Example"
+  }
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>POST /gov/proposals/param_change</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Generate a parameter change proposal transaction</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/param_change
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Generate a parameter-change proposal Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "title": "Param-Change Staking MaxValidators to 100",
+  "description": "This is a test to update MaxValidators to 100 in staking Module",
+  "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "deposit": [
+    {
+      "denom": "ustos",
+      "amount": "10000000"
+    }
+  ],
+  "changes": [
+    {
+      "subspace": "staking",
+      "key": "MaxValidators",
+      "value": 100
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgSubmitProposal",
+                "value": {
+                    "content": {
+                        "type": "cosmos-sdk/ParameterChangeProposal",
+                        "value": {
+                            "title": "Param-Change Staking MaxValidators to 100",
+                            "description": "This is a test to update MaxValidators to 100 in staking Module",
+                            "changes": [
+                                {
+                                    "subspace": "staking",
+                                    "key": "MaxValidators",
+                                    "value": "100"
+                                }
+                            ]
+                        }
+                    },
+                    "initial_deposit": [
+                        {
+                            "denom": "ustos",
+                            "amount": "10000000"
+                        }
+                    ],
+                    "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Generate a parameter-change proposal Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deposit tokens to a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/deposits
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Deposit tokens to Proposal 1 Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+   "depositor": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "amount": [
+    {
+      "denom": "ustos",
+      "amount": "10000000"
+    }
+  ]
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgDeposit",
+                "value": {
+                    "proposal_id": "1",
+                    "depositor": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+                    "amount": [
+                        {
+                            "denom": "ustos",
+                            "amount": "10000000"
+                        }
+                    ]
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Deposit tokens to Proposal 1 Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /gov/proposals/{proposalId}/votes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to vote a proposal</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/gov/proposals/1/votes
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+    "memo": "Vote Proposal 1 Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "voter": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+  "option": "yes"
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgVote",
+                "value": {
+                    "proposal_id": "1",
+                    "voter": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
+                    "option": "Yes"
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Vote Proposal 1 Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+***
+
+## Mint
+`Mint` module APIs
+<details>
+    <summary><code>GET /minting/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get mint module parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/minting/parameters
+```
+
+#### Response Example:
+```json
+{
+  "height": "783",
+  "result": {
+    "mint_denom": "ustos",
+    "inflation_rate_change": "0.130000000000000000",
+    "inflation_max": "0.200000000000000000",
+    "inflation_min": "0.070000000000000000",
+    "goal_bonded": "0.670000000000000000",
+    "blocks_per_year": "6311520"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /minting/inflation</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current minting inflation value</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/minting/inflation
+```
+
+#### Response Example:
+```json
+{
+  "height": "800",
+  "result": "0.130016465508894587"
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /minting/annual-provisions</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current minting annual provisions value</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/minting/annual-provisions
+```
+
+#### Response Example:
+```json
+{
+  "height": "818",
+  "result": "130019024060848.545708142618272810"
+}
+```
+</details>
+
+<br>
+
+***
+
+## Slashing
+`slashing` module APIs
+<details>
+    <summary><code>GET /slashing/signing_infos</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get sign info of given all validators</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/slashing/signing_infos
+```
+
+#### Response Example:
+```json
+{
+  "height": "1379",
+  "result": [
+    {
+      "address": "stvalcons18vm93nhrl8rx6ve22k5jqm9xzxk82fthchs2u0",
+      "start_height": "0",
+      "index_offset": "1378",
+      "jailed_until": "1970-01-01T00:00:00Z",
+      "tombstoned": false,
+      "missed_blocks_counter": "0"
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /slashing/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current slashing parameters</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/slashing/parameters
+```
+
+#### Response Example:
+```json
+{
+  "height": "1398",
+  "result": {
+    "signed_blocks_window": "100",
+    "min_signed_per_window": "0.500000000000000000",
+    "downtime_jail_duration": "600000000000",
+    "slash_fraction_double_sign": "0.050000000000000000",
+    "slash_fraction_downtime": "0.010000000000000000"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /slashing/validators/{validatorAddr}/unjail</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to unjail a jailed validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/unjail
+```
+##### Request Body
+```shell
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Unjail a Jailed Validator Tx Example",
+    "chain_id": "test-chain",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  }
+}
+```
+#### Response Example:
+```json
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgUnjail",
+        "value": {
+          "address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Unjail a Jailed Validator Tx Example"
+  }
+}
+```
+</details>
+
+<br>
+
+***
+
+## Staking
+`staking` module APIs
+<details>
+    <summary><code>GET /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a delegator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
+```
+
+#### Response Example:
+```json
+{
+  "height": "1441",
+  "result": [
+    {
+      "delegator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
+      "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+      "shares": "500000000000.000000000000000000",
+      "balance": {
+        "denom": "ustos",
+        "amount": "500000000000"
+      }
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/delegators/{delegatorAddr}/delegations/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query the current delegation between a delegator and a validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+```
+
+#### Response Example:
+```json
+{
+  "height": "1556",
+  "result": {
+    "delegator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
+    "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+    "shares": "500000000000.000000000000000000",
+    "balance": {
+      "denom": "ustos",
+      "amount": "500000000000"
+    }
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all unbonding delegations from a delegator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/unbonding_delegations
+```
+#### Response Example:
+```json
+{
+    "height": "1718",
+    "result": []
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/delegators/{delegatorAddr}/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all validators that a delegator is bonded to</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/validators
+```
+#### Response Example:
+```json
+{
+  "height": "1739",
+  "result": [
+    {
+      "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+      "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
+      "jailed": false,
+      "status": 2,
+      "tokens": "500000000000",
+      "delegator_shares": "500000000000.000000000000000000",
+      "description": {
+        "moniker": "node",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "unbonding_height": "0",
+      "unbonding_time": "1970-01-01T00:00:00Z",
+      "commission": {
+        "commission_rates": {
+          "rate": "0.100000000000000000",
+          "max_rate": "0.200000000000000000",
+          "max_change_rate": "0.010000000000000000"
+        },
+        "update_time": "2021-08-03T18:57:24.382040932Z"
+      },
+      "min_self_delegation": "1"
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/delegators/{delegatorAddr}/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a validator that a delegator is bonded to</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+```
+#### Response Example:
+```json
+{
+  "height": "1937",
+  "result": {
+    "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+    "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
+    "jailed": false,
+    "status": 2,
+    "tokens": "500000000000",
+    "delegator_shares": "500000000000.000000000000000000",
+    "description": {
+      "moniker": "node",
+      "identity": "",
+      "website": "",
+      "security_contact": "",
+      "details": ""
+    },
+    "unbonding_height": "0",
+    "unbonding_time": "1970-01-01T00:00:00Z",
+    "commission": {
+      "commission_rates": {
+        "rate": "0.100000000000000000",
+        "max_rate": "0.200000000000000000",
+        "max_change_rate": "0.010000000000000000"
+      },
+      "update_time": "2021-08-03T18:57:24.382040932Z"
+    },
+    "min_self_delegation": "1"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all validator candidates. By default it returns only the bonded validators</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/validators
+```
+
+#### Response Example:
+```json
+{
+  "height": "1523",
+  "result": [
+    {
+      "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+      "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
+      "jailed": false,
+      "status": 2,
+      "tokens": "500000000000",
+      "delegator_shares": "500000000000.000000000000000000",
+      "description": {
+        "moniker": "node",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "unbonding_height": "0",
+      "unbonding_time": "1970-01-01T00:00:00Z",
+      "commission": {
+        "commission_rates": {
+          "rate": "0.100000000000000000",
+          "max_rate": "0.200000000000000000",
+          "max_change_rate": "0.010000000000000000"
+        },
+        "update_time": "2021-08-03T18:57:24.382040932Z"
+      },
+      "min_self_delegation": "1"
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query the information from a single validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+```
+#### Response Example:
+```json
+{
+  "height": "1974",
+  "result": {
+    "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+    "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
+    "jailed": false,
+    "status": 2,
+    "tokens": "500000000000",
+    "delegator_shares": "500000000000.000000000000000000",
+    "description": {
+      "moniker": "node",
+      "identity": "",
+      "website": "",
+      "security_contact": "",
+      "details": ""
+    },
+    "unbonding_height": "0",
+    "unbonding_time": "1970-01-01T00:00:00Z",
+    "commission": {
+      "commission_rates": {
+        "rate": "0.100000000000000000",
+        "max_rate": "0.200000000000000000",
+        "max_change_rate": "0.010000000000000000"
+      },
+      "update_time": "2021-08-03T18:57:24.382040932Z"
+    },
+    "min_self_delegation": "1"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/validators/{validatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/delegations
+```
+#### Response Example:
+```json
+{
+  "height": "2040",
+  "result": [
+    {
+      "delegator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
+      "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
+      "shares": "500000000000.000000000000000000",
+      "balance": {
+        "denom": "ustos",
+        "amount": "500000000000"
+      }
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/pool</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current state of the staking pool</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/pool
+```
+#### Response Example:
+```json
+{
+  "height": "2070",
+  "result": {
+    "not_bonded_tokens": "0",
+    "bonded_tokens": "500000000000"
+  }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current staking parameter values</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/parameters
+```
+#### Response Example:
+```json
+{
+  "height": "2108",
+  "result": {
+    "unbonding_time": "1814400000000000",
+    "max_validators": 100,
+    "max_entries": 7,
+    "historical_entries": 0,
+    "bond_denom": "ustos"
+  }
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>POST /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit delegation</summary>
+
+#### Request Example:
+
+```http request
+http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/delegations
+```
+#### Request Body:
+
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Submit Delegation Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+   "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+    "amount": {
+        "denom": "ustos",
+        "amount": "10000"
+    }
+}
+```
+
+#### Response Example:
+
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgDelegate",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+                    "amount": {
+                        "denom": "ustos",
+                        "amount": "10000"
+                    }
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Submit Delegation Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>POST /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit an unbonding delegation</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/unbonding_delegations
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Submit Unbonding-delegation Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+   "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+    "amount": {
+        "denom": "ustos",
+        "amount": "10000"
+    }
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgUndelegate",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+                    "amount": {
+                        "denom": "ustos",
+                        "amount": "10000"
+                    }
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Submit Unbonding-delegation Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>POST /staking/delegators/{delegatorAddr}/redelegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit a redelegation</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/redelegations
+```
+#### Request Body:
+```json
+{
+  "base_req": {
+    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "memo": "Submit Re-delegation Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "validator_src_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+    "validator_dst_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+    "amount": {
+        "denom": "ustos",
+        "amount": "10000"
+    }
+}
+```
+
+#### Response Example:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgBeginRedelegate",
+                "value": {
+                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "validator_src_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+                    "validator_dst_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+                    "amount": {
+                        "denom": "ustos",
+                        "amount": "10000"
+                    }
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": null,
+        "memo": "Submit Re-delegation Tx Example"
+    }
+}
+```
+</details>
+
+<br>
+
+***
+
+## Supply
+
+`supply` module APIs
+<details>
+    <summary><code>GET /supply/total</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of coins in the chain</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/supply/total
+```
+
+#### Response Example:
+```json
+{
+  "height": "670",
+  "result": [
+    {
+      "denom": "ustos",
+      "amount": "1000013800990024"
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /supply/total/{denomination}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of a single coin denomination</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/supply/total/ustos
+```
+
+#### Response Example:
+```json
+{
+  "height": "696",
+  "result": "1000014336584175"
+}
+```
+</details>
+
+<br>
+
+***
+
+
 ## Tendermint RPC
 Tendermint APIs, such as query blocks, transactions and validator set
 
@@ -138,7 +2133,7 @@ Tendermint APIs, such as query blocks, transactions and validator set
     <summary><code>GET /node_info</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get information about the connected node</summary>
 
 
-#### Request Example: 
+#### Request Example:
 ```http request
 http://127.0.0.1:1317/node_info
 ```
@@ -181,6 +2176,7 @@ http://127.0.0.1:1317/node_info
 }
 ```
 </details>
+
 <br>
 
 <details>
@@ -256,6 +2252,7 @@ http://127.0.0.1:1317/blocks/latest
 }
 ```
 </details>
+
 <br>
 
 <details>
@@ -284,6 +2281,7 @@ http://127.0.0.1:1317/validatorsets/28
 }
 ```
 </details>
+
 <br>
 
 <details>
@@ -301,1256 +2299,7 @@ http://127.0.0.1:1317/syncing
 }
 ```
 </details>
-<br>
 
-***
-
-## Auth
-`auth` module APIs
-<details>
-    <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/auth/accounts/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
-```
-
-#### Response Example:
-```json
-{
-  "height": "2536",
-  "result": {
-    "type": "cosmos-sdk/Account",
-    "value": {
-      "address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
-      "coins": [
-        {
-          "denom": "ustos",
-          "amount": "999500000000000"
-        }
-      ],
-      "public_key": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "A4oRGeSYDImfg5OhXPPOQ1p0Sepc5PkxhCV3sDe5uNao"
-      },
-      "account_number": "0",
-      "sequence": "1"
-    }
-  }
-}
-```
-</details>
-<br>
-
-***
-
-## Bank
-`bank` module APIs
-<details>
-    <summary><code>GET /bank/balances/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account balances</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/bank/balances/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
-```
-
-#### Response Example:
-```json
-{
-  "height": "614",
-  "result": [
-    {
-      "denom": "ustos",
-      "amount": "999500000000000"
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /bank/accounts/{address}/transfers</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send coins from one account to another</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
-```
-
-##### Request Body
-
-```json
-{
-  "base_req": {
-    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-    "memo": "Send Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "amount": [
-    {
-      "denom": "ustos",
-      "amount": "1000000"
-    }
-  ]
-}
-```
-
-#### Response Example:
-```json
-{
-  "type": "cosmos-sdk/StdTx",
-  "value": {
-    "msg": [
-      {
-        "type": "cosmos-sdk/MsgSend",
-        "value": {
-          "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-          "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
-          "amount": [
-            {
-              "denom": "ustos",
-              "amount": "1000000"
-            }
-          ]
-        }
-      }
-    ],
-    "fee": {
-      "amount": [
-        {
-          "denom": "ustos",
-          "amount": "100"
-        }
-      ],
-      "gas": "200000"
-    },
-    "signatures": null,
-    "memo": "Send Tx Example"
-  }
-}
-```
-
-</details>
-<br>
-
-***
-
-## Supply
-
-`supply` module APIs
-<details>
-    <summary><code>GET /supply/total</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of coins in the chain</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/supply/total
-```
-
-#### Response Example:
-```json
-{
-  "height": "670",
-  "result": [
-    {
-      "denom": "ustos",
-      "amount": "1000013800990024"
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /supply/total/{denomination}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of a single coin denomination</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/supply/total/ustos
-```
-
-#### Response Example:
-```json
-{
-  "height": "696",
-  "result": "1000014336584175"
-}
-```
-</details>
-<br>
-
-***
-
-## Mint
-`Mint` module APIs
-<details>
-    <summary><code>GET /minting/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get mint module parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/minting/parameters
-```
-
-#### Response Example:
-```json
-{
-  "height": "783",
-  "result": {
-    "mint_denom": "ustos",
-    "inflation_rate_change": "0.130000000000000000",
-    "inflation_max": "0.200000000000000000",
-    "inflation_min": "0.070000000000000000",
-    "goal_bonded": "0.670000000000000000",
-    "blocks_per_year": "6311520"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /minting/inflation</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current minting inflation value</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/minting/inflation
-```
-
-#### Response Example:
-```json
-{
-  "height": "800",
-  "result": "0.130016465508894587"
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /minting/annual-provisions</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current minting annual provisions value</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/minting/annual-provisions
-```
-
-#### Response Example:
-```json
-{
-  "height": "818",
-  "result": "130019024060848.545708142618272810"
-}
-```
-</details>
-<br>
-
-***
-
-## Slashing
-`slashing` module APIs
-<details>
-    <summary><code>GET /slashing/signing_infos</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get sign info of given all validators</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/slashing/signing_infos
-```
-
-#### Response Example:
-```json
-{
-  "height": "1379",
-  "result": [
-    {
-      "address": "stvalcons18vm93nhrl8rx6ve22k5jqm9xzxk82fthchs2u0",
-      "start_height": "0",
-      "index_offset": "1378",
-      "jailed_until": "1970-01-01T00:00:00Z",
-      "tombstoned": false,
-      "missed_blocks_counter": "0"
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /slashing/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current slashing parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/slashing/parameters
-```
-
-#### Response Example:
-```json
-{
-  "height": "1398",
-  "result": {
-    "signed_blocks_window": "100",
-    "min_signed_per_window": "0.500000000000000000",
-    "downtime_jail_duration": "600000000000",
-    "slash_fraction_double_sign": "0.050000000000000000",
-    "slash_fraction_downtime": "0.010000000000000000"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /slashing/validators/{validatorAddr}/unjail</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to unjail a jailed validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/unjail
-```
-##### Request Body
-```shell
-{
-  "base_req": {
-    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-    "memo": "Unjail a Jailed Validator Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  }
-}
-```
-#### Response Example:
-```json
-{
-  "type": "cosmos-sdk/StdTx",
-  "value": {
-    "msg": [
-      {
-        "type": "cosmos-sdk/MsgUnjail",
-        "value": {
-          "address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
-        }
-      }
-    ],
-    "fee": {
-      "amount": [
-        {
-          "denom": "ustos",
-          "amount": "100"
-        }
-      ],
-      "gas": "200000"
-    },
-    "signatures": null,
-    "memo": "Unjail a Jailed Validator Tx Example"
-  }
-}
-```
-</details>
-<br>
-
-***
-
-## Staking
-`staking` module APIs
-<details>
-    <summary><code>GET /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a delegator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
-```
-
-#### Response Example:
-```json
-{
-  "height": "1441",
-  "result": [
-    {
-      "delegator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
-      "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-      "shares": "500000000000.000000000000000000",
-      "balance": {
-        "denom": "ustos",
-        "amount": "500000000000"
-      }
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/delegators/{delegatorAddr}/delegations/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query the current delegation between a delegator and a validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
-```
-
-#### Response Example:
-```json
-{
-  "height": "1556",
-  "result": {
-    "delegator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
-    "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-    "shares": "500000000000.000000000000000000",
-    "balance": {
-      "denom": "ustos",
-      "amount": "500000000000"
-    }
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all unbonding delegations from a delegator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/unbonding_delegations
-```
-#### Response Example:
-```json
-{
-    "height": "1718",
-    "result": []
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/delegators/{delegatorAddr}/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all validators that a delegator is bonded to</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/validators
-```
-#### Response Example:
-```json
-{
-  "height": "1739",
-  "result": [
-    {
-      "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-      "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
-      "jailed": false,
-      "status": 2,
-      "tokens": "500000000000",
-      "delegator_shares": "500000000000.000000000000000000",
-      "description": {
-        "moniker": "node",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "unbonding_height": "0",
-      "unbonding_time": "1970-01-01T00:00:00Z",
-      "commission": {
-        "commission_rates": {
-          "rate": "0.100000000000000000",
-          "max_rate": "0.200000000000000000",
-          "max_change_rate": "0.010000000000000000"
-        },
-        "update_time": "2021-08-03T18:57:24.382040932Z"
-      },
-      "min_self_delegation": "1"
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/delegators/{delegatorAddr}/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a validator that a delegator is bonded to</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
-```
-#### Response Example:
-```json
-{
-  "height": "1937",
-  "result": {
-    "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-    "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
-    "jailed": false,
-    "status": 2,
-    "tokens": "500000000000",
-    "delegator_shares": "500000000000.000000000000000000",
-    "description": {
-      "moniker": "node",
-      "identity": "",
-      "website": "",
-      "security_contact": "",
-      "details": ""
-    },
-    "unbonding_height": "0",
-    "unbonding_time": "1970-01-01T00:00:00Z",
-    "commission": {
-      "commission_rates": {
-        "rate": "0.100000000000000000",
-        "max_rate": "0.200000000000000000",
-        "max_change_rate": "0.010000000000000000"
-      },
-      "update_time": "2021-08-03T18:57:24.382040932Z"
-    },
-    "min_self_delegation": "1"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all validator candidates. By default it returns only the bonded validators</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/validators
-```
-
-#### Response Example:
-```json
-{
-  "height": "1523",
-  "result": [
-    {
-      "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-      "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
-      "jailed": false,
-      "status": 2,
-      "tokens": "500000000000",
-      "delegator_shares": "500000000000.000000000000000000",
-      "description": {
-        "moniker": "node",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "unbonding_height": "0",
-      "unbonding_time": "1970-01-01T00:00:00Z",
-      "commission": {
-        "commission_rates": {
-          "rate": "0.100000000000000000",
-          "max_rate": "0.200000000000000000",
-          "max_change_rate": "0.010000000000000000"
-        },
-        "update_time": "2021-08-03T18:57:24.382040932Z"
-      },
-      "min_self_delegation": "1"
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query the information from a single validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
-```
-#### Response Example:
-```json
-{
-  "height": "1974",
-  "result": {
-    "operator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-    "consensus_pubkey": "stvalconspub1zcjduepq4j7xcu0uyakxyalnxxufv6s4895f48c7u4hrfg5d8zdgy4h4k4usg4zy96",
-    "jailed": false,
-    "status": 2,
-    "tokens": "500000000000",
-    "delegator_shares": "500000000000.000000000000000000",
-    "description": {
-      "moniker": "node",
-      "identity": "",
-      "website": "",
-      "security_contact": "",
-      "details": ""
-    },
-    "unbonding_height": "0",
-    "unbonding_time": "1970-01-01T00:00:00Z",
-    "commission": {
-      "commission_rates": {
-        "rate": "0.100000000000000000",
-        "max_rate": "0.200000000000000000",
-        "max_change_rate": "0.010000000000000000"
-      },
-      "update_time": "2021-08-03T18:57:24.382040932Z"
-    },
-    "min_self_delegation": "1"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/validators/{validatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/delegations
-```
-#### Response Example:
-```json
-{
-  "height": "2040",
-  "result": [
-    {
-      "delegator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
-      "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-      "shares": "500000000000.000000000000000000",
-      "balance": {
-        "denom": "ustos",
-        "amount": "500000000000"
-      }
-    }
-  ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/pool</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current state of the staking pool</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/pool
-```
-#### Response Example:
-```json
-{
-  "height": "2070",
-  "result": {
-    "not_bonded_tokens": "0",
-    "bonded_tokens": "500000000000"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /staking/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current staking parameter values</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/parameters
-```
-#### Response Example:
-```json
-{
-  "height": "2108",
-  "result": {
-    "unbonding_time": "1814400000000000",
-    "max_validators": 100,
-    "max_entries": 7,
-    "historical_entries": 0,
-    "bond_denom": "ustos"
-  }
-}
-```
-</details>
-<br>
-
-<!--
-
-<details>
-    <summary><code>POST /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit delegation</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr/delegations
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Submit Delegation Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "delegator_address": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-  "delegation": {
-    "denom": "ustos",
-    "amount": "10000000"
-  }
-}
-```
-
-#### Response Example:
-```json
-
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>POST /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit an unbonding delegation</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr/unbonding_delegations
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Submit Unbonding Delegation Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "delegator_address": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-  "shares": "100"
-
-}
-```
-
-#### Response Example:
-```json
-
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /staking/delegators/{delegatorAddr}/redelegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit a redelegation</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/staking/delegators/st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr/redelegations
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Submit Unbonding Delegation Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "delegator_address": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "validator_src_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-  "validator_dst_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-  "shares": "100"
-
-}
-```
-
-#### Response Example:
-```json
-
-```
-</details>
-<br>
-
--->
-
-***
-
-## Distribution
-
-`distribution` module APIs
-
-<details>
-    <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the total rewards balance from all delegations</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
-```
-
-#### Response Example:
-```json
-{
-  "height": "2267",
-  "result": {
-    "rewards": [
-      {
-        "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-        "reward": [
-          {
-            "denom": "ustos",
-            "amount": "41192446491.504000000000000000"
-          }
-        ]
-      }
-    ],
-    "total": [
-      {
-        "denom": "ustos",
-        "amount": "41192446491.504000000000000000"
-      }
-    ]
-  }
-}
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a delegation reward</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
-```
-
-#### Response Example:
-```json
-{
-    "height": "2304",
-    "result": [
-        {
-            "denom": "ustos",
-            "amount": "41864892292.314000000000000000"
-        }
-    ]
-}
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>GET /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the rewards withdrawal address</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/withdraw_address
-```
-
-#### Response Example:
-```json
-{
-    "height": "2327",
-    "result": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s"
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /distribution/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Validator distribution information</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
-```
-
-#### Response Example:
-```json
-{
-    "height": "2368",
-    "result": {
-        "operator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
-        "self_bond_rewards": [
-            {
-                "denom": "ustos",
-                "amount": "43028052291.252000000000000000"
-            }
-        ],
-        "val_commission": [
-            {
-                "denom": "ustos",
-                "amount": "4780894699.028000000000000000"
-            }
-        ]
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /distribution/validators/{validatorAddr}/outstanding_rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fee distribution outstanding rewards of a single validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/outstanding_rewards
-```
-
-#### Response Example:
-```json
-{
-    "height": "2392",
-    "result": [
-        {
-            "denom": "ustos",
-            "amount": "48293600804.120000000000000000"
-        }
-    ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Commission and self-delegation rewards of a single validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/rewards
-```
-
-#### Response Example:
-```json
-{
-    "height": "2445",
-    "result": [
-        {
-            "denom": "ustos",
-            "amount": "44427496811.796000000000000000"
-        }
-    ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /distribution/community_pool</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Community pool parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/community_pool
-```
-
-#### Response Example:
-```json
-{
-    "height": "2479",
-    "result": [
-        {
-            "denom": "ustos",
-            "amount": "1021438537.140000000000000000"
-        }
-    ]
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /distribution/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fee distribution parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/parameters
-```
-
-#### Response Example:
-```json
-{
-    "height": "2496",
-    "result": {
-        "community_tax": "0.020000000000000000",
-        "base_proposer_reward": "0.010000000000000000",
-        "bonus_proposer_reward": "0.040000000000000000",
-        "withdraw_addr_enabled": true
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw all the delegator's delegation rewards</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards
-```
-##### Request Body
-```json
-{
-  "base_req": {
-    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-    "memo": "Withdraw Rewards Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "1000"
-      }
-    ],
-    "simulate": false
-  }
-}
-```
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
-                "value": {
-                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "1000"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Withdraw Rewards Tx Example"
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw a delegator's delegation reward from a single validator</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
-```
-##### Request Body
-```json
-{
-  "base_req": {
-    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-    "memo": "Withdraw Rewards From a Single Validator Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  }
-}
-```
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
-                "value": {
-                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Withdraw Rewards From a Single Validator Tx Example"
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Replace the delegations' rewards withdrawal address for a new one.</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f/withdraw_address
-```
-##### Request Body
-```json
-{
-  "base_req": {
-    "from": "st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f",
-    "memo": "Replace the Rewards Withdrawal Address Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
-}
-```
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgModifyWithdrawAddress",
-                "value": {
-                    "delegator_address": "st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f",
-                    "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Replace the Rewards Withdrawal Address Tx Example"
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw the validator's self-delegation and commissions rewards</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/rewards
-```
-##### Request Body
-```json
-{
-  "base_req": {
-    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-    "memo": "Withdraw the Validator's Rewards Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  }
-}
-```
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgWithdrawValidatorCommission",
-                "value": {
-                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
-                }
-            },
-            {
-                "type": "cosmos-sdk/MsgWithdrawDelegationReward",
-                "value": {
-                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-                    "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p"
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Withdraw the Validator's Rewards Tx Example"
-    }
-}
-```
-</details>
 <br>
 
 ***
@@ -2067,7 +2816,7 @@ Response
 ```diff
 - Note: Steps to get the above 'Request Body'
 ```
-1. Use 
+1. Use
 ```http request
 http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
 ```
@@ -2075,10 +2824,10 @@ Or:
 ```shell
 ./build/stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 2000000ustos --fees 100ustos --home=./build/node/stchaincli --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only > unsigned_send_tx.json`
 ```
-    
+
 to get the same `unsigned_send_tx.json`
 
-2. Use 
+2. Use
 ```shell
 ./build/stchaincli tx sign ./unsigned_send_tx.json --signature-only --output-document=./signed_send_tx.json --from st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./build/node/stchaincli --keyring-backend=test --chain-id=test-chain --sequence 6 --account-number 0
 ```
@@ -2086,8 +2835,69 @@ to get the same `unsigned_send_tx.json`
 to get the same `signed_send_tx.json`
 
 3. Merge `unsigned_send_tx.json` and `signed_send_tx.json`
-    
+
 </details>
+
+<br>
+
+<details>
+    <summary><code>POST /txs/encode</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Encode a transaction to the Amino wire format</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/txs/encode
+```
+#### Request Body:
+```json
+{
+    "type": "cosmos-sdk/StdTx",
+    "value": {
+        "msg": [
+            {
+                "type": "cosmos-sdk/MsgSend",
+                "value": {
+                    "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+                    "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
+                    "amount": [
+                        {
+                            "denom": "ustos",
+                            "amount": "2000000"
+                        }
+                    ]
+                }
+            }
+        ],
+        "fee": {
+            "amount": [
+                {
+                    "denom": "ustos",
+                    "amount": "100"
+                }
+            ],
+            "gas": "200000"
+        },
+        "signatures": [
+            {
+                "pub_key": {
+                    "type": "tendermint/PubKeySecp256k1",
+                    "value": "AolrbtnyTqnxmIjQJTmQfo/Gb2LlN9XPO/Qb2tSI/eRh"
+                },
+                "signature": "THrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWw=="
+            }
+        ],
+        "memo": "Encoding Tx Example"
+    }
+}
+```
+
+#### Response Example:
+```json
+{
+  "tx": "3QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyITRW5jb2RpbmcgVHggRXhhbXBsZQ=="
+}
+```
+</details>
+
 <br>
 
 <details>
@@ -2145,628 +2955,20 @@ http://127.0.0.1:1317/txs/decode
 }
 ```
 </details>
+
 <br>
 
 ***
 
-## Gov
-
-`gov` module APIs
-
-<details>
-    <summary><code>GET /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query proposals information with parameters</summary>
-
-#### Parameters:
-```diff
-+ voter               voter address
-+ depositor           depositor addressvoter address
-+ status              proposal status, valid values can be "deposit_period", "voting_period", "passed", "rejected"
-+ limit               maximum number of items per page
-+ tx.minheight        transactions on blocks with height greater or equal this value
-+ tx.maxheight        transactions on blocks with height less than or equal this value
-```
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals?status=passed
-```
-
-#### Response Example:
-```json
-{
-  "height": "42",
-  "result": [
-    {
-      "content": {
-        "type": "cosmos-sdk/ParameterChangeProposal",
-        "value": {
-          "title": "Param-Change Staking MaxValidators to 100",
-          "description": "This is a test to update MaxValidators to 100 in staking Module",
-          "changes": [
-            {
-              "subspace": "staking",
-              "key": "MaxValidators",
-              "value": "100"
-            }
-          ]
-        }
-      },
-      "id": "1",
-      "proposal_status": "Passed",
-      "final_tally_result": {
-        "yes": "500000000000",
-        "abstain": "0",
-        "no": "0",
-        "no_with_veto": "0"
-      },
-      "submit_time": "2021-08-05T20:09:08.402925192Z",
-      "deposit_end_time": "2021-08-05T20:10:48.402925192Z",
-      "total_deposit": [
-        {
-          "denom": "ustos",
-          "amount": "12010000"
-        }
-      ],
-      "voting_start_time": "2021-08-05T20:09:43.640293657Z",
-      "voting_end_time": "2021-08-05T20:11:23.640293657Z"
-    }
-  ]
-}
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>GET /gov/proposals/{proposalId}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a proposal by id</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1
-```
-
-#### Response Example:
-```json
-{
-  "height": "57",
-  "result": {
-    "content": {
-      "type": "cosmos-sdk/ParameterChangeProposal",
-      "value": {
-        "title": "Param-Change Staking MaxValidators to 100",
-        "description": "This is a test to update MaxValidators to 100 in staking Module",
-        "changes": [
-          {
-            "subspace": "staking",
-            "key": "MaxValidators",
-            "value": "100"
-          }
-        ]
-      }
-    },
-    "id": "1",
-    "proposal_status": "Passed",
-    "final_tally_result": {
-      "yes": "500000000000",
-      "abstain": "0",
-      "no": "0",
-      "no_with_veto": "0"
-    },
-    "submit_time": "2021-08-05T20:09:08.402925192Z",
-    "deposit_end_time": "2021-08-05T20:10:48.402925192Z",
-    "total_deposit": [
-      {
-        "denom": "ustos",
-        "amount": "12010000"
-      }
-    ],
-    "voting_start_time": "2021-08-05T20:09:43.640293657Z",
-    "voting_end_time": "2021-08-05T20:11:23.640293657Z"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /gov/proposals/{proposalId}/proposer</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query for the proposer for a proposal</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1/proposer
-```
-
-#### Response Example:
-```json
-{
-    "height": "0",
-    "result": {
-        "proposal_id": "1",
-        "proposer": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
-    }
-}
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>GET /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposits by proposalId</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1/deposits
-```
-
-#### Response Example:
-```json
-{
-  "height": "0",
-  "result": [
-    {
-      "proposal_id": "1",
-      "depositor": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-      "amount": [
-        {
-          "denom": "ustos",
-          "amount": "12000000"
-        }
-      ]
-    }
-  ]
-}
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>GET /gov/proposals/{proposalId}/deposits/{depositor}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposit by proposalId and depositor address</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1/deposits/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
-```
-
-#### Response Example:
-```json
-{
-    "height": "0",
-    "result": {
-        "proposal_id": "1",
-        "depositor": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-        "amount": [
-            {
-                "denom": "ustos",
-                "amount": "12000000"
-            }
-        ]
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /gov/proposals/{proposalId}/tally</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a proposal's tally result at the current time</summary>
-
-```diff
-- Note: If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result.
-```
-
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1/tally
-```
-
-#### Response Example:
-```json
-{
-  "height": "211",
-  "result": {
-    "yes": "500000000000",
-    "abstain": "0",
-    "no": "0",
-    "no_with_veto": "0"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /gov/parameters/deposit</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query gov deposit parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/parameters/deposit
-```
-
-#### Response Example:
-```json
-{
-  "height": "217",
-  "result": {
-    "min_deposit": [
-      {
-        "denom": "ustos",
-        "amount": "10000000"
-      }
-    ],
-    "max_deposit_period": "100000000000"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /gov/parameters/tallying</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query governance tally parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/parameters/tallying
-```
-
-#### Response Example:
-```json
-{
-  "height": "222",
-  "result": {
-    "quorum": "0.334000000000000000",
-    "threshold": "0.500000000000000000",
-    "veto": "0.334000000000000000"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /gov/parameters/voting</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query governance voting parameters</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/parameters/voting
-```
-
-#### Response Example:
-```json
-{
-  "height": "227",
-  "result": {
-    "voting_period": "100000000000"
-  }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to submit a proposal</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Submit Proposal Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "title": "Text Proposal",
-  "description": "This is a text proposal example",
-  "proposal_type": "text",
-  "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "initial_deposit": [
-    {
-      "denom": "ustos",
-      "amount": "1000000"
-    }
-  ]
-}
-```
-
-#### Response Example:
-```json
-{
-  "type": "cosmos-sdk/StdTx",
-  "value": {
-    "msg": [
-      {
-        "type": "cosmos-sdk/MsgSubmitProposal",
-        "value": {
-          "content": {
-            "type": "cosmos-sdk/TextProposal",
-            "value": {
-              "title": "Text Proposal",
-              "description": "This is a text proposal example"
-            }
-          },
-          "initial_deposit": [
-            {
-              "denom": "ustos",
-              "amount": "1000000"
-            }
-          ],
-          "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr"
-        }
-      }
-    ],
-    "fee": {
-      "amount": [
-        {
-          "denom": "ustos",
-          "amount": "100"
-        }
-      ],
-      "gas": "200000"
-    },
-    "signatures": null,
-    "memo": "Submit Proposal Tx Example"
-  }
-}
-```
-</details>
-<br>
-
-
-<details>
-    <summary><code>POST /gov/proposals/param_change</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Generate a parameter change proposal transaction</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/param_change
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Generate a parameter-change proposal Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "title": "Param-Change Staking MaxValidators to 100",
-  "description": "This is a test to update MaxValidators to 100 in staking Module",
-  "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "deposit": [
-    {
-      "denom": "ustos",
-      "amount": "10000000"
-    }
-  ],
-  "changes": [
-    {
-      "subspace": "staking",
-      "key": "MaxValidators",
-      "value": 100
-    }
-  ]
-}
-```
-
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgSubmitProposal",
-                "value": {
-                    "content": {
-                        "type": "cosmos-sdk/ParameterChangeProposal",
-                        "value": {
-                            "title": "Param-Change Staking MaxValidators to 100",
-                            "description": "This is a test to update MaxValidators to 100 in staking Module",
-                            "changes": [
-                                {
-                                    "subspace": "staking",
-                                    "key": "MaxValidators",
-                                    "value": "100"
-                                }
-                            ]
-                        }
-                    },
-                    "initial_deposit": [
-                        {
-                            "denom": "ustos",
-                            "amount": "10000000"
-                        }
-                    ],
-                    "proposer": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr"
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Generate a parameter-change proposal Tx Example"
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deposit tokens to a proposal</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1/deposits
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Deposit tokens to Proposal 1 Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-   "depositor": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "amount": [
-    {
-      "denom": "ustos",
-      "amount": "10000000"
-    }
-  ]
-}
-```
-
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgDeposit",
-                "value": {
-                    "proposal_id": "1",
-                    "depositor": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-                    "amount": [
-                        {
-                            "denom": "ustos",
-                            "amount": "10000000"
-                        }
-                    ]
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Deposit tokens to Proposal 1 Tx Example"
-    }
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>POST /gov/proposals/{proposalId}/votes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to vote a proposal</summary>
-
-#### Request Example:
-```http request
-http://127.0.0.1:1317/gov/proposals/1/votes
-```
-#### Request Body:
-```json
-{
-  "base_req": {
-    "from": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-    "memo": "Vote Proposal 1 Tx Example",
-    "chain_id": "test-chain",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "voter": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-  "option": "yes"
-}
-```
-
-#### Response Example:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgVote",
-                "value": {
-                    "proposal_id": "1",
-                    "voter": "st1g3saypgcxzfzpsx94lmr30gzk0rrfc892guayr",
-                    "option": "Yes"
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Vote Proposal 1 Tx Example"
-    }
-}
-```
-</details>
-<br>
-
-***
-
-## Register 
+## Register
 <code>To be updated</code>
 
 ***
 
-## Proof of Traffic (PoT)  
+## Proof of Traffic (PoT)
 <code>To be updated</code>
 
 ***
 
-## SDS 
+## SDS
 <code>To be updated</code>
-
-
-
-
-
-
-
