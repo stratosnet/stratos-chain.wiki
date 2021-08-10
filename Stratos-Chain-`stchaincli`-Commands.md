@@ -2289,14 +2289,7 @@ stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda st
 ```
 Output:
 ````shell
-root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
-    delegation:
-      delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-      shares: "100000000.000000000000000000"
-    balance:
-      denom: ustos
-      amount: "100000000"
+
 ````
 
 </details>
