@@ -1595,13 +1595,26 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 
 #### Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/unbonding_delegations
+http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/unbonding_delegations
 ```
 #### Response Example:
 ```json
 {
-    "height": "1718",
-    "result": []
+  "height": "6033",
+  "result": [
+    {
+      "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+      "validator_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
+      "entries": [
+        {
+          "creation_height": "5805",
+          "completion_time": "2021-08-30T19:53:31.144199109Z",
+          "initial_balance": "10000",
+          "balance": "10000"
+        }
+      ]
+    }
+  ]
 }
 ```
 </details>
