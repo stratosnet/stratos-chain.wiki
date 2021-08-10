@@ -25,7 +25,7 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 
 #### [`staking`](#staking-module)
 * transactions: [`delegate`](#-delegate)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegate`](#-redelegate)
-* queries: [`delegation`](#delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`pool`](#pool)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#staking-params)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validator`](#validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validators`](#validators)
+* queries: [`delegation`](#delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`pool`](#pool)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#staking-params)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validator`](#validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validators`](#validators)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegations`](#unbonding-delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegation`](#unbonding-delegation)
 
 #### [`Miscellaneous`](#-Miscellaneous)
 * queries: [`account`](#account)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tendermint-validator-set`](#tendermint-validator-set)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`block`](#block)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`txs`](#txs)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tx`](#tx)
@@ -2289,7 +2289,14 @@ stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda st
 ```
 Output:
 ````shell
-
+root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
+    delegation:
+      delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
+      validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
+      shares: "100000000.000000000000000000"
+    balance:
+      denom: ustos
+      amount: "100000000"
 ````
 
 </details>
@@ -2338,6 +2345,106 @@ root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegations st1fmdh9vf26
       balance:
         denom: ustos
         amount: "100000000"
+````
+
+</details>
+
+<br>
+
+
+#### [`unbonding-delegations`](#unbonding-delegations)
+
+Query unbonding delegations for an individual delegator.
+
+```shell
+Usage:
+  stchaincli query staking unbonding-delegations <delegator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for unbonding-delegations
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./node/stchaincli --chain-id=test-chain
+```
+Output:
+````shell
+root@ubuntu:/stratos-chain/build$ ./stchaincli q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./node/stchaincli --chain-id=test-chain
+- delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
+  validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+  entries:
+  - creation_height: 5805
+    completion_time: 2021-08-30T19:53:31.144199109Z
+    initial_balance: "10000"
+    balance: "10000"
+````
+
+</details>
+
+<br>
+
+#### [`unbonding-delegation`](#unbonding-delegation)
+
+Query unbonding delegations for an individual delegator on an individual validator.
+
+```shell
+Usage:
+  stchaincli query staking unbonding-delegation <delegator-addr> <validator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for unbonding-delegation
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+```diff
+- Note: 
+
+The Cosmos SDK has reported a bug on this query command.
+return cliCtx.PrintOutput(types.MustUnmarshalUBD(cdc, res))    // Line #383 in 'github.com/cosmos/cosmos-sdk/blob/v0.39.2/x/staking/client/cli/query.go'  
+This line must execute unmarshalJSON not MustUnmarshalUBD.
+```
+Please refer to [here](https://github.com/terra-money/core/issues/469) and [here](https://github.com/cosmos/cosmos-sdk/commit/30550257a72170c716a22d915c1f9b8083ba203d) for more details.
+
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --home=./node/stchaincli --chain-id=test-chain
+```
+Output:
+````shell
+root@ubuntu:/stratos-chain/build$ ./stchaincli q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --home=./node/stchaincli --chain-id=test-chain
+panic: Bytes left over in UnmarshalBinaryLengthPrefixed, should read 123 more bytes but have 327
+
+goroutine 1 [running]:
+github.com/cosmos/cosmos-sdk/x/staking/types.MustUnmarshalUBD(0xc000b99dc0, 0xc0000e4160, 0x148, 0x14a, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, ...)
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/cosmos/cosmos-sdk/x/staking/types/delegation.go:175 +0x170
+github.com/cosmos/cosmos-sdk/x/staking/client/cli.GetCmdQueryUnbondingDelegation.func1(0xc000e882c0, 0xc000ea6e40, 0x2, 0x4, 0x0, 0x0)
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/cosmos/cosmos-sdk/x/staking/client/cli/query.go:383 +0x405
+github.com/spf13/cobra.(*Command).execute(0xc000e882c0, 0xc000ea6e00, 0x4, 0x4, 0xc000e882c0, 0xc000ea6e00)
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/spf13/cobra/command.go:842 +0x47c
+github.com/spf13/cobra.(*Command).ExecuteC(0xc0001798c0, 0x8ba405, 0xc0001798c0, 0x115bf25)
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/spf13/cobra/command.go:950 +0x375
+github.com/spf13/cobra.(*Command).Execute(...)
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/spf13/cobra/command.go:887
+github.com/tendermint/tendermint/libs/cli.Executor.Execute(0xc0001798c0, 0x135fc38, 0x2, 0xc000e513c0)
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/tendermint/tendermint/libs/cli/setup.go:89 +0x3c
+main.main()
+        /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/cmd/stchaincli/main.go:75 +0x34e
 ````
 
 </details>
