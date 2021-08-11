@@ -188,12 +188,11 @@ root@261a0858ecae:/stchaind# ./stchaincli rest-server --unsafe-cors --laddr tcp:
 Query remote node for status.
 ```shell
 Usage:
-  stchaincli status [flags]
+  stchaincli version [flags]
 
 Flags:
-  -h, --help          help for status
-      --indent        Add indent to JSON response
-  -n, --node string   Node to connect to (default "tcp://localhost:26657")
+  -h, --help   help for version
+      --long   Print long version information
 ```
 
 <details>
