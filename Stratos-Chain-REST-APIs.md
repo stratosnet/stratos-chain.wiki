@@ -880,7 +880,7 @@ http://127.0.0.1:1317/gov/proposals/1/proposer
 
 
 <details>
-    <summary><code>GET /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposits by proposalId</summary>
+    <summary><code>GET /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposits by proposal-id</summary>
 
 #### Request Example:
 ```http request
@@ -934,6 +934,69 @@ http://127.0.0.1:1317/gov/proposals/1/deposits/st1xnhfx7c0nev9me835409efjj7whd67
     }
 }
 ```
+</details>
+
+<br>
+
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}/votes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query voters information by proposal-id</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1318/gov/proposals/1/votes
+```
+
+#### Response Example:
+```json
+{
+    "height": "0",
+    "result": []
+}
+```
+
+log
+```shell
+I[2021-08-12|21:35:59.001] Served RPC HTTP response                     module=rest-server method=GET url=/gov/proposals/1/votes status=200 duration=2 remoteAddr=127.0.0.1:55878
+```
+
+```diff
+- Note: 
+The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
+```
+This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879).
+A workaround is to use `/gov/proposals/{proposalId}`. 
+
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /gov/proposals/{proposalId}/votes/{voter}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query vote information by proposal Id and voter address</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1318/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
+```
+
+#### Response Example:
+```json
+{
+    "error": "'' is not a valid vote option"
+}
+```
+log
+```shell
+I[2021-08-12|21:35:45.288] Served RPC HTTP response                     module=rest-server method=GET url=/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh status=400 duration=1 remoteAddr=127.0.0.1:55872
+```
+
+```diff
+- Note: 
+The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
+```
+This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/3204).
+A workaround is to use `/gov/proposals/{proposalId}`.
+
 </details>
 
 <br>
@@ -1348,6 +1411,7 @@ http://127.0.0.1:1317/gov/proposals/1/votes
 
 <br>
 
+
 ***
 
 ## Mint
@@ -1591,6 +1655,41 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 <br>
 
 <details>
+    <summary><code>GET /staking/redelegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all redelegations</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1318/staking/redelegations
+```
+
+#### Response Example:
+```json
+{
+  "height": "2823",
+  "result": [
+    {
+      "delegator_address": "st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76",
+      "validator_src_address": "stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj",
+      "validator_dst_address": "stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq",
+      "entries": [
+        {
+          "creation_height": 1909,
+          "completion_time": "2021-09-02T19:33:26.890343914Z",
+          "initial_balance": "10000",
+          "shares_dst": "10000.000000000000000000",
+          "balance": "10000"
+        }
+      ]
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+
+<details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all unbonding delegations from a delegator</summary>
 
 #### Request Example:
@@ -1615,6 +1714,35 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
       ]
     }
   ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/delegators/{delegatorAddr}/unbonding_delegations/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all unbonding delegations between a delegator and a validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1317/staking/delegators/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh/unbonding_delegations/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
+```
+#### Response Example:
+```json
+{
+    "height": "2742",
+    "result": {
+        "delegator_address": "st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh",
+        "validator_address": "stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u",
+        "entries": [
+            {
+                "creation_height": "2739",
+                "completion_time": "2021-09-03T00:26:44.825391686Z",
+                "initial_balance": "10000",
+                "balance": "10000"
+            }
+        ]
+    }
 }
 ```
 </details>
@@ -1710,12 +1838,13 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 <br>
 
 <details>
-    <summary><code>GET /staking/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all validator candidates. By default it returns only the bonded validators</summary>
+    <summary><code>GET /staking/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all validator candidates</summary>
 
 #### Request Example:
 ```http request
 http://127.0.0.1:1317/staking/validators
 ```
+By default it returns only the bonded validators.
 
 #### Response Example:
 ```json
@@ -1818,6 +1947,37 @@ http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64m
         "denom": "ustos",
         "amount": "500000000000"
       }
+    }
+  ]
+}
+```
+</details>
+
+<br>
+
+<details>
+    <summary><code>GET /staking/validators/{validatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all unbonding delegations from a validator</summary>
+
+#### Request Example:
+```http request
+http://127.0.0.1:1318/staking/validators/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u/unbonding_delegations
+```
+#### Response Example:
+```json
+{
+  "height": "2920",
+  "result": [
+    {
+      "delegator_address": "st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh",
+      "validator_address": "stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u",
+      "entries": [
+        {
+          "creation_height": "2739",
+          "completion_time": "2021-09-03T00:26:44.825391686Z",
+          "initial_balance": "10000",
+          "balance": "10000"
+        }
+      ]
     }
   ]
 }
@@ -2021,13 +2181,13 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
 
 #### Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/redelegations
+http://127.0.0.1:1318/staking/delegators/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76/redelegations
 ```
 #### Request Body:
 ```json
 {
   "base_req": {
-    "from": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
+    "from": "st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76",
     "memo": "Submit Re-delegation Tx Example",
     "chain_id": "test-chain",
     "account_number": "0",
@@ -2041,47 +2201,47 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
     ],
     "simulate": false
   },
-    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-    "validator_src_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-    "validator_dst_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-    "amount": {
-        "denom": "ustos",
-        "amount": "10000"
-    }
+  "delegator_address": "st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76",
+  "validator_src_address": "stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj",
+  "validator_dst_address": "stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq",
+  "amount": {
+    "denom": "ustos",
+    "amount": "10000"
+  }
 }
 ```
 
 #### Response Example:
 ```json
 {
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgBeginRedelegate",
-                "value": {
-                    "delegator_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-                    "validator_src_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-                    "validator_dst_address": "stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p",
-                    "amount": {
-                        "denom": "ustos",
-                        "amount": "10000"
-                    }
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": null,
-        "memo": "Submit Re-delegation Tx Example"
-    }
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "cosmos-sdk/MsgBeginRedelegate",
+        "value": {
+          "delegator_address": "st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76",
+          "validator_src_address": "stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj",
+          "validator_dst_address": "stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq",
+          "amount": {
+            "denom": "ustos",
+            "amount": "10000"
+          }
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Submit Re-delegation Tx Example"
+  }
 }
 ```
 </details>
