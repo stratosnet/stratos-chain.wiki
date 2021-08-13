@@ -17,18 +17,25 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 
 #### [`gov`](#gov-module)
 * transactions: [`submit-proposal`](#-submit-proposal)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposit`](#-deposit)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`vote`](#-vote)
-* queries: [`proposal`](#proposal)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`proposals`](#proposals)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`vote`](#vote)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`votes`](#votes)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposit`](#deposit)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposits`](#deposits) 
+* queries: [`proposal`](#proposal)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`proposals`](#proposals)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`vote`](#vote)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`votes`](#votes)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposit`](#deposit)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`deposits`](#deposits)
 
 #### [`slashing`](#slashing-module)
 * transaction: [`unjail`](#-unjail)
 * queries: [`signing-info`](#signing-info)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#slashing-params)
 
 #### [`staking`](#staking-module)
-* transactions: [`delegate`](#-delegate)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegate`](#-redelegate)
-* queries: [`delegation`](#delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`pool`](#pool)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#staking-params)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validator`](#validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validators`](#validators)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegations`](#unbonding-delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegation`](#unbonding-delegation)
+* transactions: [`delegate`](#-delegate)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegate`](#-redelegate)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbond`](#-unbond)
+[`create-validator`](#-create-validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`edit-validator`](#-edit-validator)
+* queries: [`delegation`](#delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations`](#delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`delegations-to`](#delegations-to)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegation`](#unbonding-delegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegations`](#unbonding-delegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`unbonding-delegations-from`](#unbonding-delegations-from)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegation`](#redelegation)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegations`](#redelegations)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`redelegations-from`](#redelegations-from)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validator`](#validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`validators`](#validators)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`pool`](#pool)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`params`](#staking-params)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`historical-info`](#historical-info)
 
 #### [`Miscellaneous`](#-Miscellaneous)
-* queries: [`account`](#account)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tendermint-validator-set`](#tendermint-validator-set)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`block`](#block)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`txs`](#txs)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tx`](#tx)
+* queries: [`account`](#account)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tendermint-validator-set`](#tendermint-validator-set)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`block`](#block)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`txs`](#txs)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`tx`](#tx)
 
 #### [`proof of traffic(pot)`](#pot-module) [`To Be Updated`]
 
@@ -42,7 +49,7 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 #### [sds](#sds-module) [`To Be Updated`]
 * transactions: [`upload`](#-upload)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`prepay`](#-prepay`)
 * queries: [`upload`](#upload)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`prepay`](#prepay`)
-<br>
+  <br>
 
 ***
 
@@ -188,11 +195,12 @@ root@261a0858ecae:/stchaind# ./stchaincli rest-server --unsafe-cors --laddr tcp:
 Query remote node for status.
 ```shell
 Usage:
-  stchaincli version [flags]
+  stchaincli status [flags]
 
 Flags:
-  -h, --help   help for version
-      --long   Print long version information
+  -h, --help          help for status
+      --indent        Add indent to JSON response
+  -n, --node string   Node to connect to (default "tcp://localhost:26657")
 ```
 
 <details>
@@ -880,7 +888,7 @@ root@3832eaaa3ca6:/stchaind# ./stchaincli query distribution params --chain-id=t
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.
 
-Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`, `community-pool-spend` and `software-upgrade`, to submit a proposal for changing global parameters, distributing funds in `community-pool` and upgrading software.  
+Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`, `community-pool-spend` and `software-upgrade`, to submit a proposal for changing global parameters, distributing funds in `community-pool` and upgrading software.
 
 ```shell
 Usage:
@@ -2259,6 +2267,397 @@ root@0925fc80d268:/stchaind# ./stchaincli query tx 84FB5E7F633576B55A5A6A7870324
 
 <br>
 
+
+#### -[`unbond`](#-unbond)
+
+Unbond an amount of bonded shares from a validator.
+
+```shell
+Usage:
+  stchaincli tx staking unbond [validator-addr] [amount] [flags]
+
+Flags:
+  -a, --account-number uint      The account number of the signing account (offline mode only)
+  -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
+      --dry-run                  ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
+      --fees string              Fees to pay along with transaction; eg: 10uatom
+      --from string              Name or address of private key with which to sign
+      --gas string               gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
+      --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
+      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10uatom)
+      --generate-only            Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
+  -h, --help                     help for unbond
+      --indent                   Add indent to JSON response
+      --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
+      --ledger                   Use a connected Ledger device
+      --memo string              Memo to send along with transaction
+      --node string              <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
+  -s, --sequence uint            The sequence number of the signing account (offline mode only)
+      --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
+  -y, --yes                      Skip tx broadcasting prompt confirmation
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Tx command:
+```shell
+stchaincli tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=./node0/stchaincli --keyring-backend=test --chain-id=test-chain-localnet
+
+```
+Output:
+````shell
+root@828a08035407:/stchaind# ./stchaincli tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=./node0/stchaincli --keyring-backend=test --chain-id=test-chain-localnet
+{"chain_id":"test-chain-localnet","account_number":"0","sequence":"4","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgUndelegate","value":{"delegator_address":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh","validator_address":"stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u","amount":{"denom":"ustos","amount":"10000"}}}],"memo":""}
+
+confirm transaction before signing and broadcasting [y/N]: y
+height: 0
+txhash: 7E7FF7B80C8883FC945BE6EF6CB0A26DB3CE5927AB29D7380AC46C38790B927F
+codespace: ""
+code: 0
+data: ""
+rawlog: '[]'
+logs: []
+info: ""
+gaswanted: 0
+gasused: 0
+tx: null
+timestamp: ""
+````
+Check this tx:
+```shell
+root@828a08035407:/stchaind# ./stchaincli q tx 7E7FF7B80C8883FC945BE6EF6CB0A26DB3CE5927AB29D7380AC46C38790B927F --chain-id=test-chain-localnet
+height: 494
+txhash: 7E7FF7B80C8883FC945BE6EF6CB0A26DB3CE5927AB29D7380AC46C38790B927F
+codespace: ""
+code: 0
+data: 0C08DBEFC9890610DFE6E2C701
+rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"begin_unbonding"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"sender","value":"st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2"},{"key":"module","value":"staking"},{"key":"sender","value":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"amount","value":"114289636599ustos"},{"key":"recipient","value":"st1tygms3xhhs3yv487phx3dw4a95jn7t7lakpvw7"},{"key":"sender","value":"st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2"},{"key":"amount","value":"10000ustos"}]},{"type":"unbond","attributes":[{"key":"validator","value":"stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u"},{"key":"amount","value":"10000"},{"key":"completion_time","value":"2021-09-03T19:30:35Z"}]}]}]'
+logs:
+- msgindex: 0
+  log: ""
+  events:
+  - type: message
+    attributes:
+    - key: action
+      value: begin_unbonding
+    - key: sender
+      value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
+    - key: sender
+      value: st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2
+    - key: module
+      value: staking
+    - key: sender
+      value: st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
+  - type: transfer
+    attributes:
+    - key: recipient
+      value: st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
+    - key: sender
+      value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
+    - key: amount
+      value: 114289636599ustos
+    - key: recipient
+      value: st1tygms3xhhs3yv487phx3dw4a95jn7t7lakpvw7
+    - key: sender
+      value: st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2
+    - key: amount
+      value: 10000ustos
+  - type: unbond
+    attributes:
+    - key: validator
+      value: stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
+    - key: amount
+      value: "10000"
+    - key: completion_time
+      value: "2021-09-03T19:30:35Z"
+info: ""
+gaswanted: 200000
+gasused: 144439
+tx:
+  msg:
+  - delegator_address: st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
+    validator_address: stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
+    amount:
+      denom: ustos
+      amount: "10000"
+  fee:
+    amount: []
+    gas: 200000
+  signatures:
+  - |
+    pubkey: stpub1addwnpepqtna4u79eay5ka9q8k44k9ljau9ryuw3y2vxvcw9xumvjd39csht6xfg3cx
+    signature: !!binary |
+      KsFQsNgdAm4yP5it2NtI6BPpu+aXPzFhsWzWD2BWnGs0f2oCg/jYFHi0A2AGVV/CgPJS5e
+      5W+U41bnftCJl5bg==
+  memo: ""
+timestamp: "2021-08-13T19:30:35Z"
+```
+
+</details>
+
+<br>
+
+#### -[`create-validator`](#-create-validator)
+
+Create new validator initialized with a self-delegation to it.
+
+```shell
+Usage:
+  stchaincli tx staking create-validator [flags]
+
+Flags:
+  -a, --account-number uint                 The account number of the signing account (offline mode only)
+      --amount string                       Amount of coins to bond
+  -b, --broadcast-mode string               Transaction broadcasting mode (sync|async|block) (default "sync")
+      --commission-max-change-rate string   The maximum commission change rate percentage (per day)
+      --commission-max-rate string          The maximum commission rate percentage
+      --commission-rate string              The initial commission rate percentage
+      --details string                      The validator's (optional) details
+      --dry-run                             ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
+      --fees string                         Fees to pay along with transaction; eg: 10uatom
+      --from string                         Name or address of private key with which to sign
+      --gas string                          gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
+      --gas-adjustment float                adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
+      --gas-prices string                   Gas prices to determine the transaction fee (e.g. 10uatom)
+      --generate-only                       Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
+  -h, --help                                help for create-validator
+      --identity string                     The optional identity signature (ex. UPort or Keybase)
+      --indent                              Add indent to JSON response
+      --ip string                           The node's public IP. It takes effect only when used in combination with --generate-only
+      --keyring-backend string              Select keyring's backend (os|file|test) (default "os")
+      --ledger                              Use a connected Ledger device
+      --memo string                         Memo to send along with transaction
+      --min-self-delegation string          The minimum self delegation required on the validator
+      --moniker string                      The validator's name
+      --node string                         <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
+      --node-id string                      The node's ID
+      --pubkey string                       The Bech32 encoded PubKey of the validator
+      --security-contact string             The validator's (optional) security contact email
+  -s, --sequence uint                       The sequence number of the signing account (offline mode only)
+      --trust-node                          Trust connected full node (don't verify proofs for responses) (default true)
+      --website string                      The validator's (optional) website
+  -y, --yes                                 Skip tx broadcasting prompt confirmation
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Tx command:
+```shell
+stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=node4/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1000000 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+```
+Output:
+````shell
+root@8a42eef6074a:/stchaind# ./stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=node4/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1000000 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+{"chain_id":"test-chain-localnet","account_number":"10","sequence":"0","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgCreateValidator","value":{"description":{"moniker":"node4","identity":"","website":"","security_contact":"","details":""},"commission":{"rate":"0.100000000000000000","max_rate":"0.200000000000000000","max_change_rate":"0.010000000000000000"},"min_self_delegation":"1000000","delegator_address":"st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76","validator_address":"stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3","pubkey":"stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl","value":{"denom":"ustos","amount":"100000000"}}}],"memo":""}
+
+confirm transaction before signing and broadcasting [y/N]: y
+height: 0
+txhash: D0521584DC410863B6662C6531C03B3B4C9E0E2B278FD238DD42EA0BBBCC42D3
+codespace: ""
+code: 0
+data: ""
+rawlog: '[]'
+logs: []
+info: ""
+gaswanted: 0
+gasused: 0
+tx: null
+timestamp: ""
+```
+````
+Check this tx:
+```shell
+root@8a42eef6074a:/stchaind# ./stchaincli q tx D0521584DC410863B6662C6531C03B3B4C9E0E2B278FD238DD42EA0BBBCC42D3 --chain-id=test-chain-localnet
+height: 939
+txhash: D0521584DC410863B6662C6531C03B3B4C9E0E2B278FD238DD42EA0BBBCC42D3
+codespace: ""
+code: 0
+data: ""
+rawlog: '[{"msg_index":0,"log":"","events":[{"type":"create_validator","attributes":[{"key":"validator","value":"stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3"},{"key":"amount","value":"100000000"}]},{"type":"message","attributes":[{"key":"action","value":"create_validator"},{"key":"module","value":"staking"},{"key":"sender","value":"st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76"}]}]}]'
+logs:
+- msgindex: 0
+log: ""
+events:
+- type: create_validator
+attributes:
+- key: validator
+value: stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3
+- key: amount
+value: "100000000"
+- type: message
+attributes:
+- key: action
+value: create_validator
+- key: module
+value: staking
+- key: sender
+value: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+info: ""
+gaswanted: 200000
+gasused: 130097
+tx:
+msg:
+- |
+description:
+moniker: node4
+identity: ""
+website: ""
+security_contact: ""
+details: ""
+commission:
+rate: "0.100000000000000000"
+max_rate: "0.200000000000000000"
+max_change_rate: "0.010000000000000000"
+minselfdelegation: "1000000"
+delegatoraddress: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+validatoraddress: stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3
+pubkey: stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl
+value:
+denom: ustos
+amount: "100000000"
+fee:
+amount: []
+gas: 200000
+signatures:
+- |
+pubkey: stpub1addwnpepqw5krpt8kfhw99k2sa0fzqfc783j343uxn4tfch5xf8vgh35kxkkc6836ht
+signature: !!binary |
+CJq8JzacO1LQojGztGDuHKHfJH5Q07uRD3XA6jcdkt5goU5GoFpn4ccEBzwxj0pFP2KN59
+bF+bC/+2HnGOLYbw==
+memo: ""
+timestamp: "2021-08-12T13:10:00Z"
+```
+
+</details>
+
+<br>
+
+
+#### -[`edit-validator`](#-edit-validator)
+
+Edit an existing validator account.
+
+```shell
+UUsage:
+  stchaincli tx staking edit-validator [flags]
+
+Flags:
+  -a, --account-number uint          The account number of the signing account (offline mode only)
+  -b, --broadcast-mode string        Transaction broadcasting mode (sync|async|block) (default "sync")
+      --commission-rate string       The new commission rate percentage
+      --details string               The validator's (optional) details (default "[do-not-modify]")
+      --dry-run                      ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
+      --fees string                  Fees to pay along with transaction; eg: 10uatom
+      --from string                  Name or address of private key with which to sign
+      --gas string                   gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
+      --gas-adjustment float         adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
+      --gas-prices string            Gas prices to determine the transaction fee (e.g. 10uatom)
+      --generate-only                Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
+  -h, --help                         help for edit-validator
+      --identity string              The (optional) identity signature (ex. UPort or Keybase) (default "[do-not-modify]")
+      --indent                       Add indent to JSON response
+      --keyring-backend string       Select keyring's backend (os|file|test) (default "os")
+      --ledger                       Use a connected Ledger device
+      --memo string                  Memo to send along with transaction
+      --min-self-delegation string   The minimum self delegation required on the validator
+      --moniker string               The validator's name (default "[do-not-modify]")
+      --node string                  <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
+      --security-contact string      The validator's (optional) security contact email (default "[do-not-modify]")
+  -s, --sequence uint                The sequence number of the signing account (offline mode only)
+      --trust-node                   Trust connected full node (don't verify proofs for responses) (default true)
+      --website string               The validator's (optional) website (default "[do-not-modify]")
+  -y, --yes                          Skip tx broadcasting prompt confirmation
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Tx command:
+```shell
+stchaincli tx staking edit-validator  --home=node1/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --min-self-delegation=100 --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e --memo="Change 'min-self-delegation' from 1 to 100"
+```
+
+Output:
+```shell
+root@8d105be2e4e9:/stchaind# ./stchaincli tx staking edit-validator  --home=node1/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --min-self-delegation=100 --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e --memo="Change 'min-self-delegation' from 1 to 100"
+{"chain_id":"test-chain-localnet","account_number":"1","sequence":"1","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgEditValidator","value":{"description":{"moniker":"[do-not-modify]","identity":"[do-not-modify]","website":"[do-not-modify]","security_contact":"[do-not-modify]","details":"[do-not-modify]"},"address":"stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj","commission_rate":null,"min_self_delegation":"100"}}],"memo":"Change 'min-self-delegation' from 1 to 100"}
+
+confirm transaction before signing and broadcasting [y/N]: y
+height: 0
+txhash: 13CC85397AC6715830E027F7477480FA72377306BD529886BB8E6607FFC243E7
+codespace: ""
+code: 0
+data: ""
+rawlog: '[]'
+logs: []
+info: ""
+gaswanted: 0
+gasused: 0
+tx: null
+timestamp: ""
+```
+
+Check this tx:
+```shell
+root@8d105be2e4e9:/stchaind# ./stchaincli query tx 13CC85397AC6715830E027F7477480FA72377306BD529886BB8E6607FFC243E7 --chain-id=test-chain-localnet
+height: 1730
+txhash: 13CC85397AC6715830E027F7477480FA72377306BD529886BB8E6607FFC243E7
+codespace: ""
+code: 0
+data: ""
+rawlog: '[{"msg_index":0,"log":"","events":[{"type":"edit_validator","attributes":[{"key":"commission_rate","value":"rate: 0.100000000000000000, maxRate: 0.200000000000000000, maxChangeRate: 0.010000000000000000, updateTime: 2021-08-05 16:04:04.250912364 +0000 UTC"},{"key":"min_self_delegation","value":"100"}]},{"type":"message","attributes":[{"key":"action","value":"edit_validator"},{"key":"module","value":"staking"},{"key":"sender","value":"stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj"}]}]}]'
+logs:
+- msgindex: 0
+  log: ""
+  events:
+  - type: edit_validator
+    attributes:
+    - key: commission_rate
+      value: 'rate: 0.100000000000000000, maxRate: 0.200000000000000000, maxChangeRate: 0.010000000000000000, updateTime: 2021-08-05 16:04:04.250912364 +0000 UTC'
+    - key: min_self_delegation
+      value: "100"
+  - type: message
+    attributes:
+    - key: action
+      value: edit_validator
+    - key: module
+      value: staking
+    - key: sender
+      value: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
+info: ""
+gaswanted: 200000
+gasused: 44865
+tx:
+  msg:
+  - description:
+      moniker: '[do-not-modify]'
+      identity: '[do-not-modify]'
+      website: '[do-not-modify]'
+      security_contact: '[do-not-modify]'
+      details: '[do-not-modify]'
+    address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
+    commission_rate: null
+    min_self_delegation: "100"
+  fee:
+    amount: []
+    gas: 200000
+  signatures:
+  - |
+    pubkey: stpub1addwnpepqwruz4tmqnxkxsyc8exv9cnk9nj80cwema9vpp8pc7xauh6esfeuc5jm3hh
+    signature: !!binary |
+      vm3yPn7bEADofuVBK2i1h7rg1hTUudkZsVwro5qN5Wx+Z2CtT84mmbadMlhgC+UWdXcoVT
+      uGuwf+asXy0P6bpg==
+  memo: Change 'min-self-delegation' from 1 to 100
+timestamp: "2021-08-12T18:24:30Z"
+```
+
+</details>
+
+<br>
+
+
 ### Queries
 
 
@@ -2344,6 +2743,46 @@ root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegations st1fmdh9vf26
       balance:
         denom: ustos
         amount: "100000000"
+````
+
+</details>
+
+<br>
+
+#### [`delegations-to`](#delegations-to)
+
+Query all delegations made to one validator.
+
+```shell
+Usage:
+  stchaincli query staking delegations-to <validator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for delegations-to
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+```
+Output:
+````shell
+root@ubuntu:/stratos-chain/build$ ./stchaincli query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+- delegation:
+    delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
+    validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+    shares: "500000000000.000000000000000000"
+  balance:
+    denom: ustos
+    amount: "500000000000"
 ````
 
 </details>
@@ -2449,6 +2888,528 @@ main.main()
 </details>
 
 <br>
+
+#### [`unbonding-delegations-from`](#unbonding-delegations-from)
+
+Query all unbonding delegatations from a validator.
+
+```shell
+Usage:
+  stchaincli query staking unbonding-delegations-from <validator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for unbonding-delegations-from
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+```
+Output:
+```shell
+root@ubuntu:/stratos-chain/build$ ./stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+- delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
+  validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+  entries:
+  - creation_height: 5805
+    completion_time: 2021-08-30T19:53:31.144199109Z
+    initial_balance: "10000"
+    balance: "10000"
+```
+
+</details>
+
+<br>
+
+#### [`redelegation`](#redelegation)
+
+Query a redelegation record based on delegator and a source and destination validator address.
+
+```shell
+Usage:
+  stchaincli query staking redelegation <delegator-addr> <src-validator-addr> <dst-validator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for redelegation
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=test-chain-localnet
+```
+Output:
+````shell
+root@dce8633ec71c:/stchaind# ./stchaincli query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=test-chain-localnet
+- redelegation:
+    delegator_address: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+    validator_src_address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
+    validator_dst_address: stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq
+    entries: []
+  entries:
+  - redelegationentry:
+      creation_height: 1909
+      completion_time: 2021-09-02T19:33:26.890343914Z
+      initial_balance: "10000"
+      shares_dst: "10000.000000000000000000"
+    balance: "10000"
+````
+
+</details>
+
+<br>
+
+
+#### [`redelegations`](#redelegations)
+
+Query all redelegations records for one delegator.
+
+```shell
+Usage:
+  stchaincli query staking redelegations <delegator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for redelegations
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet
+```
+Output:
+````shell
+root@dce8633ec71c:/stchaind# ./stchaincli query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet
+- redelegation:
+    delegator_address: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+    validator_src_address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
+    validator_dst_address: stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq
+    entries: []
+  entries:
+  - redelegationentry:
+      creation_height: 1909
+      completion_time: 2021-09-02T19:33:26.890343914Z
+      initial_balance: "10000"
+      shares_dst: "10000.000000000000000000"
+    balance: "10000"
+````
+
+</details>
+
+<br>
+
+#### [`redelegations-from`](#redelegations-from)
+
+Query all unbonding delegatations from a validator.
+
+```shell
+Usage:
+  stchaincli query staking unbonding-delegations-from <validator-addr> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for unbonding-delegations-from
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+```
+Output:
+````shell
+root@ubuntu:/stratos-chain/build$ ./stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+- delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
+  validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+  entries:
+  - creation_height: 5805
+    completion_time: 2021-08-30T19:53:31.144199109Z
+    initial_balance: "10000"
+    balance: "10000"
+````
+
+</details>
+
+<br>
+
+#### [`historical-info`](#historical-info)
+
+Query historical info at given height.
+
+```shell
+Usage:
+  stchaincli query staking historical-info <height> [flags]
+
+Flags:
+      --height int    Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help          help for historical-info
+      --indent        Add indent to JSON response
+      --ledger        Use a connected Ledger device
+      --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+- Note: 
+- The response of `historical-info` is depended on the `skating` parameter `HistoricalEntries`. If `HistoricalEntries` is "0", the response will always be
+
+ERROR: no historical info found
+```
+When the `skating` params are the following, for example
+
+```shell
+root@ubuntu:/stratos-chain$ ./build/stchaincli q staking params --trust-node
+unbonding_time: 504h0m0s
+max_validators: 100
+max_entries: 7
+historical_entries: 0
+bond_denom: ustos
+```
+
+Query command:
+```shell
+./stchaincli query staking historical-info 6733 --chain-id=test-chain
+```
+Output:
+````shell
+root@ubuntu:/stratos-chain/build$ ./stchaincli query staking historical-info 6733 --chain-id=test-chain
+header:
+  version:
+    block: 10
+    app: 0
+    xxx_nounkeyedliteral: {}
+    xxx_unrecognized: []
+    xxx_sizecache: 0
+  chainid: test-chain
+  height: 6733
+  time: 2021-08-10T20:22:03.873954276Z
+  lastblockid:
+    hash:
+    - 114
+    - 239
+    - 25
+    - 44
+    - 155
+    - 111
+    - 75
+    - 96
+    - 33
+    - 199
+    - 140
+    - 248
+    - 226
+    - 120
+    - 4
+    - 236
+    - 97
+    - 209
+    - 111
+    - 121
+    - 228
+    - 136
+    - 101
+    - 90
+    - 39
+    - 64
+    - 14
+    - 236
+    - 219
+    - 186
+    - 88
+    - 39
+    partsheader:
+      total: 1
+      hash:
+      - 169
+      - 220
+      - 192
+      - 255
+      - 35
+      - 244
+      - 180
+      - 251
+      - 127
+      - 206
+      - 77
+      - 60
+      - 12
+      - 152
+      - 85
+      - 8
+      - 254
+      - 190
+      - 83
+      - 127
+      - 247
+      - 117
+      - 84
+      - 210
+      - 114
+      - 15
+      - 47
+      - 93
+      - 15
+      - 148
+      - 68
+      - 114
+      xxx_nounkeyedliteral: {}
+      xxx_unrecognized: []
+      xxx_sizecache: 0
+    xxx_nounkeyedliteral: {}
+    xxx_unrecognized: []
+    xxx_sizecache: 0
+  lastcommithash:
+  - 46
+  - 234
+  - 204
+  - 0
+  - 199
+  - 235
+  - 16
+  - 141
+  - 73
+  - 96
+  - 199
+  - 38
+  - 137
+  - 118
+  - 161
+  - 131
+  - 80
+  - 27
+  - 27
+  - 185
+  - 224
+  - 222
+  - 97
+  - 26
+  - 108
+  - 243
+  - 203
+  - 223
+  - 52
+  - 131
+  - 227
+  - 237
+  datahash: []
+  validatorshash:
+  - 70
+  - 218
+  - 149
+  - 103
+  - 42
+  - 219
+  - 176
+  - 153
+  - 48
+  - 82
+  - 25
+  - 251
+  - 28
+  - 43
+  - 74
+  - 7
+  - 165
+  - 54
+  - 152
+  - 79
+  - 148
+  - 185
+  - 253
+  - 128
+  - 13
+  - 224
+  - 227
+  - 33
+  - 110
+  - 211
+  - 117
+  - 229
+  nextvalidatorshash:
+  - 70
+  - 218
+  - 149
+  - 103
+  - 42
+  - 219
+  - 176
+  - 153
+  - 48
+  - 82
+  - 25
+  - 251
+  - 28
+  - 43
+  - 74
+  - 7
+  - 165
+  - 54
+  - 152
+  - 79
+  - 148
+  - 185
+  - 253
+  - 128
+  - 13
+  - 224
+  - 227
+  - 33
+  - 110
+  - 211
+  - 117
+  - 229
+  consensushash:
+  - 4
+  - 128
+  - 145
+  - 188
+  - 125
+  - 220
+  - 40
+  - 63
+  - 119
+  - 191
+  - 191
+  - 145
+  - 215
+  - 60
+  - 68
+  - 218
+  - 88
+  - 195
+  - 223
+  - 138
+  - 156
+  - 188
+  - 134
+  - 116
+  - 5
+  - 216
+  - 183
+  - 243
+  - 218
+  - 173
+  - 162
+  - 47
+  apphash:
+  - 46
+  - 20
+  - 193
+  - 1
+  - 170
+  - 161
+  - 0
+  - 204
+  - 249
+  - 168
+  - 178
+  - 167
+  - 87
+  - 14
+  - 107
+  - 64
+  - 155
+  - 43
+  - 194
+  - 91
+  - 34
+  - 248
+  - 227
+  - 165
+  - 102
+  - 24
+  - 122
+  - 139
+  - 225
+  - 10
+  - 33
+  - 241
+  lastresultshash: []
+  evidencehash: []
+  proposeraddress:
+  - 56
+  - 221
+  - 57
+  - 184
+  - 224
+  - 40
+  - 193
+  - 131
+  - 153
+  - 178
+  - 27
+  - 216
+  - 206
+  - 120
+  - 180
+  - 51
+  - 211
+  - 182
+  - 28
+  - 13
+  xxx_nounkeyedliteral: {}
+  xxx_unrecognized: []
+  xxx_sizecache: 0
+valset:
+- |
+  operatoraddress: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+  conspubkey: stvalconspub1zcjduepq2p4cvt0dgzsjlzjvnk8ux83a53wcqlmtnedrrl0q9nwxas5v6kes60nvlu
+  jailed: false
+  status: 2
+  tokens: "500000010000"
+  delegatorshares: "500000010000.000000000000000000"
+  description:
+    moniker: node
+    identity: ""
+    website: ""
+    security_contact: ""
+    details: ""
+  unbondingheight: 0
+  unbondingcompletiontime: 1970-01-01T00:00:00Z
+  commission:
+    commission_rates:
+      rate: "0.100000000000000000"
+      max_rate: "0.200000000000000000"
+      max_change_rate: "0.010000000000000000"
+    update_time: 2021-08-05T19:50:36.933902279Z
+  minselfdelegation: "1"
+````
+
+</details>
+
+<br>
+
 
 #### [`pool`](#pool)
 
@@ -2909,7 +3870,7 @@ root@e347e141646c:/stchaind# ./stchaincli query block  4560 --chain-id=test-chai
 
 Search for transactions that match the exact given events where results are paginated.
 Each event takes the form of '{eventType}.{eventAttribute}={value}'. Please refer
-to each module's documentation for the full set of events to query for. 
+to each module's documentation for the full set of events to query for.
 
 ```shell
 Usage:
