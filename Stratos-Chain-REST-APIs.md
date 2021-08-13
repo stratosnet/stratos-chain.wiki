@@ -961,8 +961,8 @@ I[2021-08-12|21:35:59.001] Served RPC HTTP response                     module=r
 ```
 
 ```diff
-- Note: 
-The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
+- Reported bug: 
+- The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
 ```
 This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879).
 A workaround is to use `/gov/proposals/{proposalId}`. 
@@ -991,8 +991,8 @@ I[2021-08-12|21:35:45.288] Served RPC HTTP response                     module=r
 ```
 
 ```diff
-- Note: 
-The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
+- Reported bug: 
+- The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
 ```
 This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/3204).
 A workaround is to use `/gov/proposals/{proposalId}`.
@@ -1005,7 +1005,8 @@ A workaround is to use `/gov/proposals/{proposalId}`.
     <summary><code>GET /gov/proposals/{proposalId}/tally</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a proposal's tally result at the current time</summary>
 
 ```diff
-- Note: If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result.
+- Note: 
+- If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result.
 ```
 
 
@@ -2987,7 +2988,8 @@ Response
 }
 ```
 ```diff
-- Note: Steps to get the above 'Request Body'
+- Note: 
+Steps to get the above 'Request Body'
 ```
 1. Use
 ```http request
