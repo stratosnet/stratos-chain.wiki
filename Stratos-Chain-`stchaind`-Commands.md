@@ -19,7 +19,7 @@
 ***
 
 ### `gentx` Command
-This command is an alias of the `tx create-validator` command.
+This command is an alias of the `create-validator` command.
 
 ```shell
 It creates a genesis transaction to create a validator. 
@@ -327,9 +327,17 @@ root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-local
 }
 ```
 
-#### 6. Adding the account info of the new validator to `app_state.accounts` array in `build/node0/stchaind/config/genesis.json`.
+#### 6. Get the node id of the new validator `node6`
+```shell
+root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-node-id --home=node4/stchaind
+eec0a2740a70e163b2dad3783c4ec3eb1288c80e
+```
+
+#### 7. Adding the account info snippet of the new validator to `app_state.accounts` array in `build/node6/stchaind/config/genesis.json`.
    Copy `build/node0/stchaind/config/genesis.json`(or download the `genesis.json` file)
    to `build/node-X/stchaind/config/genesis.json` of each node.
+
+Account info snippet:
 
 ```json
         {
@@ -348,7 +356,7 @@ root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-local
           }
         }
 ```
-7. Changing `build/node6/stchaind/config/config.toml`
+#### 8. Changing `build/node6/stchaind/config/config.toml`
 
 ```shell
 Line #16
@@ -358,10 +366,11 @@ Line #175(cpoy from ./build/node0/stchaind/config/config.toml Line#175 or downlo
 persistent_peers = "03ba88d48c0edeebfa4a356b6fc6b42ed309bd2e@192.168.11.3:26656,82c7210ffed6df8ad26657ad864850b3b772766b@192.168.11.5:26656,cfecac54fe5934378abe8a067bf8c878e3d352e1@192.168.11.4:26656,e196bf5b3e3d583b48e214cf683b7763686187c8@192.168.11.2:26656"
 
 Line #222
-`private_peer_ids = "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"    // run './stchaind tendermint show-node-id --home=node6/stchaind'`
+`private_peer_ids = "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"    // run './stchaind tendermint show-node-id --home=node6/stchaind'
 ```
 
-8. Adding the following snippet to `./docker-compose.yml`
+#### 9. Adding the following snippet to `./docker-compose.yml`
+
 ```yaml
   stchaind-node6:
     container_name: stchaind-node6
@@ -378,14 +387,18 @@ Line #222
         ipv4_address: 192.168.11.8
 ```
 
-
-#### Applying `gentx` command
+#### 10. Applying `gentx` command
 ```shell
-root@0ccf930ae06b:/stchaind# ./stchaind gentx --name user6 --ip 192.168.11.8 --output-document gentxs/node6.json --amount 100000000ustos --home-client=node6/stchaincli --keyring-backend=test --node-id=node6 --pubkey=stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58 --home=node6/stchaind
+root@0ccf930ae06b:/stchaind# ./stchaind gentx --name user6 --ip 192.168.11.8 --output-document gentxs/node6.json --amount 100000000ustos --home-client=node6/stchaincli --keyring-backend=test --node-id=eec0a2740a70e163b2dad3783c4ec3eb1288c80e --pubkey=stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58 --home=node6/stchaind
 ```
 Output:
 ```shell
 Genesis transaction written to "gentxs/node6.json"
+```
+
+#### 11. Restart the new `node6`
+```shell
+docker-compose up -d stchaind-node6
 ```
 
 </details>
