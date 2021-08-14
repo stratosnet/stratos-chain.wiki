@@ -65,10 +65,9 @@ Global Flags:
 <details>
     <summary><b>Example</b></summary>
 
-<!-- This is commented out. 
 Using `gentx` to create a validator consists of the following steps:
 
-1. Adding a new user(user6)
+#### 1. Adding a new user(user6)
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaincli keys add user6 --home=node6/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 
@@ -87,24 +86,35 @@ root@0ccf930ae06b:/stchaind# ./stchaincli keys add user6 --home=node6/stchaincli
     blur bullet camera orphan morning oil hair joy rule uphold vessel guitar symptom bleak permit aspect bitter assume chase cave afraid begin same between
 ```
 
-2. Getting a new validator pubkey
+#### 2. Getting a new validator pubkey
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-validator
   stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58
 ```    
 
-3. Charging the newly-created user(`faucet` or `send`)
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaind faucet --amt=100000000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --to=st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00 --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-I[2021-07-26|17:00:17.371] Starting faucet...                           module=main 
-From: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda, To: st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00, Coin: 100000000ustos
+#### 3. Charging the new user(`faucet` or `send`)
 
-####################################################################
-################        Terminating faucet        ###############
-####################################################################
+Please refer to [`faucet`](#faucet-Command) for more details.
+
+sub-step-1:
+```shell
+root@eda33b7890d1:/stchaind# ./stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+I[2021-08-11|20:08:51.850] funding address:                             module=main addr=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
+I[2021-08-11|20:08:51.850] Starting faucet...                           module=main 
+I[2021-08-11|20:08:51.881] listen to [:26600]                           module=main 
 ```    
 
-4. Checking account of the user
+sub-step-2:
+```shell
+root@eda33b7890d1:/stchaind# curl -X POST http://127.0.0.1:26600/faucet/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+``` 
+
+output
+```shell
+Successfully send 100000000000ustos to st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 
+```
+
+#### 4. Checking account of the user6
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaincli query account st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00 --chain-id=test-chain-localnet --home=node/stchaincli
 |
@@ -117,7 +127,7 @@ root@0ccf930ae06b:/stchaind# ./stchaincli query account st1nskjcyjwa23t2n2ls7fv0
   sequence: 0
 ```
 
-5. Initiating the new user
+#### 5. Initiating the new `node6`
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-localnet --home=node6/stchaind
 
@@ -317,8 +327,9 @@ root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-local
 }
 ```
 
-6. Adding the account info of the newly-created validator to `app_state.accounts` array `build/node0/stchaind/config/genesis.json`.
-   Copy `build/node0/stchaind/config/genesis.json` to `build/nodeX/stchaind/config/genesis.json` of each node.
+#### 6. Adding the account info of the new validator to `app_state.accounts` array in `build/node0/stchaind/config/genesis.json`.
+   Copy `build/node0/stchaind/config/genesis.json`(or download the `genesis.json` file)
+   to `build/node-X/stchaind/config/genesis.json` of each node.
 
 ```json
         {
@@ -337,16 +348,20 @@ root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-local
           }
         }
 ```
-7. Changing `build/node6/stchaind/config/config.toml`Line#16
+7. Changing `build/node6/stchaind/config/config.toml`
+
 ```shell
 Line #16
 moniker = "node6"
 
-Line #175(cpoy from build/node0/stchaind/config/config.toml Line#175)
+Line #175(cpoy from ./build/node0/stchaind/config/config.toml Line#175 or download the config.toml file)
 persistent_peers = "03ba88d48c0edeebfa4a356b6fc6b42ed309bd2e@192.168.11.3:26656,82c7210ffed6df8ad26657ad864850b3b772766b@192.168.11.5:26656,cfecac54fe5934378abe8a067bf8c878e3d352e1@192.168.11.4:26656,e196bf5b3e3d583b48e214cf683b7763686187c8@192.168.11.2:26656"
+
+Line #222
+`private_peer_ids = "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"    // run './stchaind tendermint show-node-id --home=node6/stchaind'`
 ```
 
-8. Adding the following to 
+8. Adding the following snippet to `./docker-compose.yml`
 ```yaml
   stchaind-node6:
     container_name: stchaind-node6
@@ -362,9 +377,9 @@ persistent_peers = "03ba88d48c0edeebfa4a356b6fc6b42ed309bd2e@192.168.11.3:26656,
       localnet:
         ipv4_address: 192.168.11.8
 ```
--->
 
-Applying `gentx` command
+
+#### Applying `gentx` command
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind gentx --name user6 --ip 192.168.11.8 --output-document gentxs/node6.json --amount 100000000ustos --home-client=node6/stchaincli --keyring-backend=test --node-id=node6 --pubkey=stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58 --home=node6/stchaind
 ```
@@ -399,21 +414,44 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
+Stratos-chain `faucet` cmd needs two steps to complete:
+
+#### step-1:
+
 Command:
 ```shell
-stchaind faucet --amt=1000000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --to=st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 ```
 
 Output:
-````shell
-root@4b002c3b1bbd:/stchaind# ./stchaind faucet --amt=1000000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --to=st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-   I[2021-07-26|03:10:54.172] Starting faucet...                           module=main 
-   From: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda, To: st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz, Coin: 1000000ustos
-   
-   ####################################################################
-   ################        Terminating faucet        ###############
-   ####################################################################
-````
+```shell
+root@eda33b7890d1:/stchaind# ./stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+I[2021-08-11|20:08:51.850] funding address:                             module=main addr=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
+I[2021-08-11|20:08:51.850] Starting faucet...                           module=main 
+I[2021-08-11|20:08:51.881] listen to [:26600]                           module=main 
+```
+In this step, the app created a REST server with port=26600 to receive any coins. 
+
+#### step-2:
+Open a new terminal and input the following HTTP request
+
+Command:
+```shell
+curl -X POST http://127.0.0.1:26600/faucet/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+```
+
+Output:
+```shell
+Successfully send 100000000000ustos to st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 
+```
+At the same time, in the first terminal(REST server terminal), we will get the confirmation info.
+```shell
+I[2021-08-11|20:11:50.379] get request from:                            module=main addr=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+
+I[2021-08-11|20:11:53.088] send                                         module=main addr=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 amount=100000000000ustos
+```
+
+
 
 </details>
 
@@ -662,12 +700,12 @@ Flags:
 
 Command:
 ```shell
-stchaind tendermint show-validator --home=node0/stchaincli --hd-path "m/44'/606'/0'/0/0"
+stchaind tendermint show-validator --home=node0/stchaincli 
 ```
 
 Output:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind tendermint show-validator --home=node0/stchaincli
+root@4b002c3b1bbd:/stchaind# ./stchaind tendermint show-validator --home=node0/stchaincli 
   stvalconspub1zcjduepqsvuwa80g8f9av4jgpj5clcvhdgw0hcsa509zncsysdt82378vkcsldmf0x
 
 ```
