@@ -1308,7 +1308,7 @@ Usage:
 
 `software-upgrade` tx command:
 ```shell
-stchaincli tx gov submit-proposal software-upgrade=“v0.3.1” --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=1000stos --info=testinfo --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx gov submit-proposal software-upgrade=“v0.3.1” --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=1000ustos --info=testinfo --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 ```
 </details>
 
