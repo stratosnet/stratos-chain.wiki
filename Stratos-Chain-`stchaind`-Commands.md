@@ -96,7 +96,7 @@ root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-validator
 
 Please refer to [`faucet`](#faucet-Command) for more details.
 
-sub-step-1:
+step-1:
 ```shell
 root@eda33b7890d1:/stchaind# ./stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 I[2021-08-11|20:08:51.850] funding address:                             module=main addr=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
@@ -104,7 +104,7 @@ I[2021-08-11|20:08:51.850] Starting faucet...                           module=m
 I[2021-08-11|20:08:51.881] listen to [:26600]                           module=main 
 ```    
 
-sub-step-2:
+step-2:
 ```shell
 root@eda33b7890d1:/stchaind# curl -X POST http://127.0.0.1:26600/faucet/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
 ``` 
