@@ -139,7 +139,7 @@ Output
 <details>
     <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
 
-#### GET /auth/accounts/{address}
+[get](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs#get-authaccountsaddress)#### GET /auth/accounts/{address}
 
 Request:
 ```http request
