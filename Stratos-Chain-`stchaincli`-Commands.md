@@ -2069,9 +2069,7 @@ stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 
 ```
 Output:
 ````shell
-root@b6bddd9cd818:/stchaind# stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    bash: stchaincli: command not found
-    root@b6bddd9cd818:/stchaind# ./stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+root@b6bddd9cd818:/stchaind# ./stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
     {"chain_id":"test-chain-localnet","account_number":"0","sequence":"25","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgDelegate","value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k","amount":{"denom":"ustos","amount":"1000"}}}],"memo":""}
     
     confirm transaction before signing and broadcasting [y/N]: y
