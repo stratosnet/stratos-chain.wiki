@@ -1,3 +1,4 @@
+<!--
 ## Overview
 
 ### [`gentx`](#gentx-Command)
@@ -17,7 +18,7 @@
 <br>
 
 ***
-
+-->
 ### `gentx` Command
 This command is an alias of the `create-validator` command.
 
