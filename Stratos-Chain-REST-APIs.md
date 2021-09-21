@@ -139,7 +139,9 @@ Output
 <details>
     <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
 
+
 Request Example:
+
 ```http request
 http://127.0.0.1:1317/auth/accounts/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
