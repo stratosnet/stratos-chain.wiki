@@ -139,12 +139,12 @@ Output
 <details>
     <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
 
-Request:
+Request Example:
 ```http request
 http://127.0.0.1:1317/auth/accounts/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
 
-Response:
+Response Example:
 
 ```json
 {
@@ -180,12 +180,12 @@ Response:
 <details>
     <summary><code>GET /bank/balances/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account balances</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/bank/balances/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "614",
@@ -204,12 +204,12 @@ http://127.0.0.1:1317/bank/balances/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 <details>
     <summary><code>POST /bank/accounts/{address}/transfers</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send coins from one account to another</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
 ```
 
-##### Request Body
+Request Body
 
 ```json
 {
@@ -237,7 +237,7 @@ http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/tr
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "type": "cosmos-sdk/StdTx",
@@ -285,12 +285,12 @@ http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/tr
 <details>
     <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the total rewards balance from all delegations</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2267",
@@ -323,12 +323,12 @@ http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mza
 <details>
     <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a delegation reward</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2304",
@@ -348,12 +348,12 @@ http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mza
 <details>
     <summary><code>GET /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the rewards withdrawal address</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/withdraw_address
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2327",
@@ -367,12 +367,12 @@ http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mza
 <details>
     <summary><code>GET /distribution/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Validator distribution information</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2368",
@@ -400,12 +400,12 @@ http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax
 <details>
     <summary><code>GET /distribution/validators/{validatorAddr}/outstanding_rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fee distribution outstanding rewards of a single validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/outstanding_rewards
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2392",
@@ -424,12 +424,12 @@ http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax
 <details>
     <summary><code>GET /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Commission and self-delegation rewards of a single validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/rewards
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2445",
@@ -448,12 +448,12 @@ http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax
 <details>
     <summary><code>GET /distribution/community_pool</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Community pool parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/community_pool
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2479",
@@ -471,12 +471,12 @@ http://127.0.0.1:1317/distribution/community_pool
 <details>
     <summary><code>GET /distribution/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fee distribution parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/parameters
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2496",
@@ -495,11 +495,11 @@ http://127.0.0.1:1317/distribution/parameters
 <details>
     <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw all the delegator's delegation rewards</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards
 ```
-##### Request Body
+Request Body
 ```json
 {
   "base_req": {
@@ -519,7 +519,7 @@ http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672
   }
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -554,11 +554,11 @@ http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672
 <details>
     <summary><code>POST /distribution/delegators/{delegatorAddr}/rewards/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw a delegator's delegation reward from a single validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
 ```
-##### Request Body
+Request Body
 ```json
 {
   "base_req": {
@@ -578,7 +578,7 @@ http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672
   }
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -613,11 +613,11 @@ http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672
 <details>
     <summary><code>POST /distribution/delegators/{delegatorAddr}/withdraw_address</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Replace the delegations' rewards withdrawal address for a new one.</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f/withdraw_address
 ```
-##### Request Body
+Request Body
 ```json
 {
   "base_req": {
@@ -638,7 +638,7 @@ http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z
   "withdraw_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -673,11 +673,11 @@ http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z
 <details>
     <summary><code>POST /distribution/validators/{validatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw the validator's self-delegation and commissions rewards</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/rewards
 ```
-##### Request Body
+Request Body
 ```json
 {
   "base_req": {
@@ -697,7 +697,7 @@ http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj
   }
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -744,7 +744,7 @@ http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj
 <details>
     <summary><code>GET /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query proposals information with parameters</summary>
 
-#### Parameters:
+Parameters:
 ```diff
 + voter               voter address
 + depositor           depositor addressvoter address
@@ -754,12 +754,12 @@ http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj
 + tx.maxheight        transactions on blocks with height less than or equal this value
 ```
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals?status=passed
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "42",
@@ -809,12 +809,12 @@ http://127.0.0.1:1317/gov/proposals?status=passed
 <details>
     <summary><code>GET /gov/proposals/{proposalId}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a proposal by id</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "57",
@@ -861,12 +861,12 @@ http://127.0.0.1:1317/gov/proposals/1
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/proposer</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query for the proposer for a proposal</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/proposer
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "0",
@@ -884,12 +884,12 @@ http://127.0.0.1:1317/gov/proposals/1/proposer
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposits by proposal-id</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/deposits
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "0",
@@ -915,12 +915,12 @@ http://127.0.0.1:1317/gov/proposals/1/deposits
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/deposits/{depositor}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposit by proposalId and depositor address</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/deposits/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "0",
@@ -944,12 +944,12 @@ http://127.0.0.1:1317/gov/proposals/1/deposits/st1xnhfx7c0nev9me835409efjj7whd67
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/votes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query voters information by proposal-id</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1318/gov/proposals/1/votes
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "0",
@@ -976,12 +976,12 @@ A workaround is to use `/gov/proposals/{proposalId}`.
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/votes/{voter}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query vote information by proposal Id and voter address</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1318/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "error": "'' is not a valid vote option"
@@ -1012,12 +1012,12 @@ A workaround is to use `/gov/proposals/{proposalId}`.
 ```
 
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/tally
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "211",
@@ -1036,12 +1036,12 @@ http://127.0.0.1:1317/gov/proposals/1/tally
 <details>
     <summary><code>GET /gov/parameters/deposit</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query gov deposit parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/parameters/deposit
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "217",
@@ -1063,12 +1063,12 @@ http://127.0.0.1:1317/gov/parameters/deposit
 <details>
     <summary><code>GET /gov/parameters/tallying</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query governance tally parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/parameters/tallying
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "222",
@@ -1086,12 +1086,12 @@ http://127.0.0.1:1317/gov/parameters/tallying
 <details>
     <summary><code>GET /gov/parameters/voting</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query governance voting parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/parameters/voting
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "227",
@@ -1107,11 +1107,11 @@ http://127.0.0.1:1317/gov/parameters/voting
 <details>
     <summary><code>POST /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to submit a proposal</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals
 ```
-#### Request Body:
+Request Body:
 ```json
 {
   "base_req": {
@@ -1141,7 +1141,7 @@ http://127.0.0.1:1317/gov/proposals
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "type": "cosmos-sdk/StdTx",
@@ -1189,11 +1189,11 @@ http://127.0.0.1:1317/gov/proposals
 <details>
     <summary><code>POST /gov/proposals/param_change</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Generate a parameter change proposal transaction</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/param_change
 ```
-#### Request Body:
+Request Body:
 ```json
 {
   "base_req": {
@@ -1229,7 +1229,7 @@ http://127.0.0.1:1317/gov/proposals/param_change
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -1283,11 +1283,11 @@ http://127.0.0.1:1317/gov/proposals/param_change
 <details>
     <summary><code>POST /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deposit tokens to a proposal</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/deposits
 ```
-#### Request Body:
+Request Body:
 ```json
 {
   "base_req": {
@@ -1314,7 +1314,7 @@ http://127.0.0.1:1317/gov/proposals/1/deposits
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -1355,11 +1355,11 @@ http://127.0.0.1:1317/gov/proposals/1/deposits
 <details>
     <summary><code>POST /gov/proposals/{proposalId}/votes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to vote a proposal</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/votes
 ```
-#### Request Body:
+Request Body:
 ```json
 {
   "base_req": {
@@ -1381,7 +1381,7 @@ http://127.0.0.1:1317/gov/proposals/1/votes
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -1422,12 +1422,12 @@ http://127.0.0.1:1317/gov/proposals/1/votes
 <details>
     <summary><code>GET /minting/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get mint module parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/minting/parameters
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "783",
@@ -1448,12 +1448,12 @@ http://127.0.0.1:1317/minting/parameters
 <details>
     <summary><code>GET /minting/inflation</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current minting inflation value</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/minting/inflation
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "800",
@@ -1467,12 +1467,12 @@ http://127.0.0.1:1317/minting/inflation
 <details>
     <summary><code>GET /minting/annual-provisions</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current minting annual provisions value</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/minting/annual-provisions
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "818",
@@ -1490,12 +1490,12 @@ http://127.0.0.1:1317/minting/annual-provisions
 <details>
     <summary><code>GET /slashing/signing_infos</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get sign info of given all validators</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/slashing/signing_infos
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1379",
@@ -1518,12 +1518,12 @@ http://127.0.0.1:1317/slashing/signing_infos
 <details>
     <summary><code>GET /slashing/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current slashing parameters</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/slashing/parameters
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1398",
@@ -1543,11 +1543,11 @@ http://127.0.0.1:1317/slashing/parameters
 <details>
     <summary><code>POST /slashing/validators/{validatorAddr}/unjail</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Send transaction to unjail a jailed validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/unjail
 ```
-##### Request Body
+Request Body
 ```shell
 {
   "base_req": {
@@ -1566,7 +1566,7 @@ http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd
   }
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "type": "cosmos-sdk/StdTx",
@@ -1604,12 +1604,12 @@ http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a delegator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1441",
@@ -1633,12 +1633,12 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/delegations/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query the current delegation between a delegator and a validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1556",
@@ -1660,12 +1660,12 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 <details>
     <summary><code>GET /staking/redelegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all redelegations</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1318/staking/redelegations
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2823",
@@ -1695,11 +1695,11 @@ http://127.0.0.1:1318/staking/redelegations
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all unbonding delegations from a delegator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/unbonding_delegations
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "6033",
@@ -1726,11 +1726,11 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/unbonding_delegations/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all unbonding delegations between a delegator and a validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh/unbonding_delegations/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
 ```
-#### Response Example:
+Response Example:
 ```json
 {
     "height": "2742",
@@ -1755,11 +1755,11 @@ http://127.0.0.1:1317/staking/delegators/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all validators that a delegator is bonded to</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/validators
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1739",
@@ -1800,11 +1800,11 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a validator that a delegator is bonded to</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1937",
@@ -1843,13 +1843,13 @@ http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq0483
 <details>
     <summary><code>GET /staking/validators</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all validator candidates</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/validators
 ```
 By default it returns only the bonded validators.
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1523",
@@ -1890,11 +1890,11 @@ By default it returns only the bonded validators.
 <details>
     <summary><code>GET /staking/validators/{validatorAddr}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query the information from a single validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1974",
@@ -1933,11 +1933,11 @@ http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64m
 <details>
     <summary><code>GET /staking/validators/{validatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/delegations
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2040",
@@ -1961,11 +1961,11 @@ http://127.0.0.1:1317/staking/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64m
 <details>
     <summary><code>GET /staking/validators/{validatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all unbonding delegations from a validator</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1318/staking/validators/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u/unbonding_delegations
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2920",
@@ -1992,11 +1992,11 @@ http://127.0.0.1:1318/staking/validators/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw
 <details>
     <summary><code>GET /staking/pool</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current state of the staking pool</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/pool
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2070",
@@ -2013,11 +2013,11 @@ http://127.0.0.1:1317/staking/pool
 <details>
     <summary><code>GET /staking/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the current staking parameter values</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/parameters
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2108",
@@ -2038,12 +2038,12 @@ http://127.0.0.1:1317/staking/parameters
 <details>
     <summary><code>POST /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit delegation</summary>
 
-#### Request Example:
+Request Example:
 
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/delegations
 ```
-#### Request Body:
+Request Body:
 
 ```json
 {
@@ -2071,7 +2071,7 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
 }
 ```
 
-#### Response Example:
+Response Example:
 
 ```json
 {
@@ -2112,11 +2112,11 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
 <details>
     <summary><code>POST /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit an unbonding delegation</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/unbonding_delegations
 ```
-#### Request Body:
+Request Body:
 ```json
 {
   "base_req": {
@@ -2143,7 +2143,7 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -2182,11 +2182,11 @@ http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2
 <details>
     <summary><code>POST /staking/delegators/{delegatorAddr}/redelegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit a redelegation</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1318/staking/delegators/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76/redelegations
 ```
-#### Request Body:
+Request Body:
 ```json
 {
   "base_req": {
@@ -2214,7 +2214,7 @@ http://127.0.0.1:1318/staking/delegators/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "type": "cosmos-sdk/StdTx",
@@ -2259,12 +2259,12 @@ http://127.0.0.1:1318/staking/delegators/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l
 <details>
     <summary><code>GET /supply/total</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of coins in the chain</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/supply/total
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "670",
@@ -2283,12 +2283,12 @@ http://127.0.0.1:1317/supply/total
 <details>
     <summary><code>GET /supply/total/{denomination}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of a single coin denomination</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/supply/total/ustos
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "696",
@@ -2309,12 +2309,12 @@ Tendermint APIs, such as query blocks, transactions and validator set
     <summary><code>GET /node_info</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get information about the connected node</summary>
 
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/node_info
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "node_info": {
@@ -2358,12 +2358,12 @@ http://127.0.0.1:1317/node_info
 <details>
     <summary><code>GET /blocks/{height | latest}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a block at a specific {height | latest}</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/blocks/latest
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
     "block_id": {
@@ -2434,12 +2434,12 @@ http://127.0.0.1:1317/blocks/latest
 <details>
     <summary><code>GET /validatorsets/{height | latest}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get validator set at certain {height | latest}</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/validatorsets/28
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "0",
@@ -2463,12 +2463,12 @@ http://127.0.0.1:1317/validatorsets/28
 <details>
     <summary><code>GET /syncing</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Syncing state of node</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/syncing
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "syncing": false
@@ -2487,12 +2487,12 @@ Search, encode, or broadcast transactions.
 <details>
     <summary><code>GET /txs/{hash}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Retrieve a transaction using its hash.</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/txs/0CA946EBB823903004056BEA3CFAFE4F184EF616D72F38433763006534AA0E2E
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "18",
@@ -2600,12 +2600,12 @@ parameters
 + tx.maxheight        transactions on blocks with height less than or equal this value
 ```
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "total_count": "1",
@@ -2713,11 +2713,14 @@ http://127.0.0.1:1317/txs?message.action=send&message.sender=st1l76s0ukw0r77fydh
     <summary><code>POST /txs</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Broadcast a signed tx to a full node</summary>
 
 The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return afer CheckTx) and "async"(return right away).
-#### Request Example:
+
+Request Example:
+
 ```http request
 http://127.0.0.1:1317/txs
 ```
-#### Request Body:
+
+Request Body:
 ```json
 {
   "tx": {
@@ -2760,7 +2763,7 @@ http://127.0.0.1:1317/txs
 }
 ```
 
-#### Response Example:
+Response Example:
 
 ```json
 {
@@ -3020,11 +3023,11 @@ to get the same `signed_send_tx.json`
 <details>
     <summary><code>POST /txs/encode</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Encode a transaction to the Amino wire format</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/txs/encode
 ```
-#### Request Body:
+Request Body:
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -3067,7 +3070,7 @@ http://127.0.0.1:1317/txs/encode
 }
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "tx": "3QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyITRW5jb2RpbmcgVHggRXhhbXBsZQ=="
@@ -3080,16 +3083,16 @@ http://127.0.0.1:1317/txs/encode
 <details>
     <summary><code>POST /txs/decode</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Decode a transaction from the Amino wire format</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/txs/decode
 ```
-#### Request Body:
+Request Body:
 ```json
 {"tx":"3QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyITRW5jb2RpbmcgVHggRXhhbXBsZQ=="}
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "0",
