@@ -135,6 +135,7 @@ Output
 
 ## Auth
 `auth` module APIs
+
 <details>
     <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
 
