@@ -67,7 +67,7 @@ Global Flags:
 
 Using `gentx` to create a validator consists of the following steps:
 
-#### 1. Adding a new user(user6)
+1. Adding a new user(user6)
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaincli keys add user6 --home=node6/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 
@@ -86,13 +86,13 @@ root@0ccf930ae06b:/stchaind# ./stchaincli keys add user6 --home=node6/stchaincli
     blur bullet camera orphan morning oil hair joy rule uphold vessel guitar symptom bleak permit aspect bitter assume chase cave afraid begin same between
 ```
 
-#### 2. Getting a new validator pubkey
+2. Getting a new validator pubkey
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-validator
   stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58
 ```    
 
-#### 3. Charging the new user(`faucet` or `send`)
+3. Charging the new user(`faucet` or `send`)
 
 Please refer to [`faucet`](#faucet-Command) for more details.
 
@@ -114,7 +114,7 @@ output
 Successfully send 100000000000ustos to st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 
 ```
 
-#### 4. Checking account of the user6
+4. Checking account of the user6
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaincli query account st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00 --chain-id=test-chain-localnet --home=node/stchaincli
 |
@@ -127,7 +127,7 @@ root@0ccf930ae06b:/stchaind# ./stchaincli query account st1nskjcyjwa23t2n2ls7fv0
   sequence: 0
 ```
 
-#### 5. Initiating the new `node6`
+5. Initiating the new `node6`
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-localnet --home=node6/stchaind
 
@@ -327,13 +327,13 @@ root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-local
 }
 ```
 
-#### 6. Get the node id of the new validator `node6`
+6. Get the node id of the new validator `node6`
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-node-id --home=node4/stchaind
 eec0a2740a70e163b2dad3783c4ec3eb1288c80e
 ```
 
-#### 7. Adding the account info snippet of the new validator to `app_state.accounts` array in `build/node6/stchaind/config/genesis.json`.
+7. Adding the account info snippet of the new validator to `app_state.accounts` array in `build/node6/stchaind/config/genesis.json`.
    Copy `build/node0/stchaind/config/genesis.json`(or download the `genesis.json` file)
    to `build/node-X/stchaind/config/genesis.json` of each node.
 
@@ -356,7 +356,7 @@ Account info snippet:
           }
         }
 ```
-#### 8. Changing `build/node6/stchaind/config/config.toml`
+8. Changing `build/node6/stchaind/config/config.toml`
 
 ```shell
 Line #16
@@ -369,7 +369,7 @@ Line #222
 `private_peer_ids = "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"    // run './stchaind tendermint show-node-id --home=node6/stchaind'
 ```
 
-#### 9. Adding the following snippet to `./docker-compose.yml`
+9. Adding the following snippet to `./docker-compose.yml`
 
 ```yaml
   stchaind-node6:
@@ -387,7 +387,7 @@ Line #222
         ipv4_address: 192.168.11.8
 ```
 
-#### 10. Applying `gentx` command
+10. Applying `gentx` command
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaind gentx --name user6 --ip 192.168.11.8 --output-document gentxs/node6.json --amount 100000000ustos --home-client=node6/stchaincli --keyring-backend=test --node-id=eec0a2740a70e163b2dad3783c4ec3eb1288c80e --pubkey=stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58 --home=node6/stchaind
 ```
@@ -396,7 +396,7 @@ Output:
 Genesis transaction written to "gentxs/node6.json"
 ```
 
-#### 11. Restart the new `node6`
+11. Restart the new `node6`
 ```shell
 docker-compose up -d stchaind-node6
 ```
@@ -429,7 +429,7 @@ Flags:
 
 Stratos-chain `faucet` cmd needs two steps to complete:
 
-#### step-1:
+step-1:
 
 Command:
 ```shell
@@ -445,7 +445,7 @@ I[2021-08-11|20:08:51.881] listen to [:26600]                           module=m
 ```
 In this step, the app created a REST server with port=26600 to receive any coins. 
 
-#### step-2:
+step-2:
 Open a new terminal and input the following HTTP request
 
 Command:
