@@ -67,7 +67,7 @@ Global Flags:
 
 Using `gentx` to create a validator consists of the following steps:
 
-1. Adding a new user(user6)
+1. Adding a new user(e.g. user6)
 ```shell
 root@0ccf930ae06b:/stchaind# ./stchaincli keys add user6 --home=node6/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 
@@ -94,7 +94,7 @@ root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-validator
 
 3. Charging the new user(`faucet` or `send`)
 
-Please refer to [`faucet`](#faucet-Command) for more details.
+Please refer to [`faucet`](#faucet) for more details.
 
 step-1:
 ```shell
@@ -407,7 +407,7 @@ docker-compose up -d stchaind-node6
 
 ***
 
-### `faucet` Command
+### `faucet`
 This command is an alias of the `tx create-validator` command.
 
 ```shell
@@ -431,7 +431,6 @@ Stratos-chain `faucet` cmd needs two steps to complete:
 
 step-1:
 
-Command:
 ```shell
 stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
 ```
@@ -448,7 +447,6 @@ In this step, the app created a REST server with port=26600 to receive any coins
 step-2:
 Open a new terminal and input the following HTTP request
 
-Command:
 ```shell
 curl -X POST http://127.0.0.1:26600/faucet/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
 ```
@@ -472,7 +470,7 @@ I[2021-08-11|20:11:53.088] send                                         module=m
 
 ***
 
-### `debug` Command
+### `debug`
 Tool for helping with debugging your application.
 
 ```shell
@@ -504,7 +502,6 @@ Flags:
 <details>
   <summary><code>pubkey</code>Example</summary>
 
-Command:
 ```shell
 stchaind debug pubkey hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs=
 ```
@@ -539,7 +536,6 @@ Flags:
 <details>
   <summary><code>addr</code>Example</summary>
 
-Command:
 ```shell
 stchaind debug addr st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
 ```
@@ -572,7 +568,6 @@ Flags:
 <details>
   <summary><code>raw-bytes</code>Example</summary>
 
-Command:
 ```shell
 stchaind debug raw-bytes [78 219 114 177 42 210 128 108 211 55 216 75 38 34 192 23 114 76 212 27]
 ```
@@ -589,7 +584,7 @@ root@4b002c3b1bbd:/stchaind# ./stchaind debug raw-bytes '[78 219 114 177 42 210 
 
 ***
 
-### `export` Command
+### `export`
 Export state to JSON.
 
 ```shell
@@ -606,7 +601,6 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
-Command:
 ```shell
 stchaind export > dump.json --home=node0/stchaind
 ```
@@ -618,7 +612,7 @@ stchaind export > dump.json --home=node0/stchaind
 ***
 
 
-### `version` Command
+### `version`
 Print the app version.
 
 ```shell
@@ -633,7 +627,6 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
-Command:
 ```shell
 stchaind version
 ```
@@ -651,7 +644,7 @@ root@4b002c3b1bbd:/stchaind# ./stchaind version
 ***
 
 
-### `tendermint` Command
+### `tendermint`
 Tendermint subcommands
 
 ```shell
@@ -680,7 +673,6 @@ Flags:
 <details>
   <summary><code>show-node-id</code>Example</summary>
 
-Command:
 ```shell
 stchaind tendermint show-node-id --home=node0/stchaincli
 ```
@@ -711,7 +703,6 @@ Flags:
 <details>
   <summary><code>show-validator</code>Example</summary>
 
-Command:
 ```shell
 stchaind tendermint show-validator --home=node0/stchaincli 
 ```
@@ -743,7 +734,6 @@ Flags:
 <details>
   <summary><code>show-address</code>Example</summary>
 
-Command:
 ```shell
 stchaind tendermint show-address --home=node0/stchaincli
 ```
@@ -774,7 +764,6 @@ Flags:
 <details>
   <summary><code>version</code>Example</summary>
 
-Command:
 ```shell
 stchaind tendermint version
 ```
