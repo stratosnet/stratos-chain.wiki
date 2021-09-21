@@ -19,7 +19,7 @@
 
 ***
 -->
-### `gentx` Command
+### `gentx`
 This command is an alias of the `create-validator` command.
 
 ```shell
@@ -428,9 +428,11 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
-Stratos-chain `faucet` cmd needs two steps to complete:
+Stratos-chain `faucet` command needs two steps:
 
 step-1:
+
+Use `faucet` command similar to following
 
 ```shell
 stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
@@ -446,6 +448,7 @@ I[2021-08-11|20:08:51.881] listen to [:26600]                           module=m
 In this step, the app created a REST server with port=26600 to receive any coins. 
 
 step-2:
+
 Open a new terminal and input the following HTTP request
 
 ```shell
