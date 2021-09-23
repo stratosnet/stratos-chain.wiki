@@ -459,7 +459,7 @@ Query all rewards earned by a delegator, optionally restrict to rewards from a s
 
 ```shell
 Usage:
-  stchaincli query distribution rewards <delegator-addr> [validator-addr] [flags]
+  stchaincli query distribution rewards <delegator-addr> <validator-addr> [flags]
 
 Flags:
       --height int    Use a specific height to query state at (this can error if the node is pruning state)
@@ -1067,7 +1067,7 @@ root@bfe6fc083b38:/stchaind# ./stchaincli query tx 27618F2DB94E91BD9402595D931FD
 Submit a software upgrade along with an initial deposit.
 ```shell
 Usage:
-  stchaincli tx gov submit-proposal software-upgrade [name] (--upgrade-height [height] | --upgrade-time [time]) (--upgrade-info [info]) [flags]
+  stchaincli tx gov submit-proposal software-upgrade <name> (--upgrade-height [height] | --upgrade-time [time]) (--upgrade-info [info]) [flags]
 ```
 
 `software-upgrade` tx command:
@@ -2036,7 +2036,7 @@ Unbond an amount of bonded shares from a validator.
 
 ```shell
 Usage:
-  stchaincli tx staking unbond [validator-addr] [amount] [flags]
+  stchaincli tx staking unbond <validator-addr> <amount> [flags]
 
 Flags:
   -a, --account-number uint      The account number of the signing account (offline mode only)
@@ -3431,7 +3431,7 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 Create or query an application CLI configuration file.
 ```shell
 Usage:
-  stchaincli config <key> [value] [flags]
+  stchaincli config <key> <value> [flags]
 
 Flags:
       --get    print configuration value or its default if unset
@@ -3676,7 +3676,7 @@ Query account balance.
 
 ```shell
 Usage:
-  stchaincli query account [address] [flags]
+  stchaincli query account <address> [flags]
 
 Flags:
       --height int    Use a specific height to query state at (this can error if the node is pruning state)
