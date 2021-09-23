@@ -3664,7 +3664,7 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 
 ***
 
-### [`Miscellaneous commands`](#miscellaneous-commands)
+## [`Miscellaneous commands`](#miscellaneous-commands)
 
 ### Queries
 
