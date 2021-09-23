@@ -299,7 +299,7 @@ root@4bed4f6fb8f9:/stchaind# ./stchaincli version --chain-id=test-chain-localnet
 ### `tx` and `query` Commands:
 -->
 
-### `bank` Module
+## `bank` Module
 
 ### Transactions
 
@@ -1855,7 +1855,7 @@ root@00af23eab845:/stchaind# ./stchaincli query gov deposits 7 --chain-id=test-c
 
 ***
 
-### `slashing` Module
+## `slashing` Module
 
 ### Transactions
 
@@ -2029,7 +2029,7 @@ slash_fraction_downtime: "0.010000000000000000"
 
 ***
 
-### `staking` Module
+## `staking` Module
 
 ### Transactions
 
