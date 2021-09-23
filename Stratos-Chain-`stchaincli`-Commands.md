@@ -1,3 +1,4 @@
+<!--
 ## Overview
 ### [`config`](#config-command)
 ### [`keys`](#keys-command)
@@ -52,6 +53,7 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
   <br>
 
 ***
+-->
 
 ### `config` Command
 Create or query an application CLI configuration file.
