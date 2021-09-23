@@ -55,246 +55,7 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 ***
 -->
 
-### `config` Command
-Create or query an application CLI configuration file.
-```shell
-Usage:
-  stchaincli config <key> [value] [flags]
 
-Flags:
-      --get    print configuration value or its default if unset
-  -h, --help   help for config
-```
-
-<details>
-  <summary><b>Create Configuration Example</b></summary>
-
-Tx command:
-```shell
-stchaincli config keyring-backend test --home=./build/node0/stchaincli
-```
-Output:
-````shell
-root@ff1a9ea8795a:/stchaind# ./stchaincli config keyring-backend local-test --home=./node0/stchaincli
-  configuration saved to node0/stchaincli/config/config.toml
-````
-
-</details>
-
-<br>
-
-<details>
-  <summary><b>Query Configuration Example</b></summary>
-
-Query command:
-```shell
-stchaincli config --get=keyring-backend --home=./node0/stchaincli
-```
-Output:
-````shell
-root@ff1a9ea8795a:/stchaind# ./stchaincli config --get keyring-backend --home=./node0/stchaincli
-  local-test
-````
-
-</details>
-
-<br>
-
-***
-
-### `keys` Command
-Keys allows you to manage your local keystore for tendermint.
-
-```shell
-Usage:
-  stchaincli keys [command]
-
-Available Commands:
-  mnemonic    Compute the bip39 mnemonic for some input entropy
-  add         Add an encrypted private key (either newly generated or recovered), encrypt it, and save to disk
-  export      Export private keys
-  import      Import private keys into the local keybase
-  list        List all keys
-  show        Show key info for the given name
-              
-  delete      Delete the given keys
-  parse       Parse address from hex to bech32 and vice versa
-  migrate     Migrate keys from the legacy (db-based) Keybase
-
-Flags:
-  -h, --help                     help for keys
-      --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Query command:
-```shell
-stchaincli keys list --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-```
-Output:
-````shell
-root@4bed4f6fb8f9:/stchaind# ./stchaincli keys list --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    - name: user0
-      type: local
-      address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-      mnemonic: ""
-      threshold: 0
-      pubkeys: []
-````
-
-</details>
-
-<br>
-
-***
-
-### `rest-server` Command
-Start LCD (light-client daemon), a local REST server.
-
-```shell
-Usage:
-  stchaincli rest-server [flags]
-
-Flags:
-      --height int           Use a specific height to query state at (this can error if the node is pruning state)
-  -h, --help                 help for rest-server
-      --indent               Add indent to JSON response
-      --laddr string         The address for the server to listen on (default "tcp://localhost:1317")
-      --ledger               Use a connected Ledger device
-      --max-open uint        The number of maximum open connections (default 1000)
-      --node string          <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
-      --read-timeout uint    The RPC read timeout (in seconds) (default 10)
-      --trust-node           Trust connected full node (don't verify proofs for responses)
-      --unsafe-cors          Allows CORS requests from all domains. For development purposes only, use it at your own risk.
-      --write-timeout uint   The RPC write timeout (in seconds) (default 10)
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Query command:
-```shell
-stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --home=./node0/stchaincli --chain-id=test-chain-localnet
-```
-Output:
-````shell
-root@261a0858ecae:/stchaind# ./stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --home=./node0/stchaincli --chain-id=test-chain-localnet
-    I[2021-07-24|16:55:58.587] Starting application REST service (chain-id: "test-chain-localnet")... module=rest-server 
-    I[2021-07-24|16:55:58.587] Starting RPC HTTP server on 127.0.0.1:1317   module=rest-server 
-````
-
-</details>
-
-<br>
-
-
-***
-
-### `status` Command
-Query remote node for status.
-```shell
-Usage:
-  stchaincli status [flags]
-
-Flags:
-  -h, --help          help for status
-      --indent        Add indent to JSON response
-  -n, --node string   Node to connect to (default "tcp://localhost:26657")
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Query command:
-```shell
-stchaincli status --chain-id=test-chain-localnet
-```
-Output:
-
-
-```json
-root@4bed4f6fb8f9:/stchaind# ./stchaincli status --chain-id=test-chain-localnet
-    {
-      "node_info": {
-        "protocol_version": {
-          "p2p": "7",
-          "block": "10",
-          "app": "0"
-        },
-        "id": "e196bf5b3e3d583b48e214cf683b7763686187c8",
-        "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "test-chain-localnet",
-        "version": "0.33.9",
-        "channels": "4020212223303800",
-        "moniker": "node0",
-        "other": {
-          "tx_index": "on",
-          "rpc_address": "tcp://127.0.0.1:26657"
-        }
-      },
-      "sync_info": {
-        "latest_block_hash": "8CA3467E3BF22E17A1649BBA30AC27BC133F7C4E5E085FDEEAAA06D91F2C8A64",
-        "latest_app_hash": "7554B2BF2D51F090109EA1DAB447E44EB43984CC2AE1E7A949A00363BDF148C7",
-        "latest_block_height": "3898",
-        "latest_block_time": "2021-07-24T04:08:54.426398218Z",
-        "earliest_block_hash": "8B0BB90BAFA8FC9478782C4CFB71E4A7064E1ACF0AA01D5454716BCC41774761",
-        "earliest_app_hash": "",
-        "earliest_block_height": "1",
-        "earliest_block_time": "2021-06-30T15:20:12.852765697Z",
-        "catching_up": false
-      },
-      "validator_info": {
-        "address": "8768780A615692B07081314B502B3C18340244EB",
-        "pub_key": {
-          "type": "tendermint/PubKeyEd25519",
-          "value": "hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs="
-        },
-        "voting_power": "100"
-      }
-    }
-```
-
-</details>
-
-<br>
-
-
-***
-
-### `version` Command
-Print the app version.
-
-```shell
-Usage:
-  stchaincli status [flags]
-
-Flags:
-  -h, --help          help for status
-      --indent        Add indent to JSON response
-  -n, --node string   Node to connect to (default "tcp://localhost:26657")
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Query command:
-```shell
-stchaincli version --chain-id=test-chain-localnet
-```
-Output:
-````shell
-root@4bed4f6fb8f9:/stchaind# ./stchaincli version --chain-id=test-chain-localnet
-  v0.3.0
-````
-
-</details>
-
-<br>
-
-***
 <!--
 ### `tx` and `query` Commands:
 -->
@@ -3664,7 +3425,248 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 
 ***
 
-## [`Miscellaneous commands`](#miscellaneous-commands)
+## [`Other commands`](#other-commands)
+
+### `config` Command
+Create or query an application CLI configuration file.
+```shell
+Usage:
+  stchaincli config <key> [value] [flags]
+
+Flags:
+      --get    print configuration value or its default if unset
+  -h, --help   help for config
+```
+
+<details>
+  <summary><b>Create Configuration Example</b></summary>
+
+Tx command:
+```shell
+stchaincli config keyring-backend test --home=./build/node0/stchaincli
+```
+Output:
+````shell
+root@ff1a9ea8795a:/stchaind# ./stchaincli config keyring-backend local-test --home=./node0/stchaincli
+  configuration saved to node0/stchaincli/config/config.toml
+````
+
+</details>
+
+<br>
+
+<details>
+  <summary><b>Query Configuration Example</b></summary>
+
+Query command:
+```shell
+stchaincli config --get=keyring-backend --home=./node0/stchaincli
+```
+Output:
+````shell
+root@ff1a9ea8795a:/stchaind# ./stchaincli config --get keyring-backend --home=./node0/stchaincli
+  local-test
+````
+
+</details>
+
+<br>
+
+***
+
+### `keys` Command
+Keys allows you to manage your local keystore for tendermint.
+
+```shell
+Usage:
+  stchaincli keys [command]
+
+Available Commands:
+  mnemonic    Compute the bip39 mnemonic for some input entropy
+  add         Add an encrypted private key (either newly generated or recovered), encrypt it, and save to disk
+  export      Export private keys
+  import      Import private keys into the local keybase
+  list        List all keys
+  show        Show key info for the given name
+              
+  delete      Delete the given keys
+  parse       Parse address from hex to bech32 and vice versa
+  migrate     Migrate keys from the legacy (db-based) Keybase
+
+Flags:
+  -h, --help                     help for keys
+      --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli keys list --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+```
+Output:
+````shell
+root@4bed4f6fb8f9:/stchaind# ./stchaincli keys list --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+    - name: user0
+      type: local
+      address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
+      pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
+      mnemonic: ""
+      threshold: 0
+      pubkeys: []
+````
+
+</details>
+
+<br>
+
+***
+
+### `rest-server` Command
+Start LCD (light-client daemon), a local REST server.
+
+```shell
+Usage:
+  stchaincli rest-server [flags]
+
+Flags:
+      --height int           Use a specific height to query state at (this can error if the node is pruning state)
+  -h, --help                 help for rest-server
+      --indent               Add indent to JSON response
+      --laddr string         The address for the server to listen on (default "tcp://localhost:1317")
+      --ledger               Use a connected Ledger device
+      --max-open uint        The number of maximum open connections (default 1000)
+      --node string          <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
+      --read-timeout uint    The RPC read timeout (in seconds) (default 10)
+      --trust-node           Trust connected full node (don't verify proofs for responses)
+      --unsafe-cors          Allows CORS requests from all domains. For development purposes only, use it at your own risk.
+      --write-timeout uint   The RPC write timeout (in seconds) (default 10)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --home=./node0/stchaincli --chain-id=test-chain-localnet
+```
+Output:
+````shell
+root@261a0858ecae:/stchaind# ./stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --home=./node0/stchaincli --chain-id=test-chain-localnet
+    I[2021-07-24|16:55:58.587] Starting application REST service (chain-id: "test-chain-localnet")... module=rest-server 
+    I[2021-07-24|16:55:58.587] Starting RPC HTTP server on 127.0.0.1:1317   module=rest-server 
+````
+
+</details>
+
+<br>
+
+
+***
+
+### `status` Command
+Query remote node for status.
+```shell
+Usage:
+  stchaincli status [flags]
+
+Flags:
+  -h, --help          help for status
+      --indent        Add indent to JSON response
+  -n, --node string   Node to connect to (default "tcp://localhost:26657")
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli status --chain-id=test-chain-localnet
+```
+Output:
+
+
+```json
+root@4bed4f6fb8f9:/stchaind# ./stchaincli status --chain-id=test-chain-localnet
+    {
+      "node_info": {
+        "protocol_version": {
+          "p2p": "7",
+          "block": "10",
+          "app": "0"
+        },
+        "id": "e196bf5b3e3d583b48e214cf683b7763686187c8",
+        "listen_addr": "tcp://0.0.0.0:26656",
+        "network": "test-chain-localnet",
+        "version": "0.33.9",
+        "channels": "4020212223303800",
+        "moniker": "node0",
+        "other": {
+          "tx_index": "on",
+          "rpc_address": "tcp://127.0.0.1:26657"
+        }
+      },
+      "sync_info": {
+        "latest_block_hash": "8CA3467E3BF22E17A1649BBA30AC27BC133F7C4E5E085FDEEAAA06D91F2C8A64",
+        "latest_app_hash": "7554B2BF2D51F090109EA1DAB447E44EB43984CC2AE1E7A949A00363BDF148C7",
+        "latest_block_height": "3898",
+        "latest_block_time": "2021-07-24T04:08:54.426398218Z",
+        "earliest_block_hash": "8B0BB90BAFA8FC9478782C4CFB71E4A7064E1ACF0AA01D5454716BCC41774761",
+        "earliest_app_hash": "",
+        "earliest_block_height": "1",
+        "earliest_block_time": "2021-06-30T15:20:12.852765697Z",
+        "catching_up": false
+      },
+      "validator_info": {
+        "address": "8768780A615692B07081314B502B3C18340244EB",
+        "pub_key": {
+          "type": "tendermint/PubKeyEd25519",
+          "value": "hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs="
+        },
+        "voting_power": "100"
+      }
+    }
+```
+
+</details>
+
+<br>
+
+
+***
+
+### `version` Command
+Print the app version.
+
+```shell
+Usage:
+  stchaincli status [flags]
+
+Flags:
+  -h, --help          help for status
+      --indent        Add indent to JSON response
+  -n, --node string   Node to connect to (default "tcp://localhost:26657")
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Query command:
+```shell
+stchaincli version --chain-id=test-chain-localnet
+```
+Output:
+````shell
+root@4bed4f6fb8f9:/stchaind# ./stchaincli version --chain-id=test-chain-localnet
+  v0.3.0
+````
+
+</details>
+
+<br>
+
+***
 
 ### Queries
 
