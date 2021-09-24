@@ -3058,6 +3058,8 @@ Response Example:
 
 ***
 
+-->
+
 ## Tendermint RPC
 Tendermint APIs, such as query blocks, transactions and validator set
 
