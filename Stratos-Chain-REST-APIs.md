@@ -3142,7 +3142,7 @@ Response Example:
 
 ***
 
-### `register` Module
+## `register` Module
 
 ### Transactions
 
@@ -3470,7 +3470,7 @@ tx:
 timestamp: "2021-09-21T19:47:44Z"
 ```
 
-Check if the new resource node info has benn modified using REST API
+Check if the new resource node info has been modified using REST API
 ```http request
 http://127.0.0.1:1317/register/resource-nodes
 ```
@@ -3620,7 +3620,7 @@ timestamp: "2021-09-22T02:32:05Z"
 
 ```
 
-Check if the resource node has benn removed from the resource-node list using REST API
+Check if the resource node has been removed from the resource-node list using REST API
 ```http request
 http://127.0.0.1:1317/register/resource-nodes
 ```
@@ -4160,7 +4160,7 @@ timestamp: "2021-09-22T13:48:29Z"
 
 ```
 
-Check if the new indexing node info has benn modified using REST API
+Check if the new indexing node info has been modified using REST API
 ```http request
 http://127.0.0.1:1317/register/indexing-nodes
 ```
@@ -4347,7 +4347,7 @@ timestamp: "2021-09-22T13:52:29Z"
 
 ```
 
-Check if the indexing node has benn removed from the indexing-node list using REST API
+Check if the indexing node has been removed from the indexing-node list using REST API
 ```http request
 http://127.0.0.1:1317/register/indexing-nodes
 ```
@@ -4511,7 +4511,7 @@ root@e347e141646c:/stchaind# ./stchaincli query register get-indexing-nodes --mo
 
 ***
 
-### `sds` Module
+## `sds` Module
 
 ### Transactions
 
@@ -4695,7 +4695,7 @@ Tx command:
 stchaincli tx sds prepay user0 9000000000000ustos --home=node/stchaincli --chain-id=test-chain --keyring-backend=test --gas=auto
 ```
 Output:
-````shell
+```shell
 root@b6bddd9cd818:/stchaind#  ./stchaincli tx sds prepay user0 9000000000000ustos --home=node/stchaincli --chain-id=test-chain --keyring-backend=test --gas=auto
 gas estimate: 325912
 {"chain_id":"test-chain","account_number":"0","sequence":"6","fee":{"amount":[],"gas":"325912"},"msgs":[{"type":"sds/MsgPrepay","value":{"sender":"st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml","coins":[{"denom":"ustos","amount":"9000000000000"}]}}],"memo":""}
@@ -4714,7 +4714,7 @@ gasused: 0
 tx: null
 timestamp: ""
 
-````
+```
 Check this tx:
 ```shell
 root@b6bddd9cd818:/stchaind# ./stchaincli query tx 89D72683F3CD80F92937ACEAF2C2A9134B8ECC42707A89FBDB89AAC15E87BD02 --trust-node
@@ -4844,7 +4844,7 @@ root@e347e141646c:/stchaind# ./stchaincli query sds prepay st1w0l3aamanqn2z2x4nq
 
 ***
 
-### `pot` Module
+## `pot` Module
 
 ### Transactions
 
