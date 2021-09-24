@@ -3426,7 +3426,6 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 ***
 
 ## [`Others`](#others)
-### Commands
 
 #### `config`
 Create or query an application CLI configuration file.
