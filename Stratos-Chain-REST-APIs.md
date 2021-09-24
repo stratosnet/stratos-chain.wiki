@@ -2302,7 +2302,720 @@ Response Example:
 <br>
 
 ***
+Register
 
+Register module APIs<details><summary><code> GET /register/staking</code>       Query total staking state of all registered resource nodes and indexing nodes</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/staking>
+
+Response Example:
+
+{
+  "height": "2",
+  "result": {
+    "TotalStakeOfResourceNodes": {
+      "denom": "ustos",
+      "amount": "240000000000"
+    },
+    "TotalStakeOfIndexingNodes": {
+      "denom": "ustos",
+      "amount": "120000000000"
+    },
+    "TotalBondedStake": {
+      "denom": "ustos",
+      "amount": "360000000000"
+    },
+    "TotalUnbondedStake": {
+      "denom": "ustos",
+      "amount": "0"
+    },
+    "TotalUnbondingStake": {
+      "denom": "ustos",
+      "amount": "0"
+    }
+  }
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /register/params</code>       Get params of registered module</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/params>
+
+Response Example:
+
+{
+  "height": "33",
+  "result": {
+    "bond_denom": "ustos",
+    "unbonding_threashold_time": "180000000000",
+    "unbonding_completion_time": "14000000000",
+    "max_entries": 16
+  }
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /register/params</code>       Get params of registered module</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/params>
+
+Response Example:
+
+{
+  "height": "33",
+  "result": {
+    "bond_denom": "ustos",
+    "unbonding_threashold_time": "180000000000",
+    "unbonding_completion_time": "14000000000",
+    "max_entries": 16
+  }
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /register/resource-nodes</code>       Get info of all registered resource nodes</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/resource-nodes>
+
+Response Example:
+
+{
+  "height": "56",
+  "result": [
+    {
+      "network_id": "sds://resourceNode1",
+      "pubkey": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "Aynu8/vLk2kcjxEitE2AMh3rdsdJz+aFJTSnxFAa6gFH"
+      },
+      "suspend": false,
+      "status": 2,
+      "tokens": "10000000000",
+      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+      "description": {
+        "moniker": "sds://resourceNode1",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "node_type": "7",
+      "creation_time": "0001-01-01T00:00:00Z"
+    },
+    {
+      "network_id": "sds://resourceNode2",
+      "pubkey": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "A5VeIG1rLTen1OhuYu6GARowrCi6HrHlGukHOMIQfs8s"
+      },
+      "suspend": false,
+      "status": 2,
+      "tokens": "200000000000",
+      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+      "description": {
+        "moniker": "sds://resourceNode2",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "node_type": "7",
+      "creation_time": "0001-01-01T00:00:00Z"
+    },
+    {
+      "network_id": "sds://resourceNode3",
+      "pubkey": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "Agogj/9LY3N9ZGRg+rkjMQgTRaJ6u7apKePI6TCX8NUY"
+      },
+      "suspend": false,
+      "status": 2,
+      "tokens": "30000000000",
+      "owner_address": "st1a4a4q2h7anjpf0kergjpyee078667znfmzjl0z",
+      "description": {
+        "moniker": "sds://resourceNode3",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "node_type": "4",
+      "creation_time": "0001-01-01T00:00:00Z"
+    }
+  ]
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /register/indexing-nodes</code>       Get info of all registered indexing nodes</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/indexing-nodes>
+
+Response Example:
+
+{
+  "height": "78",
+  "result": [
+    {
+      "network_id": "sds://indexingNode0",
+      "pubkey": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "A48JBiFMX4UzKcDSXGMWvYdyLWOYgJhDweLfeQJqiVlN"
+      },
+      "suspend": false,
+      "status": 2,
+      "tokens": "100000000000",
+      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+      "description": {
+        "moniker": "sds://indexingNode0",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "creation_time": "0001-01-01T00:00:00Z"
+    },
+    {
+      "network_id": "sds://indexingNode1",
+      "pubkey": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "AoblppsE5u7s1P4B61gUW5/L4aZEIjWk4skTbanT1rwj"
+      },
+      "suspend": false,
+      "status": 2,
+      "tokens": "20000000000",
+      "owner_address": "st1k3whylvzwk64ewhhlk3v3kc2w65u09493y6de2",
+      "description": {
+        "moniker": "sds://indexingNode1",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "creation_time": "0001-01-01T00:00:00Z"
+    }
+  ]
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /register/staking/address/{nodeAddress}</code>       Get staking info of a specific node</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/staking/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc>
+
+Response Example:
+
+{
+  "height": "71",
+  "result": {
+    "ResourceNode": {
+      "network_id": "sds://resourceNode1",
+      "pubkey": {
+        "type": "tendermint/PubKeySecp256k1",
+        "value": "Aynu8/vLk2kcjxEitE2AMh3rdsdJz+aFJTSnxFAa6gFH"
+      },
+      "suspend": false,
+      "status": 2,
+      "tokens": "10000000000",
+      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+      "description": {
+        "moniker": "sds://resourceNode1",
+        "identity": "",
+        "website": "",
+        "security_contact": "",
+        "details": ""
+      },
+      "node_type": "7",
+      "creation_time": "0001-01-01T00:00:00Z"
+    },
+    "BondedStake": {
+      "denom": "ustos",
+      "amount": "10000000000"
+    },
+    "UnbondingStake": {
+      "denom": "ustos",
+      "amount": "0"
+    },
+    "UnbondedStake": {
+      "denom": "ustos",
+      "amount": "0"
+    }
+  }
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /register/staking/owner/{ownerAddress}</code>       Get all staking info of a specific owner</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/register/staking/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml>
+
+Response Example:
+
+{
+  "height": "1",
+  "result": [
+    {
+      "IndexingNode": {
+        "network_id": "sds://indexingNode0",
+        "pubkey": {
+          "type": "tendermint/PubKeySecp256k1",
+          "value": "A48JBiFMX4UzKcDSXGMWvYdyLWOYgJhDweLfeQJqiVlN"
+        },
+        "suspend": false,
+        "status": 2,
+        "tokens": "100000000000",
+        "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+        "description": {
+          "moniker": "sds://indexingNode0",
+          "identity": "",
+          "website": "",
+          "security_contact": "",
+          "details": ""
+        },
+        "creation_time": "0001-01-01T00:00:00Z"
+      },
+      "BondedStake": {
+        "denom": "ustos",
+        "amount": "100000000000"
+      },
+      "UnbondingStake": {
+        "denom": "ustos",
+        "amount": "0"
+      },
+      "UnbondedStake": {
+        "denom": "ustos",
+        "amount": "0"
+      }
+    },
+    {
+      "ResourceNode": {
+        "network_id": "sds://resourceNode1",
+        "pubkey": {
+          "type": "tendermint/PubKeySecp256k1",
+          "value": "Aynu8/vLk2kcjxEitE2AMh3rdsdJz+aFJTSnxFAa6gFH"
+        },
+        "suspend": false,
+        "status": 2,
+        "tokens": "10000000000",
+        "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+        "description": {
+          "moniker": "sds://resourceNode1",
+          "identity": "",
+          "website": "",
+          "security_contact": "",
+          "details": ""
+        },
+        "node_type": "7",
+        "creation_time": "0001-01-01T00:00:00Z"
+      },
+      "BondedStake": {
+        "denom": "ustos",
+        "amount": "10000000000"
+      },
+      "UnbondingStake": {
+        "denom": "ustos",
+        "amount": "0"
+      },
+      "UnbondedStake": {
+        "denom": "ustos",
+        "amount": "0"
+      }
+    },
+    {
+      "ResourceNode": {
+        "network_id": "sds://resourceNode2",
+        "pubkey": {
+          "type": "tendermint/PubKeySecp256k1",
+          "value": "A5VeIG1rLTen1OhuYu6GARowrCi6HrHlGukHOMIQfs8s"
+        },
+        "suspend": false,
+        "status": 2,
+        "tokens": "200000000000",
+        "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+        "description": {
+          "moniker": "sds://resourceNode2",
+          "identity": "",
+          "website": "",
+          "security_contact": "",
+          "details": ""
+        },
+        "node_type": "7",
+        "creation_time": "0001-01-01T00:00:00Z"
+      },
+      "BondedStake": {
+        "denom": "ustos",
+        "amount": "200000000000"
+      },
+      "UnbondingStake": {
+        "denom": "ustos",
+        "amount": "0"
+      },
+      "UnbondedStake": {
+        "denom": "ustos",
+        "amount": "0"
+      }
+    }
+  ]
+}
+
+</details>
+
+<br>
+
+Proof of Traffic (PoT)
+
+Pot module APIs<details><summary><code> GET /pot/rewards/epoch/{epoch}</code>       Query all nodes' Pot rewards info at a specific epoch</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/pot/rewards/epoch/1>
+
+Response Example:
+
+{
+  "height": "20",
+  "result": [
+    {
+      "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
+      "reward_from_mining_pool": "48186046511",
+      "reward_from_traffic_pool": "196490554261"
+    },
+    {
+      "node_address": "st1uk8w4kn7mkvc560p2aght702qs658rrsthehhq",
+      "reward_from_mining_pool": "3720930232",
+      "reward_from_traffic_pool": "15173015772"
+    },
+    {
+      "node_address": "st1a4a4q2h7anjpf0kergjpyee078667znfmzjl0z",
+      "reward_from_mining_pool": "558139534",
+      "reward_from_traffic_pool": "2275952365"
+    },
+    {
+      "node_address": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
+      "reward_from_mining_pool": "9860465115",
+      "reward_from_traffic_pool": "40208491797"
+    },
+    {
+      "node_address": "st1k3whylvzwk64ewhhlk3v3kc2w65u09493y6de2",
+      "reward_from_mining_pool": "8372093023",
+      "reward_from_traffic_pool": "34139285489"
+    }
+  ]
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /pot/report/epoch/{epoch}?owner={ownerAddress}</code>       Query nodes' Pot rewards info of a owner at a specific epoch</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/pot/rewards/epoch/1?owner=st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml>
+
+Response Example:
+
+{
+  "height": "92",
+  "result": [
+    {
+      "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
+      "reward_from_mining_pool": "48186046511",
+      "reward_from_traffic_pool": "196490554261"
+    },
+    {
+      "node_address": "st1uk8w4kn7mkvc560p2aght702qs658rrsthehhq",
+      "reward_from_mining_pool": "3720930232",
+      "reward_from_traffic_pool": "15173015772"
+    },
+    {
+      "node_address": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
+      "reward_from_mining_pool": "9860465115",
+      "reward_from_traffic_pool": "40208491797"
+    }
+  ]
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /pot/rewards/owner/{ownerAddreess}?height={BlockHeight}</code>       Query owner's Pot rewards info at a specific height</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/pot/rewards/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml?height=5>
+
+Response Example:
+
+{
+  "height": "5",
+  "result": {
+    "PotRewardsRecordHeight": "4",
+    "PotRewardsRecordEpoch": "1",
+    "NodeDetails": [
+      {
+        "NodeAddress": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
+        "MatureTotalReward": {
+          "denom": "ustos",
+          "amount": "0"
+        },
+        "ImmatureTotalReward": {
+          "denom": "ustos",
+          "amount": "244676600772"
+        }
+      },
+      {
+        "NodeAddress": "st1uk8w4kn7mkvc560p2aght702qs658rrsthehhq",
+        "MatureTotalReward": {
+          "denom": "ustos",
+          "amount": "0"
+        },
+        "ImmatureTotalReward": {
+          "denom": "ustos",
+          "amount": "18893946004"
+        }
+      },
+      {
+        "NodeAddress": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
+        "MatureTotalReward": {
+          "denom": "ustos",
+          "amount": "0"
+        },
+        "ImmatureTotalReward": {
+          "denom": "ustos",
+          "amount": "50068956912"
+        }
+      }
+    ]
+  }
+}
+
+</details>
+
+<br>
+
+<details><summary><code>POST /pot/address/{nodeAdress}/rewards</code>       Withdraw a node's Pot rewards</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/pot/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc/rewards>
+
+Request Body
+
+{
+  "base_req": {
+    "from": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+    "memo": "Pot withdraw Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "amount": "10000000",
+  "target": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
+}
+
+Response Example:
+
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "pot/MsgWithdraw",
+        "value": {
+          "amount": {
+            "denom": "ustos",
+            "amount": "10000000"
+          },
+          "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
+          "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Pot withdraw Tx Example"
+  }
+}
+
+</details>
+
+<br>
+
+<details><summary><code>POST /pot/volume/report</code>       create a vulume report tx</summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/pot/volume/report>
+
+Request Body
+
+{
+  "base_req": {
+    "from": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
+    "memo": "Pot VolumeReport Tx Example",
+    "chain_id": "test-chain",
+    "account_number": "0",
+    "gas": "200000",
+    "gas_adjustment": "1.2",
+    "fees": [
+      {
+        "denom": "ustos",
+        "amount": "100"
+      }
+    ],
+    "simulate": false
+  },
+  "reporter": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
+  "report_reference": "100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F",
+  "report_epoch": "2018",
+  "nodes_volume": [{"node_address":"st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc","node_volume":"500000000"}]
+
+}
+
+Response Example:
+
+{
+  "type": "cosmos-sdk/StdTx",
+  "value": {
+    "msg": [
+      {
+        "type": "pot/MsgVolumeReport",
+        "value": {
+          "nodes_volume": [
+            {
+              "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
+              "node_volume": "500000000"
+            }
+          ],
+          "reporter": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
+          "report_epoch": "2018",
+          "report_reference": "100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F",
+          "reporter_owner": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"
+        }
+      }
+    ],
+    "fee": {
+      "amount": [
+        {
+          "denom": "ustos",
+          "amount": "100"
+        }
+      ],
+      "gas": "200000"
+    },
+    "signatures": null,
+    "memo": "Pot VolumeReport Tx Example"
+  }
+}
+
+</details>
+
+<br>
+
+## SDS
+
+SDS module APIs
+
+<details><summary><code> GET /sds/simulatePrepay/{amtToPrepay}</code>       Get a simulated prepay result </summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/sds/simulatePrepay/8000000000>
+
+Response Example:
+
+{
+  "height": "22",
+  "result": "7826086956"
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /sds/uozPrice</code>       Get current uozPrice </summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/sds/uozPrice>
+
+Response Example:
+
+{
+  "height": "64",
+  "result": "1"
+}
+
+</details>
+
+<br>
+
+<details><summary><code> GET /sds/uozSupply</code>       Get current uozSupply </summary>
+
+Request Example:
+
+<http://127.0.0.1:1317/sds/uozSupply>
+
+Response Example:
+
+{
+  "height": "97",
+  "result": {
+    "Remaining": "360000000000",
+    "Total": "-1"
+  }
+}
+
+</details>
+
+<br>
+
+***
 
 ## Tendermint RPC
 Tendermint APIs, such as query blocks, transactions and validator set
