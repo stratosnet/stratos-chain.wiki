@@ -3142,7 +3142,8 @@ Response Example:
 
 ***
 
-## `register` Module
+<!--
+## `Register` Module
 
 ### Transactions
 
@@ -4511,7 +4512,7 @@ root@e347e141646c:/stchaind# ./stchaincli query register get-indexing-nodes --mo
 
 ***
 
-## `sds` Module
+## `Sds` Module
 
 ### Transactions
 
@@ -4844,7 +4845,7 @@ root@e347e141646c:/stchaind# ./stchaincli query sds prepay st1w0l3aamanqn2z2x4nq
 
 ***
 
-## `pot` Module
+## `Pot` Module
 
 ### Transactions
 
@@ -5004,7 +5005,7 @@ Response:
 
 #### -[`withdraw`](#-withdraw)
 
-withdraw POT reward
+withdraw Pot reward
 
 ```shell
 Usage:
@@ -5164,3 +5165,4 @@ reference: |-
 <br>
 
 ***
+-->
