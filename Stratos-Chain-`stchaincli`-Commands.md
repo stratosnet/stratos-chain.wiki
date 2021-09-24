@@ -3425,9 +3425,10 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
 
 ***
 
-## [`Other commands`](#other-commands)
+## [`Others`](#others)
+### Commands
 
-### `config` Command
+#### `config`
 Create or query an application CLI configuration file.
 ```shell
 Usage:
@@ -3474,7 +3475,7 @@ root@ff1a9ea8795a:/stchaind# ./stchaincli config --get keyring-backend --home=./
 
 ***
 
-### `keys` Command
+#### `keys`
 Keys allows you to manage your local keystore for tendermint.
 
 ```shell
@@ -3523,7 +3524,7 @@ root@4bed4f6fb8f9:/stchaind# ./stchaincli keys list --home=node0/stchaincli --ch
 
 ***
 
-### `rest-server` Command
+#### `rest-server`
 Start LCD (light-client daemon), a local REST server.
 
 ```shell
@@ -3565,7 +3566,7 @@ root@261a0858ecae:/stchaind# ./stchaincli rest-server --unsafe-cors --laddr tcp:
 
 ***
 
-### `status` Command
+#### `status`
 Query remote node for status.
 ```shell
 Usage:
@@ -3636,7 +3637,7 @@ root@4bed4f6fb8f9:/stchaind# ./stchaincli status --chain-id=test-chain-localnet
 
 ***
 
-### `version` Command
+#### `version`
 Print the app version.
 
 ```shell
