@@ -2302,6 +2302,8 @@ Response Example:
 <br>
 
 ***
+
+<!--
 ## Register
 `Register` module APIs
 <details>
@@ -2709,7 +2711,7 @@ Response Example:
 ***
 
 ## Proof of Traffic (PoT)
-`Pot` module APIs
+`pot` module APIs
 <details>
     <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all nodes' Pot rewards info at a specific epoch</summary>
 
@@ -2991,7 +2993,7 @@ Response Example:
 ***
 
 ## SDS
-`SDS` module APIs
+`sds` module APIs
 
 <details>
     <summary><code> GET /sds/simulatePrepay/{amtToPrepay}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a simulated prepay result </summary>
