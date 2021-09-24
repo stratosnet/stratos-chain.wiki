@@ -3669,7 +3669,6 @@ root@4bed4f6fb8f9:/stchaind# ./stchaincli version --chain-id=test-chain-localnet
 
 ***
 
-### Queries
 
 #### [`account`](#account)
 
