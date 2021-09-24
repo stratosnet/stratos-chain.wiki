@@ -2307,12 +2307,12 @@ Response Example:
 <details>
     <summary><code> GET /register/staking</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query total staking state of all registered resource nodes and indexing nodes</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/staking
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "2",
@@ -2347,12 +2347,12 @@ http://127.0.0.1:1317/register/staking
 <details>
     <summary><code> GET /register/params</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get params of registered module</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/params
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "33",
@@ -2371,12 +2371,12 @@ http://127.0.0.1:1317/register/params
 <details>
     <summary><code> GET /register/params</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get params of registered module</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/params
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "33",
@@ -2396,12 +2396,12 @@ http://127.0.0.1:1317/register/params
 <details>
     <summary><code> GET /register/resource-nodes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/resource-nodes
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "56",
@@ -2477,12 +2477,11 @@ http://127.0.0.1:1317/register/resource-nodes
 <details>
     <summary><code> GET /register/indexing-nodes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered indexing nodes</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/indexing-nodes
 ```
-
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "78",
@@ -2536,12 +2535,11 @@ http://127.0.0.1:1317/register/indexing-nodes
 <details>
     <summary><code> GET /register/staking/address/{nodeAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get staking info of a specific node</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/staking/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc
 ```
-
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "71",
@@ -2590,12 +2588,12 @@ http://127.0.0.1:1317/register/staking/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v
 <details>
     <summary><code> GET /register/staking/owner/{ownerAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all staking info of a specific owner</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/register/staking/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "1",
@@ -2715,12 +2713,12 @@ http://127.0.0.1:1317/register/staking/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvm
 <details>
     <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all nodes' Pot rewards info at a specific epoch</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/pot/rewards/epoch/1
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "20",
@@ -2761,12 +2759,12 @@ http://127.0.0.1:1317/pot/rewards/epoch/1
 <details>
     <summary><code> GET /pot/report/epoch/{epoch}?owner={ownerAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query nodes' Pot rewards info of a owner at a specific epoch</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/pot/rewards/epoch/1?owner=st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "92",
@@ -2796,12 +2794,12 @@ http://127.0.0.1:1317/pot/rewards/epoch/1?owner=st1w0l3aamanqn2z2x4nqzpnlf0qa7sd
 <details>
     <summary><code> GET /pot/rewards/owner/{ownerAddreess}?height={BlockHeight}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query owner's Pot rewards info at a specific height</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/pot/rewards/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml?height=5
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "5",
@@ -2854,11 +2852,11 @@ http://127.0.0.1:1317/pot/rewards/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2ym
 <details>
     <summary><code>POST /pot/address/{nodeAdress}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw a node's Pot rewards</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/pot/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc/rewards
 ```
-##### Request Body
+Request Body
 ```json
 {
   "base_req": {
@@ -2880,7 +2878,7 @@ http://127.0.0.1:1317/pot/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc/rewa
   "target": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "type": "cosmos-sdk/StdTx",
@@ -2921,11 +2919,11 @@ http://127.0.0.1:1317/pot/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc/rewa
 <details>
     <summary><code>POST /pot/volume/report</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; create a vulume report tx</summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/pot/volume/report
 ```
-##### Request Body
+Request Body
 ```json
 {
   "base_req": {
@@ -2950,7 +2948,7 @@ http://127.0.0.1:1317/pot/volume/report
 
 }
 ```
-#### Response Example:
+Response Example:
 ```json
 {
   "type": "cosmos-sdk/StdTx",
@@ -2998,12 +2996,12 @@ http://127.0.0.1:1317/pot/volume/report
 <details>
     <summary><code> GET /sds/simulatePrepay/{amtToPrepay}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a simulated prepay result </summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/sds/simulatePrepay/8000000000
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "22",
@@ -3017,12 +3015,12 @@ http://127.0.0.1:1317/sds/simulatePrepay/8000000000
 <details>
     <summary><code> GET /sds/uozPrice</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current uozPrice </summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/sds/uozPrice
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "64",
@@ -3037,12 +3035,12 @@ http://127.0.0.1:1317/sds/uozPrice
 <details>
     <summary><code> GET /sds/uozSupply</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current uozSupply </summary>
 
-#### Request Example:
+Request Example:
 ```http request
 http://127.0.0.1:1317/sds/uozSupply
 ```
 
-#### Response Example:
+Response Example:
 ```json
 {
   "height": "97",
