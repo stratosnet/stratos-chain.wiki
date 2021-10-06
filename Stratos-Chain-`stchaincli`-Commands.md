@@ -62,7 +62,7 @@ Stratos-chain `tx` and `query` commands can be classified by the following modul
 
 ## Bank Module
 
-### Transactions
+### Transaction
 
 #### -[`send`](#-send)
 
@@ -1618,7 +1618,7 @@ root@00af23eab845:/stchaind# ./stchaincli query gov deposits 7 --chain-id=test-c
 
 ## Slashing Module
 
-### Transactions
+### Transaction
 
 #### -[`unjail`](#-unjail)
 
