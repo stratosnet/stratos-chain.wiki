@@ -6161,7 +6161,7 @@ root@e347e141646c:/stchaind# ./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3
 
 ***
 
-### `register` Module
+### Register Module
 
 ### Transactions
 
@@ -7181,7 +7181,7 @@ timestamp: "2021-09-22T13:48:29Z"
 
 ```
 
-Check if the new indexing node info has benn modified using REST API
+Check if the new indexing node info has been modified using REST API
 ```http request
 http://127.0.0.1:1317/register/indexing-nodes
 ```
@@ -7368,7 +7368,7 @@ timestamp: "2021-09-22T13:52:29Z"
 
 ```
 
-Check if the indexing node has benn removed from the indexing-node list using REST API
+Check if the indexing node has been removed from the indexing-node list using REST API
 ```http request
 http://127.0.0.1:1317/register/indexing-nodes
 ```
@@ -7424,7 +7424,7 @@ Response:
 
 <br>
 
-### Query Command:
+### Queries
 
 #### [`get-resource-nodes`](#get-resource-nodes)
 
@@ -7532,7 +7532,7 @@ root@e347e141646c:/stchaind# ./stchaincli query register get-indexing-nodes --mo
 
 ***
 
-### `sds` Module
+## Sds Module
 
 ### Transactions
 
@@ -7790,7 +7790,7 @@ timestamp: "2021-09-22T16:07:48Z"
 
 <br>
 
-### Query Command:
+### Queries:
 
 #### [`upload`](#upload)
 
@@ -7865,7 +7865,7 @@ root@e347e141646c:/stchaind# ./stchaincli query sds prepay st1w0l3aamanqn2z2x4nq
 
 ***
 
-### `pot` Module
+## Pot Module
 
 ### Transactions
 
@@ -7979,7 +7979,7 @@ timestamp: "2021-10-04T16:29:06Z"
 
 #### -[`report`](#-report)
 
-Create and sign a file pot volume report tx
+Create and sign a pot volume report tx
 
 ```shell
 Usage:
@@ -8247,7 +8247,7 @@ timestamp: "2021-09-22T16:55:23Z"
 
 <br>
 
-### Query Command:
+### Query:
 
 #### [`report`](#report)
 
