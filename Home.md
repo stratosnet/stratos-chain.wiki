@@ -1,4 +1,3 @@
-## Welcome to the stratos-chain wiki!
 
 ### [Stratos Chain README](https://github.com/stratosnet/stratos-chain)
 
