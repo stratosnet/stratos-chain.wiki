@@ -409,7 +409,7 @@ docker-compose up -d stchaind-node6
 ***
 
 ### `faucet`
-This command is an alias of the `tx create-validator` command.
+Run a faucet cmd..
 
 ```shell
 Usage:
