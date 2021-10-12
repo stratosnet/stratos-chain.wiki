@@ -409,7 +409,7 @@ docker-compose up -d stchaind-node6
 ***
 
 ### `faucet`
-Run a faucet cmd..
+Run a faucet cmd.
 
 ```shell
 Usage:
