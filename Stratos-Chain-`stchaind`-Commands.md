@@ -408,6 +408,8 @@ docker-compose up -d stchaind-node6
 
 ***
 
+
+<!--
 ### `faucet`
 Run a faucet cmd.
 
@@ -466,13 +468,13 @@ I[2021-08-11|20:11:50.379] get request from:                            module=m
 I[2021-08-11|20:11:53.088] send                                         module=main addr=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 amount=100000000000ustos
 ```
 
-
-
 </details>
 
 <br>
 
 ***
+-->
+
 
 ### `debug`
 Tool for helping with debugging your application.
