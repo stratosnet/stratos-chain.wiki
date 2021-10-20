@@ -92,7 +92,7 @@ Available Commands:
 这里我们无法浏览所有的命令行标志，但我们列举了一些常见的参数组合，让您快速上手来运行自己的 `Stratos` 节点。
 
 ### 测试网上的完整节点
-有关连接测试网络的详细说明，请参阅[https://github.com/stratosnet/stratos-chain-testnet](https://github.com/stratosnet/stratos-chain-testnet)。
+有关连接测试网络的详细说明，请参阅[Stratos-chain testnet 测试网说明](https://github.com/stratosnet/stratos-chain-testnet/wiki/Stratos-chain-testnet-%E6%B5%8B%E8%AF%95%E7%BD%91%E8%AF%B4%E6%98%8E)。
 
 ### 主网上的完整节点 - 待定
 主网的详细说明将在以后添加。
