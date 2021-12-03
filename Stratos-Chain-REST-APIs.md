@@ -2713,7 +2713,7 @@ Response Example:
 ## Proof of Traffic (PoT)
 `pot` module APIs
 <details>
-    <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query all nodes' Pot rewards info at a specific epoch</summary>
+    <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query Pot rewards info of all wallet addresses at a specific epoch</summary>
 
 Request Example:
 ```http request
@@ -2749,7 +2749,7 @@ Response Example:
 
 
 <details>
-    <summary><code> GET /pot/report/epoch/{epoch}?owner={ownerAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query nodes' Pot rewards info of a owner at a specific epoch</summary>
+    <summary><code> GET /pot/report/epoch/{epoch}wallet_address={wallet_address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query  Pot rewards info of a wallet_address at a specific epoch</summary>
 
 Request Example:
 ```http request
