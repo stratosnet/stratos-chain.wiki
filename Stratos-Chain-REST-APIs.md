@@ -2717,40 +2717,30 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/epoch/1
+http://127.0.0.1:1317/pot/rewards/epoch/2017
 ```
 
 Response Example:
 ```json
 {
-  "height": "20",
-  "result": [
-    {
-      "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
-      "reward_from_mining_pool": "48186046511",
-      "reward_from_traffic_pool": "196490554261"
-    },
-    {
-      "node_address": "st1uk8w4kn7mkvc560p2aght702qs658rrsthehhq",
-      "reward_from_mining_pool": "3720930232",
-      "reward_from_traffic_pool": "15173015772"
-    },
-    {
-      "node_address": "st1a4a4q2h7anjpf0kergjpyee078667znfmzjl0z",
-      "reward_from_mining_pool": "558139534",
-      "reward_from_traffic_pool": "2275952365"
-    },
-    {
-      "node_address": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
-      "reward_from_mining_pool": "9860465115",
-      "reward_from_traffic_pool": "40208491797"
-    },
-    {
-      "node_address": "st1k3whylvzwk64ewhhlk3v3kc2w65u09493y6de2",
-      "reward_from_mining_pool": "8372093023",
-      "reward_from_traffic_pool": "34139285489"
-    }
-  ]
+    "height": "334",
+    "result": [
+        {
+            "wallet_address": "st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz",
+            "reward_from_mining_pool": "39995006242",
+            "reward_from_traffic_pool": "31496526"
+        },
+        {
+            "wallet_address": "st1rcuxtmpuye30z3374pqu9vae8hx697uuk3zlvs",
+            "reward_from_mining_pool": "5997503121",
+            "reward_from_traffic_pool": "4723102"
+        },
+        {
+            "wallet_address": "st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4",
+            "reward_from_mining_pool": "33997503121",
+            "reward_from_traffic_pool": "26773424"
+        }
+    ]
 }
 ```
 </details>
@@ -2763,30 +2753,20 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/epoch/1?owner=st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
+http://127.0.0.1:1317/pot/rewards/epoch/2017?wallet_address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
 ```
 
 Response Example:
 ```json
 {
-  "height": "92",
-  "result": [
-    {
-      "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
-      "reward_from_mining_pool": "48186046511",
-      "reward_from_traffic_pool": "196490554261"
-    },
-    {
-      "node_address": "st1uk8w4kn7mkvc560p2aght702qs658rrsthehhq",
-      "reward_from_mining_pool": "3720930232",
-      "reward_from_traffic_pool": "15173015772"
-    },
-    {
-      "node_address": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
-      "reward_from_mining_pool": "9860465115",
-      "reward_from_traffic_pool": "40208491797"
-    }
-  ]
+    "height": "323",
+    "result": [
+        {
+            "wallet_address": "st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz",
+            "reward_from_mining_pool": "39995006242",
+            "reward_from_traffic_pool": "31496526"
+        }
+    ]
 }
 ```
 </details>
@@ -2795,7 +2775,6 @@ Response Example:
 
 <details>
     <summary><code> GET /pot/rewards/owner/{ownerAddreess}?height={BlockHeight}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query owner's Pot rewards info at a specific height</summary>
-
 Request Example:
 ```http request
 http://127.0.0.1:1317/pot/rewards/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml?height=5
