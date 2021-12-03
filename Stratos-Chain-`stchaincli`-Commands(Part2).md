@@ -1840,13 +1840,19 @@ Flags:
       --ledger                   Use a connected Ledger device
       --memo string              Memo to send along with transaction
       --node string              <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
-      --nodes-volume string      a string of KEY-VALUE pairs. The KEY is 'node_address' and the VALUE is the proof of traffic of this node
       --reference string          the hash used as a reference to this PoT report
       --reporter-addr string     the node address of reporter
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
+      --wallet-volumes string    a string of KEY-VALUE pairs. The KEY is 'wallet-volumes' and the VALUE is the proof of traffic of this wallet`
   -y, --yes                      Skip tx broadcasting prompt confirmation
 
+Global Flags:
+      --chain-id string   Chain ID of tendermint node
+  -e, --encoding string   Binary encoding (hex|b64|btc) (default "hex")
+      --home string       directory for config and data (default "/home/hong/.stchaincli")
+  -o, --output string     Output format (text|json) (default "text")
+      --trace             print out full stack trace on errors
 ```
 
 <details>
@@ -1854,17 +1860,14 @@ Flags:
 
 Tx command:
 ```shell
-stchaincli tx pot report --reporter-addr=st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya --epoch=1 --reference=100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --nodes-volume '[{"node_address":"st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc","node_volume":"500000000"}]' --home=./node/stchaincli --chain-id=test-chain --keyring-backend=test --from=user0 --gas=auto
+stchaincli tx pot report --reporter-addr=st1fh6eayruwpq5u2r97tsvmdqwc8a25hgs6y8h60 --epoch=2019 --reference=20171FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --wallet-volumes '[{"wallet_address":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz","volume":"500000"}, {"wallet_address":"st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4","volume":"500000"}]' --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --gas=auto -y
 ```
 Output:
 ````shell
-root@b6bddd9cd818:/stchaind# ./stchaincli tx pot report --reporter-addr=st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya --epoch=1 --reference=100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --nodes-volume '[{"node_address":"st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc","node_volume":"500000000"}]' --home=./node/stchaincli --chain-id=test-chain --keyring-backend=test --from=user0 --gas=auto
-gas estimate: 596984
-{"chain_id":"test-chain","account_number":"0","sequence":"7","fee":{"amount":[],"gas":"596984"},"msgs":[{"type":"pot/MsgVolumeReport","value":{"nodes_volume":[{"node_address":"st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc","node_volume":"500000000"}],"reporter":"st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya","report_epoch":"1","report_reference":"100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F","reporter_owner":"st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"}}],"memo":""}
-
-confirm transaction before signing and broadcasting [y/N]: y
+root@b6bddd9cd818:/stchaind# ./stchaincli tx pot report --reporter-addr=st1fh6eayruwpq5u2r97tsvmdqwc8a25hgs6y8h60 --epoch=2019 --reference=20171FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --wallet-volumes '[{"wallet_address":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz","volume":"500000"}, {"wallet_address":"st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4","volume":"500000"}]' --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --gas=auto -y
+gas estimate: 562951
 height: 0
-txhash: 5F5E9A23057D4E079F74E24B24D80A33C3908E55A89A6C3B8235529CA3EF71CB
+txhash: C9952CB778B9AC9C77D885A0CFABE655D9D48C2C6DA6C1D7E5C754CD3A4BD4DC
 codespace: ""
 code: 0
 data: ""
@@ -1875,16 +1878,17 @@ gaswanted: 0
 gasused: 0
 tx: null
 timestamp: ""
+
 ````
 Check this tx:
 ```shell
-root@b6bddd9cd818:/stchaind# ./stchaincli query tx 5F5E9A23057D4E079F74E24B24D80A33C3908E55A89A6C3B8235529CA3EF71CB --trust-node
-height: 1786
-txhash: 5F5E9A23057D4E079F74E24B24D80A33C3908E55A89A6C3B8235529CA3EF71CB
+root@b6bddd9cd818:/stchaind# ./stchaincli query tx C9952CB778B9AC9C77D885A0CFABE655D9D48C2C6DA6C1D7E5C754CD3A4BD4DC --trust-node
+height: 284
+txhash: C9952CB778B9AC9C77D885A0CFABE655D9D48C2C6DA6C1D7E5C754CD3A4BD4DC
 codespace: ""
 code: 0
 data: ""
-rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"volume_report"},{"key":"module","value":"pot"},{"key":"sender","value":"st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya"}]},{"type":"volume_report","attributes":[{"key":"total_consumed_ozone","value":"500000000.000000000000000000"},{"key":"report_reference","value":"31303041314643304238324444334230333533423539453930333838454541324237334445454341383732393535423431344542433939454344334533433146"},{"key":"report_epoch","value":"1"}]}]}]'
+rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"volume_report"},{"key":"module","value":"pot"},{"key":"sender","value":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz"}]},{"type":"volume_report","attributes":[{"key":"total_consumed_ozone","value":"1000000.000000000000000000"},{"key":"report_reference","value":"32303137314643304238324444334230333533423539453930333838454541324237334445454341383732393535423431344542433939454344334533433146"},{"key":"epoch","value":"2019"}]}]}]'
 logs:
 - msgindex: 0
   log: ""
@@ -1896,38 +1900,41 @@ logs:
     - key: module
       value: pot
     - key: sender
-      value: st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya
+      value: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
   - type: volume_report
     attributes:
     - key: total_consumed_ozone
-      value: "500000000.000000000000000000"
+      value: "1000000.000000000000000000"
     - key: report_reference
-      value: "31303041314643304238324444334230333533423539453930333838454541324237334445454341383732393535423431344542433939454344334533433146"
-    - key: report_epoch
-      value: "1"
+      value: "32303137314643304238324444334230333533423539453930333838454541324237334445454341383732393535423431344542433939454344334533433146"
+    - key: epoch
+      value: "2019"
 info: ""
-gaswanted: 596984
-gasused: 594702
+gaswanted: 562951
+gasused: 560567
 tx:
   msg:
-  - nodes_volume:
-    - node_address: st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc
-      node_volume: "500000000"
-    reporter: st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya
-    report_epoch: "1"
-    report_reference: 100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F
-    reporter_owner: st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
+  - wallet_volumes:
+    - wallet_address: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
+      volume: "500000"
+    - wallet_address: st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4
+      volume: "500000"
+    reporter: st1fh6eayruwpq5u2r97tsvmdqwc8a25hgs6y8h60
+    epoch: "2019"
+    report_reference: 20171FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F
+    reporter_owner: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
   fee:
     amount: []
-    gas: 596984
+    gas: 562951
   signatures:
   - |
-    pubkey: stpub1addwnpepqdhhdmc8lnp56dalaqg6srxk73xw3h39reay2lxr404nxa48y06wkggd8d7
+    pubkey: stpub1addwnpepqdpytg3hy0qt0mcfmr8r9tjgjkm09wve36285ntpaq02am93d2pz5xlr47w
     signature: !!binary |
-      WhACsa5AnAdTl6MKUZLt0FuVOvg0DKLk8s6MCRv6J6ggFm5QzbXIVijtPd15nhRsgKmtBi
-      T4+GX+7XXfmWo4fA==
+      F0/onffTcuIECIrVGaT/5w3BvWLLr0h4NqckpvIFSp0A0SUZ1KhTu5RuwG7d2yHgtLNKjB
+      vubcRp2Gid5vjHsQ==
   memo: ""
-timestamp: "2021-09-22T16:34:54Z"
+timestamp: "2021-12-03T18:41:55Z"
+
 ```
 
 check volume report using query command
@@ -1974,6 +1981,7 @@ Response:
 withdraw POT reward
 
 ```shell
+
 Usage:
   stchaincli tx pot withdraw [flags]
 
@@ -1994,10 +2002,18 @@ Flags:
       --ledger                   Use a connected Ledger device
       --memo string              Memo to send along with transaction
       --node string              <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
-      --node-address string      The address of the node to withdraw
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
+      --target-address string    The target account where the money is deposited after withdraw
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
+
+Global Flags:
+      --chain-id string   Chain ID of tendermint node
+  -e, --encoding string   Binary encoding (hex|b64|btc) (default "hex")
+      --home string       directory for config and data (default "/home/hong/.stchaincli")
+  -o, --output string     Output format (text|json) (default "text")
+      --trace             print out full stack trace on errors
+
 ```
 
 <details>
@@ -2005,17 +2021,17 @@ Flags:
 
 Tx command:
 ```shell
-stchaincli tx pot withdraw --amount=100ustos --from=st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml --node-address=st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya --home=./node/stchaincli --chain-id=test-chain --keyring-backend=test --gas=auto
+stchaincli tx pot withdraw --amount=100rstos --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --target-address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
 ```
 Output:
 ````shell
-root@b6bddd9cd818:/stchaind# ./stchaincli tx pot withdraw --amount=100ustos --from=st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml --node-address=st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya --home=./node/stchaincli --chain-id=test-chain --keyring-backend=test --gas=auto
-gas estimate: 331105
-{"chain_id":"test-chain","account_number":"0","sequence":"10","fee":{"amount":[],"gas":"331105"},"msgs":[{"type":"pot/MsgWithdraw","value":{"amount":{"denom":"ustos","amount":"100"},"node_address":"st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya","owner_address":"st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"}}],"memo":""}
+root@b6bddd9cd818:/stchaind# ./stchaincli tx pot withdraw --amount=100rstos --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --target-address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+gas estimate: 331550
+{"chain_id":"test-chain-localnet","account_number":"0","sequence":"7","fee":{"amount":[],"gas":"331550"},"msgs":[{"type":"pot/WithdrawTx","value":{"amount":{"denom":"rstos","amount":"100"},"wallet_address":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz","target_address":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz"}}],"memo":""}
 
 confirm transaction before signing and broadcasting [y/N]: y
 height: 0
-txhash: 4206108D0DE0CEEB2432DC872945DCAE0CCE1F4F3458E1D3626FFEF7F2F82784
+txhash: 2500841575AFC74279BA39F77FA8C770ABD616D0ADA6F801EFE4CB9EFB3BBFBB
 codespace: ""
 code: 0
 data: ""
@@ -2030,13 +2046,13 @@ timestamp: ""
 ````
 Check this tx:
 ```shell
-root@b6bddd9cd818:/stchaind# ./stchaincli query tx 4206108D0DE0CEEB2432DC872945DCAE0CCE1F4F3458E1D3626FFEF7F2F82784 --trust-node
-height: 1875
-txhash: 4206108D0DE0CEEB2432DC872945DCAE0CCE1F4F3458E1D3626FFEF7F2F82784
+root@b6bddd9cd818:/stchaind# ./stchaincli query tx 2500841575AFC74279BA39F77FA8C770ABD616D0ADA6F801EFE4CB9EFB3BBFBB --trust-node
+height: 137
+txhash: 2500841575AFC74279BA39F77FA8C770ABD616D0ADA6F801EFE4CB9EFB3BBFBB
 codespace: ""
 code: 0
 data: ""
-rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"withdraw"},{"key":"module","value":"pot"},{"key":"sender","value":"st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"}]},{"type":"withdraw","attributes":[{"key":"amount","value":"100ustos"},{"key":"node_address","value":"st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya"},{"key":"owner_address","value":"st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"}]}]}]'
+rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"withdraw"},{"key":"module","value":"pot"},{"key":"sender","value":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz"}]},{"type":"withdraw","attributes":[{"key":"amount","value":"100rstos"},{"key":"wallet_address","value":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz"}]}]}]'
 logs:
 - msgindex: 0
   log: ""
@@ -2048,36 +2064,34 @@ logs:
     - key: module
       value: pot
     - key: sender
-      value: st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
+      value: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
   - type: withdraw
     attributes:
     - key: amount
-      value: 100ustos
-    - key: node_address
-      value: st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya
-    - key: owner_address
-      value: st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
+      value: 100rstos
+    - key: wallet_address
+      value: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
 info: ""
-gaswanted: 331105
-gasused: 329823
+gaswanted: 331550
+gasused: 330166
 tx:
   msg:
   - amount:
-      denom: ustos
+      denom: rstos
       amount: "100"
-    node_address: st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya
-    owner_address: st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
+    wallet_address: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
+    target_address: st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
   fee:
     amount: []
-    gas: 331105
+    gas: 331550
   signatures:
   - |
-    pubkey: stpub1addwnpepqdhhdmc8lnp56dalaqg6srxk73xw3h39reay2lxr404nxa48y06wkggd8d7
+    pubkey: stpub1addwnpepqdpytg3hy0qt0mcfmr8r9tjgjkm09wve36285ntpaq02am93d2pz5xlr47w
     signature: !!binary |
-      t0S0KQ+VPoq1ZqNfUvOB46i30xjJ/yKSmoBlQ58BrA4a+b3IDEZiQDvkv7D2rhKse8JjwR
-      QOtYdPL113+vXV+A==
+      Vq0i7f43k4Mo4mVVx6zBxwxB+AXby6k9j+iiPl49EJtKvcLBuEEGUx6WYzkT0HsmXEyFIU
+      lHyzpU8+ZkfRgmIA==
   memo: ""
-timestamp: "2021-09-22T16:55:23Z"
+timestamp: "2021-12-02T01:34:20Z"
 
 ```
 
