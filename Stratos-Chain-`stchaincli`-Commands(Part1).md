@@ -2200,18 +2200,30 @@ Flags:
       --trust-node                          Trust connected full node (don't verify proofs for responses) (default true)
       --website string                      The validator's (optional) website
   -y, --yes                                 Skip tx broadcasting prompt confirmation
+
+Explanations
+PubKey: The private key associated with this Tendermint PubKey is used to sign prevotes and precommits.
+moniker: the validator's name
+website: (Optional)
+description: (Optional)
+commission-rate: The commission rate on block rewards and fees charged to delegators.
+commission-max-rate: The maximum commission rate which this validator can charge. This parameter cannot be changed after create-validator is processed.
+commission-max-change-rate: The maximum daily increase of the validator commission. This parameter cannot be changed after create-validator is processed.
+min-self-delegation: Minimum amount of Atoms the validator needs to have bonded at all time. If the validator's self-delegated stake falls below this limit, their entire staking pool will unbond. "1" = 1000000ustos
 ```
 
 <details>
   <summary><b>Example</b></summary>
+Parameters:
+
 
 Tx command:
 ```shell
-stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=node4/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1000000 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=node4/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
 ```
 Output:
 ````shell
-root@8a42eef6074a:/stchaind# ./stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=node4/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1000000 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+root@8a42eef6074a:/stchaind# ./stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=node4/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
 {"chain_id":"test-chain-localnet","account_number":"10","sequence":"0","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgCreateValidator","value":{"description":{"moniker":"node4","identity":"","website":"","security_contact":"","details":""},"commission":{"rate":"0.100000000000000000","max_rate":"0.200000000000000000","max_change_rate":"0.010000000000000000"},"min_self_delegation":"1000000","delegator_address":"st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76","validator_address":"stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3","pubkey":"stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl","value":{"denom":"ustos","amount":"100000000"}}}],"memo":""}
 
 confirm transaction before signing and broadcasting [y/N]: y
