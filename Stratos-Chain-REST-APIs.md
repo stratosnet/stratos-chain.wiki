@@ -837,7 +837,6 @@ Response Example:
 </details>
 <br>
 
-
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/deposits</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query deposits by proposal-id</summary>
 
@@ -910,12 +909,12 @@ Response Example:
 ```
 
 > Reported bug: 
-> The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
-> This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879). A workaround is to use `/gov/proposals/{proposalId}`.
-> Block log
-```shell
-I[2021-08-12|21:35:59.001] Served RPC HTTP response   module=rest-server method=GET url=/gov/proposals/1/votes status=200 duration=2 remoteAddr=127.0.0.1:55878
-```
+> * The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
+> * This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879). A workaround is to use `/gov/proposals/{proposalId}`.
+> * Block log
+> ```shell
+> I[2021-08-12|21:35:59.001] Served RPC HTTP response   module=rest-server method=GET url=/gov/proposals/1/votes status=200 duration=2 remoteAddr=127.0.0.1:55878
+> ```
 
 </details>
 <br>
@@ -935,12 +934,13 @@ Response Example:
 ```
 
 > Reported bug: 
-> The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
-> This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/3204). A workaround is to use `/gov/proposals/{proposalId}`.
-> Block log 
-```shell
-I[2021-08-12|21:35:45.288] Served RPC HTTP response                     module=rest-server method=GET url=/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh status=400 duration=1 remoteAddr=127.0.0.1:55872
-```
+> * The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
+> * This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/3204). A workaround is to use `/gov/proposals/{proposalId}`.
+> * Block log 
+> ```shell
+> I[2021-08-12|21:35:45.288] Served RPC HTTP response                     module=rest-server method=GET url=/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh status=400 duration=1 remoteAddr=127.0.0.1:55872
+> ```
+
 </details>
 <br>
 
@@ -1746,7 +1746,9 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/staking/validators
 ```
-By default it returns only the bonded validators.
+
+|:warning: By default it returns only the bonded validators|
+|:------------------------------------|
 
 Response Example:
 ```json
@@ -2997,14 +2999,13 @@ Response Example:
     <summary><code>GET /txs</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Search transactions.</summary>
 
 parameters
-```diff
-+ message.action      transaction events such as 'message.action=send' which results in the following endpoint: 'GET /txs?message.action=send'.
-+ message.sender      transaction tags with sender: 'GET /txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s'
-+ page                page number
-+ limit               maximum number of items per page
-+ tx.minheight        transactions on blocks with height greater or equal this value
-+ tx.maxheight        transactions on blocks with height less than or equal this value
-```
+
+> * `message.action`: transaction events such as 'message.action=send' which results in the following endpoint: 'GET /txs?message.action=send'.
+> * `message.sender`: transaction tags with sender: 'GET /txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s'
+> * `page`: page number
+> * `limit`: maximum number of items per page
+> * `tx.minheight`: transactions on blocks with height greater or equal this value
+> * `tx.maxheight`: transactions on blocks with height less than or equal this value
 
 Request Example:
 ```http request
@@ -3215,12 +3216,12 @@ Response Example:
     "gas_used": "63379"
 }
 ```
-> The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return after CheckTx) and "async"(return right away).
-> Block log
-```shell
-I[2021-08-08|14:53:19.215] Executed block                               module=state height=3495 validTxs=1 invalidTxs=0
-I[2021-08-08|14:53:19.220] Committed state                              module=state height=3495 txs=1 appHash=FA3D11545126DED06F31890C4B0E83B985AEB54DE7FC2
-```
+> * The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return after CheckTx) and "async"(return right away).
+> * Block log
+> ```shell
+> I[2021-08-08|14:53:19.215] Executed block                               module=state height=3495 validTxs=1 invalidTxs=0
+> I[2021-08-08|14:53:19.220] Committed state                              module=state height=3495 txs=1 appHash=FA3D11545126DED06F31890C4B0E83B985AEB54DE7FC2
+> ```
 
 Check this Tx
 ```http request
