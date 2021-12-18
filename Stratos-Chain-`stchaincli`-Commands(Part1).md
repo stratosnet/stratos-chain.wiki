@@ -194,6 +194,7 @@ timestamp: ""
 ```
 </details>
 <br>
+
 ***
 
 ## Distribution Module
@@ -505,6 +506,7 @@ $ ./stchaincli query distribution params --chain-id=test-chain-localnet
 ```
 </details>
 <br>
+
 ***
 
 ## Gov Module
@@ -1130,6 +1132,7 @@ root@00af23eab845:/stchaind# ./stchaincli query gov deposits 7 --chain-id=test-c
 ```
 </details>
 <br>
+
 ***
 
 ## Slashing Module
@@ -1262,6 +1265,7 @@ slash_fraction_downtime: "0.010000000000000000"
 ```
 </details>
 <br>
+
 ***
 
 ## Staking Module
@@ -2525,6 +2529,7 @@ $ ./stchaincli query staking validators --chain-id=test-chain-localnet
 ```
 </details>
 <br>
+
 ***
 
 ## [`Others`](#others)
@@ -2568,6 +2573,7 @@ $ ./stchaincli config --get keyring-backend
 ```
 </details>
 <br>
+
 ***
 
 #### `keys`
@@ -2612,6 +2618,7 @@ $ ./stchaincli keys list --chain-id=test-chain-localnet --keyring-backend=test
 ```
 </details>
 <br>
+
 ***
 
 #### `rest-server`
@@ -2648,6 +2655,7 @@ $ ./stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp
 ```
 </details>
 <br>
+
 ***
 
 #### `status`
@@ -2712,6 +2720,7 @@ $ ./stchaincli status --chain-id=test-chain-localnet
 ```
 </details>
 <br>
+
 ***
 
 #### `version`
@@ -2739,6 +2748,7 @@ $ ./stchaincli version --chain-id=test-chain-localnet
 ```
 </details>
 <br>
+
 ***
 
 
@@ -3188,4 +3198,5 @@ $ ./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0
 ```
 </details>
 <br>
+
 ***
