@@ -3,11 +3,11 @@ stratos block testnet genesis and config
 # Prepare environment to run node
 
 ## 0. Create user account(optional)
-To create separated and more secure environment it is recommended to create separate user account to run node
+To create a separated and more secure environment, it is recommended to create a separated user account to run node.
 ```
 sudo adduser stratos --home /home/stratos
 ```
-Once user is created, login to system using *stratos* account and proceed with installation steps in context of that user
+Once `user` is created, login the system using *stratos* account and proceed with installation steps in context of that user
 
 ## 1. Download release binary files
 
@@ -18,7 +18,7 @@ wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchai
 wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaind
 ```
 
-> These binary files are built using linux amd64, so if you are preparing run a node on different kernel, please follow step 1.1 to build binary for your machine
+> These binary files are built using linux amd64, so if you are preparing run a node on different kernel, please follow step 1.1 to build binaries for your machine
 > 
 > For ease of use, we recommend you save these files in your `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check.   In the following instruction, we suppose you have entered the `$HOME` folder(use `cd $HOME`)
 
@@ -187,8 +187,8 @@ $ ./stchaincli tx send st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua st1jvf660xagmzu
 # Run node as a service
 > NOTE: All below steps require *root* privileges
 
-## Create file `/lib/systemd/system/stratos.service` 
-Create file `/lib/systemd/system/stratos.service` with following content
+## Create `/lib/systemd/system/stratos.service` 
+Create a `/lib/systemd/system/stratos.service` file with following content
 ```
 [Unit]
 Description=Stratos Chain Node
