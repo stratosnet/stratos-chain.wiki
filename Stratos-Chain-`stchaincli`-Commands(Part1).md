@@ -1,12 +1,144 @@
+# Overview
+
+This document is the first part that describes a summarized list of `stchaincli` commands for Stratos Chain. 
+
+## Hardware and Software Requirements
+Unlike other projects, Stratos does not require expensive GPUs and high wattage power supplies,
+but if the node wants to obtain revenue, it needs to provide enough bandwidth and storage capacity to ensure the traffic
+on the node can reach the reward requirements. We recommend the following to run your node:
+```shell
+* CPU i5 4 cores
+* 16GB memory
+* 2TB hard disk
+* 100M bandwidth
+```
+Software(tested version):
+```shell
+* Ubuntu 18.04+
+* Go 1.16+ linux/amd64 (optional, if compile the binary with source code)
+```
+
+## Get Connected to Stratos Chain Testnet
+please refer to [stratos-chain-testnet](https://github.com/stratosnet/stratos-chain-testnet) to
+- [x] download related files
+- [x] start your node to catch up to the latest block height(synchronization)
+- [x] create your Stratos Chain Wallet
+- [x] `Faucet` or `send` an amount of tokens to this wallet
+
+## Directory Structure
+After the node has caught up to the latest block, your Stratos-chain Wallet has been created and fed with an amount of tokens, 
+`$HOME` directory should include the following directories and files.
+
+```shell
+.
+├── ...
+├── .stchaincli
+├── stchaincli
+├── .stchaind
+├── stchaind
+├── ...
+```
+By default, the two binary executable files `stchaincli` and `stchaind` as well as two directories `.stchaincli` and `.stchaind`
+have been saved or created in the `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check.
+In the following instruction, we suppose you have entered the `$HOME` folder(use `cd $HOME`)
+
+In Linux:
+```shell
+$ echo $HOME
+/home/<your login name>
+```
+
+In Mac:
+```shell
+$ echo $HOME
+/Users/<your login name>
+```
+
+`stchaincli` contains the folder `keyring-test-cosmos`, which holds the wallet info and wallet address
+```shell
+.
+└── keyring-test-cosmos
+    ├── st14a2h6ldd947c52j796u66ywrfuvkk6mxvq3vdw.address
+    └── wallet1.info
+```
+
+`stchaind` contains `config` and `data` folders.
+```shell
+.
+├── config
+│   ├── addrbook.json
+│   ├── app.toml
+│   ├── config.toml
+│   ├── genesis.json
+│   ├── node_key.json
+│   └── priv_validator_key.json
+└── data
+    ├── application.db
+    ├── blockstore.db
+    ├── cs.wal
+    ├── evidence.db
+    ├── priv_validator_state.json
+    ├── state.db
+    └── tx_index.db
+```
+
+> In `config` folder:
+> * `addrbook.json` stores peer addresses.
+> * `app.toml` contains the default settings required for app.
+> * `config.toml` contains various options pertaining to the stratos-chain configurations.
+> * `genesis.json` defines the initial state upon genesis of stratos-chain.
+> * `node_key.json` contains the node private key and should thus be kept secret.
+> * `priv_validator_key.json` contains the validator address, public key and private key, and should thus be kept secret.
+
+> In `data` folder:
+> * All `*.db` folders are `Tendermint` databases
+> * `Tendermint` uses a `write ahead log` (WAL) for consensus
+> * `priv_validator_state.json`holds the validator's state
+
+# 'stchaincli' Commands
+For ease of use, these commands have been classified by the following modules:
+
+`stchaincli` commands PART 1:
+* [`Bank`](#Bank-module)
+* [`Distribution`](#Distribution-module)
+* [`Gov`](#Gov-module)
+* [`Slashing`](#Slashing-module)
+* [`Staking`](#Staking-module)
+* [`Others`](#Others)
+
+`stchaincli` commands PART 2:
+* [`Register`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2)#register-module)
+* [`Sds`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2)#sds-module)
+* [`Pot`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2)#pot-module)
+
+## Global Flags
+Each command has its specific flags as well as several global flags. The specific flags will be explained along with each command, 
+while the global flags are summarized as the following that can be used for all `stchaincli` commands.
+```shell
+Global Flags(can be used for all stchaincli commands):
+      --chain-id string   Chain ID of tendermint node
+  -e, --encoding string   Binary encoding (hex|b64|btc) (default "hex")
+      --home string       directory for config and data (default "$HOME/.stchaincli")
+  -o, --output string     Output format (text|json) (default "text")
+      --trace             print out full stack trace on errors
+```
+| 👉 : `--chain-id`: the current `chain-id` may change when updating in testing phase . When it is applied, user needs to point out current `chain-id`
+which can be found on [this page](https://big-dipper-test.thestratos.org/), right next to the search bar at the top of the page |
+|:-------------------------------------------------|
+
+| 👉 : `--home`: this directory contains node's account information. By default, node's account info is saved or created under `$HOME/.stchaincli`. 
+In this case, user does not need to add `--home` flag in the commands. Otherwise, user has to use this flag to specify the path to the node's 
+root directory(default '$HOME') explicitly if not using the default directory. In the following instruction, we suppose the node info has been 
+installed or created under `$HOME/.stchaincli` and skip the `--home` flag. User can add it where applicable |
+|:-------------------------------------------------|
+
 
 ## Bank Module
 
 ### Transaction
 
 #### -[`send`](#-send)
-
 Create and sign a `send` transaction.
-
 ```shell
 Usage:
   stchaincli tx send <from_key_or_address> <to_address> <amount> [flags]
@@ -30,102 +162,38 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
+  In testing phase, --keyring-backend="test"
 ```
-
-```shell
-Global Flags(can be used for all stchaincli commands):
-      --chain-id string   Chain ID of tendermint node
-  -e, --encoding string   Binary encoding (hex|b64|btc) (default "hex")
-      --home string       directory for config and data (default "/home/hong/.stchaincli")
-  -o, --output string     Output format (text|json) (default "text")
-      --trace             print out full stack trace on errors
-```
-
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-    stchaincli tx send st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz  1000000ustos --fees 100ustos --home=./node2/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
+stchaincli tx send <from_key_or_address> <to_address> <amount> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
 ```
-Output:
+Example:
 
 ```shell
-root@3200b05c02b9:/stchaind# ./stchaincli tx send st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz  1000000ustos --fees 100ustos --home=./node2/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --broadcast-mode=sync
-    {"chain_id":"test-chain-localnet","account_number":"2","sequence":"20","fee":{"amount":[{"denom":"ustos","amount":"100"}],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgSend","value":{"from_address":"st1kuhyf59qvukk8r5manky062d6c66utvytm7az6","to_address":"st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz","amount":[{"denom":"ustos","amount":"1000000"}]}}],"memo":""}
-    
-    confirm transaction before signing and broadcasting [y/N]: y
-    height: 0
-    txhash: 0BFC71FFAFCB4554A95586E7C63042698F5E1D1BD5443B09C36F6FC2C3FFA737
-    codespace: ""
-    code: 0
-    data: ""
-    rawlog: '[]'
-    logs: []
-    info: ""
-    gaswanted: 0
-    gasused: 0
-    tx: null
-    timestamp: ""
-```
-Check this tx:
-```shell
-root@3200b05c02b9:/stchaind# ./stchaincli query tx 0BFC71FFAFCB4554A95586E7C63042698F5E1D1BD5443B09C36F6FC2C3FFA737 --chain-id=test-chain-localnet
-    height: 9765
-    txhash: 0BFC71FFAFCB4554A95586E7C63042698F5E1D1BD5443B09C36F6FC2C3FFA737
-    codespace: ""
-    code: 0
-    data: ""
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"send"},{"key":"sender","value":"st1kuhyf59qvukk8r5manky062d6c66utvytm7az6"},{"key":"module","value":"bank"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz"},{"key":"sender","value":"st1kuhyf59qvukk8r5manky062d6c66utvytm7az6"},{"key":"amount","value":"1000000ustos"}]}]}]'
-    logs:
-    - msgindex: 0
-    log: ""
-    events:
-    - type: message
-    attributes:
-    - key: action
-    value: send
-    - key: sender
-    value: st1kuhyf59qvukk8r5manky062d6c66utvytm7az6
-    - key: module
-    value: bank
-    - type: transfer
-    attributes:
-    - key: recipient
-    value: st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz
-    - key: sender
-    value: st1kuhyf59qvukk8r5manky062d6c66utvytm7az6
-    - key: amount
-    value: 1000000ustos
-    info: ""
-    gaswanted: 200000
-    gasused: 64559
-    tx:
-    msg:
-    - from_address: st1kuhyf59qvukk8r5manky062d6c66utvytm7az6
-    to_address: st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz
-    amount:
-    - denom: ustos
-    amount: "1000000"
-    fee:
-    amount:
-    - denom: ustos
-    amount: "100"
-    gas: 200000
-    signatures:
-    - |
-    pubkey: stpub1addwnpepq0dx083vc4gn3f5quc2znpt4qx39cyxg52lu28fp2r2nnky7yaxsur40qny
-    signature: !!binary |
-    v1E4ABuErs6lHP6mjLLyUkOa0SqyV1cICHLwdzjWORRLiA1XGD1fWgbweLUNmI/XNBoBYp
-    YvodHGm3VRfg7C6A==
-    memo: ""
-    timestamp: "2021-07-13T17:42:14Z"
+$ ./stchaincli tx send st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua st1cgm26ke6q6c65p58ytxq3jputh5jxvwms82ehk 1000000ustos --chain-id=test-chain --keyring-backend=test --gas=auto
+gas estimate: 339112
+{"chain_id":"test-chain","account_number":"0","sequence":"4","fee":{"amount":[],"gas":"339112"},"msgs":[{"type":"cosmos-sdk/MsgSend","value":{"from_address":"st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua","to_address":"st1cgm26ke6q6c65p58ytxq3jputh5jxvwms82ehk","amount":[{"denom":"ustos","amount":"1000000"}]}}],"memo":""}
+
+confirm transaction before signing and broadcasting [y/N]: y
+height: 0
+txhash: 86FEC5EB8895D5F5F63D95144B878071E6D38B146BA36C258CA63C1DDEA11CB2
+codespace: ""
+code: 0
+data: ""
+rawlog: '[]'
+logs: []
+info: ""
+gaswanted: 0
+gasused: 0
+tx: null
+timestamp: ""
 ```
 </details>
-
 <br>
-
-
 ***
 
 ## Distribution Module
@@ -133,9 +201,7 @@ root@3200b05c02b9:/stchaind# ./stchaincli query tx 0BFC71FFAFCB4554A95586E7C6304
 ### Transactions
 
 #### -[`withdraw-rewards`](#-withdraw-rewards)
-
 Withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
-
 ```shell
 Usage:
   stchaincli tx distribution withdraw-rewards <validator-addr> [flags]
@@ -160,20 +226,20 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
+  In testing phase, --keyring-backend="test"
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx distribution withdraw-rewards <validator-addr> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
 ```
-Output:
-````shell
-root@6bbc3df12381:/stchaind# ./stchaincli tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"15","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgWithdrawDelegationReward","value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"15","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgWithdrawDelegationReward","value":"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: C92736046083751DE178D536CCFE92B3640077969747B242D620920A337B8A8A
@@ -187,107 +253,51 @@ root@6bbc3df12381:/stchaind# ./stchaincli tx distribution withdraw-rewards stval
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@6bbc3df12381:/stchaind# ./stchaincli query tx C92736046083751DE178D536CCFE92B3640077969747B242D620920A337B8A8A --chain-id=test-chain-localnet
-    height: 632
-    txhash: C92736046083751DE178D536CCFE92B3640077969747B242D620920A337B8A8A
-    codespace: ""
-    code: 0
-    data: ""
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"withdraw_delegator_reward"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"module","value":"distribution"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"amount","value":"44687156702ustos"}]},{"type":"withdraw_rewards","attributes":[{"key":"amount","value":"44687156702ustos"},{"key":"validator","value":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: withdraw_delegator_reward
-        - key: sender
-          value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
-        - key: module
-          value: distribution
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: transfer
-        attributes:
-        - key: recipient
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: sender
-          value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
-        - key: amount
-          value: 44687156702ustos
-      - type: withdraw_rewards
-        attributes:
-        - key: amount
-          value: 44687156702ustos
-        - key: validator
-          value: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-    info: ""
-    gaswanted: 200000
-    gasused: 90321
-    tx:
-      msg:
-      - delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          YEPl323XwTwdwOHd3W21jNLiJixV6VNfoXTqqoQ/AyNbsvCpXGIj7y9QOk9vw3AF/7wuki
-          qYb8o05emnXqRRpA==
-      memo: ""
-    timestamp: "2021-07-22T19:43:57Z"
 ```
 </details>
 
 
 #### -[`withdraw-all-rewards`](#-withdraw-all-rewards)
-
 Withdraw all delegation rewards for a delegator.
-
 ```shell
 Usage:
-    stchaincli tx distribution withdraw-all-rewards [flags]
+  stchaincli tx distribution withdraw-all-rewards [flags]
 
 Flags:
-    -a, --account-number uint      The account number of the signing account (offline mode only)
-    -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
-    --dry-run                  ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-    --fees string              Fees to pay along with transaction; eg: 10ustos
-    --from string              Name or address of private key with which to sign
-    --gas string               gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
-    --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
-    --gas-prices string        Gas prices to determine the transaction fee (e.g. 10ustos)
-    --generate-only            Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
-    -h, --help                     help for withdraw-all-rewards
-    --indent                   Add indent to JSON response
-    --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
-    --ledger                   Use a connected Ledger device
-    --max-msgs int             Limit the number of messages per tx (0 for unlimited) (default 5)
-    --memo string              Memo to send along with transaction
-    --node string              <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
-    -s, --sequence uint            The sequence number of the signing account (offline mode only)
-    --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
-    -y, --yes                      Skip tx broadcasting prompt confirmation
+  -a, --account-number uint      The account number of the signing account (offline mode only)
+  -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
+      --dry-run                  ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
+      --fees string              Fees to pay along with transaction; eg: 10ustos
+      --from string              Name or address of private key with which to sign
+      --gas string               gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
+      --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
+      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10ustos)
+      --generate-only            Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
+  -h, --help                     help for withdraw-all-rewards
+      --indent                   Add indent to JSON response
+      --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
+      --ledger                   Use a connected Ledger device
+      --max-msgs int             Limit the number of messages per tx (0 for unlimited) (default 5)
+      --memo string              Memo to send along with transaction
+      --node string              <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
+  -s, --sequence uint            The sequence number of the signing account (offline mode only)
+      --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
+  -y, --yes                      Skip tx broadcasting prompt confirmation
+  In testing phase, --keyring-backend="test"
 ```
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx distribution withdraw-all-rewards --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx distribution withdraw-all-rewards --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
 ```
-Output:
-````shell
-root@16f9159566cf:/stchaind# ./stchaincli tx distribution withdraw-all-rewards --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"16","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgWithdrawDelegationReward","value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}}],"memo":""}
-    
+Example:
+
+```shell
+$ ./stchaincli tx distribution withdraw-all-rewards --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"16","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgWithdrawDelegationReward","value":"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08
@@ -301,64 +311,14 @@ root@16f9159566cf:/stchaind# ./stchaincli tx distribution withdraw-all-rewards -
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@16f9159566cf:/stchaind# ./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08 --chain-id=test-chain-localnet
-    height: 657
-    txhash: 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08
-    codespace: ""
-    code: 0
-    data: ""
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"withdraw_delegator_reward"},{"key":"module","value":"distribution"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"withdraw_rewards","attributes":[{"key":"amount"},{"key":"validator","value":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: withdraw_delegator_reward
-        - key: module
-          value: distribution
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: withdraw_rewards
-        attributes:
-        - key: amount
-          value: ""
-        - key: validator
-          value: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-    info: ""
-    gaswanted: 200000
-    gasused: 76692
-    tx:
-      msg:
-      - delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          G3TKyP6/AUgIrmdqWCcBFFB9KK/+5bFwZ/VoLVMUGrMnamLFEOFIEoRhwsRSja3Wr4NgvS
-          bX1y72qWdgDGraAQ==
-      memo: ""
-    timestamp: "2021-07-22T19:56:53Z"
 ```
-
 </details>
-
 <br>
 
 ### Queries
 
 #### [`commission`](#commission)
-
 Query validator commission rewards from delegators to that validator.
-
 ```shell
 Usage:
   stchaincli query distribution commission <validator> [flags]
@@ -370,35 +330,29 @@ Flags:
       --ledger        Use a connected Ledger device
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
-
 ```
-
 <details>
   <summary><code>commission</code>Example</summary>
 
 Query command:
 ```shell
-stchaincli query distribution commission stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet --height=9765
+stchaincli query distribution commission <validator> --chain-id=<current chain-id> --height=<height>
 ```
 
-Output:
-````shell
-root@3200b05c02b9:/stchaind# ./stchaincli query distribution commission stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa --chain-id=test-chain-localnet --height=9765
+Example:
+```shell
+$ ./stchaincli query distribution commission stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa --chain-id=test-chain-localnet --height=9765
 - denom: ustos
   amount: "108168326038.353750000000000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`rewards`](#rewards)
-
 Query all rewards earned by a delegator, optionally restrict to rewards from a single validator.
-
 ```shell
 Usage:
-  stchaincli query distribution rewards <delegator-addr> <validator-addr> [flags]
+  stchaincli query distribution rewards <delegator-addr> [<validator-addr> (optional)] [flags]
 
 Flags:
       --height int    Use a specific height to query state at (this can error if the node is pruning state)
@@ -407,20 +361,17 @@ Flags:
       --ledger        Use a connected Ledger device
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
-
 ```
-
 <details>
   <summary><code>rewards</code>Example</summary>
 
 Query command:
 ```shell
-stchaincli query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --height=9765
+stchaincli query distribution rewards <delegator-addr> --chain-id=<current chain-id> --height=<height>
 ```
-
-Output:
-````shell
-root@3200b05c02b9:/stchaind# ./stchaincli query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --height=9765
+Example:
+```shell
+$ ./stchaincli query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --height=9765
 rewards:
 - validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
 reward:
@@ -429,16 +380,12 @@ amount: "973479288285.393750000000000000"
 total:
 - denom: ustos
 amount: "973479288285.393750000000000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`validator-outstanding-rewards`](#validator-outstanding-rewards)
-
 Query distribution outstanding (un-withdrawn) rewards for a validator and all their delegations.
-
 ```shell
 Usage:
   stchaincli query distribution validator-outstanding-rewards <validator> [flags]
@@ -451,30 +398,24 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><code>validator-outstanding-rewards</code>Example</summary>
 
 Query command:
 ```shell
-stchaincli query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet --height=9765
+stchaincli query distribution validator-outstanding-rewards <validator> --chain-id=<current chain-id> --height=<height>
 ```
-
-Output:
-````shell
-root@3200b05c02b9:/stchaind# ./stchaincli query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet --height=9765
+Example:
+```shell
+$ ./stchaincli query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet --height=9765
 - denom: ustos
   amount: "1081643653650.437500000000000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`community-pool`](#community-pool)
-
 Query all coins in the community pool which is under Governance control.
-
 ```shell
 Usage:
   stchaincli query distribution community-pool [flags]
@@ -487,30 +428,24 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><code>community-pool</code>Example</summary>
 
 Query command:
 ```shell
-stchaincli query distribution community-pool --chain-id=test-chain-localnet --height=9765
+stchaincli query distribution community-pool --chain-id=<current chain-id> --height=<height>
 ```
-
-Output:
-````shell
-root@3200b05c02b9:/stchaind# ./stchaincli query distribution community-pool --chain-id=test-chain-localnet --height=9765
+Example:
+```shell
+$ ./stchaincli query distribution community-pool --chain-id=test-chain-localnet --height=9765
 - denom: ustos
   amount: "88300342740.300000000000000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`slashes`](#slashes)
-
 Query all slashes of a validator for a given block range.
-
 ```shell
 Usage:
   stchaincli query distribution slashes <validator> <start-height> <end-height> [flags]
@@ -523,30 +458,24 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><code>slashes</code>Example</summary>
 
 Query command:
 ```shell
-stchaincli query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=test-chain-localnet
+stchaincli query distribution slashes <validator> <start-height> <end-height> --chain-id=<current chain-id>
 ```
-
-Output:
-````shell
-root@3832eaaa3ca6:/stchaind# ./stchaincli query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=test-chain-localnet
 - validator_period: 2
   fraction: "0.009900000099000001"
-````
-
+```
 </details>
-
 <br>
 
 #### [`distribution-params`](#distribution-params)
-
 Query distribution params.
-
 ```shell
 Usage:
   stchaincli query distribution params [flags]
@@ -559,28 +488,23 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><code>params</code>Example</summary>
 
 Query command:
 ```shell
- stchaincli query distribution params --chain-id=test-chain-localnet
+ stchaincli query distribution params --chain-id=<current chain-id>
 ```
-
-Output:
-````shell
-root@3832eaaa3ca6:/stchaind# ./stchaincli query distribution params --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query distribution params --chain-id=test-chain-localnet
     community_tax: "0.020000000000000000"
     base_proposer_reward: "0.010000000000000000"
     bonus_proposer_reward: "0.040000000000000000"
     withdraw_addr_enabled: true
-````
-
+```
 </details>
-
 <br>
-
 ***
 
 ## Gov Module
@@ -591,7 +515,9 @@ root@3832eaaa3ca6:/stchaind# ./stchaincli query distribution params --chain-id=t
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.
 
-Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`, `community-pool-spend` and `software-upgrade`, to submit a proposal for changing global parameters, distributing funds in `community-pool` and upgrading software.
+Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`, 
+`community-pool-spend` and `software-upgrade`, to submit a proposal for changing global parameters, 
+distributing funds in `community-pool` and upgrading software.
 
 ```shell
 Usage:
@@ -627,13 +553,14 @@ Flags:
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
       --type string              proposalType of proposal, types: text/parameter_change/software_upgrade
   -y, --yes                      Skip tx broadcasting prompt confirmation
+  
+  In testing phase, --keyring-backend="test"
 ```
-
 <details>
     <summary><b><code>submit-proposal</code> Example </b></summary>
 
 ```shell
-stchaincli tx gov submit-proposal <proposal.json> --from [key/address]
+stchaincli tx gov submit-proposal <proposal.json> --from=<Name|address of private key>
 ```
 Where `proposal.json` contains:
 ```json
@@ -641,24 +568,27 @@ Where `proposal.json` contains:
       "title": "Test Proposal",
       "description": "My awesome proposal",
       "type": "Text",
-      "deposit": "10ustos"
+      "deposit": "100000000000ustos"
     }
 ```
-
 Which is equivalent to:
 ```shell
-stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="10ustos" --from=[key/address]
+stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000ustos" --from=<name|address of private key>
 ```
 
 `submit-proposal` Tx command:
+
 ```shell
-stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="10000ustos" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx gov submit-proposal --title=<title> --description=<description> --type=<type> --deposit=<amount> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Output:
-````shell
-root@2f273c228ab8:/stchaind# ./stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="10000ustos" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"17","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/TextProposal","value":{"title":"Test Proposal","description":"My awesome proposal"}},"initial_deposit":[{"denom":"ustos","amount":"10000"}],"proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000ustos" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"17","fee":{"amount":[],"gas":"200000"},
+    "msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/TextProposal",
+    "value":{"title":"Test Proposal","description":"My awesome proposal"}},"initial_deposit":[{"denom":"ustos","amount":"100000000000"}],
+    "proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 3AFD20D0B32674439784262C17ACF10D23ABA77E88F351128B927B9BC9A36DFC
@@ -672,81 +602,14 @@ root@2f273c228ab8:/stchaind# ./stchaincli tx gov submit-proposal --title="Test P
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@5457f7ae0c06:/stchaind# ./stchaincli query tx 3AFD20D0B32674439784262C17ACF10D23ABA77E88F351128B927B9BC9A36DFC --chain-id=test-chain-localnet
-    height: 675
-    txhash: 3AFD20D0B32674439784262C17ACF10D23ABA77E88F351128B927B9BC9A36DFC
-    codespace: ""
-    code: 0
-    data: "0000000000000005"
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"submit_proposal"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"module","value":"governance"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"proposal_deposit","attributes":[{"key":"amount","value":"10000ustos"},{"key":"proposal_id","value":"5"}]},{"type":"submit_proposal","attributes":[{"key":"proposal_id","value":"5"},{"key":"proposal_type","value":"Text"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"amount","value":"10000ustos"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: submit_proposal
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: module
-          value: governance
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: proposal_deposit
-        attributes:
-        - key: amount
-          value: 10000ustos
-        - key: proposal_id
-          value: "5"
-      - type: submit_proposal
-        attributes:
-        - key: proposal_id
-          value: "5"
-        - key: proposal_type
-          value: Text
-      - type: transfer
-        attributes:
-        - key: recipient
-          value: st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: amount
-          value: 10000ustos
-    info: ""
-    gaswanted: 200000
-    gasused: 74304
-    tx:
-      msg:
-      - content:
-          title: Test Proposal
-          description: My awesome proposal
-        initial_deposit:
-        - denom: ustos
-          amount: "10000"
-        proposer: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          63Ui0EHfcWmcW9TLT2nyL3J2ezQ5NEMGJNBWxDAfKYAIEUj7iD60+l1tAvFJPdc+f200Jb
-          D6lbWzLR7miWLIvg==
-      memo: ""
-    timestamp: "2021-07-23T01:56:52Z"
 ```
 </details>
 
 <details>
 <summary><b><code>param-change</code> Example</b></summary>
 
-Submit a parameter proposal along with an initial deposit. The proposal details must be supplied via a JSON file. For values that contains objects, only non-empty fields will be updated.
-
+Submit a parameter proposal along with an initial deposit. The proposal details must be supplied via a JSON file. 
+For values that contains objects, only non-empty fields will be updated.
 ```shell
 Usage:
   stchaincli tx gov submit-proposal param-change <proposal-file> [flags]
@@ -754,10 +617,9 @@ Usage:
 
 `param-change` tx command:
 ```shell
-stchaincli tx gov submit-proposal param-change ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx gov submit-proposal param-change <proposal-file> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Suppose we need to change the `MaxValidators` in `staking` Module, so the `proposal.json` could be:
-
+Suppose we need to change the `MaxValidators` in `staking` Module, so the `param_change.json` could be:
 ```json
     {
       "title": "Param-Change Staking MaxValidators to 100",
@@ -772,16 +634,20 @@ Suppose we need to change the `MaxValidators` in `staking` Module, so the `propo
       "deposit": [
         {
           "denom": "ustos",
-          "amount": "10000"
+          "amount": "1000000000000"
         }
       ]
     }
 ```
-Output:
-````shell
-root@58193221ca9f:/stchaind# ./stchaincli tx gov submit-proposal param-change ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"12","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/ParameterChangeProposal","value":{"title":"Param-Change Staking MaxValidators to 100","description":"This is a test to update MaxValidators to 100 in staking Module","changes":[{"subspace":"staking","key":"MaxValidators","value":"100"}]}},"initial_deposit":[{"denom":"ustos","amount":"10000"}],"proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx gov submit-proposal param-change ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"12","fee":{"amount":[],"gas":"200000"},
+    "msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/ParameterChangeProposal",
+    "value":{"title":"Param-Change Staking MaxValidators to 100","description":"This is a test to update MaxValidators to 100 in staking Module",
+    "changes":[{"subspace":"staking","key":"MaxValidators","value":"100"}]}},"initial_deposit":[{"denom":"ustos","amount":"1000000000000"}],
+    "proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 109218F2DF23FCF61E3A6139AADBF87E07BDAA5953C753CAEB640184428C8397
@@ -795,78 +661,6 @@ root@58193221ca9f:/stchaind# ./stchaincli tx gov submit-proposal param-change ./
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@2883ff24d222:/stchaind# ./stchaincli query tx 109218F2DF23FCF61E3A6139AADBF87E07BDAA5953C753CAEB640184428C8397 --chain-id=test-chain-localnet
-    height: 547
-    txhash: 109218F2DF23FCF61E3A6139AADBF87E07BDAA5953C753CAEB640184428C8397
-    codespace: ""
-    code: 0
-    data: "0000000000000004"
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"submit_proposal"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"module","value":"governance"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"proposal_deposit","attributes":[{"key":"amount","value":"10000ustos"},{"key":"proposal_id","value":"4"}]},{"type":"submit_proposal","attributes":[{"key":"proposal_id","value":"4"},{"key":"proposal_type","value":"ParameterChange"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"amount","value":"10000ustos"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: submit_proposal
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: module
-          value: governance
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: proposal_deposit
-        attributes:
-        - key: amount
-          value: 10000ustos
-        - key: proposal_id
-          value: "4"
-      - type: submit_proposal
-        attributes:
-        - key: proposal_id
-          value: "4"
-        - key: proposal_type
-          value: ParameterChange
-      - type: transfer
-        attributes:
-        - key: recipient
-          value: st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: amount
-          value: 10000ustos
-    info: ""
-    gaswanted: 200000
-    gasused: 87032
-    tx:
-      msg:
-      - content:
-          title: Param-Change Staking MaxValidators to 100
-          description: This is a test to update MaxValidators to 100 in staking Module
-          changes:
-          - subspace: staking
-            key: MaxValidators
-            value: "100"
-        initial_deposit:
-        - denom: ustos
-          amount: "10000"
-        proposer: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          NOaXaq2Ie9e8Ie5WknWN2qCiQ6dM2Xkz3FEJhy2MLQ1H3EFrckCGWFurq7gKkdZRXz0UxF
-          25iz66UwFCb+gKPw==
-      memo: ""
-    timestamp: "2021-07-19T20:48:52Z"
-
 ```
 </details>
 
@@ -874,7 +668,6 @@ root@2883ff24d222:/stchaind# ./stchaincli query tx 109218F2DF23FCF61E3A6139AADBF
 <summary><b><code>community-pool-spend</code> Example</b></summary>
 
 Submit a community pool spend proposal along with an initial deposit. The proposal details must be supplied via a JSON file.
-
 ```shell
 Usage:
   stchaincli tx gov submit-proposal community-pool-spend <proposal-file> [flags]
@@ -882,10 +675,9 @@ Usage:
 
 `community-pool-spend` tx command:
 ```shell
-stchaincli tx gov submit-proposal community-pool-spend ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-```
-Suppose we need to change the `MaxValidators` in `staking` Module, so the `proposal.json` could be:
-
+stchaincli tx gov submit-proposal community-pool-spend <proposal-file> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
+``` 
+The `proposal.json` could be:
 ```json
     {
       "title": "Community Pool Spend",
@@ -894,23 +686,25 @@ Suppose we need to change the `MaxValidators` in `staking` Module, so the `propo
       "amount": [
         {
           "denom": "ustos",
-          "amount": "100000"
+          "amount": "1000000000000"
         }
       ],
       "deposit": [
         {
           "denom": "ustos",
-          "amount": "10000"
+          "amount": "1000000000000"
         }
       ]
     }
-
 ```
-Output:
-````shell
-root@bfe6fc083b38:/stchaind# ./stchaincli tx gov submit-proposal community-pool-spend ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"18","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/CommunityPoolSpendProposal","value":{"title":"Community Pool Spend","description":"Pay me some STOSes!","recipient":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"ustos","amount":"100000"}]}},"initial_deposit":[{"denom":"ustos","amount":"10000"}],"proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx gov submit-proposal community-pool-spend ./helpers/proposal.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"18","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgSubmitProposal",
+    "value":{"content":{"type":"cosmos-sdk/CommunityPoolSpendProposal","value":{"title":"Community Pool Spend","description":"Pay me some STOSes!",
+    "recipient":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"ustos","amount":"1000000000000"}]}},
+    "initial_deposit":[{"denom":"ustos","amount":"1000000000000"}],"proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 27618F2DB94E91BD9402595D931FDA834E56EB02541BEDF0268A63A85C7D2403
@@ -924,81 +718,8 @@ root@bfe6fc083b38:/stchaind# ./stchaincli tx gov submit-proposal community-pool-
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@bfe6fc083b38:/stchaind# ./stchaincli query tx 27618F2DB94E91BD9402595D931FDA834E56EB02541BEDF0268A63A85C7D2403 --chain-id=test-chain-localnet
-    height: 713
-    txhash: 27618F2DB94E91BD9402595D931FDA834E56EB02541BEDF0268A63A85C7D2403
-    codespace: ""
-    code: 0
-    data: "0000000000000006"
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"submit_proposal"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"module","value":"governance"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"proposal_deposit","attributes":[{"key":"amount","value":"10000ustos"},{"key":"proposal_id","value":"6"}]},{"type":"submit_proposal","attributes":[{"key":"proposal_id","value":"6"},{"key":"proposal_type","value":"CommunityPoolSpend"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"amount","value":"10000ustos"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: submit_proposal
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: module
-          value: governance
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: proposal_deposit
-        attributes:
-        - key: amount
-          value: 10000ustos
-        - key: proposal_id
-          value: "6"
-      - type: submit_proposal
-        attributes:
-        - key: proposal_id
-          value: "6"
-        - key: proposal_type
-          value: CommunityPoolSpend
-      - type: transfer
-        attributes:
-        - key: recipient
-          value: st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: amount
-          value: 10000ustos
-    info: ""
-    gaswanted: 200000
-    gasused: 95893
-    tx:
-      msg:
-      - content:
-          title: Community Pool Spend
-          description: Pay me some STOSes!
-          recipient: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-          amount:
-          - denom: ustos
-            amount: "100000"
-        initial_deposit:
-        - denom: ustos
-          amount: "10000"
-        proposer: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          EjVDAOh/ohAQhwxZ/x9L8RXyY+Bzp64GW/dYViEs/IJcEyWo08MzbwAXLoUtrwZNvu8m6p
-          cupB+rtWXT127ZWA==
-      memo: ""
-    timestamp: "2021-07-23T03:12:29Z"
-
 ```
 </details>
-
 
 <details>
 <summary><b><code>software-upgrade</code> Example</b></summary>
@@ -1011,17 +732,14 @@ Usage:
 
 `software-upgrade` tx command:
 ```shell
-stchaincli tx gov submit-proposal software-upgrade=“v0.3.1” --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=1000ustos --info=testinfo --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx gov submit-proposal software-upgrade="v0.3.1" --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=100000000000ustos --info=testinfo --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
 ```
 </details>
-
 <br>
 
 #### -[`deposit`](#-deposit)
-
 Deposit tokens for an active proposal by `proposal-id` which can be found with the command `stchaincli query gov proposals`.
-
-````shell
+```shell
 Usage:
   stchaincli tx gov deposit <proposal-id> <deposit> [flags]
 
@@ -1044,20 +762,23 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
-````
+  
+  In testing phase, --keyring-backend="test"
+```
 
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx gov deposit 7 100000000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx gov deposit <proposal-id> <deposit> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Output:
-````shell
-root@bfe6fc083b38:/stchaind# ./stchaincli tx gov deposit 7 100000000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"21","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgDeposit","value":{"proposal_id":"7","depositor":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"ustos","amount":"100000000"}]}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx gov deposit 7 100000000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"21","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgDeposit",
+    "value":{"proposal_id":"7","depositor":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"ustos","amount":"100000000"}]}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: CCC6A5BC463CA75533471A9DDCCC60CEE876D665B268861DEFE80D009DD668C7
@@ -1071,77 +792,12 @@ root@bfe6fc083b38:/stchaind# ./stchaincli tx gov deposit 7 100000000ustos --from
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@00af23eab845:/stchaind# ./stchaincli query tx CCC6A5BC463CA75533471A9DDCCC60CEE876D665B268861DEFE80D009DD668C7 --chain-id=test-chain-localnet
-    height: 3676
-    txhash: CCC6A5BC463CA75533471A9DDCCC60CEE876D665B268861DEFE80D009DD668C7
-    codespace: ""
-    code: 0
-    data: ""
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"deposit"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"module","value":"governance"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"proposal_deposit","attributes":[{"key":"amount","value":"100000000ustos"},{"key":"proposal_id","value":"7"},{"key":"voting_period_start","value":"7"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"amount","value":"100000000ustos"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: deposit
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: module
-          value: governance
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: proposal_deposit
-        attributes:
-        - key: amount
-          value: 100000000ustos
-        - key: proposal_id
-          value: "7"
-        - key: voting_period_start
-          value: "7"
-      - type: transfer
-        attributes:
-        - key: recipient
-          value: st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: amount
-          value: 100000000ustos
-    info: ""
-    gaswanted: 200000
-    gasused: 79423
-    tx:
-      msg:
-      - proposal_id: 7
-        depositor: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        amount:
-        - denom: ustos
-          amount: "100000000"
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          mkY3kAwHgdjqa5QLxZbp2v8ui74LXQCxZxo5BsI6/RslbkHRJge5CUxLgPaPuyY89bI6wv
-          9ga7D0nsulK+dfdw==
-      memo: ""
-    timestamp: "2021-07-23T14:40
 ```
-
 </details>
-
 <br>
 
 #### -[`vote`](#-vote)
-
 Submit a vote for an active proposal. Vote options include `yes`/`no`/`no_with_veto`/`abstain`.
-
 ```shell
 Usage:
     stchaincli tx gov vote <proposal-id> <option> [flags] --from [key/address]
@@ -1165,6 +821,8 @@ Flags:
     -s, --sequence uint            The sequence number of the signing account (offline mode only)
     --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
     -y, --yes                      Skip tx broadcasting prompt confirmation
+    
+    In testing phase, --keyring-backend="test"
 ```
 
 <details>
@@ -1172,15 +830,14 @@ Flags:
 
 Tx command:
 ```shell
-stchaincli tx gov vote 7 yes --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda  --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-
-...
+stchaincli tx gov vote <proposal-id> <option> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Output:
-````shell
-root@bfe6fc083b38:/stchaind# ./stchaincli tx gov vote 7 yes --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda  --home=./node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test 
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"22","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgVote","value":{"proposal_id":"7","voter":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","option":"Yes"}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx gov vote 7 yes --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"22","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgVote",
+    "value":{"proposal_id":"7","voter":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","option":"Yes"}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 49BD8E49651EB0976E6FC364A9F611A16C3146922D42E64144DC0DE4F45FA3D5
@@ -1194,67 +851,15 @@ root@bfe6fc083b38:/stchaind# ./stchaincli tx gov vote 7 yes --from st1fmdh9vf262
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@00af23eab845:/stchaind# ./stchaincli query tx 49BD8E49651EB0976E6FC364A9F611A16C3146922D42E64144DC0DE4F45FA3D5 --chain-id=test-chain-localnet
-height: 3678
-txhash: 49BD8E49651EB0976E6FC364A9F611A16C3146922D42E64144DC0DE4F45FA3D5
-codespace: ""
-code: 0
-data: ""
-rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"vote"},{"key":"module","value":"governance"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"proposal_vote","attributes":[{"key":"option","value":"Yes"},{"key":"proposal_id","value":"7"}]}]}]'
-logs:
-- msgindex: 0
-  log: ""
-  events:
-  - type: message
-    attributes:
-    - key: action
-      value: vote
-    - key: module
-      value: governance
-    - key: sender
-      value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-  - type: proposal_vote
-    attributes:
-    - key: option
-      value: "Yes"
-    - key: proposal_id
-      value: "7"
-info: ""
-gaswanted: 200000
-gasused: 38652
-tx:
-  msg:
-  - proposal_id: 7
-    voter: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-    option: 1
-  fee:
-    amount: []
-    gas: 200000
-  signatures:
-  - |
-    pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-    signature: !!binary |
-      wtqYpaFI38RzsI1DZwttZ6FHwFanlZET5gPhbWb86hN2XS2dAne13jNUlFMmWJvjhZlrL2
-      qvMmpYaYH8sN9YEg==
-  memo: ""
-timestamp: "2021-07-23T14:40:57Z"
-
 ```
-
 </details>
-
 <br>
 
 ### Queries
 
 #### [`proposal`](#proposal)
-
-Query details for a proposal. You can find the `proposal-id` by running `stchaincli query gov proposals`
-
-````shell
+Query details for a proposal. You can find the `proposal-id` by running `./stchaincli query gov proposals`
+```shell
 Usage:
   stchaincli query gov proposal <proposal-id> [flags]
 
@@ -1264,20 +869,19 @@ Flags:
       --indent        Add indent to JSON response
       --ledger        Use a connected Ledger device
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
-      --trust-node    Trust connected full node (don't verify proofs for responses
-````
+      --trust-node    Trust connected full node (don't verify proofs for responses)
+```
 
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query gov proposal 7 --chain-id=test-chain-localnet
+stchaincli query gov proposal <proposal-id> --chain-id=<current chain-id>
 ```
-
-Output:
-````shell
-root@bfe6fc083b38:/stchaind# ./stchaincli query gov proposal 7 --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query gov proposal 7 --chain-id=test-chain-localnet
     content:
       title: Param-Change Staking MaxValidators to 100
       description: This is a test to update MaxValidators to 100 in staking Module
@@ -1299,16 +903,13 @@ root@bfe6fc083b38:/stchaind# ./stchaincli query gov proposal 7 --chain-id=test-c
       amount: "100010000"
     voting_start_time: 2021-07-23T14:40:41.961523583Z
     voting_end_time: 2021-07-23T14:42:21.961523583Z
-````
+```
 </details>
-
 <br>
 
 #### [`proposals`](#proposals)
-
 Query details of all proposals with optional filters(flags).
-
-````shell
+```shell
 Usage:
   stchaincli query gov proposals [flags]
 
@@ -1324,25 +925,23 @@ Flags:
       --status string      (optional) filter proposals by proposal status, status: deposit_period/voting_period/passed/rejected
       --trust-node         Trust connected full node (don't verify proofs for responses)
       --voter string       (optional) filter by proposals voted on by voted
-      
+
 Example:
     stchaincli query gov proposals --depositor st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
     stchaincli query gov proposals --voter st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
     stchaincli query gov proposals --status (DepositPeriod|VotingPeriod|Passed|Rejected)
-    stchaincli query gov proposals --page=2 --limit=100      
-````
-
+    stchaincli query gov proposals --page=2 --limit=100
+```
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query gov proposals --chain-id=test-chain-localnet
+stchaincli query gov proposals --chain-id=<current chain-id>
 ```
-
-Output:
+Example:
 ```shell
-root@bfe6fc083b38:/stchaind# ./stchaincli query gov proposals --chain-id=test-chain-localnet
+$ ./stchaincli query gov proposals --chain-id=test-chain-localnet
     - content:
         title: Param-Change Staking MaxValidators to 5
         description: This is a test to update MaxValidators to 5 in staking Module
@@ -1364,9 +963,9 @@ root@bfe6fc083b38:/stchaind# ./stchaincli query gov proposals --chain-id=test-ch
         amount: "100010000"
       voting_start_time: 2021-07-19T15:38:23.789218262Z
       voting_end_time: 2021-07-19T15:40:03.789218262Z
-    
+
     ...
-    
+
     - content:
         title: Param-Change Staking MaxValidators to 100
         description: This is a test to update MaxValidators to 100 in staking Module
@@ -1389,13 +988,10 @@ root@bfe6fc083b38:/stchaind# ./stchaincli query gov proposals --chain-id=test-ch
       voting_start_time: 2021-07-23T14:40:41.961523583Z
       voting_end_time: 2021-07-23T14:42:21.961523583Z
 ```
-
 </details>
-
 <br>
 
 #### [`vote`](#vote)
-
 Query details for a single vote on a proposal given its identifier.
 
 ```shell
@@ -1410,30 +1006,25 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query gov vote 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet
+stchaincli query gov vote <proposal-id> <voter-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@bfe6fc083b38:/stchaind# ./stchaincli query gov vote 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=./node0/stchaincli --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query gov vote 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
     proposal_id: 7
     voter: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
     option: 1
-````
-
+```
 </details>
-
 <br>
 
 #### [`votes`](#votes)
-
 Query vote details for a single proposal by its identifier.
-
 ```shell
 Usage:
   stchaincli query gov votes <proposal-id> [flags]
@@ -1448,17 +1039,16 @@ Flags:
       --page int      pagination page of votes to to query for (default 1)
       --trust-node    Trust connected full node (don't verify proofs for response
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query gov votes 7 --chain-id=test-chain-localnet
+stchaincli query gov votes <proposal-id> --chain-id=<current chain-id>
 ```
-Output:
+Example:
 ```shell
-root@bfe6fc083b38:/stchaind# ./stchaincli query gov votes 7 --chain-id=test-chain-localnet
+$ ./stchaincli query gov votes 7 --chain-id=test-chain-localnet
     - proposal_id: 7
       voter: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
       option: 1
@@ -1472,15 +1062,11 @@ root@bfe6fc083b38:/stchaind# ./stchaincli query gov votes 7 --chain-id=test-chai
       voter: st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k
       option: 1
 ```
-
 </details>
-
 <br>
 
 #### [`deposit`](#deposit)
-
 Query details for a single proposal deposit on a proposal by its identifier.
-
 ```shell
 Usage:
   stchaincli query gov deposit <proposal-id> <depositer-addr> [flags]
@@ -1498,27 +1084,22 @@ Flags:
 
 Query command:
 ```shell
-stchaincli query gov deposit 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+stchaincli query gov deposit <proposal-id> <depositer-addr> --chain-id=<current chain-id>
 ```
-
-Output:
-````shell
+Example:
+```shell
 root@00af23eab845:/stchaind# ./stchaincli query gov deposit 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
 proposal_id: 7
 depositor: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
 amount:
 - denom: ustos
   amount: "100000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`deposits`](#deposits)
-
 Query details for all deposits on a proposal.
-
 ```shell
 Usage:
   stchaincli query gov deposits <proposal-id> [flags]
@@ -1531,28 +1112,24 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query gov deposits 7 --chain-id=test-chain-localnet
+stchaincli query gov deposits <proposal-id> --chain-id=<current chain-id>
 ```
-Output:
-````shell
+Example:
+```shell
 root@00af23eab845:/stchaind# ./stchaincli query gov deposits 7 --chain-id=test-chain-localnet
     - proposal_id: 7
       depositor: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
       amount:
       - denom: ustos
         amount: "100000000"
-````
-
+```
 </details>
-
 <br>
-
 ***
 
 ## Slashing Module
@@ -1560,9 +1137,7 @@ root@00af23eab845:/stchaind# ./stchaincli query gov deposits 7 --chain-id=test-c
 ### Transaction
 
 #### -[`unjail`](#-unjail)
-
 Unjail a jailed validator.
-
 ```shell
 Usage:
   stchaincli tx slashing unjail [flags]
@@ -1586,21 +1161,22 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
+  
+  In testing phase, --keyring-backend="test"
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx slashing unjail --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --home=node0/stchaincli --keyring-backend=test
+stchaincli tx slashing unjail --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
+Example:
+```shell
+$ ./stchaincli tx slashing unjail --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"27","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgUnjail",
+    "value":{"address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}}],"memo":""}
 
-Output:
-````shell
-root@b392fc7b87fa:/stchaind# ./stchaincli tx slashing unjail --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --home=node0/stchaincli --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"27","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgUnjail","value":{"address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"}}],"memo":""}
-    
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 911A6B5A76F28EFBCA9C5ABD687191DB9F4801419EC5B803565265E018AB0D99
@@ -1614,46 +1190,14 @@ root@b392fc7b87fa:/stchaind# ./stchaincli tx slashing unjail --from st1fmdh9vf26
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@b392fc7b87fa:/stchaind# ./stchaincli query tx 911A6B5A76F28EFBCA9C5ABD687191DB9F4801419EC5B803565265E018AB0D99 --chain-id=test-chain-localnet
-    height: 3862
-    txhash: 911A6B5A76F28EFBCA9C5ABD687191DB9F4801419EC5B803565265E018AB0D99
-    codespace: slashing
-    code: 4
-    data: ""
-    rawlog: 'validator not jailed; cannot be unjailed: failed to execute message; message index: 0'
-    logs: []
-    info: ""
-    gaswanted: 200000
-    gasused: 36880
-    tx:
-      msg:
-      - address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          hKsEg037yslk0iRP+r6h8LpzGQn9qnpxlrODq+/VkOIL8+LSkYRfAlbCe/wMkjKiFvBoif
-          Fmy0/XwZyqslI/EQ==
-      memo: ""
-    timestamp: "2021-07-24T03:41:57Z"
 ```
-
 </details>
-
 <br>
 
 ### Queries
 
 #### [`signing-info`](#signing-info)
-
 Use a validators' consensus public key to find the signing-info for that validator.
-
 ```shell
 Usage:
   stchaincli query slashing signing-info <validator-conspub> [flags]
@@ -1666,33 +1210,28 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc  --chain-id=test-chain-localnet
+stchaincli query slashing signing-info <validator-conspub> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@b392fc7b87fa:/stchaind# ./stchaincli query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc  --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc --chain-id=test-chain-localnet
     address: stvalcons1sa58sznp26ftquypx994q2eurq6qy38tfm3rn3
     start_height: 0
     index_offset: 3874
     jailed_until: 1970-01-01T00:00:00Z
     tombstoned: false
     missed_blocks_counter: 0
-````
-
+```
 </details>
-
 <br>
 
 #### [`slashing-params`](#slashing-params)
-
 Query genesis parameters for the slashing module.
-
 ```shell
 Usage:
   stchaincli query slashing params [flags]
@@ -1705,28 +1244,24 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query slashing params --chain-id=test-chain-localnet
+stchaincli query slashing params --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@d209e2a7d6a3:/stchaind# ./stchaincli query slashing params --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query slashing params --chain-id=test-chain-localnet
 signed_blocks_window: 10000
 min_signed_per_window: "0.500000000000000000"
 downtime_jail_duration: 10m0s
 slash_fraction_double_sign: "0.050000000000000000"
 slash_fraction_downtime: "0.010000000000000000"
-````
-
+```
 </details>
-
 <br>
-
 ***
 
 ## Staking Module
@@ -1734,9 +1269,7 @@ slash_fraction_downtime: "0.010000000000000000"
 ### Transactions
 
 #### -[`delegate`](#-delegate)
-
 Delegate an amount of liquid coins to a validator from your wallet.
-
 ```shell
 Usage:
   stchaincli tx staking delegate <validator-addr> <amount> [flags]
@@ -1760,21 +1293,23 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
-
+  
+  In testing phase, --keyring-backend="test"
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx staking delegate <validator-addr> <amount> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Output:
-````shell
-root@b6bddd9cd818:/stchaind# ./stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"25","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgDelegate","value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k","amount":{"denom":"ustos","amount":"1000"}}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"25","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgDelegate",
+    "value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k",
+    "amount":{"denom":"ustos","amount":"1000"}}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 1977A5421CBB956849D27AC46A0B7CED33CC156781384018DC4E6B295A6CFBB6
@@ -1788,76 +1323,13 @@ root@b6bddd9cd818:/stchaind# ./stchaincli tx staking delegate stvaloper1fmdh9vf2
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@b6bddd9cd818:/stchaind# ./stchaincli query tx 1977A5421CBB956849D27AC46A0B7CED33CC156781384018DC4E6B295A6CFBB6 --chain-id=test-chain-localnet
-    height: 3829
-    txhash: 1977A5421CBB956849D27AC46A0B7CED33CC156781384018DC4E6B295A6CFBB6
-    codespace: ""
-    code: 0
-    data: ""
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"delegate","attributes":[{"key":"validator","value":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"},{"key":"amount","value":"1000"}]},{"type":"message","attributes":[{"key":"action","value":"delegate"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"module","value":"staking"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"amount","value":"1ustos"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: delegate
-        attributes:
-        - key: validator
-          value: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-        - key: amount
-          value: "1000"
-      - type: message
-        attributes:
-        - key: action
-          value: delegate
-        - key: sender
-          value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
-        - key: module
-          value: staking
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: transfer
-        attributes:
-        - key: recipient
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        - key: sender
-          value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
-        - key: amount
-          value: 1ustos
-    info: ""
-    gaswanted: 200000
-    gasused: 128108
-    tx:
-      msg:
-      - delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-        amount:
-          denom: ustos
-          amount: "1000"
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          AMFz2UqB3DXptLpNPKfntEzUPlw948SQRFzm2yqyKhk/mQbE91dYUaGlkeIfDFjXFVRCBH
-          fWsIgUSxb5c7Or0w==
-      memo: ""
-    timestamp: "2021-07-23T16:32:05Z"
 ```
-
 </details>
-
 <br>
 
 
 #### -[`redelegate`](#-redelegate)
-
 Redelegate an amount of illiquid staking tokens from one validator to another.
-
 ```shell
 Usage:
   stchaincli tx staking redelegate <src-validator-addr> <dst-validator-addr> <amount> [flags]
@@ -1881,20 +1353,23 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
+  
+  In testing phase, --keyring-backend="test"
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx staking redelegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli tx staking redelegate <src-validator-addr> <dst-validator-addr> <amount> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Output:
-````shell
-root@0925fc80d268:/stchaind# ./stchaincli tx staking redelegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa 1000ustos --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"26","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgBeginRedelegate","value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_src_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k","validator_dst_address":"stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa","amount":{"denom":"ustos","amount":"1000"}}}],"memo":""}
-    
+Example:
+```shell
+$ ./stchaincli tx staking redelegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa 1000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+    {"chain_id":"test-chain-localnet","account_number":"0","sequence":"26","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgBeginRedelegate",
+    "value":{"delegator_address":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","validator_src_address":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k",
+    "validator_dst_address":"stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa","amount":{"denom":"ustos","amount":"1000"}}}],"memo":""}
+
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
     txhash: 84FB5E7F633576B55A5A6A7870324F03DF5604F8D08BCFA5DF4F838CFA90E003
@@ -1908,71 +1383,13 @@ root@0925fc80d268:/stchaind# ./stchaincli tx staking redelegate stvaloper1fmdh9v
     gasused: 0
     tx: null
     timestamp: ""
-````
-Check this tx:
-```shell
-root@0925fc80d268:/stchaind# ./stchaincli query tx 84FB5E7F633576B55A5A6A7870324F03DF5604F8D08BCFA5DF4F838CFA90E003 --chain-id=test-chain-localnet
-    height: 3839
-    txhash: 84FB5E7F633576B55A5A6A7870324F03DF5604F8D08BCFA5DF4F838CFA90E003
-    codespace: ""
-    code: 0
-    data: 0C089CC1DA880610B9EDA4AE02
-    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"begin_redelegate"},{"key":"module","value":"staking"},{"key":"sender","value":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}]},{"type":"redelegate","attributes":[{"key":"source_validator","value":"stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k"},{"key":"destination_validator","value":"stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa"},{"key":"amount","value":"1000"},{"key":"completion_time","value":"2021-08-13T16:41:00Z"}]}]}]'
-    logs:
-    - msgindex: 0
-      log: ""
-      events:
-      - type: message
-        attributes:
-        - key: action
-          value: begin_redelegate
-        - key: module
-          value: staking
-        - key: sender
-          value: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-      - type: redelegate
-        attributes:
-        - key: source_validator
-          value: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-        - key: destination_validator
-          value: stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa
-        - key: amount
-          value: "1000"
-        - key: completion_time
-          value: "2021-08-13T16:41:00Z"
-    info: ""
-    gaswanted: 200000
-    gasused: 160983
-    tx:
-      msg:
-      - delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
-        validator_src_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
-        validator_dst_address: stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa
-        amount:
-          denom: ustos
-          amount: "1000"
-      fee:
-        amount: []
-        gas: 200000
-      signatures:
-      - |
-        pubkey: stpub1addwnpepqtve9pagyps72e0j253cr64ca9edufa2qtg6qep38vhnhaz0z04kvmv3x60
-        signature: !!binary |
-          X5ld83k8SwQzidOf61rwBHmQ5yxAujEqskgi7Y5Dmh8ABAFBQAmZVQaaH3j8Vds9uZJTj2
-          Ip2+DFYCOYc+S8bg==
-      memo: ""
-    timestamp: "2021-07-23T16:41:00Z"
 ```
-
 </details>
-
 <br>
 
 
 #### -[`unbond`](#-unbond)
-
 Unbond an amount of bonded shares from a validator.
-
 ```shell
 Usage:
   stchaincli tx staking unbond <validator-addr> <amount> [flags]
@@ -1981,11 +1398,11 @@ Flags:
   -a, --account-number uint      The account number of the signing account (offline mode only)
   -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
       --dry-run                  ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-      --fees string              Fees to pay along with transaction; eg: 10uatom
+      --fees string              Fees to pay along with transaction; eg: 10ustos
       --from string              Name or address of private key with which to sign
       --gas string               gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
       --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
-      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10uatom)
+      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10ustos)
       --generate-only            Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
   -h, --help                     help for unbond
       --indent                   Add indent to JSON response
@@ -1996,20 +1413,22 @@ Flags:
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --trust-node               Trust connected full node (don't verify proofs for responses) (default true)
   -y, --yes                      Skip tx broadcasting prompt confirmation
+  
+  In testing phase, --keyring-backend="test"
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=./node0/stchaincli --keyring-backend=test --chain-id=test-chain-localnet
-
+stchaincli tx staking unbond <validator-addr> <amount> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --gas=auto
 ```
-Output:
-````shell
-root@828a08035407:/stchaind# ./stchaincli tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=./node0/stchaincli --keyring-backend=test --chain-id=test-chain-localnet
-{"chain_id":"test-chain-localnet","account_number":"0","sequence":"4","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgUndelegate","value":{"delegator_address":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh","validator_address":"stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u","amount":{"denom":"ustos","amount":"10000"}}}],"memo":""}
+Example:
+```shell
+root@828a08035407:/stchaind# ./stchaincli tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --keyring-backend=test --chain-id=test-chain-localnet --gas=auto
+{"chain_id":"test-chain-localnet","account_number":"0","sequence":"4","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgUndelegate",
+"value":{"delegator_address":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh","validator_address":"stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u",
+"amount":{"denom":"ustos","amount":"10000"}}}],"memo":""}
 
 confirm transaction before signing and broadcasting [y/N]: y
 height: 0
@@ -2024,85 +1443,12 @@ gaswanted: 0
 gasused: 0
 tx: null
 timestamp: ""
-````
-Check this tx:
-```shell
-root@828a08035407:/stchaind# ./stchaincli q tx 7E7FF7B80C8883FC945BE6EF6CB0A26DB3CE5927AB29D7380AC46C38790B927F --chain-id=test-chain-localnet
-height: 494
-txhash: 7E7FF7B80C8883FC945BE6EF6CB0A26DB3CE5927AB29D7380AC46C38790B927F
-codespace: ""
-code: 0
-data: 0C08DBEFC9890610DFE6E2C701
-rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"begin_unbonding"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"sender","value":"st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2"},{"key":"module","value":"staking"},{"key":"sender","value":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh"},{"key":"sender","value":"st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz"},{"key":"amount","value":"114289636599ustos"},{"key":"recipient","value":"st1tygms3xhhs3yv487phx3dw4a95jn7t7lakpvw7"},{"key":"sender","value":"st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2"},{"key":"amount","value":"10000ustos"}]},{"type":"unbond","attributes":[{"key":"validator","value":"stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u"},{"key":"amount","value":"10000"},{"key":"completion_time","value":"2021-09-03T19:30:35Z"}]}]}]'
-logs:
-- msgindex: 0
-  log: ""
-  events:
-  - type: message
-    attributes:
-    - key: action
-      value: begin_unbonding
-    - key: sender
-      value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
-    - key: sender
-      value: st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2
-    - key: module
-      value: staking
-    - key: sender
-      value: st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
-  - type: transfer
-    attributes:
-    - key: recipient
-      value: st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
-    - key: sender
-      value: st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz
-    - key: amount
-      value: 114289636599ustos
-    - key: recipient
-      value: st1tygms3xhhs3yv487phx3dw4a95jn7t7lakpvw7
-    - key: sender
-      value: st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2
-    - key: amount
-      value: 10000ustos
-  - type: unbond
-    attributes:
-    - key: validator
-      value: stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
-    - key: amount
-      value: "10000"
-    - key: completion_time
-      value: "2021-09-03T19:30:35Z"
-info: ""
-gaswanted: 200000
-gasused: 144439
-tx:
-  msg:
-  - delegator_address: st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
-    validator_address: stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
-    amount:
-      denom: ustos
-      amount: "10000"
-  fee:
-    amount: []
-    gas: 200000
-  signatures:
-  - |
-    pubkey: stpub1addwnpepqtna4u79eay5ka9q8k44k9ljau9ryuw3y2vxvcw9xumvjd39csht6xfg3cx
-    signature: !!binary |
-      KsFQsNgdAm4yP5it2NtI6BPpu+aXPzFhsWzWD2BWnGs0f2oCg/jYFHi0A2AGVV/CgPJS5e
-      5W+U41bnftCJl5bg==
-  memo: ""
-timestamp: "2021-08-13T19:30:35Z"
 ```
-
 </details>
-
 <br>
 
 #### -[`create-validator`](#-create-validator)
-
 Create new validator initialized with a self-delegation to it.
-
 ```shell
 Usage:
   stchaincli tx staking create-validator [flags]
@@ -2116,11 +1462,11 @@ Flags:
       --commission-rate string              The initial commission rate percentage
       --details string                      The validator's (optional) details
       --dry-run                             ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-      --fees string                         Fees to pay along with transaction; eg: 10uatom
+      --fees string                         Fees to pay along with transaction; eg: 10ustos
       --from string                         Name or address of private key with which to sign
       --gas string                          gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
       --gas-adjustment float                adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
-      --gas-prices string                   Gas prices to determine the transaction fee (e.g. 10uatom)
+      --gas-prices string                   Gas prices to determine the transaction fee (e.g. 10ustos)
       --generate-only                       Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
   -h, --help                                help for create-validator
       --identity string                     The optional identity signature (ex. UPort or Keybase)
@@ -2139,30 +1485,27 @@ Flags:
       --trust-node                          Trust connected full node (don't verify proofs for responses) (default true)
       --website string                      The validator's (optional) website
   -y, --yes                                 Skip tx broadcasting prompt confirmation
-
-Explanations
-PubKey: The private key associated with this Tendermint PubKey is used to sign prevotes and precommits.
-moniker: the validator's name
-website: (Optional)
-description: (Optional)
-commission-rate: The commission rate on block rewards and fees charged to delegators.
-commission-max-rate: The maximum commission rate which this validator can charge. This parameter cannot be changed after create-validator is processed.
-commission-max-change-rate: The maximum daily increase of the validator commission. This parameter cannot be changed after create-validator is processed.
-min-self-delegation: Minimum amount of Atoms the validator needs to have bonded at all time. If the validator's self-delegated stake falls below this limit, their entire staking pool will unbond. "1" = 1000000ustos
+  
+  In testing phase, --keyring-backend="test"
 ```
-
+> * `moniker`: the validator's name
+> * `pubkey`: the private key associated with this Tendermint PubKey is used to sign prevotes and precommits
+> * `website`: website(Optional)
+> * `description`: description(Optional)
+> * `commission-rate`: the commission rate on block rewards and fees charged to delegators
+> * `commission-max-rate`: the maximum commission rate which this validator can charge. This parameter cannot be changed after create-validator is processed.
+> * `commission-max-change-rate`: the maximum daily increase of the validator commission. This parameter cannot be changed after create-validator is processed.
+> * `min-self-delegation`: minimum amount of tokens the validator needs to have bonded at all time. If the validator's self-delegated stake falls below this limit, their entire staking pool will unbond. "1" = 1000000ustos
 <details>
   <summary><b>Example</b></summary>
-Parameters:
-
 
 Tx command:
 ```shell
-stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=<path of your node root> --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+stchaincli tx staking create-validator --amount=<amount> --pubkey=<validator pubkey> --moniker=<validator name> --commission-rate=<initial commission rate> --commission-max-rate=<maximum commission rate> --commission-max-change-rate=<maximum commission change rate> --min-self-delegation=<min-self-delegation, "1"=1000000ustos> --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'>  --gas=auto
 ```
-Output:
-````shell
-root@8a42eef6074a:/stchaind# ./stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --home=<path of your node root> --chain-id=test-chain-localnet --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
+Example:
+```shell
+root@8a42eef6074a:/stchaind# ./stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl --moniker="node4" --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
 {"chain_id":"test-chain-localnet","account_number":"10","sequence":"0","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgCreateValidator","value":{"description":{"moniker":"node4","identity":"","website":"","security_contact":"","details":""},"commission":{"rate":"0.100000000000000000","max_rate":"0.200000000000000000","max_change_rate":"0.010000000000000000"},"min_self_delegation":"1000000","delegator_address":"st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76","validator_address":"stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3","pubkey":"stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl","value":{"denom":"ustos","amount":"100000000"}}}],"memo":""}
 
 confirm transaction before signing and broadcasting [y/N]: y
@@ -2179,79 +1522,12 @@ gasused: 0
 tx: null
 timestamp: ""
 ```
-````
-Check this tx:
-```shell
-root@8a42eef6074a:/stchaind# ./stchaincli q tx D0521584DC410863B6662C6531C03B3B4C9E0E2B278FD238DD42EA0BBBCC42D3 --chain-id=test-chain-localnet
-height: 939
-txhash: D0521584DC410863B6662C6531C03B3B4C9E0E2B278FD238DD42EA0BBBCC42D3
-codespace: ""
-code: 0
-data: ""
-rawlog: '[{"msg_index":0,"log":"","events":[{"type":"create_validator","attributes":[{"key":"validator","value":"stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3"},{"key":"amount","value":"100000000"}]},{"type":"message","attributes":[{"key":"action","value":"create_validator"},{"key":"module","value":"staking"},{"key":"sender","value":"st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76"}]}]}]'
-logs:
-- msgindex: 0
-log: ""
-events:
-- type: create_validator
-attributes:
-- key: validator
-value: stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3
-- key: amount
-value: "100000000"
-- type: message
-attributes:
-- key: action
-value: create_validator
-- key: module
-value: staking
-- key: sender
-value: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
-info: ""
-gaswanted: 200000
-gasused: 130097
-tx:
-msg:
-- |
-description:
-moniker: node4
-identity: ""
-website: ""
-security_contact: ""
-details: ""
-commission:
-rate: "0.100000000000000000"
-max_rate: "0.200000000000000000"
-max_change_rate: "0.010000000000000000"
-minselfdelegation: "1000000"
-delegatoraddress: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
-validatoraddress: stvaloper15xlpwafgnvvs5hdk8938dp2ve6cjmy4v09ulz3
-pubkey: stvalconspub1zcjduepq6h2yq5fgtx4c86jhk6r568shy725q833hr02dkfcfhsu30zvjuksr4cdwl
-value:
-denom: ustos
-amount: "100000000"
-fee:
-amount: []
-gas: 200000
-signatures:
-- |
-pubkey: stpub1addwnpepqw5krpt8kfhw99k2sa0fzqfc783j343uxn4tfch5xf8vgh35kxkkc6836ht
-signature: !!binary |
-CJq8JzacO1LQojGztGDuHKHfJH5Q07uRD3XA6jcdkt5goU5GoFpn4ccEBzwxj0pFP2KN59
-bF+bC/+2HnGOLYbw==
-memo: ""
-timestamp: "2021-08-12T13:10:00Z"
-```
-
 </details>
-
 <br>
 
 
 #### -[`edit-validator`](#-edit-validator)
-
 Edit an existing validator account.
-
 ```shell
 UUsage:
   stchaincli tx staking edit-validator [flags]
@@ -2262,11 +1538,11 @@ Flags:
       --commission-rate string       The new commission rate percentage
       --details string               The validator's (optional) details (default "[do-not-modify]")
       --dry-run                      ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-      --fees string                  Fees to pay along with transaction; eg: 10uatom
+      --fees string                  Fees to pay along with transaction; eg: 10ustos
       --from string                  Name or address of private key with which to sign
       --gas string                   gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
       --gas-adjustment float         adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
-      --gas-prices string            Gas prices to determine the transaction fee (e.g. 10uatom)
+      --gas-prices string            Gas prices to determine the transaction fee (e.g. 10ustos)
       --generate-only                Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
   -h, --help                         help for edit-validator
       --identity string              The (optional) identity signature (ex. UPort or Keybase) (default "[do-not-modify]")
@@ -2282,20 +1558,28 @@ Flags:
       --trust-node                   Trust connected full node (don't verify proofs for responses) (default true)
       --website string               The validator's (optional) website (default "[do-not-modify]")
   -y, --yes                          Skip tx broadcasting prompt confirmation
+  
+  In testing phase, --keyring-backend="test"
 ```
+> WARNING
+> * `min_self_delegation` allows to increase only
+> * `commission-max-rate` cannot be changed after create-validator
+> * `commission-max-change-rate `cannot be changed after create-validator
 
 <details>
   <summary><b>Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli tx staking edit-validator  --home=node1/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --min-self-delegation=100 --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e --memo="Change 'min-self-delegation' from 1 to 100"
+stchaincli tx staking edit-validator  --from=<name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend'> --min-self-delegation=<value of min-self-delegation, increase only> --memo=<description> --gas=auto
 ```
-
-Output:
+Example:
 ```shell
-root@8d105be2e4e9:/stchaind# ./stchaincli tx staking edit-validator  --home=node1/stchaincli --chain-id=test-chain-localnet --keyring-backend=test --min-self-delegation=100 --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e --memo="Change 'min-self-delegation' from 1 to 100"
-{"chain_id":"test-chain-localnet","account_number":"1","sequence":"1","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgEditValidator","value":{"description":{"moniker":"[do-not-modify]","identity":"[do-not-modify]","website":"[do-not-modify]","security_contact":"[do-not-modify]","details":"[do-not-modify]"},"address":"stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj","commission_rate":null,"min_self_delegation":"100"}}],"memo":"Change 'min-self-delegation' from 1 to 100"}
+$ ./stchaincli tx staking edit-validator --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e --chain-id=test-chain-localnet --keyring-backend=test --min-self-delegation=100  --memo="Change 'min-self-delegation' from 1 to 100" --gas=auto
+{"chain_id":"test-chain-localnet","account_number":"1","sequence":"1","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgEditValidator",
+"value":{"description":{"moniker":"[do-not-modify]","identity":"[do-not-modify]","website":"[do-not-modify]",
+"security_contact":"[do-not-modify]","details":"[do-not-modify]"},"address":"stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj",
+"commission_rate":null,"min_self_delegation":"100"}}],"memo":"Change 'min-self-delegation' from 1 to 100"}
 
 confirm transaction before signing and broadcasting [y/N]: y
 height: 0
@@ -2311,73 +1595,14 @@ gasused: 0
 tx: null
 timestamp: ""
 ```
-
-Check this tx:
-```shell
-root@8d105be2e4e9:/stchaind# ./stchaincli query tx 13CC85397AC6715830E027F7477480FA72377306BD529886BB8E6607FFC243E7 --chain-id=test-chain-localnet
-height: 1730
-txhash: 13CC85397AC6715830E027F7477480FA72377306BD529886BB8E6607FFC243E7
-codespace: ""
-code: 0
-data: ""
-rawlog: '[{"msg_index":0,"log":"","events":[{"type":"edit_validator","attributes":[{"key":"commission_rate","value":"rate: 0.100000000000000000, maxRate: 0.200000000000000000, maxChangeRate: 0.010000000000000000, updateTime: 2021-08-05 16:04:04.250912364 +0000 UTC"},{"key":"min_self_delegation","value":"100"}]},{"type":"message","attributes":[{"key":"action","value":"edit_validator"},{"key":"module","value":"staking"},{"key":"sender","value":"stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj"}]}]}]'
-logs:
-- msgindex: 0
-  log: ""
-  events:
-  - type: edit_validator
-    attributes:
-    - key: commission_rate
-      value: 'rate: 0.100000000000000000, maxRate: 0.200000000000000000, maxChangeRate: 0.010000000000000000, updateTime: 2021-08-05 16:04:04.250912364 +0000 UTC'
-    - key: min_self_delegation
-      value: "100"
-  - type: message
-    attributes:
-    - key: action
-      value: edit_validator
-    - key: module
-      value: staking
-    - key: sender
-      value: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
-info: ""
-gaswanted: 200000
-gasused: 44865
-tx:
-  msg:
-  - description:
-      moniker: '[do-not-modify]'
-      identity: '[do-not-modify]'
-      website: '[do-not-modify]'
-      security_contact: '[do-not-modify]'
-      details: '[do-not-modify]'
-    address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
-    commission_rate: null
-    min_self_delegation: "100"
-  fee:
-    amount: []
-    gas: 200000
-  signatures:
-  - |
-    pubkey: stpub1addwnpepqwruz4tmqnxkxsyc8exv9cnk9nj80cwema9vpp8pc7xauh6esfeuc5jm3hh
-    signature: !!binary |
-      vm3yPn7bEADofuVBK2i1h7rg1hTUudkZsVwro5qN5Wx+Z2CtT84mmbadMlhgC+UWdXcoVT
-      uGuwf+asXy0P6bpg==
-  memo: Change 'min-self-delegation' from 1 to 100
-timestamp: "2021-08-12T18:24:30Z"
-```
-
 </details>
-
 <br>
 
 
 ### Queries
 
-
 #### [`delegation`](#delegation)
-
 Query a delegation based on delegator address and validator address.
-
 ```shell
 Usage:
   stchaincli query staking delegation <delegator-addr> <validator-addr> [flags]
@@ -2390,17 +1615,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
+stchaincli query staking delegation <delegator-addr> <validator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
     delegation:
       delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
       validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
@@ -2408,16 +1632,12 @@ root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegation st1fmdh9vf262
     balance:
       denom: ustos
       amount: "100000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`delegations`](#delegations)
-
 Query delegations for an individual delegator on all validators.
-
 ```shell
 Usage:
   stchaincli query staking delegations <delegator-addr> [flags]
@@ -2429,19 +1649,17 @@ Flags:
       --ledger        Use a connected Ledger device
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
-
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+stchaincli query staking delegations <delegator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
     - delegation:
         delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
         validator_address: stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa
@@ -2456,16 +1674,12 @@ root@1f8c308d6db8:/stchaind# ./stchaincli query staking delegations st1fmdh9vf26
       balance:
         denom: ustos
         amount: "100000000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`delegations-to`](#delegations-to)
-
 Query all delegations made to one validator.
-
 ```shell
 Usage:
   stchaincli query staking delegations-to <validator-addr> [flags]
@@ -2478,17 +1692,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+stchaincli query staking delegations-to <validator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@ubuntu:/stratos-chain/build$ ./stchaincli query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+Example:
+```shell
+$ ./stchaincli query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
 - delegation:
     delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
     validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
@@ -2496,17 +1709,13 @@ root@ubuntu:/stratos-chain/build$ ./stchaincli query staking delegations-to stva
   balance:
     denom: ustos
     amount: "500000000000"
-````
-
+```
 </details>
-
 <br>
 
 
 #### [`unbonding-delegations`](#unbonding-delegations)
-
 Query unbonding delegations for an individual delegator.
-
 ```shell
 Usage:
   stchaincli query staking unbonding-delegations <delegator-addr> [flags]
@@ -2519,17 +1728,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./node/stchaincli --chain-id=test-chain
+stchaincli query staking unbonding-delegations <delegator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@ubuntu:/stratos-chain/build$ ./stchaincli q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./node/stchaincli --chain-id=test-chain
+Example:
+```shell
+$ ./stchaincli q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --chain-id=test-chain
 - delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
   validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
   entries:
@@ -2537,16 +1745,12 @@ root@ubuntu:/stratos-chain/build$ ./stchaincli q staking unbonding-delegations s
     completion_time: 2021-08-30T19:53:31.144199109Z
     initial_balance: "10000"
     balance: "10000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`unbonding-delegation`](#unbonding-delegation)
-
 Query unbonding delegations for an individual delegator on an individual validator.
-
 ```shell
 Usage:
   stchaincli query staking unbonding-delegation <delegator-addr> <validator-addr> [flags]
@@ -2559,26 +1763,23 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-```diff
-- Note: 
 
-The Cosmos SDK has reported a bug on this query command.
-return cliCtx.PrintOutput(types.MustUnmarshalUBD(cdc, res))    // Line #383 in 'github.com/cosmos/cosmos-sdk/blob/v0.39.2/x/staking/client/cli/query.go'  
-This line must execute unmarshalJSON not MustUnmarshalUBD.
-```
-Please refer to [here](https://github.com/terra-money/core/issues/469) and [here](https://github.com/cosmos/cosmos-sdk/commit/30550257a72170c716a22d915c1f9b8083ba203d) for more details.
-
-
+> The Cosmos SDK has reported a bug on this query command
+>> ```return cliCtx.PrintOutput(types.MustUnmarshalUBD(cdc, res))    // Line #383 in github.com/cosmos/cosmos>dk/blob/v0.39.2/x/staking/client/cli/query.go'```
+>
+> This line must execute unmarshalJSON not MustUnmarshalUBD.
+>
+> Please refer to [here](https://github.com/terra-money/core/issues/469) and [here](https://github.com/cosmos/cosmos-sdk/commit/30550257a72170c716a22d915c1f9b8083ba203d) for more details.
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --home=./node/stchaincli --chain-id=test-chain
+stchaincli q staking unbonding-delegation <delegator-addr> <validator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@ubuntu:/stratos-chain/build$ ./stchaincli q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --home=./node/stchaincli --chain-id=test-chain
+Example:
+```shell
+$ ./stchaincli q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
 panic: Bytes left over in UnmarshalBinaryLengthPrefixed, should read 123 more bytes but have 327
 
 goroutine 1 [running]:
@@ -2596,16 +1797,12 @@ github.com/tendermint/tendermint/libs/cli.Executor.Execute(0xc0001798c0, 0x135fc
         /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/vendor/github.com/tendermint/tendermint/libs/cli/setup.go:89 +0x3c
 main.main()
         /mnt/hgfs/code/multinode_dev/allow-ed25519-gas/stratos-chain/cmd/stchaincli/main.go:75 +0x34e
-````
-
+```
 </details>
-
 <br>
 
 #### [`unbonding-delegations-from`](#unbonding-delegations-from)
-
 Query all unbonding delegatations from a validator.
-
 ```shell
 Usage:
   stchaincli query staking unbonding-delegations-from <validator-addr> [flags]
@@ -2618,17 +1815,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+stchaincli query staking unbonding-delegations-from <validator-addr> --chain-id=<current chain-id>
 ```
-Output:
+Example:
 ```shell
-root@ubuntu:/stratos-chain/build$ ./stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+$ ./stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
 - delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
   validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
   entries:
@@ -2637,15 +1833,11 @@ root@ubuntu:/stratos-chain/build$ ./stchaincli query staking unbonding-delegatio
     initial_balance: "10000"
     balance: "10000"
 ```
-
 </details>
-
 <br>
 
 #### [`redelegation`](#redelegation)
-
 Query a redelegation record based on delegator and a source and destination validator address.
-
 ```shell
 Usage:
   stchaincli query staking redelegation <delegator-addr> <src-validator-addr> <dst-validator-addr> [flags]
@@ -2658,17 +1850,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=test-chain-localnet
+stchaincli query staking redelegation <delegator-addr> <src-validator-addr> <dst-validator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@dce8633ec71c:/stchaind# ./stchaincli query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=test-chain-localnet
 - redelegation:
     delegator_address: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
     validator_src_address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
@@ -2681,17 +1872,13 @@ root@dce8633ec71c:/stchaind# ./stchaincli query staking redelegation st15xlpwafg
       initial_balance: "10000"
       shares_dst: "10000.000000000000000000"
     balance: "10000"
-````
-
+```
 </details>
-
 <br>
 
 
 #### [`redelegations`](#redelegations)
-
 Query all redelegations records for one delegator.
-
 ```shell
 Usage:
   stchaincli query staking redelegations <delegator-addr> [flags]
@@ -2704,17 +1891,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet
+stchaincli query staking redelegations <delegator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@dce8633ec71c:/stchaind# ./stchaincli query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet
 - redelegation:
     delegator_address: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
     validator_src_address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
@@ -2727,16 +1913,12 @@ root@dce8633ec71c:/stchaind# ./stchaincli query staking redelegations st15xlpwaf
       initial_balance: "10000"
       shares_dst: "10000.000000000000000000"
     balance: "10000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`redelegations-from`](#redelegations-from)
-
 Query all unbonding delegatations from a validator.
-
 ```shell
 Usage:
   stchaincli query staking unbonding-delegations-from <validator-addr> [flags]
@@ -2749,17 +1931,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+stchaincli query staking unbonding-delegations-from <validator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@ubuntu:/stratos-chain/build$ ./stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+Example:
+```shell
+$ ./stchaincli query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
 - delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
   validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
   entries:
@@ -2767,16 +1948,12 @@ root@ubuntu:/stratos-chain/build$ ./stchaincli query staking unbonding-delegatio
     completion_time: 2021-08-30T19:53:31.144199109Z
     initial_balance: "10000"
     balance: "10000"
-````
-
+```
 </details>
-
 <br>
 
 #### [`historical-info`](#historical-info)
-
 Query historical info at given height.
-
 ```shell
 Usage:
   stchaincli query staking historical-info <height> [flags]
@@ -2789,12 +1966,11 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 ```shell
-- Note: 
+- Note:
 - The response of `historical-info` is depended on the `skating` parameter `HistoricalEntries`. If `HistoricalEntries` is "0", the response will always be
 
 ERROR: no historical info found
@@ -2802,7 +1978,7 @@ ERROR: no historical info found
 When the `skating` params are the following, for example
 
 ```shell
-root@ubuntu:/stratos-chain$ ./build/stchaincli q staking params --trust-node
+root@ubuntu:/stratos-chain$ ./build/stchaincli query staking params --trust-node
 unbonding_time: 504h0m0s
 max_validators: 100
 max_entries: 7
@@ -2812,11 +1988,11 @@ bond_denom: ustos
 
 Query command:
 ```shell
-./stchaincli query staking historical-info 6733 --chain-id=test-chain
+./stchaincli query staking historical-info <height> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@ubuntu:/stratos-chain/build$ ./stchaincli query staking historical-info 6733 --chain-id=test-chain
+Example:
+```shell
+$ ./stchaincli query staking historical-info 6733 --chain-id=test-chain
 header:
   version:
     block: 10
@@ -3117,17 +2293,13 @@ valset:
       max_change_rate: "0.010000000000000000"
     update_time: 2021-08-05T19:50:36.933902279Z
   minselfdelegation: "1"
-````
-
+```
 </details>
-
 <br>
 
 
 #### [`pool`](#pool)
-
 Query values for amounts stored in the staking pool.
-
 ```shell
 Usage:
   stchaincli query staking pool [flags]
@@ -3139,30 +2311,24 @@ Flags:
       --ledger        Use a connected Ledger device
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking pool --chain-id=test-chain-localnet
+stchaincli query staking pool --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@3832eaaa3ca6:/stchaind# ./stchaincli query staking pool --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking pool --chain-id=test-chain-localnet
     not_bonded_tokens: "181513332"
     bonded_tokens: "400001000"
-
-````
-
+```
 </details>
-
 <br>
 
 #### [`staking-params`](#staking-params)
-
 Query values set as staking parameters.
-
 ```shell
 Usage:
   stchaincli query staking params [flags]
@@ -3175,33 +2341,28 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking params --chain-id=test-chain-localnet
+stchaincli query staking params --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@b392fc7b87fa:/stchaind# ./stchaincli query staking params --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking params --chain-id=test-chain-localnet
     unbonding_time: 504h0m0s
     max_validators: 100
     max_entries: 7
     historical_entries: 0
     bond_denom: ustos
-````
-
+```
 </details>
-
 <br>
 
 
 #### [`validator`](#validator)
-
 Query details about an individual validator
-
 ```shell
 Usage:
   stchaincli query staking validator <validator-addr> [flags]
@@ -3212,20 +2373,17 @@ Flags:
       --indent        Add indent to JSON response
       --ledger        Use a connected Ledger device
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
-
-
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking validator stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
+stchaincli query staking validator <validator-addr> --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@3832eaaa3ca6:/stchaind# ./stchaincli query staking validator stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli query staking validator stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
 - |
   operatoraddress: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
   conspubkey: stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc
@@ -3248,16 +2406,12 @@ root@3832eaaa3ca6:/stchaind# ./stchaincli query staking validator stvaloper1fmdh
       max_change_rate: "0.010000000000000000"
     update_time: 2021-06-30T15:20:12.852765697Z
   minselfdelegation: "1"
-````
-
+```
 </details>
-
 <br>
 
 #### [`validators`](#validators)
-
 Query values for amounts stored in the staking pool.
-
 ```shell
 Usage:
   stchaincli query staking validators [flags]
@@ -3270,17 +2424,16 @@ Flags:
       --node string   <host>:<port> to Tendermint RPC interface for this chain (default "tcp://localhost:26657")
       --trust-node    Trust connected full node (don't verify proofs for responses)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli query staking validators --chain-id=test-chain-localnet
+stchaincli query staking validators --chain-id=<current chain-id>
 ```
-Output:
+Example:
 ```shell
-root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=test-chain-localnet
+$ ./stchaincli query staking validators --chain-id=test-chain-localnet
     - |
       operatoraddress: stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa
       conspubkey: stvalconspub1zcjduepqy4rzfu0jmefeh5cfmrjrfs57h2yleruhp3vkmsxa2qu4ux65xz4s3j6me8
@@ -3371,9 +2524,7 @@ root@af05e6bced84:/stchaind# ./stchaincli query staking validators --chain-id=te
       minselfdelegation: "1"
 ```
 </details>
-
 <br>
-
 ***
 
 ## [`Others`](#others)
@@ -3388,22 +2539,19 @@ Flags:
       --get    print configuration value or its default if unset
   -h, --help   help for config
 ```
-
 <details>
   <summary><b>Create Configuration Example</b></summary>
 
 Tx command:
 ```shell
-stchaincli config keyring-backend test --home=./build/node0/stchaincli
+stchaincli config keyring-backend test
 ```
-Output:
-````shell
-root@ff1a9ea8795a:/stchaind# ./stchaincli config keyring-backend local-test --home=./node0/stchaincli
-  configuration saved to node0/stchaincli/config/config.toml
-````
-
+Example:
+```shell
+$ ./stchaincli config keyring-backend local-test
+  configuration saved to $HOME/.stchaincli/config/config.toml
+```
 </details>
-
 <br>
 
 <details>
@@ -3411,23 +2559,19 @@ root@ff1a9ea8795a:/stchaind# ./stchaincli config keyring-backend local-test --ho
 
 Query command:
 ```shell
-stchaincli config --get=keyring-backend --home=./node0/stchaincli
+stchaincli config --get=keyring-backend
 ```
-Output:
-````shell
-root@ff1a9ea8795a:/stchaind# ./stchaincli config --get keyring-backend --home=./node0/stchaincli
+Example:
+```shell
+$ ./stchaincli config --get keyring-backend
   local-test
-````
-
+```
 </details>
-
 <br>
-
 ***
 
 #### `keys`
-Keys allows you to manage your local keystore for tendermint.
-
+Keys allow user to manage your local keystore for tendermint.
 ```shell
 Usage:
   stchaincli keys [command]
@@ -3439,7 +2583,7 @@ Available Commands:
   import      Import private keys into the local keybase
   list        List all keys
   show        Show key info for the given name
-              
+
   delete      Delete the given keys
   parse       Parse address from hex to bech32 and vice versa
   migrate     Migrate keys from the legacy (db-based) Keybase
@@ -3448,17 +2592,16 @@ Flags:
   -h, --help                     help for keys
       --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Queries
 ```shell
-stchaincli keys list --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+stchaincli keys list --chain-id=<current chain-id> --keyring-backend=<keyring's backend'>
 ```
-Output:
-````shell
-root@4bed4f6fb8f9:/stchaind# ./stchaincli keys list --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
+Example:
+```shell
+$ ./stchaincli keys list --chain-id=test-chain-localnet --keyring-backend=test
     - name: user0
       type: local
       address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
@@ -3466,17 +2609,13 @@ root@4bed4f6fb8f9:/stchaind# ./stchaincli keys list --home=node0/stchaincli --ch
       mnemonic: ""
       threshold: 0
       pubkeys: []
-````
-
+```
 </details>
-
 <br>
-
 ***
 
 #### `rest-server`
 Start LCD (light-client daemon), a local REST server.
-
 ```shell
 Usage:
   stchaincli rest-server [flags]
@@ -3494,26 +2633,21 @@ Flags:
       --unsafe-cors          Allows CORS requests from all domains. For development purposes only, use it at your own risk.
       --write-timeout uint   The RPC write timeout (in seconds) (default 10)
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --home=./node0/stchaincli --chain-id=test-chain-localnet
+stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@261a0858ecae:/stchaind# ./stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --home=./node0/stchaincli --chain-id=test-chain-localnet
-    I[2021-07-24|16:55:58.587] Starting application REST service (chain-id: "test-chain-localnet")... module=rest-server 
-    I[2021-07-24|16:55:58.587] Starting RPC HTTP server on 127.0.0.1:1317   module=rest-server 
-````
-
+Example:
+```shell
+$ ./stchaincli rest-server --unsafe-cors --laddr tcp://localhost:1317 --node=tcp://localhost:26657 --chain-id=test-chain-localnet
+    I[2021-07-24|16:55:58.587] Starting application REST service (chain-id: "test-chain-localnet")... module=rest-server
+    I[2021-07-24|16:55:58.587] Starting RPC HTTP server on 127.0.0.1:1317   module=rest-server
+```
 </details>
-
 <br>
-
-
 ***
 
 #### `status`
@@ -3527,19 +2661,16 @@ Flags:
       --indent        Add indent to JSON response
   -n, --node string   Node to connect to (default "tcp://localhost:26657")
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli status --chain-id=test-chain-localnet
+stchaincli status --chain-id=<current chain-id>
 ```
-Output:
-
-
-```json
-root@4bed4f6fb8f9:/stchaind# ./stchaincli status --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli status --chain-id=test-chain-localnet
     {
       "node_info": {
         "protocol_version": {
@@ -3579,17 +2710,12 @@ root@4bed4f6fb8f9:/stchaind# ./stchaincli status --chain-id=test-chain-localnet
       }
     }
 ```
-
 </details>
-
 <br>
-
-
 ***
 
 #### `version`
 Print the app version.
-
 ```shell
 Usage:
   stchaincli status [flags]
@@ -3599,31 +2725,25 @@ Flags:
       --indent        Add indent to JSON response
   -n, --node string   Node to connect to (default "tcp://localhost:26657")
 ```
-
 <details>
   <summary><b>Example</b></summary>
 
 Query command:
 ```shell
-stchaincli version --chain-id=test-chain-localnet
+stchaincli version --chain-id=<current chain-id>
 ```
-Output:
-````shell
-root@4bed4f6fb8f9:/stchaind# ./stchaincli version --chain-id=test-chain-localnet
+Example:
+```shell
+$ ./stchaincli version --chain-id=test-chain-localnet
   v0.3.0
-````
-
+```
 </details>
-
 <br>
-
 ***
 
 
 #### [`account`](#account)
-
 Query account balance.
-
 ```shell
 Usage:
   stchaincli query account <address> [flags]
@@ -3642,11 +2762,11 @@ Flags:
 
 Query command:
 ```shell
- ./stchaincli query account st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+ ./stchaincli query account <address> --chain-id=<current chain-id>
 ```
-Output:
+Example:
 ```shell
-root@d209e2a7d6a3:/stchaind# ./stchaincli query account st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+$ ./stchaincli query account st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
 |
   address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
   coins:
@@ -3656,14 +2776,11 @@ root@d209e2a7d6a3:/stchaind# ./stchaincli query account st1fmdh9vf262qxe5ehmp9jv
   account_number: 0
   sequence: 52
 ```
-
 </details>
-
 <br>
 
 #### [`tendermint-validator-set`](#tendermint-validator-set)
 Get the full tendermint validator set at given height
-
 ```shell
 Usage:
   stchaincli query tendermint-validator-set <height> [flags]
@@ -3682,11 +2799,11 @@ Flags:
 
 Query command:
 ```shell
-./stchaincli query tendermint-validator-set 1 --trust-node
+./stchaincli query tendermint-validator-set <height> --trust-node
 ```
-Output:
+Example:
 ```shell
-root@af05e6bced84:/stchaind# ./stchaincli query tendermint-validator-set 1 --trust-node
+$ ./stchaincli query tendermint-validator-set 1 --trust-node
     blockheight: 1
     validators:
     - address: stvalcons1yw0f3vwqh9mfrxzptcslujj5tgsxmgqfyj5crp
@@ -3706,15 +2823,11 @@ root@af05e6bced84:/stchaind# ./stchaincli query tendermint-validator-set 1 --tru
       proposerpriority: 100
       votingpower: 100
 ```
-
 </details>
-
 <br>
 
 #### [`block`](#block)
-
 Get verified data for a block at given height.
-
 ```shell
 Usage:
   stchaincli query block <height> [flags]
@@ -3730,11 +2843,11 @@ Flags:
 
 Query command:
 ```shell
-stchaincli query block  4560 --chain-id=test-chain-localnet
+stchaincli query block <height> --chain-id=<current chain-id>
 ```
-Output:
+Example:
 ```shell
-root@e347e141646c:/stchaind# ./stchaincli query block  4560 --chain-id=test-chain-localnet
+$ ./stchaincli query block  4560 --chain-id=test-chain-localnet
   {
     "block_id": {
         "hash": "39261B71FE0AB73FA55E47FD3272CF4915347BE150B9F144E657F26E178B9F0B",
@@ -3816,15 +2929,12 @@ root@e347e141646c:/stchaind# ./stchaincli query block  4560 --chain-id=test-chai
 }
 ```
 </details>
-
 <br>
 
 #### [`txs`](#txs)
-
 Search for transactions that match the exact given events where results are paginated.
 Each event takes the form of '{eventType}.{eventAttribute}={value}'. Please refer
 to each module's documentation for the full set of events to query for.
-
 ```shell
 Usage:
   stchaincli query txs [flags]
@@ -3843,11 +2953,11 @@ Flags:
 
 Query command:
 ```shell
-./stchaincli query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --home=./node0/stchaincli --chain-id=test-chain-localnet --limit=20
+./stchaincli query txs --events <'list of transaction events'> --chain-id=<current chain-id> --limit=<number of transactions results per page>
 ```
-Output:
+Example:
 ```shell
-root@e347e141646c:/stchaind# ./stchaincli query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --home=./node0/stchaincli --chain-id=test-chain-localnet --limit=20
+$ ./stchaincli query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --chain-id=test-chain-localnet --limit=20
   {
     "total_count": "2",
     "count": "2",
@@ -4009,13 +3119,10 @@ root@e347e141646c:/stchaind# ./stchaincli query txs --events 'message.sender=st1
 }
 ```
 </details>
-
 <br>
 
 #### [`tx`](#tx)
-
 Query for a transaction by hash in a committed block.
-
 ```shell
 Usage:
   stchaincli query tx <hash> [flags]
@@ -4031,11 +3138,11 @@ Flags:
 
 Query command:
 ```shell
-./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08 --chain-id=test-chain-localnet
+./stchaincli query tx <tx hash> --trust-node
 ```
-Output:
+Example:
 ```shell
-root@e347e141646c:/stchaind# ./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08 --chain-id=test-chain-localnet
+$ ./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08 --trust-node
     height: 657
     txhash: 294F64594EA4B6D608AE3E1C080E3C5363C1A2CA2FB0AD171517E8A0F0D7CD08
     codespace: ""
@@ -4079,14 +3186,6 @@ root@e347e141646c:/stchaind# ./stchaincli query tx 294F64594EA4B6D608AE3E1C080E3
       memo: ""
     timestamp: "2021-07-22T19:56:53Z"
 ```
-
 </details>
-
 <br>
-
 ***
-
-
-
-
-
