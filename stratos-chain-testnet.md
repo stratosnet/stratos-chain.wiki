@@ -65,7 +65,7 @@ mv build/stchaincli ./
 mv build/stchaind ./
 ```
 
-### Install the binary files to `$GOPATH/bin`
+### Install the binary to `$GOPATH/bin`
 ```bash
 make install
 ```
