@@ -492,7 +492,7 @@ gets [DDOSed(Distributed Denial of Service)](https://www.kaspersky.com/resource-
   
    When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 64 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100,000,000,000ustos (100STOS) when you create your validator. 
 
-     `--min-self-delegation=1` means `1000,000ustos`. 
+     `--min-self-delegation=1` means `1000,000ustos`
 
 #### What is self-delegation? How can I increase my self-delegation?
    `Self-delegation` is a delegation of stake from a validator to itself. The delegated amount can be increased by sending a `delegate` transaction from your validator's wallet address.
