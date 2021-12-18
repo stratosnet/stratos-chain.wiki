@@ -84,7 +84,7 @@ wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/gen
 wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
 ```
 
-### Change `monikor`
+### Change `moniker`
 In `config.toml` file, at Line #16, there is a “moniker” field. Change it to any name you like. It’s your node name on the network. 
 ```bash
 # A custom human readable name for this node
@@ -128,8 +128,15 @@ You can run the node in background
 ```bash
 ./stchaind start 2>&1 >> chain.log &
 ```
-
-### Create an account
+# Operations
+Once the node finishes catch-up, you can operate your node for various transactions(tx) and queries.  You can find all the documents：
+* [How to Become a Validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
+* [Stratos-chain 'stchaincli' Commands(Part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
+* [Stratos-chain 'stchaincli' Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
+* [Stratos-chain 'stchaind' Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+* [Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+In the following, we just list some of commonly-use operations.
+## Create an account
 
 ```bash
 ./stchaincli keys add --hd-path "m/44'/606'/0'/0/0" --keyring-backend test  <your wallet name>
@@ -147,7 +154,7 @@ Example
     └── wallet1.info
 ```
 
-### Faucet
+## Faucet
 Faucet will be available at https://faucet-test.thestratos.org/ to get test tokens
 
 ```bash
@@ -169,7 +176,7 @@ Check node status
 ./stchaincli status
 ```
 
-### Your first tx - `send` transaction
+## Your first tx - `send` transaction
 
 ```bash
 ./stchaincli tx send <from address> <to address> <amount> --keyring-backend=<keyring's backend> --chain-id=<current chain-id>
@@ -187,8 +194,8 @@ $ ./stchaincli tx send st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua st1jvf660xagmzu
 # Run node as a service
 > NOTE: All below steps require *root* privileges
 
-## Create `/lib/systemd/system/stratos.service` 
-Create a `/lib/systemd/system/stratos.service` file with following content
+## Create a service file 
+Create the `/lib/systemd/system/stratos.service` file with the following content
 ```
 [Unit]
 Description=Stratos Chain Node
