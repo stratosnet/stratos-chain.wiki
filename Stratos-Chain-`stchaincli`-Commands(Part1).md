@@ -126,9 +126,7 @@ Global Flags(can be used for all stchaincli commands):
 which can be found on [this page](https://big-dipper-test.thestratos.org/), right next to the search bar at the top of the page |
 |:-------------------------------------------------|
 
-| 👉 : `--home`: this directory contains node's account information. By default, node's account info is saved or created under `$HOME/.stchaincli`. 
-In this case, user does not need to add `--home` flag in the commands. Otherwise, user has to use this flag to specify the path to the node's 
-root directory(default '$HOME') explicitly if not using the default directory. In the following instruction, we suppose the node info has been installed or created under `$HOME/.stchaincli` and skip the `--home` flag. User can add it where applicable |
+| 👉 : `--home`: this directory contains node's account information. By default, node's account info is saved or created under `$HOME/.stchaincli`. In this case, user does not need to add `--home` flag in the commands. Otherwise, user has to use this flag to specify the path to the node's root directory(default '$HOME') explicitly if not using the default directory. In the following instruction, we suppose the node info has been installed or created under `$HOME/.stchaincli` and skip the `--home` flag. User can add it where applicable |
 |:-------------------------------------------------|
 
 
