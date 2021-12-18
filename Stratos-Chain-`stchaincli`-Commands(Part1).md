@@ -252,7 +252,7 @@ $ ./stchaincli tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvg
     timestamp: ""
 ```
 </details>
-
+<br>
 
 #### -[`withdraw-all-rewards`](#-withdraw-all-rewards)
 Withdraw all delegation rewards for a delegator.
