@@ -1,484 +1,121 @@
-<!--
-## Overview
+# Overview
+This document describes a summarized list of `stchaind` commands for Stratos Chain.
 
-### [`gentx`](#gentx-Command)
-
-### [`faucet`](#faucet-Command)
-
-### [`debug`](#debug-Command)
-* sub-commands: [`pubkey`](#pubkey)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`addr`](#addr)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`raw-bytes`](#raw-bytes)
-
-### [`export`](#export-Command)
-
-### [`version`](#version-Command)
-
-### [`tendermint`](#tendermint-Command)
-* sub-commands: [`show-node-id`](#show-node-id)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`show-validator`](#show-validator)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`show-address`](#show-address)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`version`](#-version)
-
-<br>
-
-***
--->
-### `gentx`
-This command is an alias of the `create-validator` command.
-
+## Hardware and Software Requirements
+Unlike other projects, Stratos does not require expensive GPUs and high wattage power supplies,
+but if the node wants to obtain revenue, it needs to provide enough bandwidth and storage capacity to ensure the traffic
+on the node can reach the reward requirements. We recommend the following to run your node:
 ```shell
-It creates a genesis transaction to create a validator. 
-The following default parameters are included: 
-                    
-        delegation amount:           100000000stake
-        commission rate:             0.1
-        commission max rate:         0.2
-        commission max change rate:  0.01
-        minimum self delegation:     1
+* CPU i5 4 cores
+* 16GB memory
+* 2TB hard disk
+* 100M bandwidth
+```
+Software(tested version):
+```shell
+* Ubuntu 18.04+
+* Go 1.16+ linux/amd64 (optional, if compile the binary with source code)
 ```
 
-```shell
-Usage:
-  stchaind gentx [flags]
+## Get Connected to Stratos Chain Testnet
+please refer to [stratos-chain-testnet](https://github.com/stratosnet/stratos-chain-testnet) to
+- [x] download related files
+- [x] start your node to catch up to the latest block height(synchronization)
+- [x] create your Stratos Chain Wallet
+- [x] `Faucet` or `send` an amount of tokens to this wallet
 
-Flags:
-      --amount string                       Amount of coins to bond
-      --commission-max-change-rate string   The maximum commission change rate percentage (per day)
-      --commission-max-rate string          The maximum commission rate percentage
-      --commission-rate string              The initial commission rate percentage
-      --details string                      The validator's (optional) details
-  -h, --help                                help for gentx
-      --home-client string                  client's home directory (default "/home/hong/.stchaincli")
-      --identity string                     The (optional) identity signature (ex. UPort or Keybase)
-      --ip string                           The node's public IP (default "192.168.23.128")
-      --keyring-backend string              Select keyring's backend (os|file|test) (default "os")
-      --min-self-delegation string          The minimum self delegation required on the validator
-      --name string                         name of private key with which to sign the gentx
-      --node-id string                      The node's NodeID
-      --output-document string              write the genesis transaction JSON document to the given file instead of the default location
-      --pubkey string                       The Bech32 encoded PubKey of the validator
-      --security-contact string             The validator's (optional) security contact email
-      --website string                      The validator's (optional) website
-      
-Global Flags:
-      --home string             directory for config and data (default "/home/hong/.stchaind")
+## Directory Structure
+After the node has caught up to the latest block, your Stratos-chain Wallet has been created and fed with an amount of tokens,
+`$HOME` directory should include the following directories and files.
+
+```shell
+.
+├── ...
+├── .stchaincli
+├── stchaincli
+├── .stchaind
+├── stchaind
+├── ...
+```
+> By default, the two binary executable files `stchaincli` and `stchaind` as well as two directories `.stchaincli` and `.stchaind` have been saved or created in the `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check. In the following instruction, we suppose you have entered the `$HOME` folder(use `cd $HOME`)
+
+In Linux:
+```shell
+$ echo $HOME
+/home/<your login name>
+```
+
+In Mac:
+```shell
+$ echo $HOME
+/Users/<your login name>
+```
+
+
+`stchaincli` contains the folder `keyring-test-cosmos`, which holds the wallet info and wallet address
+```shell
+.
+└── keyring-test-cosmos
+    ├── st14a2h6ldd947c52j796u66ywrfuvkk6mxvq3vdw.address
+    └── wallet1.info
+```
+
+`stchaind` contains `config` and `data` folders.
+```shell
+.
+├── config
+│   ├── addrbook.json
+│   ├── app.toml
+│   ├── config.toml
+│   ├── genesis.json
+│   ├── node_key.json
+│   └── priv_validator_key.json
+└── data
+    ├── application.db
+    ├── blockstore.db
+    ├── cs.wal
+    ├── evidence.db
+    ├── priv_validator_state.json
+    ├── state.db
+    └── tx_index.db
+```
+
+> In `config` folder:
+> * `addrbook.json` stores peer addresses.
+> * `app.toml` contains the default settings required for app.
+> * `config.toml` contains various options pertaining to the stratos-chain configurations.
+> * `genesis.json` defines the initial state upon genesis of stratos-chain.
+> * `node_key.json` contains the node private key and should thus be kept secret.
+> * `priv_validator_key.json` contains the validator address, public key and private key, and should thus be kept secret.
+
+> In `data` folder:
+> * All `*.db` folders are `Tendermint` databases
+> * `Tendermint` uses a `write ahead log` (WAL) for consensus
+> * `priv_validator_state.json`holds the validator's state
+
+# 'stchaind' Commands
+
+Each command has its specific flags as well as several global flags. The specific flags will be explained along with each command, while the global flags are summarized as the following that can be used for all `stchaind` commands.
+
+```shell
+Global Flags (can be used for all `stchaind` commands):
+      --home string             directory for config and data (default "$HOME/.stchaind")
       --inv-check-period uint   Assert registered invariants every N blocks
       --log_level string        Log level (default "main:info,state:info,*:error")
       --trace                   print out full stack trace on errors
 ```
 
-<details>
-    <summary><b>Example</b></summary>
+| 👉 : `--chain-id`: the current `chain-id` may change when updating in testing phase . When it is applied, user needs to point out current `chain-id` which can be found on [this page](https://big-dipper-test.thestratos.org/), right next to the search bar at the top of the page |
+|:-------------------------------------------------|
 
-Using `gentx` to create a validator consists of the following steps:
+| 👉 : --home is the directory containing a node's configurations and data. By default, node's account info is saved or created under $HOME/.stchaind. In this case, user does not need to add --home flag in the commands. Otherwise, user has to use this flag to specify the path to the node's root directory(default '$HOME') explicitly if not using the default directory. In the following instruction, we suppose the node's configurations and data have been installed or created under $HOME/.stchaind and skip the --home flag. User can add it where applicable. |
+|:-------------------------------------------------|
 
-1. Adding a new user(e.g. user6)
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaincli keys add user6 --home=node6/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-
-    - name: user6
-      type: local
-      address: st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00
-      pubkey: stpub1addwnpepqdvg04ngcwmr4gyzgjmzpydh2vle64e8q7md44dp59xmlunkjv475m3hz3q
-      mnemonic: ""
-      threshold: 0
-      pubkeys: []
-    
-    
-    **Important** write this mnemonic phrase in a safe place.
-    It is the only way to recover your account if you ever forget your password.
-    
-    blur bullet camera orphan morning oil hair joy rule uphold vessel guitar symptom bleak permit aspect bitter assume chase cave afraid begin same between
-```
-
-2. Getting a new validator pubkey
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-validator
-  stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58
-```    
-
-3. Charging the new user(`faucet` or `send`)
-
-Please refer to [`faucet`](#faucet) for more details.
-
-step-1:
-```shell
-root@eda33b7890d1:/stchaind# ./stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-I[2021-08-11|20:08:51.850] funding address:                             module=main addr=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
-I[2021-08-11|20:08:51.850] Starting faucet...                           module=main 
-I[2021-08-11|20:08:51.881] listen to [:26600]                           module=main 
-```    
-
-step-2:
-```shell
-root@eda33b7890d1:/stchaind# curl -X POST http://127.0.0.1:26600/faucet/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
-``` 
-
-output
-```shell
-Successfully send 100000000000ustos to st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 
-```
-
-4. Checking account of the user6
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaincli query account st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00 --chain-id=test-chain-localnet --home=node/stchaincli
-|
-  address: st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00
-  coins:
-  - denom: ustos
-    amount: "100000000"
-  public_key: ""
-  account_number: 12
-  sequence: 0
-```
-
-5. Initiating the new `node6`
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaind init "node6" --chain-id=test-chain-localnet --home=node6/stchaind
-
-{
-    "app_message": {
-        "auth": {
-            "accounts": [],
-            "params": {
-                "max_memo_characters": "256",
-                "sig_verify_cost_ed25519": "590",
-                "sig_verify_cost_secp256k1": "1000",
-                "tx_sig_limit": "7",
-                "tx_size_cost_per_byte": "10"
-            }
-        },
-        "bank": {
-            "send_enabled": true
-        },
-        "crisis": {
-            "constant_fee": {
-                "amount": "1000",
-                "denom": "stake"
-            }
-        },
-        "distribution": {
-            "delegator_starting_infos": [],
-            "delegator_withdraw_infos": [],
-            "fee_pool": {
-                "community_pool": []
-            },
-            "outstanding_rewards": [],
-            "params": {
-                "base_proposer_reward": "0.010000000000000000",
-                "bonus_proposer_reward": "0.040000000000000000",
-                "community_tax": "0.020000000000000000",
-                "withdraw_addr_enabled": true
-            },
-            "previous_proposer": "",
-            "validator_accumulated_commissions": [],
-            "validator_current_rewards": [],
-            "validator_historical_rewards": [],
-            "validator_slash_events": []
-        },
-        "evidence": {
-            "evidence": [],
-            "params": {
-                "max_evidence_age": "120000000000"
-            }
-        },
-        "genutil": {
-            "gentxs": []
-        },
-        "gov": {
-            "deposit_params": {
-                "max_deposit_period": "172800000000000",
-                "min_deposit": [
-                    {
-                        "amount": "10000000",
-                        "denom": "stake"
-                    }
-                ]
-            },
-            "deposits": null,
-            "proposals": null,
-            "starting_proposal_id": "1",
-            "tally_params": {
-                "quorum": "0.334000000000000000",
-                "threshold": "0.500000000000000000",
-                "veto": "0.334000000000000000"
-            },
-            "votes": null,
-            "voting_params": {
-                "voting_period": "172800000000000"
-            }
-        },
-        "mint": {
-            "minter": {
-                "annual_provisions": "0.000000000000000000",
-                "inflation": "0.130000000000000000"
-            },
-            "params": {
-                "blocks_per_year": "6311520",
-                "goal_bonded": "0.670000000000000000",
-                "inflation_max": "0.200000000000000000",
-                "inflation_min": "0.070000000000000000",
-                "inflation_rate_change": "0.130000000000000000",
-                "mint_denom": "stake"
-            }
-        },
-        "params": null,
-        "pot": {
-            "foundation_account": "",
-            "initial_uoz_price": "10000000000",
-            "params": {
-                "bond_denom": "ustos",
-                "mature_epoch": "2016",
-                "mining_reward_params": [
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "2000",
-                        "mining_reward": "80000000000",
-                        "resource_node_percentage_in_ten_thousand": "6000",
-                        "total_mined_valve_end": "16819200000000000",
-                        "total_mined_valve_start": "0"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1800",
-                        "mining_reward": "40000000000",
-                        "resource_node_percentage_in_ten_thousand": "6200",
-                        "total_mined_valve_end": "25228800000000000",
-                        "total_mined_valve_start": "16819200000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1600",
-                        "mining_reward": "20000000000",
-                        "resource_node_percentage_in_ten_thousand": "6400",
-                        "total_mined_valve_end": "29433600000000000",
-                        "total_mined_valve_start": "25228800000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1400",
-                        "mining_reward": "10000000000",
-                        "resource_node_percentage_in_ten_thousand": "6600",
-                        "total_mined_valve_end": "31536000000000000",
-                        "total_mined_valve_start": "29433600000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1200",
-                        "mining_reward": "5000000000",
-                        "resource_node_percentage_in_ten_thousand": "6800",
-                        "total_mined_valve_end": "32587200000000000",
-                        "total_mined_valve_start": "31536000000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1000",
-                        "mining_reward": "2500000000",
-                        "resource_node_percentage_in_ten_thousand": "7000",
-                        "total_mined_valve_end": "40000000000000000",
-                        "total_mined_valve_start": "32587200000000000"
-                    }
-                ]
-            }
-        },
-        "register": {
-            "indexing_nodes": null,
-            "last_indexing_node_stakes": null,
-            "last_indexing_node_total_stake": "0",
-            "last_resource_node_stakes": null,
-            "last_resource_node_total_stake": "0",
-            "params": {
-                "bond_denom": "ustos"
-            },
-            "resource_nodes": null
-        },
-        "sds": {},
-        "slashing": {
-            "missed_blocks": {},
-            "params": {
-                "downtime_jail_duration": "600000000000",
-                "min_signed_per_window": "0.500000000000000000",
-                "signed_blocks_window": "100",
-                "slash_fraction_double_sign": "0.050000000000000000",
-                "slash_fraction_downtime": "0.010000000000000000"
-            },
-            "signing_infos": {}
-        },
-        "staking": {
-            "delegations": null,
-            "exported": false,
-            "last_total_power": "0",
-            "last_validator_powers": null,
-            "params": {
-                "bond_denom": "stake",
-                "historical_entries": 0,
-                "max_entries": 7,
-                "max_validators": 100,
-                "unbonding_time": "1814400000000000"
-            },
-            "redelegations": null,
-            "unbonding_delegations": null,
-            "validators": null
-        },
-        "supply": {
-            "supply": []
-        },
-        "upgrade": {}
-    },
-    "chain_id": "test-chain-localnet",
-    "gentxs_dir": "",
-    "moniker": "node6",
-    "node_id": "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"
-}
-```
-
-6. Get the node id of the new validator `node6`
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaind tendermint show-node-id --home=node4/stchaind
-eec0a2740a70e163b2dad3783c4ec3eb1288c80e
-```
-
-7. Adding the account info snippet of the new validator to `app_state.accounts` array in `build/node6/stchaind/config/genesis.json`.
-   Copy `build/node0/stchaind/config/genesis.json`(or download the `genesis.json` file)
-   to `build/node-X/stchaind/config/genesis.json` of each node.
-
-Account info snippet:
-
-```json
-        {
-          "type": "cosmos-sdk/Account",
-          "value": {
-            "address": "st1nskjcyjwa23t2n2ls7fv0h9u6v60lc8nenly00",
-            "coins": [
-              {
-                "denom": "ustos",
-                "amount": "100000000000"
-              }
-            ],
-            "public_key": null,
-            "account_number": "0",
-            "sequence": "0"
-          }
-        }
-```
-8. Changing `build/node6/stchaind/config/config.toml`
-
-```shell
-Line #16
-moniker = "node6"
-
-Line #175(cpoy from ./build/node0/stchaind/config/config.toml Line#175 or download the config.toml file)
-persistent_peers = "03ba88d48c0edeebfa4a356b6fc6b42ed309bd2e@192.168.11.3:26656,82c7210ffed6df8ad26657ad864850b3b772766b@192.168.11.5:26656,cfecac54fe5934378abe8a067bf8c878e3d352e1@192.168.11.4:26656,e196bf5b3e3d583b48e214cf683b7763686187c8@192.168.11.2:26656"
-
-Line #222
-`private_peer_ids = "eec0a2740a70e163b2dad3783c4ec3eb1288c80e"    // run './stchaind tendermint show-node-id --home=node6/stchaind'
-```
-
-9. Adding the following snippet to `./docker-compose.yml`
-
-```yaml
-  stchaind-node6:
-    container_name: stchaind-node6
-    image: "stratosnet/stchaind-node"
-    environment:
-      - ID=6
-      - LOG=${LOG:-stchaind.log}
-    ports:
-      - "26670-26671:26656-26657"
-    volumes:
-      - ./build:/stchaind:Z
-    networks:
-      localnet:
-        ipv4_address: 192.168.11.8
-```
-
-10. Applying `gentx` command
-```shell
-root@0ccf930ae06b:/stchaind# ./stchaind gentx --name user6 --ip 192.168.11.8 --output-document gentxs/node6.json --amount 100000000ustos --home-client=node6/stchaincli --keyring-backend=test --node-id=eec0a2740a70e163b2dad3783c4ec3eb1288c80e --pubkey=stvalconspub1zcjduepqvjnag73ktrfxmfeaedjdl5rkl5wwzfyxhfz32qy98jzqwykn4p5sas2k58 --home=node6/stchaind
-```
-Output:
-```shell
-Genesis transaction written to "gentxs/node6.json"
-```
-
-11. Restart the new `node6`
-```shell
-docker-compose up -d stchaind-node6
-```
-
-</details>
-
-<br>
-
-***
+> By default, node's config and data are installed or created under `$HOME/.stchaind`. In this case, user does not need to add `--home` flag in the commands. Otherwise, user has to use this flag to specify the path to the node's root directory explicitly if not using the default directory. In the following instruction, we suppose the node info has been installed or created under `$HOME/.stchaind` and skip the `--home` flag. User can add it where applicable.
 
 
-<!--
-### `faucet`
-Run a faucet cmd.
-
-```shell
-Usage:
-  stchaind faucet [flags]
-
-Flags:
-      --amt string               amt to transfer in faucet
-      --chain-id string          chain id
-      --from string              from address
-  -h, --help                     help for faucet
-      --home-client string       client's home directory (default "/home/hong/.stchaincli")
-      --keyring-backend string   Select keyring's backend (os|file|test) (default "os")
-      --to string                to address
-```
-
-<details>
-  <summary><b>Example</b></summary>
-
-Stratos-chain `faucet` command needs two steps:
-
-step-1:
-
-Use `faucet` command similar to following
-
-```shell
-stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-```
-
-Output:
-```shell
-root@eda33b7890d1:/stchaind# ./stchaind faucet --amt=100000000000 --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --home=node0/stchaincli --chain-id=test-chain-localnet --keyring-backend=test
-I[2021-08-11|20:08:51.850] funding address:                             module=main addr=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
-I[2021-08-11|20:08:51.850] Starting faucet...                           module=main 
-I[2021-08-11|20:08:51.881] listen to [:26600]                           module=main 
-```
-In this step, the app created a REST server with port=26600 to receive any coins. 
-
-step-2:
-
-Open a new terminal and input the following HTTP request
-
-```shell
-curl -X POST http://127.0.0.1:26600/faucet/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
-```
-
-Output:
-```shell
-Successfully send 100000000000ustos to st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 
-```
-At the same time, in the first terminal(REST server terminal), we will get the confirmation info.
-```shell
-I[2021-08-11|20:11:50.379] get request from:                            module=main addr=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
-
-I[2021-08-11|20:11:53.088] send                                         module=main addr=st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 amount=100000000000ustos
-```
-
-</details>
-
-<br>
-
-***
--->
-
-
-### `debug`
+## [`debug`](#debug)
 Tool for helping with debugging your application.
-
 ```shell
 Usage:
   stchaind debug [flags]
@@ -493,10 +130,8 @@ Flags:
   -h, --help   help for debug
 ```
 
-#### [`pubkey`](#pubkey)
-
+### [`pubkey`](#pubkey)
 Decode a pubkey from hex, base64, or bech32.
-
 ```shell
 Usage:
   stchaind debug pubkey <pubkey> [flags]
@@ -508,13 +143,13 @@ Flags:
 <details>
   <summary><code>pubkey</code>Example</summary>
 
+`pubkey` command:
 ```shell
-stchaind debug pubkey hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs=
+stchaind debug pubkey <pubkey, in hex>
 ```
-
-Output:
+Example:
 ```shell
-root@0e79f3370814:/stchaind# ./stchaind debug pubkey hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs=                                            
+$ ./stchaind debug pubkey hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs=                                            
    Address: 8768780A615692B07081314B502B3C18340244EB
    Hex: 84DDF3786C7A2E465CABD94A2FE6256A4A592CF7C61CB3C9A364A0AD080315CB
    JSON (base64): {"type":"tendermint/PubKeyEd25519","value":"hN3zeGx6LkZcq9lKL+YlakpZLPfGHLPJo2SgrQgDFcs="}
@@ -522,15 +157,11 @@ root@0e79f3370814:/stchaind# ./stchaind debug pubkey hN3zeGx6LkZcq9lKL+YlakpZLPf
    Bech32 Validator Operator: stvaloperpub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9s68uwts
    Bech32 Validator Consensus: stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc
 ```
-
 </details>
-
 <br>
 
-#### [`addr`](#addr)
-
+### [`addr`](#addr)
 Convert an address between hex encoding and bech32.
-
 ```shell
 Usage:
   stchaind debug addr <address> [flags]
@@ -542,27 +173,23 @@ Flags:
 <details>
   <summary><code>addr</code>Example</summary>
 
+`addr` command:
 ```shell
-stchaind debug addr st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
+stchaind debug addr <wallet address>
 ```
-
-Output:
+Example:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind debug addr st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
+$ ./stchaind debug addr st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
    Address: [78 219 114 177 42 210 128 108 211 55 216 75 38 34 192 23 114 76 212 27]
    Address (hex): 4EDB72B12AD2806CD337D84B2622C017724CD41B
    Bech32 Acc: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
    Bech32 Val: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
 ```
-
 </details>
-
 <br>
 
-#### [`raw-bytes`](#raw-bytes)
-
+### [`raw-bytes`](#raw-bytes)
 Convert raw-bytes to hex.
-
 ```shell
 Usage:
   stchaind debug raw-bytes <raw-bytes> [flags]
@@ -574,25 +201,22 @@ Flags:
 <details>
   <summary><code>raw-bytes</code>Example</summary>
 
+`raw-bytes` command:
 ```shell
 stchaind debug raw-bytes [78 219 114 177 42 210 128 108 211 55 216 75 38 34 192 23 114 76 212 27]
 ```
-
-Output:
+Example:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind debug raw-bytes '[78 219 114 177 42 210 128 108 211 55 216 75 38 34 192 23 114 76 212 27]'
+$ ./stchaind debug raw-bytes '[78 219 114 177 42 210 128 108 211 55 216 75 38 34 192 23 114 76 212 27]'
    4EDB72B12AD2806CD337D84B2622C017724CD41B
 ```
-
 </details>
-
 <br>
 
 ***
 
-### `export`
+## [`export`](#export)
 Export state to JSON.
-
 ```shell
 Usage:
   stchaind export [flags]
@@ -607,20 +231,18 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
+`export` command:
 ```shell
-stchaind export > dump.json --home=node0/stchaind
+stchaind export > dump.json
 ```
-
 </details>
-
 <br>
 
 ***
 
 
-### `version`
+## [`version`](#version)
 Print the app version.
-
 ```shell
 Usage:
   stchaind version [flags]
@@ -633,26 +255,132 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
+`version` command:
 ```shell
 stchaind version
 ```
-
-Output:
-````shell
-root@4b002c3b1bbd:/stchaind# ./stchaind version
+Example:
+```shell
+$ ./stchaind version
   v0.3.0
-````
-
+```
 </details>
+<br>
 
+
+## [`start`](#start)
+Run the full node application with Tendermint in or out of process. By default, the application will run with Tendermint in process.
+```shell
+Usage:
+  stchaind start [flags]
+
+Flags:
+      --abci string                                     Specify abci transport (socket | grpc) (default "socket")
+      --address string                                  Listen address (default "tcp://0.0.0.0:26658")
+      --consensus.create_empty_blocks                   Set this to false to only produce blocks when there are txs or when the AppHash changes (default true)
+      --consensus.create_empty_blocks_interval string   The possible interval between empty blocks (default "0s")
+      --cpu-profile string                              Enable CPU profiling and write to the provided file
+      --db_backend string                               Database backend: goleveldb | cleveldb | boltdb | rocksdb (default "goleveldb")
+      --db_dir string                                   Database directory (default "data")
+      --fast_sync                                       Fast blockchain syncing (default true)
+      --genesis_hash bytesHex                           Optional SHA-256 hash of the genesis file
+      --halt-height uint                                Block height at which to gracefully halt the chain and shutdown the node
+      --halt-time uint                                  Minimum block time (in Unix seconds) at which to gracefully halt the chain and shutdown the node
+  -h, --help                                            help for start
+      --inter-block-cache                               Enable inter-block caching (default true)
+      --minimum-gas-prices string                       Minimum gas prices to accept for transactions; Any fee in a tx must meet this minimum (e.g. 0.01photino;0.0001stake)
+      --moniker string                                  Node Name (default "ubuntu")
+      --p2p.laddr string                                Node listen address. (0.0.0.0:0 means any interface, any port) (default "tcp://0.0.0.0:26656")
+      --p2p.persistent_peers string                     Comma-delimited ID@host:port persistent peers
+      --p2p.pex                                         Enable/disable Peer-Exchange (default true)
+      --p2p.private_peer_ids string                     Comma-delimited private peer IDs
+      --p2p.seed_mode                                   Enable/disable seed mode
+      --p2p.seeds string                                Comma-delimited ID@host:port seed nodes
+      --p2p.unconditional_peer_ids string               Comma-delimited IDs of unconditional peers
+      --p2p.upnp                                        Enable/disable UPNP port forwarding
+      --priv_validator_laddr string                     Socket address to listen on for connections from external priv_validator process
+      --proxy_app string                                Proxy app address, or one of: 'kvstore', 'persistent_kvstore', 'counter', 'counter_serial' or 'noop' for local testing. (default "tcp://127.0.0.1:26658")
+      --pruning string                                  Pruning strategy (default|nothing|everything|custom) (default "default")
+      --pruning-interval uint                           Height interval at which pruned heights are removed from disk (ignored if pruning is not 'custom')
+      --pruning-keep-every uint                         Offset heights to keep on disk after 'keep-every' (ignored if pruning is not 'custom')
+      --pruning-keep-recent uint                        Number of recent heights to keep on disk (ignored if pruning is not 'custom')
+      --rpc.grpc_laddr string                           GRPC listen address (BroadcastTx only). Port required
+      --rpc.laddr string                                RPC listen address. Port required (default "tcp://127.0.0.1:26657")
+      --rpc.unsafe                                      Enabled unsafe rpc methods
+      --trace-store string                              Enable KVStore tracing to an output file
+      --unsafe-skip-upgrades ints                       Skip a set of upgrade heights to continue the old binary
+      --with-tendermint                                 Run abci app embedded in-process with tendermint (default true)
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+`start` command:
+```shell
+stchaind start
+```
+Example:
+```shell
+$ ./stchaind start
+I[2021-12-10|15:02:02.131] starting ABCI with Tendermint                module=main 
+I[2021-12-10|15:02:07.161] Executed block                               module=state height=1 validTxs=0 invalidTxs=0
+I[2021-12-10|15:02:07.163] Committed state                              module=state height=1 txs=0 appHash=C68CBF3AB3CF91E5A5A8261D1E8D356D9397AAF6FCCAD23BFD9CF40247DBCC92
+...
+```
+</details>
+<br>
+
+## [`init`](#init)
+Initialize validators's and node's configuration files.
+```shell
+Usage:
+  stchaind init [moniker] [flags]
+
+Flags:
+      --chain-id string   genesis file chain-id, if left blank will be randomly created
+  -h, --help              help for init
+  -o, --overwrite         overwrite the genesis.json file
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+`init` command:
+```shell
+stchaind init
+```
+Example:
+```shell
+$ ./stchaind init node --chain-id test-chain
+{"app_message":{"auth":{"accounts":[],"params":{"max_memo_characters":"256","sig_verify_cost_ed25519":"590","sig_verify_cost_secp256k1":"1000","tx_sig_limit":"7","tx_size_cost_per_byte":"10"}},
+"bank":{"send_enabled":true},
+"crisis":{"constant_fee":{"amount":"1000","denom":"stake"}},
+"distribution":{"delegator_starting_infos":[],"delegator_withdraw_infos":[],"fee_pool":{"community_pool":[]},"outstanding_rewards":[],"params":{"base_proposer_reward":"0.010000000000000000","bonus_proposer_reward":"0.040000000000000000","community_tax":"0.020000000000000000","withdraw_addr_enabled":true},"previous_proposer":"","validator_accumulated_commissions":[],"validator_current_rewards":[],"validator_historical_rewards":[],"validator_slash_events":[]},
+"evidence":{"evidence":[],"params":{"max_evidence_age":"120000000000"}},
+"genutil":{"gentxs":[]},
+"gov":{"deposit_params":{"max_deposit_period":"172800000000000","min_deposit":[{"amount":"10000000","denom":"stake"}]},"deposits":null,"proposals":null,"starting_proposal_id":"1","tally_params":{"quorum":"0.334000000000000000","threshold":"0.500000000000000000","veto":"0.334000000000000000"},"votes":null,"voting_params":{"voting_period":"172800000000000"}},
+"mint":{"minter":{"annual_provisions":"0.000000000000000000","inflation":"0.130000000000000000"},"params":{"blocks_per_year":"6311520","goal_bonded":"0.670000000000000000","inflation_max":"0.200000000000000000","inflation_min":"0.070000000000000000","inflation_rate_change":"0.130000000000000000","mint_denom":"stake"}},
+"params":null,
+"pot":{"params":{"bond_denom":"ustos","mature_epoch":"2016","mining_reward_params":[{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"2000",
+"mining_reward":"80000000000","resource_node_percentage_in_ten_thousand":"6000","total_mined_valve_end":"16819200000000000","total_mined_valve_start":"0"},
+{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1800","mining_reward":"40000000000","resource_node_percentage_in_ten_thousand":"6200","total_mined_valve_end":"25228800000000000","total_mined_valve_start":"16819200000000000"},
+{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1600","mining_reward":"20000000000","resource_node_percentage_in_ten_thousand":"6400","total_mined_valve_end":"29433600000000000","total_mined_valve_start":"25228800000000000"},
+{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1400","mining_reward":"10000000000","resource_node_percentage_in_ten_thousand":"6600","total_mined_valve_end":"31536000000000000","total_mined_valve_start":"29433600000000000"},
+{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1200","mining_reward":"5000000000","resource_node_percentage_in_ten_thousand":"6800","total_mined_valve_end":"32587200000000000","total_mined_valve_start":"31536000000000000"},
+{"block_chain_percentage_in_ten_thousand":"2000","meta_node_percentage_in_ten_thousand":"1000","mining_reward":"2500000000","resource_node_percentage_in_ten_thousand":"7000","total_mined_valve_end":"40000000000000000","total_mined_valve_start":"32587200000000000"}]}},
+"register":{"indexing_nodes":null,"initial_uoz_price":"0.001000000000000000","last_indexing_node_stakes":null,"last_resource_node_stakes":null,"params":{"bond_denom":"ustos","max_entries":16,"unbonding_completion_time":"1209600000000000","unbonding_threashold_time":"15552000000000000"},"resource_nodes":null},
+"sds":{},"slashing":{"missed_blocks":{},"params":{"downtime_jail_duration":"600000000000","min_signed_per_window":"0.500000000000000000","signed_blocks_window":"100","slash_fraction_double_sign":"0.050000000000000000","slash_fraction_downtime":"0.010000000000000000"},"signing_infos":{}},
+"staking":{"delegations":null,"exported":false,"last_total_power":"0","last_validator_powers":null,"params":{"bond_denom":"stake","historical_entries":0,"max_entries":7,"max_validators":100,"unbonding_time":"1814400000000000"},"redelegations":null,"unbonding_delegations":null,"validators":null},
+"supply":{"supply":[]},"upgrade":{}},"chain_id":"test-chain","gentxs_dir":"","moniker":"node","node_id":"c0e7ae38967680e8500d364ee0a84c2054e25822"}
+```
+</details>
 <br>
 
 ***
 
 
-### `tendermint`
+## [`tendermint`](#tendermint)
 Tendermint subcommands
-
 ```shell
 Usage:
   stchaind tendermint [command]
@@ -664,10 +392,8 @@ Available Commands:
   version        Print tendermint libraries' version
 ```
 
-#### [`show-node-id`](#show-node-id)
-
+### [`show-node-id`](#show-node-id)
 Show this node's ID.
-
 ```shell
 Usage:
   stchaind tendermint show-node-id [flags]
@@ -679,24 +405,20 @@ Flags:
 <details>
   <summary><code>show-node-id</code>Example</summary>
 
+`show-node-id` command:
 ```shell
-stchaind tendermint show-node-id --home=node0/stchaincli
+stchaind tendermint show-node-id
 ```
-
-Output:
+Example:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind tendermint show-node-id --home=node0/stchaincli
+$ ./stchaind tendermint show-node-id
    0131cec55ef9fe874c55a533a3f857deedc68a7
 ```
-
 </details>
-
 <br>
 
-#### [`show-validator`](#show-validator)
-
+### [`show-validator`](#show-validator)
 Show this node's tendermint validator info.
-
 ```shell
 Usage:
   stchaind tendermint show-validator [flags]
@@ -709,25 +431,20 @@ Flags:
 <details>
   <summary><code>show-validator</code>Example</summary>
 
+`show-validator` command:
 ```shell
-stchaind tendermint show-validator --home=node0/stchaincli 
+stchaind tendermint show-validator
 ```
-
-Output:
+Example:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind tendermint show-validator --home=node0/stchaincli 
+$ ./stchaind tendermint show-validator
   stvalconspub1zcjduepqsvuwa80g8f9av4jgpj5clcvhdgw0hcsa509zncsysdt82378vkcsldmf0x
-
 ```
-
 </details>
-
 <br>
 
-#### [`show-address`](#show-address)
-
+### [`show-address`](#show-address)
 Shows this node's tendermint validator consensus address.
-
 ```shell
 Usage:
   stchaind tendermint show-address [flags]
@@ -740,25 +457,21 @@ Flags:
 <details>
   <summary><code>show-address</code>Example</summary>
 
+`show-address` command:
 ```shell
-stchaind tendermint show-address --home=node0/stchaincli
+stchaind tendermint show-address
 ```
-
-Output:
+Example:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind tendermint show-address --home=node0/stchaincli 
+$ ./stchaind tendermint show-address 
   stvalcons1xsvax7andy923jpm4f8rl2mfs34kumr8s92sx9
 ```
-
 </details>
-
 <br>
 
 
-#### -[`version`](#-version)
-
+### -[`version`](#-version)
 Print protocols' and libraries' version numbers against which this app has been compiled.
-
 ```shell
 Usage:
   stchaind tendermint version [flags]
@@ -770,21 +483,19 @@ Flags:
 <details>
   <summary><code>version</code>Example</summary>
 
+`version` command:
 ```shell
 stchaind tendermint version
 ```
-
-Output:
+Example:
 ```shell
-root@4b002c3b1bbd:/stchaind# ./stchaind tendermint version
+$ ./stchaind tendermint version
    tendermint: 0.33.9
    abci: 0.16.2
    blockprotocol: 10
    p2pprotocol: 7
 ```
-
 </details>
-
 <br>
 
 ***
