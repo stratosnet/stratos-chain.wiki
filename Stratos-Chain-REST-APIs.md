@@ -947,6 +947,7 @@ Response Example:
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/tally</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a proposal's tally result at the current time</summary>
 
+
 |:warning: If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result|
 |:-----------------------------------|
 
@@ -1746,6 +1747,7 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/staking/validators
 ```
+
 
 |:warning: By default it returns only the bonded validators|
 |:------------------------------------|
