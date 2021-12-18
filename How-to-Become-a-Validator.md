@@ -108,7 +108,7 @@ The protocol requires a fixed known set of validators, where each validator is i
 To get the node public key, run the following command.
 
 ```shell
-hong@ubuntu:~$ ./stchaind tendermint show-validator
+$ ./stchaind tendermint show-validator
 stvalconspub1zcjduepq86vgqerernqveqgyfky70j5dt0ld2t8770dgs3f6st2xdx40xq2savp5yc
 ```
 
@@ -165,9 +165,9 @@ I[2021-12-11|15:16:43.975] Committed state                              module=s
 After a validator is created with a `create-validator` transaction, the validator is in one of three states:
 
 > * In validator set: Validator is in the active set and participates in consensus. Validator can be slashed for misbehavior.
-
+>
 > * Jailed: Validator misbehaved and is in jail.
-
+>
 > * Unbonded: Validator is not in the active set. Validator cannot be slashed. It is still possible to delegate tokens to an unbonded validator. Undelegating from an unbonded validator is immediate.
 
 In the response of `query staking validators` command in Step7, the value of `jailed` implies if a validator is in jail, while the value of status implies its bonding `status`:
@@ -177,7 +177,6 @@ In the response of `query staking validators` command in Step7, the value of `ja
   Unbonding BondStatus = 1
   Bonded    BondStatus = 2
 ```
-As a validator, the value of `status` should be `2` and `jailed` is `false`.
 
 ### 7. Verify `myValidator` in the `staking validators` list
 ```shell
@@ -237,6 +236,7 @@ $ ./stchaincli query staking validators --chain-id=test-chain
 We listed some examples of commonly used commands for validators:
 
 * [`staking` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#staking-module)
+
   responsible for the proof of stake (PoS) layer of the Stratos-chain. It contains create/edit validator parameters as well as bond/unbond delegation operations. 
 
   * Create new validator initialized with a self-delegation to it.
@@ -274,6 +274,7 @@ We listed some examples of commonly used commands for validators:
   ``` 
 
 * [`distribution` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#distribution-module)
+
   responsible for distributing staking rewards between validators, delegators, and the Community Pool. It contains operations to claim rewards form a validator and specially, query all slashes of a validator. You cannot withdraw a part of reward. Every time you withdraw, all reward will be withdrawn.
 
   * Withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
@@ -307,6 +308,7 @@ We listed some examples of commonly used commands for validators:
   ``` 
   
 * [`slashing` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#slashing-module)
+
   responsible for enabling Stratos Chain to penalize any validator for an attributable violation of protocol rules by slashing (i.e. partially destroying) the bonded tokens. We usually use `unjail` command to un-jail a validator and Information about validator's liveness activity is tracked through `signing-info`.
 
   * Unjail a jailed validator.
@@ -486,11 +488,11 @@ gets [DDOSed(Distributed Denial of Service)](https://www.kaspersky.com/resource-
 
 #### Is there any minimum amount of stake to delegate to a validator? and is there a minimum amount of STOS that must be delegated to be an active (bonded) validator?
     
-    There's no limitation for delegating the validator, but a tiny amount of delegation may be ignored by the algorithm when distributing rewards.
+   There's no limitation for delegating the validator, but a tiny amount of delegation may be ignored by the algorithm when distributing rewards.
   
-    When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 64 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100,000,000,000ustos (100STOS) when you create your validator. 
+   When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 64 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100,000,000,000ustos (100STOS) when you create your validator. 
 
     > `--min-self-delegation=1` means `1000,000ustos`. 
 
 #### What is self-delegation? How can I increase my self-delegation?
-    Self-delegation is a delegation of stake from a validator to itself. The delegated amount can be increased by sending a `delegate` transaction from your validator's wallet address.
+   `Self-delegation` is a delegation of stake from a validator to itself. The delegated amount can be increased by sending a `delegate` transaction from your validator's wallet address.
