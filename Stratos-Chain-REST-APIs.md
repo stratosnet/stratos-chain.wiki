@@ -909,17 +909,13 @@ Response Example:
 }
 ```
 
-log
+> Reported bug: 
+> The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
+> This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879). A workaround is to use `/gov/proposals/{proposalId}`.
+> Block log
 ```shell
-I[2021-08-12|21:35:59.001] Served RPC HTTP response                     module=rest-server method=GET url=/gov/proposals/1/votes status=200 duration=2 remoteAddr=127.0.0.1:55878
+I[2021-08-12|21:35:59.001] Served RPC HTTP response   module=rest-server method=GET url=/gov/proposals/1/votes status=200 duration=2 remoteAddr=127.0.0.1:55878
 ```
-
-```diff
-- Reported bug: 
-- The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
-```
-This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879).
-A workaround is to use `/gov/proposals/{proposalId}`.
 
 </details>
 <br>
@@ -937,28 +933,22 @@ Response Example:
     "error": "'' is not a valid vote option"
 }
 ```
-log
+
+> Reported bug: 
+> The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
+> This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/3204). A workaround is to use `/gov/proposals/{proposalId}`.
+> Block log 
 ```shell
 I[2021-08-12|21:35:45.288] Served RPC HTTP response                     module=rest-server method=GET url=/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh status=400 duration=1 remoteAddr=127.0.0.1:55872
 ```
-
-```diff
-- Reported bug: 
-- The Governance API for voter(/gov/proposals/{proposalId}/votes/{voter}) on a proposal Always return "'' is not a valid vote option" after voting period closes.
-```
-This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/3204).
-A workaround is to use `/gov/proposals/{proposalId}`.
-
 </details>
 <br>
 
 <details>
     <summary><code>GET /gov/proposals/{proposalId}/tally</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a proposal's tally result at the current time</summary>
 
-```diff
-- Note: 
-- If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result.
-```
+|:warning: If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result|
+|:-----------------------------------|
 
 Request Example:
 ```http request
@@ -3127,10 +3117,7 @@ Response Example:
 <details>
     <summary><code>POST /txs</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Broadcast a signed tx to a full node</summary>
 
-The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return after CheckTx) and "async"(return right away).
-
 Request Example:
-
 ```http request
 http://127.0.0.1:1317/txs
 ```
@@ -3228,8 +3215,8 @@ Response Example:
     "gas_used": "63379"
 }
 ```
-
-Block log
+> The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return after CheckTx) and "async"(return right away).
+> Block log
 ```shell
 I[2021-08-08|14:53:19.215] Executed block                               module=state height=3495 validTxs=1 invalidTxs=0
 I[2021-08-08|14:53:19.220] Committed state                              module=state height=3495 txs=1 appHash=FA3D11545126DED06F31890C4B0E83B985AEB54DE7FC2
@@ -3336,7 +3323,6 @@ Check this block
 ```http request
 http://127.0.0.1:1317/blocks/3495
 ```
-
 Response
 ```json
 {
@@ -3401,89 +3387,6 @@ Response
             ]
         }
     }
-}
-```
-
-```diff
-- Note: 
-Steps to get the above 'Request Body'
-```
-1. Use
-```http request
-http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
-```
-Or:
-```shell
-./stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 2000000ustos --fees 100ustos --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only > unsigned_send_tx.json`
-```
-
-to get the same `unsigned_send_tx.json`
-
-2. Use
-```shell
-./stchaincli tx sign ./unsigned_send_tx.json --signature-only --output-document=./signed_send_tx.json --from st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --keyring-backend=test --chain-id=test-chain --sequence 6 --account-number 0
-```
-
-to get the same `signed_send_tx.json`
-
-3. Merge `unsigned_send_tx.json` and `signed_send_tx.json`
-
-</details>
-<br>
-
-<details>
-    <summary><code>POST /txs/encode</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Encode a transaction to the Amino wire format</summary>
-
-Request Example:
-```http request
-http://127.0.0.1:1317/txs/encode
-```
-Request Body:
-```json
-{
-    "type": "cosmos-sdk/StdTx",
-    "value": {
-        "msg": [
-            {
-                "type": "cosmos-sdk/MsgSend",
-                "value": {
-                    "from_address": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2",
-                    "to_address": "st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6",
-                    "amount": [
-                        {
-                            "denom": "ustos",
-                            "amount": "2000000"
-                        }
-                    ]
-                }
-            }
-        ],
-        "fee": {
-            "amount": [
-                {
-                    "denom": "ustos",
-                    "amount": "100"
-                }
-            ],
-            "gas": "200000"
-        },
-        "signatures": [
-            {
-                "pub_key": {
-                    "type": "tendermint/PubKeySecp256k1",
-                    "value": "AolrbtnyTqnxmIjQJTmQfo/Gb2LlN9XPO/Qb2tSI/eRh"
-                },
-                "signature": "THrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWw=="
-            }
-        ],
-        "memo": "Encoding Tx Example"
-    }
-}
-```
-Response Example:
-```json
-{
-  "tx": "3QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyITRW5jb2RpbmcgVHggRXhhbXBsZQ=="
 }
 ```
 </details>
