@@ -1,28 +1,24 @@
-
-## Stratos Chain REST APIs
+# Stratos Chain REST APIs
 A REST interface to communicate with Stratos-chain for state queries and transaction operations.
 
-***
+# Overview
+Generally, all the APIs provided here could be grouped into HTTP GET and POST requests. We classified these APIs into sections based on their modules or their operations for an in-depth analysis.
 
-## Overview
-Generally, all the APIs provided here could be grouped into HTTP `GET` and `POST` requests.
-We classified these APIs into sections based on their modules or their operations for an in-depth analysis.
-
-#### `GET` Request
+## `GET` Request
 The response content type is `application/json`
 
-#### `POST` Request
+## `POST` Request
 The response content type is `application/json`. If it has a request body, the request content is also in `application/json` format.
 
 A `POST` request  will return an **unsigned** transaction, which equals to its equivalent `stchaincli` command with a `--generate-only` flag.
 
 <details>
-    <summary>Comparison between REST API and its equivalent <code>stchaincli`</code> command</summary>
+    <summary>Comparison between REST API and its equivalent <code>stchaincli</code> command</summary>
 
 Suppose a `send` transaction that transfers tokens from one account to another.
 The following comparison demonstrates we can get the same response in both methods.
 
-#### REST API
+## REST API
 Http `POST` request
 ```http request
 http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
@@ -88,9 +84,9 @@ Response
 }
 ```
 
-#### `stchaincli` command.
+## `stchaincli` command.
 ```shell
-root@ubuntu:/stratos-chain$ ./build/stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 1000000ustos --fees 100ustos --home=./build/node/stchaincli --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only
+$ ./build/stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 1000000ustos --fees 100ustos --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only --gas=auto
 ```
 Output
 ```json
@@ -126,28 +122,23 @@ Output
     }
 }
 ```
-
 </details>
-
 <br>
 
 ***
+# Stratos-chain REST APIs
+As usual, for ease of use, these APIs have been classified by the following modules
 
 ## Auth
-`auth` module APIs
 
 <details>
     <summary><code>GET /auth/accounts/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account information on blockchain</summary>
 
-
 Request Example:
-
 ```http request
 http://127.0.0.1:1317/auth/accounts/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
-
 Response Example:
-
 ```json
 {
   "height": "2536",
@@ -172,13 +163,12 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Bank
-`bank` module APIs
+
 <details>
     <summary><code>GET /bank/balances/{address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the account balances</summary>
 
@@ -186,7 +176,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/bank/balances/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
-
 Response Example:
 ```json
 {
@@ -200,7 +189,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -210,9 +198,7 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
 ```
-
 Request Body
-
 ```json
 {
   "base_req": {
@@ -238,7 +224,6 @@ Request Body
   ]
 }
 ```
-
 Response Example:
 ```json
 {
@@ -273,16 +258,12 @@ Response Example:
   }
 }
 ```
-
 </details>
-
 <br>
 
 ***
 
 ## Distribution
-
-`distribution` module APIs
 
 <details>
     <summary><code>GET /distribution/delegators/{delegatorAddr}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get the total rewards balance from all delegations</summary>
@@ -291,7 +272,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
 ```
-
 Response Example:
 ```json
 {
@@ -318,7 +298,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -329,7 +308,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
-
 Response Example:
 ```json
 {
@@ -343,7 +321,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -363,7 +340,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -373,7 +349,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
-
 Response Example:
 ```json
 {
@@ -396,7 +371,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -406,7 +380,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/outstanding_rewards
 ```
-
 Response Example:
 ```json
 {
@@ -420,7 +393,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -430,7 +402,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm/rewards
 ```
-
 Response Example:
 ```json
 {
@@ -444,7 +415,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -454,7 +424,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/community_pool
 ```
-
 Response Example:
 ```json
 {
@@ -477,7 +446,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/distribution/parameters
 ```
-
 Response Example:
 ```json
 {
@@ -491,7 +459,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -550,7 +517,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -609,7 +575,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -669,7 +634,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -734,14 +698,11 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Gov
-
-`gov` module APIs
 
 <details>
     <summary><code>GET /gov/proposals</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query proposals information with parameters</summary>
@@ -760,7 +721,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals?status=passed
 ```
-
 Response Example:
 ```json
 {
@@ -804,7 +764,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -815,7 +774,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1
 ```
-
 Response Example:
 ```json
 {
@@ -857,7 +815,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -867,7 +824,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/proposer
 ```
-
 Response Example:
 ```json
 {
@@ -879,7 +835,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -890,7 +845,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/deposits
 ```
-
 Response Example:
 ```json
 {
@@ -910,7 +864,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -921,7 +874,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/deposits/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
 ```
-
 Response Example:
 ```json
 {
@@ -939,7 +891,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -950,7 +901,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1318/gov/proposals/1/votes
 ```
-
 Response Example:
 ```json
 {
@@ -969,10 +919,9 @@ I[2021-08-12|21:35:59.001] Served RPC HTTP response                     module=r
 - The Governance API for votes(/gov/proposals/{proposalId}/votes) on a proposal returns null after voting period closes.
 ```
 This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/2879).
-A workaround is to use `/gov/proposals/{proposalId}`. 
+A workaround is to use `/gov/proposals/{proposalId}`.
 
 </details>
-
 <br>
 
 <details>
@@ -982,7 +931,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1318/gov/proposals/1/votes/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh
 ```
-
 Response Example:
 ```json
 {
@@ -1002,7 +950,6 @@ This bug has been reported [here](https://github.com/cosmos/cosmos-sdk/issues/32
 A workaround is to use `/gov/proposals/{proposalId}`.
 
 </details>
-
 <br>
 
 <details>
@@ -1013,12 +960,10 @@ A workaround is to use `/gov/proposals/{proposalId}`.
 - If the proposal is pending deposits (i.e status 'DepositPeriod') it returns an empty tally result.
 ```
 
-
 Request Example:
 ```http request
 http://127.0.0.1:1317/gov/proposals/1/tally
 ```
-
 Response Example:
 ```json
 {
@@ -1032,7 +977,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1042,7 +986,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/parameters/deposit
 ```
-
 Response Example:
 ```json
 {
@@ -1059,7 +1002,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1069,7 +1011,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/parameters/tallying
 ```
-
 Response Example:
 ```json
 {
@@ -1082,7 +1023,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1092,7 +1032,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/gov/parameters/voting
 ```
-
 Response Example:
 ```json
 {
@@ -1103,7 +1042,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1142,7 +1080,6 @@ Request Body:
   ]
 }
 ```
-
 Response Example:
 ```json
 {
@@ -1184,9 +1121,7 @@ Response Example:
 }
 ```
 </details>
-
 <br>
-
 
 <details>
     <summary><code>POST /gov/proposals/param_change</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Generate a parameter change proposal transaction</summary>
@@ -1230,7 +1165,6 @@ Request Body:
   ]
 }
 ```
-
 Response Example:
 ```json
 {
@@ -1279,7 +1213,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1315,7 +1248,6 @@ Request Body:
   ]
 }
 ```
-
 Response Example:
 ```json
 {
@@ -1351,7 +1283,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1382,7 +1313,6 @@ Request Body:
   "option": "yes"
 }
 ```
-
 Response Example:
 ```json
 {
@@ -1413,14 +1343,12 @@ Response Example:
 }
 ```
 </details>
-
 <br>
-
 
 ***
 
 ## Mint
-`Mint` module APIs
+
 <details>
     <summary><code>GET /minting/parameters</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get mint module parameters</summary>
 
@@ -1428,7 +1356,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/minting/parameters
 ```
-
 Response Example:
 ```json
 {
@@ -1444,7 +1371,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1454,7 +1380,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/minting/inflation
 ```
-
 Response Example:
 ```json
 {
@@ -1463,7 +1388,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1473,7 +1397,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/minting/annual-provisions
 ```
-
 Response Example:
 ```json
 {
@@ -1482,13 +1405,12 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Slashing
-`slashing` module APIs
+
 <details>
     <summary><code>GET /slashing/signing_infos</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get sign info of given all validators</summary>
 
@@ -1496,7 +1418,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/slashing/signing_infos
 ```
-
 Response Example:
 ```json
 {
@@ -1514,7 +1435,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1524,7 +1444,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/slashing/parameters
 ```
-
 Response Example:
 ```json
 {
@@ -1539,7 +1458,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1596,13 +1514,12 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Staking
-`staking` module APIs
+
 <details>
     <summary><code>GET /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all delegations from a delegator</summary>
 
@@ -1610,7 +1527,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
 ```
-
 Response Example:
 ```json
 {
@@ -1629,7 +1545,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1639,7 +1554,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
-
 Response Example:
 ```json
 {
@@ -1656,7 +1570,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1666,7 +1579,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1318/staking/redelegations
 ```
-
 Response Example:
 ```json
 {
@@ -1690,7 +1602,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -1722,7 +1633,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1751,7 +1661,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1796,7 +1705,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1839,7 +1747,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1886,7 +1793,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1929,7 +1835,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1957,7 +1862,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -1988,7 +1892,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -2009,7 +1912,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -2033,7 +1935,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 
@@ -2041,12 +1942,10 @@ Response Example:
     <summary><code>POST /staking/delegators/{delegatorAddr}/delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit delegation</summary>
 
 Request Example:
-
 ```http request
 http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/delegations
 ```
 Request Body:
-
 ```json
 {
   "base_req": {
@@ -2072,9 +1971,7 @@ Request Body:
     }
 }
 ```
-
 Response Example:
-
 ```json
 {
     "type": "cosmos-sdk/StdTx",
@@ -2107,9 +2004,7 @@ Response Example:
 }
 ```
 </details>
-
 <br>
-
 
 <details>
     <summary><code>POST /staking/delegators/{delegatorAddr}/unbonding_delegations</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Submit an unbonding delegation</summary>
@@ -2144,7 +2039,6 @@ Request Body:
     }
 }
 ```
-
 Response Example:
 ```json
 {
@@ -2178,7 +2072,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -2215,7 +2108,6 @@ Request Body:
   }
 }
 ```
-
 Response Example:
 ```json
 {
@@ -2250,14 +2142,12 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Supply
 
-`supply` module APIs
 <details>
     <summary><code>GET /supply/total</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get total supply of coins in the chain</summary>
 
@@ -2265,7 +2155,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/supply/total
 ```
-
 Response Example:
 ```json
 {
@@ -2279,7 +2168,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -2298,14 +2186,13 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 
 ## Register
-`Register` module APIs
+
 <details>
     <summary><code> GET /register/staking</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query total staking state of all registered resource nodes and indexing nodes</summary>
 
@@ -2313,37 +2200,35 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/register/staking
 ```
-
 Response Example:
 ```json
 {
-  "height": "2",
-  "result": {
-    "TotalStakeOfResourceNodes": {
-      "denom": "ustos",
-      "amount": "240000000000"
-    },
-    "TotalStakeOfIndexingNodes": {
-      "denom": "ustos",
-      "amount": "120000000000"
-    },
-    "TotalBondedStake": {
-      "denom": "ustos",
-      "amount": "360000000000"
-    },
-    "TotalUnbondedStake": {
-      "denom": "ustos",
-      "amount": "0"
-    },
-    "TotalUnbondingStake": {
-      "denom": "ustos",
-      "amount": "0"
+    "height": "89",
+    "result": {
+        "TotalStakeOfResourceNodes": {
+            "denom": "ustos",
+            "amount": "200000000000"
+        },
+        "TotalStakeOfIndexingNodes": {
+            "denom": "ustos",
+            "amount": "200000000000"
+        },
+        "TotalBondedStake": {
+            "denom": "ustos",
+            "amount": "400000000000"
+        },
+        "TotalUnbondedStake": {
+            "denom": "ustos",
+            "amount": "0"
+        },
+        "TotalUnbondingStake": {
+            "denom": "ustos",
+            "amount": "0"
+        }
     }
-  }
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -2353,47 +2238,20 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/register/params
 ```
-
 Response Example:
 ```json
 {
-  "height": "33",
-  "result": {
-    "bond_denom": "ustos",
-    "unbonding_threashold_time": "180000000000",
-    "unbonding_completion_time": "14000000000",
-    "max_entries": 16
-  }
+    "height": "157",
+    "result": {
+        "bond_denom": "ustos",
+        "unbonding_threashold_time": "15552000000000000",
+        "unbonding_completion_time": "1209600000000000",
+        "max_entries": 16
+    }
 }
 ```
 </details>
-
 <br>
-
-<details>
-    <summary><code> GET /register/params</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get params of registered module</summary>
-
-Request Example:
-```http request
-http://127.0.0.1:1317/register/params
-```
-
-Response Example:
-```json
-{
-  "height": "33",
-  "result": {
-    "bond_denom": "ustos",
-    "unbonding_threashold_time": "180000000000",
-    "unbonding_completion_time": "14000000000",
-    "max_entries": 16
-  }
-}
-```
-</details>
-
-<br>
-
 
 <details>
     <summary><code> GET /register/resource-nodes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
@@ -2402,79 +2260,56 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/register/resource-nodes
 ```
-
 Response Example:
 ```json
 {
-  "height": "56",
-  "result": [
-    {
-      "network_id": "sds://resourceNode1",
-      "pubkey": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "Aynu8/vLk2kcjxEitE2AMh3rdsdJz+aFJTSnxFAa6gFH"
-      },
-      "suspend": false,
-      "status": 2,
-      "tokens": "10000000000",
-      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-      "description": {
-        "moniker": "sds://resourceNode1",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "node_type": "7",
-      "creation_time": "0001-01-01T00:00:00Z"
-    },
-    {
-      "network_id": "sds://resourceNode2",
-      "pubkey": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "A5VeIG1rLTen1OhuYu6GARowrCi6HrHlGukHOMIQfs8s"
-      },
-      "suspend": false,
-      "status": 2,
-      "tokens": "200000000000",
-      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-      "description": {
-        "moniker": "sds://resourceNode2",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "node_type": "7",
-      "creation_time": "0001-01-01T00:00:00Z"
-    },
-    {
-      "network_id": "sds://resourceNode3",
-      "pubkey": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "Agogj/9LY3N9ZGRg+rkjMQgTRaJ6u7apKePI6TCX8NUY"
-      },
-      "suspend": false,
-      "status": 2,
-      "tokens": "30000000000",
-      "owner_address": "st1a4a4q2h7anjpf0kergjpyee078667znfmzjl0z",
-      "description": {
-        "moniker": "sds://resourceNode3",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "node_type": "4",
-      "creation_time": "0001-01-01T00:00:00Z"
-    }
-  ]
+    "height": "69",
+    "result": [
+        {
+            "network_id": "sdm://resourceNode_2@54.212.112.93:8888",
+            "pubkey": {
+                "type": "tendermint/PubKeySecp256k1",
+                "value": "A/Ho01msKWRpFV9217nd/3k6Bt5OA3DZ4pNhbKKK3SEW"
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "resourceNode_2",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "node_type": "7",
+            "creation_time": "0001-01-01T00:00:00Z"
+        },
+        {
+            "network_id": "sdm://resourceNode_1@54.212.112.93:8888",
+            "pubkey": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "mAaIUxt077UhHvGNEiL2gd9kW8puqIj4+qhh7nf40mA="
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "resourceNode_1",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "node_type": "4",
+            "creation_time": "0001-01-01T00:00:00Z"
+        }
+    ]
 }
 ```
 </details>
-
 <br>
-
 
 <details>
     <summary><code> GET /register/indexing-nodes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered indexing nodes</summary>
@@ -2486,493 +2321,357 @@ http://127.0.0.1:1317/register/indexing-nodes
 Response Example:
 ```json
 {
-  "height": "78",
-  "result": [
-    {
-      "network_id": "sds://indexingNode0",
-      "pubkey": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "A48JBiFMX4UzKcDSXGMWvYdyLWOYgJhDweLfeQJqiVlN"
-      },
-      "suspend": false,
-      "status": 2,
-      "tokens": "100000000000",
-      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-      "description": {
-        "moniker": "sds://indexingNode0",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "creation_time": "0001-01-01T00:00:00Z"
-    },
-    {
-      "network_id": "sds://indexingNode1",
-      "pubkey": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "AoblppsE5u7s1P4B61gUW5/L4aZEIjWk4skTbanT1rwj"
-      },
-      "suspend": false,
-      "status": 2,
-      "tokens": "20000000000",
-      "owner_address": "st1k3whylvzwk64ewhhlk3v3kc2w65u09493y6de2",
-      "description": {
-        "moniker": "sds://indexingNode1",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "creation_time": "0001-01-01T00:00:00Z"
-    }
-  ]
+    "height": "79",
+    "result": [
+        {
+            "network_id": "sdm://indexingNode_1@54.212.112.93:8888",
+            "pubkey": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "CFAvlMr4y3bw7AFDqRjk1oyYCqOw9Cv/m+uFXmw6aGo="
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "indexingNode_1",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "creation_time": "0001-01-01T00:00:00Z"
+        },
+        {
+            "network_id": "sdm://stsdsp2p1rxus8f86eqmssqu8vlpj50gd7pqe0r5y6ss923@54.212.112.93:8888",
+            "pubkey": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "RHK84zZvN8VNe8iAOtLtUcrgyNAGWqKn5vQ4tOY4JAM="
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "stratos-foundation",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "creation_time": "0001-01-01T00:00:00Z"
+        }
+    ]
 }
 ```
 </details>
-
 <br>
-
 
 <details>
     <summary><code> GET /register/staking/address/{nodeAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get staking info of a specific node</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/staking/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc
+http://127.0.0.1:1317/register/staking/address/st162xm62m75cjv2529p7yydkxmqfwhknsl60cmu4
 ```
 Response Example:
 ```json
 {
-  "height": "71",
-  "result": {
-    "ResourceNode": {
-      "network_id": "sds://resourceNode1",
-      "pubkey": {
-        "type": "tendermint/PubKeySecp256k1",
-        "value": "Aynu8/vLk2kcjxEitE2AMh3rdsdJz+aFJTSnxFAa6gFH"
-      },
-      "suspend": false,
-      "status": 2,
-      "tokens": "10000000000",
-      "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-      "description": {
-        "moniker": "sds://resourceNode1",
-        "identity": "",
-        "website": "",
-        "security_contact": "",
-        "details": ""
-      },
-      "node_type": "7",
-      "creation_time": "0001-01-01T00:00:00Z"
-    },
-    "BondedStake": {
-      "denom": "ustos",
-      "amount": "10000000000"
-    },
-    "UnbondingStake": {
-      "denom": "ustos",
-      "amount": "0"
-    },
-    "UnbondedStake": {
-      "denom": "ustos",
-      "amount": "0"
+    "height": "125",
+    "result": {
+        "network_id": "sdm://resourceNode_1@54.212.112.93:8888",
+        "pub_key": {
+            "type": "tendermint/PubKeyEd25519",
+            "value": "mAaIUxt077UhHvGNEiL2gd9kW8puqIj4+qhh7nf40mA="
+        },
+        "suspend": false,
+        "status": 2,
+        "tokens": "100000000000",
+        "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+        "description": {
+            "moniker": "resourceNode_1",
+            "identity": "",
+            "website": "",
+            "security_contact": "",
+            "details": ""
+        },
+        "node_type": "4",
+        "creation_time": "0001-01-01T00:00:00Z",
+        "bonded_stake": {
+            "denom": "ustos",
+            "amount": "100000000000"
+        },
+        "un_bonding_stake": {
+            "denom": "ustos",
+            "amount": "0"
+        },
+        "un_bonded_stake": {
+            "denom": "ustos",
+            "amount": "0"
+        }
     }
-  }
 }
 ```
 </details>
-
 <br>
-
-
 
 <details>
     <summary><code> GET /register/staking/owner/{ownerAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get all staking info of a specific owner</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/staking/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml
+http://127.0.0.1:1317/register/staking/owner/st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua
 ```
-
 Response Example:
 ```json
 {
-  "height": "1",
-  "result": [
-    {
-      "IndexingNode": {
-        "network_id": "sds://indexingNode0",
-        "pubkey": {
-          "type": "tendermint/PubKeySecp256k1",
-          "value": "A48JBiFMX4UzKcDSXGMWvYdyLWOYgJhDweLfeQJqiVlN"
+    "height": "145",
+    "result": [
+        {
+            "network_id": "sdm://indexingNode_1@54.212.112.93:8888",
+            "pub_key": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "CFAvlMr4y3bw7AFDqRjk1oyYCqOw9Cv/m+uFXmw6aGo="
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "indexingNode_1",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "node_type": "SP",
+            "creation_time": "0001-01-01T00:00:00Z",
+            "bonded_stake": {
+                "denom": "ustos",
+                "amount": "100000000000"
+            },
+            "un_bonding_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            },
+            "un_bonded_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            }
         },
-        "suspend": false,
-        "status": 2,
-        "tokens": "100000000000",
-        "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-        "description": {
-          "moniker": "sds://indexingNode0",
-          "identity": "",
-          "website": "",
-          "security_contact": "",
-          "details": ""
+        {
+            "network_id": "sdm://stsdsp2p1rxus8f86eqmssqu8vlpj50gd7pqe0r5y6ss923@54.212.112.93:8888",
+            "pub_key": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "RHK84zZvN8VNe8iAOtLtUcrgyNAGWqKn5vQ4tOY4JAM="
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "stratos-foundation",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "node_type": "SP",
+            "creation_time": "0001-01-01T00:00:00Z",
+            "bonded_stake": {
+                "denom": "ustos",
+                "amount": "100000000000"
+            },
+            "un_bonding_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            },
+            "un_bonded_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            }
         },
-        "creation_time": "0001-01-01T00:00:00Z"
-      },
-      "BondedStake": {
-        "denom": "ustos",
-        "amount": "100000000000"
-      },
-      "UnbondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "UnbondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    },
-    {
-      "ResourceNode": {
-        "network_id": "sds://resourceNode1",
-        "pubkey": {
-          "type": "tendermint/PubKeySecp256k1",
-          "value": "Aynu8/vLk2kcjxEitE2AMh3rdsdJz+aFJTSnxFAa6gFH"
+        {
+            "network_id": "sdm://resourceNode_2@54.212.112.93:8888",
+            "pub_key": {
+                "type": "tendermint/PubKeySecp256k1",
+                "value": "A/Ho01msKWRpFV9217nd/3k6Bt5OA3DZ4pNhbKKK3SEW"
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "resourceNode_2",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "node_type": "7",
+            "creation_time": "0001-01-01T00:00:00Z",
+            "bonded_stake": {
+                "denom": "ustos",
+                "amount": "100000000000"
+            },
+            "un_bonding_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            },
+            "un_bonded_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            }
         },
-        "suspend": false,
-        "status": 2,
-        "tokens": "10000000000",
-        "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-        "description": {
-          "moniker": "sds://resourceNode1",
-          "identity": "",
-          "website": "",
-          "security_contact": "",
-          "details": ""
-        },
-        "node_type": "7",
-        "creation_time": "0001-01-01T00:00:00Z"
-      },
-      "BondedStake": {
-        "denom": "ustos",
-        "amount": "10000000000"
-      },
-      "UnbondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "UnbondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    },
-    {
-      "ResourceNode": {
-        "network_id": "sds://resourceNode2",
-        "pubkey": {
-          "type": "tendermint/PubKeySecp256k1",
-          "value": "A5VeIG1rLTen1OhuYu6GARowrCi6HrHlGukHOMIQfs8s"
-        },
-        "suspend": false,
-        "status": 2,
-        "tokens": "200000000000",
-        "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-        "description": {
-          "moniker": "sds://resourceNode2",
-          "identity": "",
-          "website": "",
-          "security_contact": "",
-          "details": ""
-        },
-        "node_type": "7",
-        "creation_time": "0001-01-01T00:00:00Z"
-      },
-      "BondedStake": {
-        "denom": "ustos",
-        "amount": "200000000000"
-      },
-      "UnbondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "UnbondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    }
-  ]
+        {
+            "network_id": "sdm://resourceNode_1@54.212.112.93:8888",
+            "pub_key": {
+                "type": "tendermint/PubKeyEd25519",
+                "value": "mAaIUxt077UhHvGNEiL2gd9kW8puqIj4+qhh7nf40mA="
+            },
+            "suspend": false,
+            "status": 2,
+            "tokens": "100000000000",
+            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "description": {
+                "moniker": "resourceNode_1",
+                "identity": "",
+                "website": "",
+                "security_contact": "",
+                "details": ""
+            },
+            "node_type": "4",
+            "creation_time": "0001-01-01T00:00:00Z",
+            "bonded_stake": {
+                "denom": "ustos",
+                "amount": "100000000000"
+            },
+            "un_bonding_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            },
+            "un_bonded_stake": {
+                "denom": "ustos",
+                "amount": "0"
+            }
+        }
+    ]
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Proof of Traffic (PoT)
-`pot` module APIs
+
 <details>
     <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query Pot rewards info of all wallet addresses at a specific epoch</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/epoch/2017
+http://127.0.0.1:1317/pot/rewards/epoch/1
 ```
-
 Response Example:
 ```json
 {
-    "height": "334",
+    "height": "15",
     "result": [
         {
             "wallet_address": "st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz",
-            "reward_from_mining_pool": "39995006242",
-            "reward_from_traffic_pool": "31496526"
+            "reward_from_mining_pool": "24000000000",
+            "reward_from_traffic_pool": "18900288"
         },
         {
-            "wallet_address": "st1rcuxtmpuye30z3374pqu9vae8hx697uuk3zlvs",
-            "reward_from_mining_pool": "5997503121",
-            "reward_from_traffic_pool": "4723102"
+            "wallet_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "reward_from_mining_pool": "23111111108",
+            "reward_from_traffic_pool": "18200276"
         },
         {
             "wallet_address": "st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4",
-            "reward_from_mining_pool": "33997503121",
-            "reward_from_traffic_pool": "26773424"
+            "reward_from_mining_pool": "24000000000",
+            "reward_from_traffic_pool": "18900288"
         }
     ]
 }
 ```
 </details>
-
 <br>
 
-
 <details>
-    <summary><code> GET /pot/report/epoch/{epoch}wallet_address={wallet_address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query  Pot rewards info of a wallet_address at a specific epoch</summary>
+    <summary><code> GET /pot/rewards/epoch/{epoch}?wallet_address={wallet_address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query  Pot rewards info of a wallet_address at a specific epoch</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/epoch/2017?wallet_address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz
+http://127.0.0.1:1317/pot/rewards/epoch/1?wallet_address=st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua
 ```
-
 Response Example:
 ```json
 {
-    "height": "323",
+    "height": "18",
     "result": [
         {
-            "wallet_address": "st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz",
-            "reward_from_mining_pool": "39995006242",
-            "reward_from_traffic_pool": "31496526"
+            "wallet_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "reward_from_mining_pool": "23111111108",
+            "reward_from_traffic_pool": "18200276"
         }
     ]
 }
 ```
 </details>
-
 <br>
 
 <details>
-    <summary><code> GET /pot/rewards/owner/{ownerAddreess}?height={BlockHeight}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query owner's Pot rewards info at a specific height</summary>
-Request Example:
-```http request
-http://127.0.0.1:1317/pot/rewards/owner/st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml?height=5
-```
-
-Response Example:
-```json
-{
-  "height": "5",
-  "result": {
-    "PotRewardsRecordHeight": "4",
-    "PotRewardsRecordEpoch": "1",
-    "NodeDetails": [
-      {
-        "NodeAddress": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
-        "MatureTotalReward": {
-          "denom": "ustos",
-          "amount": "0"
-        },
-        "ImmatureTotalReward": {
-          "denom": "ustos",
-          "amount": "244676600772"
-        }
-      },
-      {
-        "NodeAddress": "st1uk8w4kn7mkvc560p2aght702qs658rrsthehhq",
-        "MatureTotalReward": {
-          "denom": "ustos",
-          "amount": "0"
-        },
-        "ImmatureTotalReward": {
-          "denom": "ustos",
-          "amount": "18893946004"
-        }
-      },
-      {
-        "NodeAddress": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
-        "MatureTotalReward": {
-          "denom": "ustos",
-          "amount": "0"
-        },
-        "ImmatureTotalReward": {
-          "denom": "ustos",
-          "amount": "50068956912"
-        }
-      }
-    ]
-  }
-}
-```
-</details>
-
-<br>
-
-
-<details>
-    <summary><code>POST /pot/address/{nodeAdress}/rewards</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Withdraw a node's Pot rewards</summary>
+    <summary><code> GET /pot/rewards/wallet/{walletAddress}[?height={BlockHeight}, optional]</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query owner's Pot rewards info at a specific height</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/address/st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc/rewards
-```
-Request Body
-```json
-{
-  "base_req": {
-    "from": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-    "memo": "Pot withdraw Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "amount": "10000000",
-  "target": "st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2"
-}
+http://127.0.0.1:1317/pot/rewards/wallet/st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua?height=218
 ```
 Response Example:
 ```json
 {
-  "type": "cosmos-sdk/StdTx",
-  "value": {
-    "msg": [
-      {
-        "type": "pot/MsgWithdraw",
-        "value": {
-          "amount": {
-            "denom": "ustos",
-            "amount": "10000000"
-          },
-          "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
-          "owner_address": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"
+    "height": "218",
+    "result": {
+        "WalletAddress": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+        "MatureTotalReward": {
+            "denom": "reward",
+            "amount": "23129311384"
+        },
+        "ImmatureTotalReward": {
+            "denom": "reward",
+            "amount": "23129311372"
         }
-      }
-    ],
-    "fee": {
-      "amount": [
-        {
-          "denom": "ustos",
-          "amount": "100"
-        }
-      ],
-      "gas": "200000"
-    },
-    "signatures": null,
-    "memo": "Pot withdraw Tx Example"
-  }
+    }
 }
 ```
 </details>
-
 <br>
 
-
-
 <details>
-    <summary><code>POST /pot/volume/report</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; create a vulume report tx</summary>
+    <summary><code>POST /pot/report/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; create a volume report tx</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/volume/report
-```
-Request Body
-```json
-{
-  "base_req": {
-    "from": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml",
-    "memo": "Pot VolumeReport Tx Example",
-    "chain_id": "test-chain",
-    "account_number": "0",
-    "gas": "200000",
-    "gas_adjustment": "1.2",
-    "fees": [
-      {
-        "denom": "ustos",
-        "amount": "100"
-      }
-    ],
-    "simulate": false
-  },
-  "reporter": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
-  "report_reference": "100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F",
-  "report_epoch": "2018",
-  "nodes_volume": [{"node_address":"st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc","node_volume":"500000000"}]
-
-}
+http://127.0.0.1:1317/pot/report/epoch/1
 ```
 Response Example:
 ```json
 {
-  "type": "cosmos-sdk/StdTx",
-  "value": {
-    "msg": [
-      {
-        "type": "pot/MsgVolumeReport",
-        "value": {
-          "nodes_volume": [
-            {
-              "node_address": "st1s8jrv3kp0petj2tu0y95tnnn7yyu2v8p0dfmuc",
-              "node_volume": "500000000"
-            }
-          ],
-          "reporter": "st1v0r46n9vr62q3xac80xmtsf5sct3qazp7azfya",
-          "report_epoch": "2018",
-          "report_reference": "100A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F",
-          "reporter_owner": "st1w0l3aamanqn2z2x4nqzpnlf0qa7sdjvmsc2yml"
-        }
-      }
-    ],
-    "fee": {
-      "amount": [
-        {
-          "denom": "ustos",
-          "amount": "100"
-        }
-      ],
-      "gas": "200000"
-    },
-    "signatures": null,
-    "memo": "Pot VolumeReport Tx Example"
-  }
+    "height": "35",
+    "result": {
+        "Reporter": "st1fh6eayruwpq5u2r97tsvmdqwc8a25hgs6y8h60",
+        "ReportReference": "10011FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F",
+        "TxHash": "0CEA584A021E84A6C636ED63914BC6CF5AD66FD71A16A71BB80CB61A32A7B4CB"
+    }
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## SDS
-`sds` module APIs
 
 <details>
     <summary><code> GET /sds/simulatePrepay/{amtToPrepay}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get a simulated prepay result </summary>
@@ -2981,16 +2680,14 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/sds/simulatePrepay/8000000000
 ```
-
 Response Example:
 ```json
 {
-  "height": "22",
-  "result": "7826086956"
+    "height": "194",
+    "result": "126972073"
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -3000,18 +2697,15 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/sds/uozPrice
 ```
-
 Response Example:
 ```json
 {
-  "height": "64",
-  "result": "1"
+    "height": "174",
+    "result": "63.000960466897594981"
 }
 ```
 </details>
-
 <br>
-
 
 <details>
     <summary><code> GET /sds/uozSupply</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get current uozSupply </summary>
@@ -3020,24 +2714,20 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/sds/uozSupply
 ```
-
 Response Example:
 ```json
 {
-  "height": "97",
-  "result": {
-    "Remaining": "360000000000",
-    "Total": "-1"
-  }
+    "height": "183",
+    "result": {
+        "Remaining": "1593625498008",
+        "Total": "-1"
+    }
 }
 ```
 </details>
-
 <br>
 
 ***
-
-
 
 ## Tendermint RPC
 Tendermint APIs, such as query blocks, transactions and validator set
@@ -3045,12 +2735,10 @@ Tendermint APIs, such as query blocks, transactions and validator set
 <details>
     <summary><code>GET /node_info</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get information about the connected node</summary>
 
-
 Request Example:
 ```http request
 http://127.0.0.1:1317/node_info
 ```
-
 Response Example:
 ```json
 {
@@ -3089,7 +2777,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -3099,7 +2786,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/blocks/latest
 ```
-
 Response Example:
 ```json
 {
@@ -3165,7 +2851,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -3175,7 +2860,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/validatorsets/28
 ```
-
 Response Example:
 ```json
 {
@@ -3194,7 +2878,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -3204,7 +2887,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/syncing
 ```
-
 Response Example:
 ```json
 {
@@ -3212,13 +2894,11 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
 
 ## Transactions
-
 Search, encode, or broadcast transactions.
 
 <details>
@@ -3228,7 +2908,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/txs/0CA946EBB823903004056BEA3CFAFE4F184EF616D72F38433763006534AA0E2E
 ```
-
 Response Example:
 ```json
 {
@@ -3341,7 +3020,6 @@ Request Example:
 ```http request
 http://127.0.0.1:1317/txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
-
 Response Example:
 ```json
 {
@@ -3449,14 +3127,13 @@ Response Example:
 <details>
     <summary><code>POST /txs</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Broadcast a signed tx to a full node</summary>
 
-The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return afer CheckTx) and "async"(return right away).
+The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return after CheckTx) and "async"(return right away).
 
 Request Example:
 
 ```http request
 http://127.0.0.1:1317/txs
 ```
-
 Request Body:
 ```json
 {
@@ -3499,9 +3176,7 @@ Request Body:
   "mode": "block"
 }
 ```
-
 Response Example:
-
 ```json
 {
     "height": "3495",
@@ -3564,7 +3239,6 @@ Check this Tx
 ```http request
 http://127.0.0.1:1317/txs/3F96F021622ED95820D425522319FBE9C4510200FB18A2E18D75A209ABF05323
 ```
-
 Response
 ```json
 {
@@ -3729,6 +3403,7 @@ Response
     }
 }
 ```
+
 ```diff
 - Note: 
 Steps to get the above 'Request Body'
@@ -3739,14 +3414,14 @@ http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/tr
 ```
 Or:
 ```shell
-./build/stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 2000000ustos --fees 100ustos --home=./build/node/stchaincli --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only > unsigned_send_tx.json`
+./stchaincli tx send st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6 2000000ustos --fees 100ustos --chain-id=test-chain --keyring-backend=test --memo "Send Tx Example" --generate-only > unsigned_send_tx.json`
 ```
 
 to get the same `unsigned_send_tx.json`
 
 2. Use
 ```shell
-./build/stchaincli tx sign ./unsigned_send_tx.json --signature-only --output-document=./signed_send_tx.json --from st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --home=./build/node/stchaincli --keyring-backend=test --chain-id=test-chain --sequence 6 --account-number 0
+./stchaincli tx sign ./unsigned_send_tx.json --signature-only --output-document=./signed_send_tx.json --from st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --keyring-backend=test --chain-id=test-chain --sequence 6 --account-number 0
 ```
 
 to get the same `signed_send_tx.json`
@@ -3754,7 +3429,6 @@ to get the same `signed_send_tx.json`
 3. Merge `unsigned_send_tx.json` and `signed_send_tx.json`
 
 </details>
-
 <br>
 
 <details>
@@ -3806,7 +3480,6 @@ Request Body:
     }
 }
 ```
-
 Response Example:
 ```json
 {
@@ -3814,7 +3487,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 <details>
@@ -3828,7 +3500,6 @@ Request Body:
 ```json
 {"tx":"3QEoKBapCkKoo2GaChQ07pN7D55YXeTxpV5cplLzrt15RhIUklkfkbrzqcI4RHfgxEybfe5YA/waEAoFdXN0b3MSBzIwMDAwMDASEgoMCgV1c3RvcxIDMTAwEMCaDBpqCibrWumHIQKJa27Z8k6p8ZiI0CU5kH6Pxm9i5TfVzzv0G9rUiP3kYRJATHrgfsKFIVlZvwzI7rHh3nRdC2VXJhaPDMyolZEsWklDmkxI7ecEA4bQgmkgXDpS7suKGvApsUIxeG4Um0vzWyITRW5jb2RpbmcgVHggRXhhbXBsZQ=="}
 ```
-
 Response Example:
 ```json
 {
@@ -3872,7 +3543,6 @@ Response Example:
 }
 ```
 </details>
-
 <br>
 
 ***
