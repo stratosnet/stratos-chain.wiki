@@ -38,9 +38,7 @@ After the node has caught up to the latest block, your Stratos-chain Wallet has 
 ├── stchaind
 ├── ...
 ```
-By default, the two binary executable files `stchaincli` and `stchaind` as well as two directories `.stchaincli` and `.stchaind`
-have been saved or created in the `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check.
-In the following instruction, we suppose you have entered the `$HOME` folder(use `cd $HOME`)
+> By default, the two binary executable files `stchaincli` and `stchaind` as well as two directories `.stchaincli` and `.stchaind` have been saved or created in the `$HOME` folder. If you are not sure what is your `$HOME` folder, in terminal, use `echo $HOME` to check. In the following instruction, we suppose you have entered the `$HOME` folder(use `cd $HOME`)
 
 In Linux:
 ```shell
