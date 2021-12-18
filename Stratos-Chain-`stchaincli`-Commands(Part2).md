@@ -1,4 +1,4 @@
-## Overview
+# Overview
 This document is the second part that describes a summarized list of `stchaincli` commands for Stratos Chain.
 For ease of use, these commands have been classified into the following modules
 
