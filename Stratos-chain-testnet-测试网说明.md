@@ -136,11 +136,11 @@ mv genesis.json .stchaind/config/
 
 # 测试网操作
 一旦节点已追至最新的区块，您就可以进行各种交易(transaction, 简写为tx) 和查询(query)操作了。我们的文档已有详细的解释，请参阅：
-[如何创建验证人](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
-[Stratos-chain 'stchaincli' 命令(第一部分)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
-[Stratos-chain 'stchaincli' 命令(第二部分)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
-[Stratos-chain 'stchaind' 命令](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
-[Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+* [如何创建验证人](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
+* [Stratos-chain 'stchaincli' 命令(第一部分)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
+* [Stratos-chain 'stchaincli' 命令(第二部分)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
+* [Stratos-chain 'stchaind' 命令](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+* [Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
 以下，我们仅对常用操作进行说明
 
