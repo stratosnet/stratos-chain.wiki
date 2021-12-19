@@ -164,6 +164,7 @@ mv genesis.json .stchaind/config/
 ```
 
 ## Faucet 水龙头(接水)
+### `Faucet` 服务
 我们在 https://faucet-test.thestratos.org/ 提供了Faucet(接水)服务， 请使用以下命令免费获取测试Token。
 ```shell
 curl -X POST https://faucet-test.thestratos.org/faucet/<钱包地址>
