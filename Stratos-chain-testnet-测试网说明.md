@@ -69,7 +69,7 @@ mv build/stchaincli ./
 mv build/stchaind ./
 ```
 
-还可以通过以下方式将二进制文件安装到 `$GOPATH/bin`目录。
+### 将二进制文件安装到 `$GOPATH/bin`目录。
 ```shell
 make install
 ```
