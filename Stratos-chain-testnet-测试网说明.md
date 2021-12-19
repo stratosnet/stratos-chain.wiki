@@ -246,7 +246,7 @@ systemctl start stratos.service
 systemctl status stratos.service
 ```
 
-检查节点日志
+## 检查节点日志
 ```shell
 journalctl -u stratos.service -f 
 # exit with ctrl+c
