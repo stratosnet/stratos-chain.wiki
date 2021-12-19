@@ -167,12 +167,14 @@ curl -X POST https://faucet-test.thestratos.org/faucet/<your wallet address>
 > * maximum 3 faucet requests to arbitrary wallet address from a single IP within an hour
 > * maximum 1 faucet request to a fixed wallet address within an hour
 
-Check balance (you need to wait for your node catching up with the network)
+### Check balance 
+> You need to wait for your node catching up with the network
+
 ```bash
 ./stchaincli query account <your wallet address>
 ```
 
-Check node status
+### Check node status
 ```bash
 ./stchaincli status
 ```
