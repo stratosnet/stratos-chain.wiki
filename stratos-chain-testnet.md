@@ -156,6 +156,7 @@ Example
 ```
 
 ## Faucet
+### `Faucet` service
 Faucet will be available at https://faucet-test.thestratos.org/ to get test tokens
 
 ```bash
