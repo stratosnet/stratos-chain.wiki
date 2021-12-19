@@ -135,6 +135,7 @@ Once the node finishes catch-up, you can operate your node for various transacti
 * [Stratos-chain 'stchaincli' Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
 * [Stratos-chain 'stchaind' Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
 * [Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+
 In the following, we just list some of commonly-use operations.
 ## Create an account
 
