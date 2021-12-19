@@ -179,7 +179,7 @@ curl -X POST https://faucet-test.thestratos.org/faucet/st1ef7u53xqgec6pd3uvna6zg
 > * 一小时内， 同一IP地址最多可发 3 个 faucet 请求给任意不同地址注资
 > * 一小时内， 最多可发 1 个 faucet 请求给同一地址注资。
 
-## 查询账户余额
+### 查询账户余额
 在节点已追至最新的区块后， 使用以下命令查询您的账户余额
 ```shell
 ./stchaincli query account <钱包地址> 
@@ -190,7 +190,7 @@ curl -X POST https://faucet-test.thestratos.org/faucet/st1ef7u53xqgec6pd3uvna6zg
 ./stchaincli query account st1ef7u53xqgec6pd3uvna6zgtrqmkj5l89wrxzxm
 ```
 
-## 检查节点状态
+### 检查节点状态
 ```shell
 ./stchaincli status
 ```
