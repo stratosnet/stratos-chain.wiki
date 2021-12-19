@@ -80,7 +80,7 @@ make install
 ./stchaind init --home ./  "<node name you prefer>"
 
 # 请忽略输出的错误，因为您需要下载 genesis 文件 
-​```
+```
 
 ### 下载 `genesis`和 `config` 文件
 ```shell
@@ -140,10 +140,10 @@ mv genesis.json .stchaind/config/
 [Stratos-chain 'stchaincli' 命令(第一部分)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
 [Stratos-chain 'stchaincli' 命令(第二部分)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
 [Stratos-chain 'stchaind' 命令](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
-Stratos-chain REST APIs(https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+[Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
 以下，我们仅对常用操作进行说明
-​​
+
 ## 创建帐户
 首先， 您需要使用下面的命令创建一个钱包地址。创建完毕后，系统会提供一个以st1开头的钱包地址和24个英文单词组成的助记符。请妥为保管，以备将来恢复您的钱包地址。
 ```shell
@@ -175,9 +175,9 @@ curl -X POST https://faucet-test.thestratos.org/faucet/st1ef7u53xqgec6pd3uvna6zg
 ```
 
 > * 1 stos = 1000000000 ustos
-> *Faucet 默认发送 100stos = 100,000,000,000ustos 到提供的地址。
-> *一小时内， 同一IP地址最多可发 3 个 faucet 请求给任意不同地址注资
-> *一小时内， 最多可发 1 个 faucet 请求给同一地址注资。
+> * Faucet 默认发送 100stos = 100,000,000,000ustos 到提供的地址。
+> * 一小时内， 同一IP地址最多可发 3 个 faucet 请求给任意不同地址注资
+> * 一小时内， 最多可发 1 个 faucet 请求给同一地址注资。
 
 ## 查询账户余额
 在节点已追至最新的区块后， 使用以下命令查询您的账户余额
@@ -198,7 +198,7 @@ curl -X POST https://faucet-test.thestratos.org/faucet/st1ef7u53xqgec6pd3uvna6zg
 ## 发送您的第一个 tx:  send
 您可以尝试从一个钱包发送Token 至另外一个钱包
 ```shell
-./stchaincli tx send <from address> <to address> <amount> --keyring-backend test --chain-id <current chain-id>
+$ ./stchaincli tx send <from address> <to address> <amount> --keyring-backend test --chain-id <current chain-id>
 ```
 
 例如
@@ -206,22 +206,21 @@ curl -X POST https://faucet-test.thestratos.org/faucet/st1ef7u53xqgec6pd3uvna6zg
 ./stchaincli tx send st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz  1000000ustos --keyring-backend test --chain-id stratos-testnet-3
 ```
 
-> 以上命令会从 st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 发送 1000000ustos 到 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz。
+> 以上命令会从 st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 发送 1000000ustos 到 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz
 
-> * 测试阶段，--keyring-backend="test"
-> * 测试阶段，--chain-id 的值可能会在版本更新时改变。使用时需要用户明确指定当前的chain-id。此值可在的顶部查询栏左侧找到（目前为'stratos-testnet-3'）。
+> * 测试阶段，`--keyring-backend`="test"
+> * 测试阶段，`--chain-id` 的值可能会在版本更新时改变。使用时需要用户明确指定当前的`chain-id`。此值可在的顶部查询栏左侧找到（目前为`stratos-testnet-3`）。
 
 # 将节点作为服务运行
 > 注意： 以下所有步骤都需要 root 权限
 
 ## 创建文件
-创建一个 /lib/systemd/system/stratos.service 文件
-拷贝以下内容至 /lib/systemd/system/stratos.service
-···shell
+创建一个 `/lib/systemd/system/stratos.service` 文件, 拷贝以下内容至 /lib/systemd/system/stratos.service
+```shell
 [Unit]
 Description=Stratos Chain Node
 After=network-online.target
-​
+
 [Service]
 User=stratos
 Group=stratos
@@ -229,7 +228,7 @@ ExecStart=/home/stratos/stchaind start --home=/home/stratos/.stchaind
 Restart=on-failure
 RestartSec=3
 LimitNOFILE=8192
-​
+
 [Install]
 WantedBy=multi-user.target
 ```
