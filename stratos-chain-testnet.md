@@ -188,6 +188,7 @@ $ ./stchaincli tx send st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua st1jvf660xagmzu
 
 # then input y for the pop up to confirm send
 ```
+> The above command will send 1000000ustos from st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 to st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz
 
 > * In testing phase, --keyring-backend="test"
 > * In testing phase, the current `chain-id` may change when updating. When it is applied, user needs to point out `current chain-id` which can be found on [this page](https://big-dipper-test.thestratos.org/), right next to the search bar at the top of the page.
