@@ -126,7 +126,7 @@ we can make a node as a validator by sending a `create-validator` transaction co
 
 Example:
 ```shell
-$ ./stchaincli tx staking create-validator --amount=100000000ustos --pubkey=stvalconspub1zcjduepq86vgqerernqveqgyfky70j5dt0ld2t8770dgs3f6st2xdx40xq2savp5yc --moniker="myValidator" --chain-id=test-chain --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st14a2h6ldd947c52j796u66ywrfuvkk6mxvq3vdw --gas=auto
+$ ./stchaincli tx staking create-validator --amount=100000000000ustos --pubkey=stvalconspub1zcjduepq86vgqerernqveqgyfky70j5dt0ld2t8770dgs3f6st2xdx40xq2savp5yc --moniker="myValidator" --chain-id=test-chain --keyring-backend=test --commission-rate=0.10 --commission-max-rate=0.20 --commission-max-change-rate=0.01 --min-self-delegation=1 --from=st14a2h6ldd947c52j796u66ywrfuvkk6mxvq3vdw --gas=auto
 ```
 Response
 ```shell
@@ -136,7 +136,7 @@ gas estimate: 535912
 "commission":{"rate":"0.100000000000000000","max_rate":"0.200000000000000000","max_change_rate":"0.010000000000000000"},
 "min_self_delegation":"1","delegator_address":"st14a2h6ldd947c52j796u66ywrfuvkk6mxvq3vdw",
 "validator_address":"stvaloper14a2h6ldd947c52j796u66ywrfuvkk6mxmvcv39",
-"pubkey":"stvalconspub1zcjduepq86vgqerernqveqgyfky70j5dt0ld2t8770dgs3f6st2xdx40xq2savp5yc","value":{"denom":"ustos","amount":"100000000"}}}],"memo":""}
+"pubkey":"stvalconspub1zcjduepq86vgqerernqveqgyfky70j5dt0ld2t8770dgs3f6st2xdx40xq2savp5yc","value":{"denom":"ustos","amount":"100000000000"}}}],"memo":""}
 
 confirm transaction before signing and broadcasting [y/N]: y
 height: 0
