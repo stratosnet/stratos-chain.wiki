@@ -196,7 +196,7 @@ $ ./stchaincli tx send st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua st1jvf660xagmzu
 > * In testing phase, --keyring-backend="test"
 > * In testing phase, the current `chain-id` may change when updating. When it is applied, user needs to point out `current chain-id` which can be found on [this page](https://big-dipper-test.thestratos.org/), right next to the search bar at the top of the page.
 
-# Run node as a service
+# Run node as a service(optional)
 > NOTE: All below steps require *root* privileges
 
 ## Create a service file 
