@@ -292,7 +292,7 @@ Or, you can view a validator using
 ## 8. Validator Related Operations
 We listed some examples of commonly used commands for validators
 > You may need to replace the values in these examples with your own data
-> The current `chain-id` can be found on the [`explorer page`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
+> The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
 > In the testing phase, `--keyring-backend=test`
 
 * [`staking` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#staking-module)
@@ -467,14 +467,11 @@ You can find all detailed explanations at
 
 * Non-voting: If a validator did not vote on a proposal and once the fault is reported, its stake will receive a minor slash.
 
-We have to be aware that even if a validator does not intentionally misbehave, it can still be slashed if its node crashes, looses connectivity,
-gets [DDOSed(Distributed Denial of Service)](https://www.kaspersky.com/resource-center/threats/ddos-attacks), or if its private key is compromised.
-
-> Even if a validator does not intentionally misbehave, it can still be slashed if
-> * its node crashes
-> * looses connectivity
-> * gets DDOSed(Distributed Denial of Service)
-> * its private key is compromised
+We have to be aware that even if a validator does not intentionally misbehave, it can still be slashed if 
+ * its node crashes
+ * looses connectivity
+ * gets [DDOSed](https://www.kaspersky.com/resource-center/threats/ddos-attacks)
+ * its private key is compromised
 
 ## 10. Validators FAQ
 
@@ -501,10 +498,10 @@ stchaincli tx staking delegate <validator-addr> <amount> \
 --gas=auto
 ```
 
-#### Why my validator is `jailed` and inactive?
+### Why my validator is `jailed` and inactive?
 
 Sometimes, you may see your validator is jailed and the voting power become 0. 
-The shares of the validator are unbonded in order to not affecting the running of the network. 
+The shares of the validator are `unbonded` in order to not affecting the running of the network. 
 If this happens, check your validator information and see if your validator was jailed by sending the following command.
 
   ```shell
@@ -519,7 +516,6 @@ If this happens, check your validator information and see if your validator was 
 This means the validator is `jailed` and the validator status is `unbonding`.
 
 >  A lot of scenarios may lead to a validator jailing, like:
-
 > * Double-sign. Validator cannot re-join to validator set.
 > * Unbond too many stake, making the bonded stake is lower than the `min-self-delegation`
 > * Downtime: unavailable to sign transactions on a blockchain for a certain period of time
