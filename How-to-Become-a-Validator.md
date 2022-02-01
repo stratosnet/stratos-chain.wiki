@@ -456,7 +456,7 @@ You can find all detailed explanations at
 
 * Double-sign: occurs when a validating entity (private key) submits two signed messages for the same block. `double-sign` makes it more difficult for the network to reach consensus.
   The system will then permanently burn ("slash") that validator's total delegations (stake-backing) by the parameter `SlashFractionDoubleSign`(5% currently).
-  All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be "tombstoned,"
+  All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be [`tombstoned`](https://docs.cosmos.network/v0.42/modules/slashing/07_tombstone.html),
   which means the validator will be permanently removed from the active validator set, and can never unjail.
 
 * Unavailability(Downtime): It occurs when a validator is unavailable to sign transactions on a blockchain for a certain period of time.
