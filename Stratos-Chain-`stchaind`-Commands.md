@@ -9,7 +9,6 @@ on the node can reach the reward requirements. We recommend the following to run
 * CPU i5 4 cores
 * 16GB memory
 * 2TB hard disk
-* 100M bandwidth
 ```
 Software(tested version):
 ```shell
@@ -18,7 +17,7 @@ Software(tested version):
 ```
 
 ## Get Connected to Stratos Chain Testnet
-please refer to [stratos-chain-testnet](https://github.com/stratosnet/stratos-chain-testnet) to
+please refer to [Tropos-Incentive-Testnet](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet#topics) to
 - [x] download related files
 - [x] start your node to catch up to the latest block height(synchronization)
 - [x] create your Stratos Chain Wallet
