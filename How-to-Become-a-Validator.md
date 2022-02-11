@@ -15,12 +15,12 @@ Not all the validator candidates will actively participate in block processing. 
 If the active validators double sign, are frequently offline or do not participate in governance, their staked tokens will be slashed as penalty, which depends on the severity of the violation.
 
 # Becoming a validator
-In order to become a validator, First you have installed and run a Stratos-chain full-node. You can [setup your full-node](https://github.com/stratosnet/stratos-chain/wiki/Tropos-Incentive-Testnet) if you haven't yet.
+In order to become a validator, First you have installed and run a Stratos-chain full-node. You can [setup your full-node](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet#Topics) if you haven't yet.
 
 The following instructions assume you have successfully run a Stratos-chain full-node and followed our instructions by default.
 
 ## 1. Get Connected to Stratos-chain Testnet
-please refer to [Tropos Incentive Testnet](https://github.com/stratosnet/stratos-chain/wiki/Tropos-Incentive-Testnet) to
+please refer to [Tropos Incentive Testnet](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet) to
 - [x] download related files
 - [x] start your Stratos-chain full-node and catch up to the latest block height(synchronization)
 - [x] create your Stratos-chain Wallet
