@@ -10,7 +10,6 @@ on the node can reach the reward requirements. We recommend the following to run
 * CPU i5 4 cores
 * 16GB memory
 * 2TB hard disk
-* 100M bandwidth
 ```
 Software(tested version):
 ```shell
