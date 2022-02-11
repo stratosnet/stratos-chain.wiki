@@ -1,4 +1,3 @@
-# Stratos Chain REST APIs
 A REST interface to communicate with Stratos-chain for state queries and transaction operations.
 
 # Overview
