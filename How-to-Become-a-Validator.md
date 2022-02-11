@@ -1,4 +1,4 @@
-# How to Become a Validator
+
 Stratos Chain is based on [Tendermint](https://github.com/tendermint/tendermint/tree/master/docs/introduction), which relies on a set of validators to secure the network. This document explains how to become a validator step by step.
 
 In testing phase, the mechanisms and values are subject to change.
@@ -204,7 +204,8 @@ In the response of `query staking validators` command in Step7, the value of `ja
   Bonded    BondStatus = 2
 ```
 
-## 7. Verify validator in the `staking validators` list
+## 7. View validator/validators
+### View all validators
 ```shell
 $ ./stchaincli query staking validators --chain-id=test-chain
 - |
@@ -253,7 +254,7 @@ $ ./stchaincli query staking validators --chain-id=test-chain
   minselfdelegation: "1"
 ```
 
-Or, you can view a validator using 
+### View a specific validator 
 
 ```shell
 ./stchaincli query staking validator <your_validator_operator_address> --trust-node
@@ -289,7 +290,7 @@ Or, you can view a validator using
 > From all validator candidates, only the top 64 validators with the most total stake are the active validators. If a validator's total stake falls below the top 64, then that validator loses their validator privileges. The validator cannot participate in consensus until the stake is high enough to be in the top 64. In [`Stratos Exporer`](https://big-dipper-test.thestratos.org/validators), the validator is shown in `inactive` list, but not `active` list.
 
 
-## 8. Validator Related Operations
+## 8. Validator Operations
 We listed some examples of commonly used commands for validators
 > You may need to replace the values in these examples with your own data
 > The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
