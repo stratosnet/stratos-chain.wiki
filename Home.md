@@ -1,14 +1,69 @@
+### Welcome to Stratos Chain
 
-### [Stratos Chain README](https://github.com/stratosnet/stratos-chain)
+<br>
 
-### [How to Become a Validator](https://github.com/stratosnet/stratos-chain/wiki/How-to-Become-a-Validator)
+Stratos-chain and SDS documents
 
-### [How to connect to Stratos Chain Testnet](https://github.com/stratosnet/stratos-chain-testnet)
+<br>
 
-### [Stratos Chain `stchaincli` Commands(Part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
+<details>
+    <summary><b>Reference Information</b></summary><blockquote>
 
-### [Stratos Chain `stchaincli` Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
+<br>
 
-### [Stratos Chain `stchaind` Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+<details>
+    <summary><b><code>Stratos-chain</code> Command List</b></summary>
 
-### [Stratos Chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+<br>
+
+* ['stchaincli' Commands(Part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1))
+
+* [stchaincli' Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2))
+
+* ['stchaind' Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+
+* [REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+
+* [How to become a validator](https://github.com/stratosnet/sp/wiki/How-to-Become-a-Validator)
+
+</details>
+
+<br>
+
+<details>
+    <summary><b><code>SDS</code> Command List</b></summary>
+
+<br>
+
+* [`ppd terminal` subcommand](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet)
+
+* [`ppd terminal` subcommand](https://github.com/stratosnet/sds/wiki/%60ppd-terminal%60--subcommands)
+
+
+</details>
+
+<br>
+
+<details>
+    <summary><b><code>Stratos-chain</code> Explorers</b></summary>
+
+<br>
+
+* [Tropos Incentive Testnet Explorer](https://explorer-test.thestratos.org)
+
+</details>
+
+</blockquote></details>
+
+<br>
+
+<details>
+    <summary><b>Technical Support</b></summary><blockquote>
+
+<br>
+
+* [Discord](https://discord.com/channels/799573145019219968/799573146020741162)
+
+
+</blockquote></details>
+
