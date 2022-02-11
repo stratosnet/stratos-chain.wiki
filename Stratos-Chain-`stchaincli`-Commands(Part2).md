@@ -1441,5 +1441,3 @@ reference: |-
 ```
 </details>
 <br>
-
-***
