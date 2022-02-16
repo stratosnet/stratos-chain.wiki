@@ -510,7 +510,9 @@ $ ./stchaincli query distribution params --chain-id=test-chain-localnet
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.
 
-> 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. The minimum deposit is `10000000000utros`</b>
+> 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. Otherwise, you will get an error and the deposit tokens won't be back.</b> 
+> 
+> <b>The minimum deposit is `10000000000utros`</b>
 > 
 > <b>If you use `--deposit` in this command, you do not need to use the following `stchaincli tx gov deposit` command because they have the same DEPOSIT function</b>
 
@@ -740,9 +742,11 @@ stchaincli tx gov submit-proposal software-upgrade="v0.3.1" --upgrade-height=100
 #### -[`deposit`](#-deposit)
 Deposit tokens for an active proposal by `proposal-id` which can be found with the command `stchaincli query gov proposals`.
 
-> 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. The minimum deposit is `10000000000utros`</b>
+> 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. Otherwise, you will get an error and the deposit tokens won't be back.</b>
 >
-> <b>If you have used `--deposit` in `submit-proposal` command, you can just skip this command because they have the same DEPOSIT function</b>
+> <b>The minimum deposit is `10000000000utros`</b>
+> 
+> <b>If you have used `--deposit` in the above `submit-proposal` command, you can just skip this command because they have the same DEPOSIT function</b>
 
 
 ```shell
