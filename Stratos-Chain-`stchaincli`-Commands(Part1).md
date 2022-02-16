@@ -1,6 +1,6 @@
 # Overview
 
-This document is the first part that describes a summarized list of `stchaincli` commands for Stratos Chain. 
+This document is the first part that describes a summarized list of `stchaincli` commands for Stratos Chain.
 
 ## Hardware and Software Requirements
 Unlike other projects, Stratos does not require expensive GPUs and high wattage power supplies,
@@ -25,7 +25,7 @@ please refer to [Tropos-Incentive-Testnet](https://github.com/stratosnet/sds/wik
 - [x] `Faucet` or `send` an amount of tokens to this wallet
 
 ## Directory Structure
-After the node has caught up to the latest block, your Stratos-chain Wallet has been created and fed with an amount of tokens, 
+After the node has caught up to the latest block, your Stratos-chain Wallet has been created and fed with an amount of tokens,
 `$HOME` directory should include the following directories and files.
 
 ```shell
@@ -109,7 +109,7 @@ For ease of use, these commands have been classified by the following modules:
 * [`Pot`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part2)#pot-module)
 
 ## Global Flags
-Each command has its specific flags as well as several global flags. The specific flags will be explained along with each command, 
+Each command has its specific flags as well as several global flags. The specific flags will be explained along with each command,
 while the global flags are summarized as the following that can be used for all `stchaincli` commands.
 ```shell
 Global Flags(can be used for all stchaincli commands):
@@ -510,8 +510,13 @@ $ ./stchaincli query distribution params --chain-id=test-chain-localnet
 
 Submit a proposal along with an initial deposit. Proposal title, description, type and deposit can be given directly or through a proposal JSON file.
 
-Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`, 
-`community-pool-spend` and `software-upgrade`, to submit a proposal for changing global parameters, 
+> 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. The minimum deposit is `10000000000utros`</b>
+> 
+> <b>If you use `--deposit` in this command, you do not need to use the following `stchaincli tx gov deposit` command because they have the same DEPOSIT function</b>
+
+
+Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`,
+`community-pool-spend` and `software-upgrade`, to submit a proposal for changing global parameters,
 distributing funds in `community-pool` and upgrading software.
 
 ```shell
@@ -563,12 +568,12 @@ Where `proposal.json` contains:
       "title": "Test Proposal",
       "description": "My awesome proposal",
       "type": "Text",
-      "deposit": "100000000000ustos"
+      "deposit": "100000000000utros"
     }
 ```
 Which is equivalent to:
 ```shell
-stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000ustos" --from=<name|address of private key>
+stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000utros" --from=<name|address of private key>
 ```
 
 `submit-proposal` Tx command:
@@ -578,10 +583,10 @@ stchaincli tx gov submit-proposal --title=<title> --description=<description> --
 ```
 Example:
 ```shell
-$ ./stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000ustos" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaincli tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000utros" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
     {"chain_id":"test-chain-localnet","account_number":"0","sequence":"17","fee":{"amount":[],"gas":"200000"},
     "msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/TextProposal",
-    "value":{"title":"Test Proposal","description":"My awesome proposal"}},"initial_deposit":[{"denom":"ustos","amount":"100000000000"}],
+    "value":{"title":"Test Proposal","description":"My awesome proposal"}},"initial_deposit":[{"denom":"utros","amount":"100000000000"}],
     "proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
 
     confirm transaction before signing and broadcasting [y/N]: y
@@ -603,7 +608,7 @@ $ ./stchaincli tx gov submit-proposal --title="Test Proposal" --description="My 
 <details>
 <summary><b><code>param-change</code> Example</b></summary>
 
-Submit a parameter proposal along with an initial deposit. The proposal details must be supplied via a JSON file. 
+Submit a parameter proposal along with an initial deposit. The proposal details must be supplied via a JSON file.
 For values that contains objects, only non-empty fields will be updated.
 ```shell
 Usage:
@@ -628,7 +633,7 @@ Suppose we need to change the `MaxValidators` in `staking` Module, so the `param
       ],
       "deposit": [
         {
-          "denom": "ustos",
+          "denom": "utros",
           "amount": "1000000000000"
         }
       ]
@@ -640,7 +645,7 @@ $ ./stchaincli tx gov submit-proposal param-change ./helpers/param_change.json -
     {"chain_id":"test-chain-localnet","account_number":"0","sequence":"12","fee":{"amount":[],"gas":"200000"},
     "msgs":[{"type":"cosmos-sdk/MsgSubmitProposal","value":{"content":{"type":"cosmos-sdk/ParameterChangeProposal",
     "value":{"title":"Param-Change Staking MaxValidators to 100","description":"This is a test to update MaxValidators to 100 in staking Module",
-    "changes":[{"subspace":"staking","key":"MaxValidators","value":"100"}]}},"initial_deposit":[{"denom":"ustos","amount":"1000000000000"}],
+    "changes":[{"subspace":"staking","key":"MaxValidators","value":"100"}]}},"initial_deposit":[{"denom":"utros","amount":"1000000000000"}],
     "proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
 
     confirm transaction before signing and broadcasting [y/N]: y
@@ -686,7 +691,7 @@ The `proposal.json` could be:
       ],
       "deposit": [
         {
-          "denom": "ustos",
+          "denom": "utros",
           "amount": "1000000000000"
         }
       ]
@@ -697,7 +702,7 @@ Example:
 $ ./stchaincli tx gov submit-proposal community-pool-spend ./helpers/proposal.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
     {"chain_id":"test-chain-localnet","account_number":"0","sequence":"18","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgSubmitProposal",
     "value":{"content":{"type":"cosmos-sdk/CommunityPoolSpendProposal","value":{"title":"Community Pool Spend","description":"Pay me some STOSes!",
-    "recipient":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"ustos","amount":"1000000000000"}]}},
+    "recipient":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"utros","amount":"1000000000000"}]}},
     "initial_deposit":[{"denom":"ustos","amount":"1000000000000"}],"proposer":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda"}}],"memo":""}
 
     confirm transaction before signing and broadcasting [y/N]: y
@@ -727,13 +732,19 @@ Usage:
 
 `software-upgrade` tx command:
 ```shell
-stchaincli tx gov submit-proposal software-upgrade="v0.3.1" --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=100000000000ustos --info=testinfo --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+stchaincli tx gov submit-proposal software-upgrade="v0.3.1" --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=100000000000utros --info=testinfo --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
 
 #### -[`deposit`](#-deposit)
 Deposit tokens for an active proposal by `proposal-id` which can be found with the command `stchaincli query gov proposals`.
+
+> 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. The minimum deposit is `10000000000utros`</b>
+>
+> <b>If you have used `--deposit` in `submit-proposal` command, you can just skip this command because they have the same DEPOSIT function</b>
+
+
 ```shell
 Usage:
   stchaincli tx gov deposit <proposal-id> <deposit> [flags]
@@ -770,9 +781,9 @@ stchaincli tx gov deposit <proposal-id> <deposit> --from=<name|address of privat
 ```
 Example:
 ```shell
-$ ./stchaincli tx gov deposit 7 100000000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaincli tx gov deposit 7 100000000utros --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
     {"chain_id":"test-chain-localnet","account_number":"0","sequence":"21","fee":{"amount":[],"gas":"200000"},"msgs":[{"type":"cosmos-sdk/MsgDeposit",
-    "value":{"proposal_id":"7","depositor":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"ustos","amount":"100000000"}]}}],"memo":""}
+    "value":{"proposal_id":"7","depositor":"st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda","amount":[{"denom":"utros","amount":"100000000"}]}}],"memo":""}
 
     confirm transaction before signing and broadcasting [y/N]: y
     height: 0
@@ -1492,8 +1503,8 @@ Flags:
 > * `commission-rate`: the commission rate on block rewards and fees charged to delegators
 > * `commission-max-rate`: the maximum commission rate which this validator can charge. This parameter cannot be changed after create-validator is processed.
 > * `commission-max-change-rate`: the maximum daily increase of the validator commission. This parameter cannot be changed after create-validator is processed.
-> * `min-self-delegation`: minimum amount of tokens the validator needs to have bonded at all time. If the validator's self-delegated stake falls below this limit, their entire staking pool will unbond. "1" = 1000000ustos. 
-> * `amount`: the amount of tokens to be bond to the validator at creation. This value should be greater than the value of `min-self-delegation` * 1000000    
+> * `min-self-delegation`: minimum amount of tokens the validator needs to have bonded at all time. If the validator's self-delegated stake falls below this limit, their entire staking pool will unbond. "1" = 1000000ustos.
+> * `amount`: the amount of tokens to be bond to the validator at creation. This value should be greater than the value of `min-self-delegation` * 1000000
 <details>
   <summary><b>Example</b></summary>
 
