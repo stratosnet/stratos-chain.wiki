@@ -513,8 +513,6 @@ Submit a proposal along with an initial deposit. Proposal title, description, ty
 > 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. Otherwise, you will get an error and the deposit tokens won't be back.</b> 
 > 
 > <b>The minimum deposit is `10000000000utros`</b>
-> 
-> <b>If you use `--deposit` in this command, you do not need to use the following `stchaincli tx gov deposit` command because they have the same DEPOSIT function</b>
 
 
 Except for itself, the command `submit-proposal` also provides three sub-commands, `param-change`,
@@ -745,8 +743,6 @@ Deposit tokens for an active proposal by `proposal-id` which can be found with t
 > 💡 <b>In the `Tropos Incentive Testnet` testing phase, the deposit should use `utros`, NOT `ustos`. Otherwise, you will get an error and the deposit tokens won't be back.</b>
 >
 > <b>The minimum deposit is `10000000000utros`</b>
-> 
-> <b>If you have used `--deposit` in the above `submit-proposal` command, you can just skip this command because they have the same DEPOSIT function</b>
 
 
 ```shell
