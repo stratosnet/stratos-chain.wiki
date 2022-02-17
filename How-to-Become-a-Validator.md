@@ -287,13 +287,13 @@ $ ./stchaincli query staking validators --chain-id=test-chain
 ```
 > As an active validator, the value of status should be 2 and jailed is false.
 
-> From all validator candidates, only the top 64 validators with the most total stake are the active validators. If a validator's total stake falls below the top 64, then that validator loses their validator privileges. The validator cannot participate in consensus until the stake is high enough to be in the top 64. In [`Stratos Exporer`](https://big-dipper-test.thestratos.org/validators), the validator is shown in `inactive` list, but not `active` list.
+> From all validator candidates, only the top 64 validators with the most total stake are the active validators. If a validator's total stake falls below the top 64, then that validator loses their validator privileges. The validator cannot participate in consensus until the stake is high enough to be in the top 64. In [`Stratos Exporer`](https://explorer-tropos.thestratos.org/), the validator is shown in `inactive` list, but not `active` list.
 
 
 ## 8. Validator Operations
 We listed some examples of commonly used commands for validators
 > You may need to replace the values in these examples with your own data
-> The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-test.thestratos.org/) right next to the search bar at the top of the page.
+> The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
 > In the testing phase, `--keyring-backend=test`
 
 * [`staking` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands(Part1)#staking-module)
@@ -488,7 +488,7 @@ You need to delegate more tokens to this validator until the amount of stake is 
 > Note, min-self-delegation=1 means the minimum amount of stake is 1000000ustos.
 
 In addition, since we limited the number of active validators to the most staked 64 candidates, if your validator's total stake less than that of the 64th validator, your validator will lose its validator privileges and will not display in the `active` validator set. 
-The minimum stake of an `active` validator(stake of the 64th validator) can can be found at [`Stratos Exporer`](https://big-dipper-test.thestratos.org/validators).
+The minimum stake of an `active` validator(stake of the 64th validator) can can be found at [`Stratos Exporer`](https://explorer-tropos.thestratos.org/).
 
 To solve this problem, you can get more tokens delegated until the total stake of your validator is more than the minimum stake of an `active` validator using the following command
 ```shell
@@ -535,7 +535,7 @@ If the problem still persists, please make sure you have enough tokens delegated
 ### How can I check my validator info such as voting-power?
 
 There are three ways to check it:
-* [Stratos Explorer](https://big-dipper-test.thestratos.org/validators)
+* [Stratos Explorer](https://explorer-tropos.thestratos.org/validators)
 
 * `status` Command
   ```shell
