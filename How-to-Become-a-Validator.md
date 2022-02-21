@@ -10,7 +10,7 @@ A full-node is a program that fully validates transactions and blocks of a block
 
 The weight(i.e. voting power) of a validator is determined by the total amount of staking tokens(STOS) bonded as collateral. 
 These bonded staking tokens can be self-delegated directly by the validator or delegated to the validator by any tokens holders(`delegators`). 
-Not all the validator candidates will actively participate in block processing. Currently, only the most staked 64 validators, sorted by their weight(voting power), will be in the `active` list and thus gain block rewards. 
+Not all the validator candidates will actively participate in block processing. Currently, only the most staked 100 validators, sorted by their weight(voting power), will be in the `active` list and thus gain block rewards. 
 
 If the active validators double sign, are frequently offline or do not participate in governance, their staked tokens will be slashed as penalty, which depends on the severity of the violation.
 
@@ -287,7 +287,7 @@ $ ./stchaincli query staking validators --chain-id=test-chain
 ```
 > As an active validator, the value of status should be 2 and jailed is false.
 
-> From all validator candidates, only the top 64 validators with the most total stake are the active validators. If a validator's total stake falls below the top 64, then that validator loses their validator privileges. The validator cannot participate in consensus until the stake is high enough to be in the top 64. In [`Stratos Exporer`](https://explorer-tropos.thestratos.org/), the validator is shown in `inactive` list, but not `active` list.
+> From all validator candidates, only the top 100 validators with the most total stake are the active validators. If a validator's total stake falls below the top 100, then that validator loses their validator privileges. The validator cannot participate in consensus until the stake is high enough to be in the top 100. In [`Stratos Exporer`](https://explorer-tropos.thestratos.org/), the validator is shown in `inactive` list, but not `active` list.
 
 
 ## 8. Validator Operations
@@ -487,8 +487,8 @@ You need to delegate more tokens to this validator until the amount of stake is 
 
 > Note, min-self-delegation=1 means the minimum amount of stake is 1000000ustos.
 
-In addition, since we limited the number of active validators to the most staked 64 candidates, if your validator's total stake less than that of the 64th validator, your validator will lose its validator privileges and will not display in the `active` validator set. 
-The minimum stake of an `active` validator(stake of the 64th validator) can can be found at [`Stratos Exporer`](https://explorer-tropos.thestratos.org/).
+In addition, since we limited the number of active validators to the most staked 100 candidates, if your validator's total stake less than that of the 100th validator, your validator will lose its validator privileges and will not display in the `active` validator set. 
+The minimum stake of an `active` validator(stake of the 100th validator) can can be found at [`Stratos Exporer`](https://explorer-tropos.thestratos.org/).
 
 To solve this problem, you can get more tokens delegated until the total stake of your validator is more than the minimum stake of an `active` validator using the following command
 ```shell
@@ -637,7 +637,7 @@ There are three ways to check it:
 
 There's no limitation for delegating the validator, but a tiny amount of delegation may be ignored by the algorithm when distributing rewards.
 
-When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 64 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100,000,000,000ustos (100STOS) when you create your validator.
+When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 100 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100,000,000,000ustos (100STOS) when you create your validator.
 
      `--min-self-delegation=1` means `1000,000ustos`
 
