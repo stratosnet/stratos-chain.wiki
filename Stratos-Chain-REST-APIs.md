@@ -2642,7 +2642,7 @@ Response Example:
 <br>
 
 <details>
-    <summary><code>GET /pot/report/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; get a volume report tx</summary>
+    <summary><code>GET /pot/report/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Query a volume report tx</summary>
 
 Request Example:
 ```http request
