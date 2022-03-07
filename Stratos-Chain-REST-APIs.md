@@ -2247,7 +2247,7 @@ Response Example:
 <br>
 
 <details>
-    <summary><code> GET /register/resource-nodes/?network=<resource node network-id></code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
+    <summary><code> GET /register/resource-nodes/?network={resource node network-id} </code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
 
 > the format of `resource node network-id` is `snode:<P2PAddress>@<NetworkAddress>:<Port>`. The `P2PAddress`, `NetworkAddress` as well as `Port`
 can be found in the `configs/config.yaml` file of this resource node.
