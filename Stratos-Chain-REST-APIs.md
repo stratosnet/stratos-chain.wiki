@@ -2247,56 +2247,40 @@ Response Example:
 <br>
 
 <details>
-    <summary><code> GET /register/resource-nodes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
+    <summary><code> GET /register/resource-nodes/?network=<resource node network-id></code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
 
-Request Example:
+> the format of `resource node network-id` is snode:<P2PAddress>@<NetworkAddress>:<Port>. The `P2PAddress`, `NetworkAddress` as well as `Port`
+can be found in the `configs/config.yaml` file of this resource node.
+
+
+Request Example: 
 ```http request
-https://rest-tropos.thestratos.org/register/resource-nodes
+https://rest-tropos.thestratos.org/register/resource-nodes?network=snode:stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6@127.0.0.1:9082
 ```
 Response Example:
 ```json
 {
-    "height": "69",
+    "height": "52591",
     "result": [
         {
-            "network_id": "sdm://resourceNode_2@54.212.112.93:8888",
-            "pubkey": {
-                "type": "tendermint/PubKeySecp256k1",
-                "value": "A/Ho01msKWRpFV9217nd/3k6Bt5OA3DZ4pNhbKKK3SEW"
-            },
-            "suspend": false,
-            "status": 2,
-            "tokens": "100000000000",
-            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
-            "description": {
-                "moniker": "resourceNode_2",
-                "identity": "",
-                "website": "",
-                "security_contact": "",
-                "details": ""
-            },
-            "node_type": "7",
-            "creation_time": "0001-01-01T00:00:00Z"
-        },
-        {
-            "network_id": "sdm://resourceNode_1@54.212.112.93:8888",
+            "network_id": "snode:stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6@127.0.0.1:9082",
             "pubkey": {
                 "type": "tendermint/PubKeyEd25519",
-                "value": "mAaIUxt077UhHvGNEiL2gd9kW8puqIj4+qhh7nf40mA="
+                "value": "Z6EtFxRQ4N5TZ520tFWUIdN6xcq/y977YYgQMpNvTkk="
             },
             "suspend": false,
             "status": 2,
-            "tokens": "100000000000",
-            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "tokens": "1000000000",
+            "owner_address": "st1ppcc7hmgwnr6e67ad4tcxxyskqpahuc2y4w7yq",
             "description": {
-                "moniker": "resourceNode_1",
+                "moniker": "stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6",
                 "identity": "",
                 "website": "",
                 "security_contact": "",
                 "details": ""
             },
-            "node_type": "4",
-            "creation_time": "0001-01-01T00:00:00Z"
+            "node_type": "storage",
+            "creation_time": "2022-03-04T03:33:19.727177241Z"
         }
     ]
 }
