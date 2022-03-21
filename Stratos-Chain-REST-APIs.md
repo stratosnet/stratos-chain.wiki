@@ -2247,40 +2247,38 @@ Response Example:
 <br>
 
 <details>
-    <summary><code> GET /register/resource-nodes/?network={resource node network-id} </code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered resource nodes</summary>
-
-> the format of `resource node network-id` is `snode:<P2PAddress>@<NetworkAddress>:<Port>`. The `P2PAddress`, `NetworkAddress` as well as `Port`
-can be found in the `configs/config.yaml` file of this resource node.
+    <summary><code> GET /register/resource-nodes/?network={resource node network address} </code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of a registered 
+resource node</summary>
 
 
 Request Example: 
 ```http request
-https://rest-tropos.thestratos.org/register/resource-nodes?network=snode:stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6@127.0.0.1:9082
+https://rest-tropos.thestratos.org/register/resource-nodes?network=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
 ```
 Response Example:
 ```json
 {
-    "height": "52591",
+    "height": "631",
     "result": [
         {
-            "network_id": "snode:stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6@127.0.0.1:9082",
+            "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
             "pubkey": {
                 "type": "tendermint/PubKeyEd25519",
-                "value": "Z6EtFxRQ4N5TZ520tFWUIdN6xcq/y977YYgQMpNvTkk="
+                "value": "2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="
             },
-            "suspend": false,
+            "suspend": true,
             "status": 2,
             "tokens": "1000000000",
-            "owner_address": "st1ppcc7hmgwnr6e67ad4tcxxyskqpahuc2y4w7yq",
+            "owner_address": "st1jn9skjsnxv26mekd8eu8a8aquh34v0m4mwgahg",
             "description": {
-                "moniker": "stsdsp2p1faej5w4q6hgnt0ft598dlm408g4p747ymg5jq6",
+                "moniker": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
                 "identity": "",
                 "website": "",
                 "security_contact": "",
                 "details": ""
             },
-            "node_type": "storage",
-            "creation_time": "2022-03-04T03:33:19.727177241Z"
+            "node_type": 4,
+            "creation_time": "2022-03-18T19:45:18.088917688Z"
         }
     ]
 }
@@ -2289,48 +2287,29 @@ Response Example:
 <br>
 
 <details>
-    <summary><code> GET /register/indexing-nodes</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of all registered indexing nodes</summary>
+    <summary><code> GET /register/indexing-nodes?network={meta node network address}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Get info of a registered meta node</summary>
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/register/indexing-nodes
+https://rest-tropos.thestratos.org/register/indexing-nodes?network=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh
 ```
 Response Example:
 ```json
 {
-    "height": "79",
+    "height": "615",
     "result": [
         {
-            "network_id": "sdm://indexingNode_1@54.212.112.93:8888",
+            "network_address": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
             "pubkey": {
                 "type": "tendermint/PubKeyEd25519",
-                "value": "CFAvlMr4y3bw7AFDqRjk1oyYCqOw9Cv/m+uFXmw6aGo="
+                "value": "EgDaa0Bs5VtPr6PkKj6M7uV0fNgLchBhdh5Q1eoTNvU="
             },
             "suspend": false,
             "status": 2,
             "tokens": "100000000000",
-            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
+            "owner_address": "st19xj99y6tq97kakz2mldr6awmn4s9kqx7t8qvrs",
             "description": {
-                "moniker": "indexingNode_1",
-                "identity": "",
-                "website": "",
-                "security_contact": "",
-                "details": ""
-            },
-            "creation_time": "0001-01-01T00:00:00Z"
-        },
-        {
-            "network_id": "sdm://stsdsp2p1rxus8f86eqmssqu8vlpj50gd7pqe0r5y6ss923@54.212.112.93:8888",
-            "pubkey": {
-                "type": "tendermint/PubKeyEd25519",
-                "value": "RHK84zZvN8VNe8iAOtLtUcrgyNAGWqKn5vQ4tOY4JAM="
-            },
-            "suspend": false,
-            "status": 2,
-            "tokens": "100000000000",
-            "owner_address": "st1qzx8na3ujlaxstgcyguudaecr6mpsemflhhzua",
-            "description": {
-                "moniker": "stratos-foundation",
+                "moniker": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
                 "identity": "",
                 "website": "",
                 "security_contact": "",
