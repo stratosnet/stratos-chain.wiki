@@ -2267,7 +2267,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317//cosmos/mint/v1beta1/inflation
+http://127.0.0.1:1317/cosmos/mint/v1beta1/inflation
  or
 http://127.0.0.1:1317/minting/inflation
 ```
@@ -2305,7 +2305,6 @@ Response Example:
 
 <details>
     <summary><code>GET /cosmos/slashing/v1beta1/signing_infos</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries signing info of all validators</summary>
-
 
     Alias: /slashing/signing_infos
 Request Example:
