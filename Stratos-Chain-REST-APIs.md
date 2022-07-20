@@ -5383,40 +5383,6 @@ Response Example:
 
 
 <details>
-    <summary><code>GET /register/resource-count</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current total number of resource nodes</summary>
-
-Request Example:
-```http request
-https://rest-tropos.thestratos.org/register/resource-count
-```
-Response Example:
-```json
-{
-    "height": "1596",
-    "result": "1"
-}
-```
-</details>
-<br>
-
-<details>
-    <summary><code>GET /register/meta-count</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current total number of meta nodes</summary>
-
-Request Example:
-```http request
-https://rest-tropos.thestratos.org/register/meta-count
-```
-Response Example:
-```json
-{
-    "height": "1631",
-    "result": "4"
-}
-```
-</details>
-<br>
-
-<details>
     <summary><code>GET /pot/slashing/{walletAddress} [?height={BlockHeight}, optional]</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries owner's Pot slashing info at a specific height</summary>
 
 Request Example:
