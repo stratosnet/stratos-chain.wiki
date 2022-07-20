@@ -21,7 +21,7 @@ The following comparison demonstrates we can get the same response in both metho
 ## REST API
 Http `POST` request
 ```http request
-http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
+https://rest-tropos.thestratos.org/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
 ```
 Request body
 ```json
@@ -137,7 +137,7 @@ Output
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/node_info
+https://rest-tropos.thestratos.org/node_info
 ```
 Response Example:
 ```json
@@ -311,7 +311,7 @@ Tendermint APIs, such as query blocks, transactions and validator set
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/syncing
+https://rest-tropos.thestratos.org/syncing
 ```
 Response Example:
 ```json
@@ -327,7 +327,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/blocks/latest
+https://rest-tropos.thestratos.org/blocks/latest
 ```
 Response Example:
 ```json
@@ -400,7 +400,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/validatorsets/latest
+https://rest-tropos.thestratos.org/validatorsets/latest
 ```
 Response Example:
 ```json
@@ -435,7 +435,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/auth/v1beta1/accounts
+https://rest-tropos.thestratos.org/cosmos/auth/v1beta1/accounts
 ```
 Response Example:
 ```json
@@ -633,7 +633,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/auth/v1beta1/accounts/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/cosmos/auth/v1beta1/accounts/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 ```
 Response Example:
 ```json
@@ -658,7 +658,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/auth/v1beta1/params
+https://rest-tropos.thestratos.org/cosmos/auth/v1beta1/params
 ```
 Response Example:
 ```json
@@ -682,7 +682,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/auth/accounts/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/auth/accounts/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 ```
 Response Example:
 ```json
@@ -716,9 +716,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/bank/v1beta1/balances/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/balances/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 or 
-http://127.0.0.1:1317/bank/balances/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/bank/balances/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 ```
 Response Example:
 ```json
@@ -747,7 +747,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/bank/v1beta1/params
+https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/params
 ```
 Response Example:
 ```json
@@ -768,9 +768,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/bank/v1beta1/supply
+https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/supply
 or
-http://127.0.0.1:1317/bank/total
+https://rest-tropos.thestratos.org/bank/total
 ```
 Response Example:
 ```json
@@ -803,9 +803,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/bank/v1beta1/supply/ustos
+https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/supply/ustos
 or
-http://127.0.0.1:1317/bank/total/ustos
+https://rest-tropos.thestratos.org/bank/total/ustos
 ```
 Response Example:
 ```json
@@ -827,7 +827,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
+https://rest-tropos.thestratos.org/bank/accounts/st1jfv3lyd67w5uywzywlsvgnym0hh9sqlujrw5l6/transfers
 ```
 Request Body
 ```json
@@ -903,7 +903,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/community_pool
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/community_pool
 ```
 Response Example:
 ```json
@@ -928,7 +928,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
 ```
 Response Example:
 ```json
@@ -964,7 +964,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/delegators/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk/rewards/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk/rewards/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
 ```
 Response Example:
 ```json
@@ -987,7 +987,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
 ```
 
 Response Example:
@@ -1008,7 +1008,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/withdraw_address
+https://rest-tropos.thestratos.org/distribution/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/withdraw_address
 ```
 
 Response Example:
@@ -1026,7 +1026,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/commission
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/commission
 ```
 Response Example:
 ```json
@@ -1050,7 +1050,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
 ```
 Response Example:
 ```json
@@ -1084,9 +1084,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/outstanding_rewards
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/outstanding_rewards
 or
-http://127.0.0.1:1317/distribution/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/outstanding_rewards
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/outstanding_rewards
 ```
 Response Example:
 ```json
@@ -1109,7 +1109,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/rewards
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/rewards
 ```
 Response Example:
 ```json
@@ -1134,9 +1134,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/params
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/params
 or 
-http://127.0.0.1:1317/distribution/parameters
+https://rest-tropos.thestratos.org/distribution/parameters
 ```
 Response Example:
 ```json
@@ -1158,7 +1158,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/slashes
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/slashes
 ```
 Response Example:
 ```json
@@ -1184,7 +1184,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards
+https://rest-tropos.thestratos.org/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards
 ```
 Request Body
 ```json
@@ -1244,7 +1244,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
+https://rest-tropos.thestratos.org/distribution/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/rewards/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
 ```
 Request Body
 ```json
@@ -1303,7 +1303,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f/withdraw_address
+https://rest-tropos.thestratos.org/distribution/delegators/st1wkya79c9dvqrwc7um4n9vljc0duds3z5y56j7f/withdraw_address
 ```
 Request Body
 ```json
@@ -1362,7 +1362,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/rewards
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/rewards
 ```
 Request Body
 ```json
@@ -1432,7 +1432,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals
+https://rest-tropos.thestratos.org/gov/proposals
 ```
 Response Example:
 ```json
@@ -1531,7 +1531,7 @@ Parameters:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals?status=PROPOSAL_STATUS_UNSPECIFIED
+https://rest-tropos.thestratos.org/gov/proposals?status=PROPOSAL_STATUS_UNSPECIFIED
 ```
 Response Example:
 ```json
@@ -1591,9 +1591,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/gov/v1beta1/proposals/2
+https://rest-tropos.thestratos.org/cosmos/gov/v1beta1/proposals/2
 or
-http://127.0.0.1:1317/gov/proposals/2
+https://rest-tropos.thestratos.org/gov/proposals/2
 ```
 Response Example:
 ```json
@@ -1640,7 +1640,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals/1/proposer
+https://rest-tropos.thestratos.org/gov/proposals/1/proposer
 ```
 Response Example:
 ```json
@@ -1666,7 +1666,7 @@ Request Example:
 ```
 
 ```http request
-http://127.0.0.1:1317/cosmos/gov/v1beta1/params/deposit
+https://rest-tropos.thestratos.org/cosmos/gov/v1beta1/params/deposit
 ```
 Response Example:
 ```json
@@ -1702,9 +1702,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/gov/v1beta1/proposals/2/deposits
+https://rest-tropos.thestratos.org/cosmos/gov/v1beta1/proposals/2/deposits
 or
-http://127.0.0.1:1317/gov/proposals/2/deposits
+https://rest-tropos.thestratos.org/gov/proposals/2/deposits
 ```
 Response Example:
 ```json
@@ -1738,9 +1738,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/gov/v1beta1/proposals/2/deposits/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/cosmos/gov/v1beta1/proposals/2/deposits/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 or
-http://127.0.0.1:1317/gov/proposals/2/deposits/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/gov/proposals/2/deposits/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 ```
 Response Example:
 ```json
@@ -1768,9 +1768,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals/1/votes
+https://rest-tropos.thestratos.org/gov/proposals/1/votes
 or
-http://127.0.0.1:1317/gov/proposals/1/votes
+https://rest-tropos.thestratos.org/gov/proposals/1/votes
 ```
 Response Example:
 ```json
@@ -1812,9 +1812,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/gov/v1beta1/proposals/1/votes/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/cosmos/gov/v1beta1/proposals/1/votes/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 or
-http://127.0.0.1:1317/gov/proposals/1/votes/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/gov/proposals/1/votes/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
 ```
 Response Example:
 ```json
@@ -1843,9 +1843,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/gov/v1beta1/proposals/1/tally
+https://rest-tropos.thestratos.org/cosmos/gov/v1beta1/proposals/1/tally
 or
-http://127.0.0.1:1317/gov/proposals/1/tally
+https://rest-tropos.thestratos.org/gov/proposals/1/tally
 ```
 Response Example:
 ```json
@@ -1866,7 +1866,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/parameters/deposit
+https://rest-tropos.thestratos.org/gov/parameters/deposit
 ```
 Response Example:
 ```json
@@ -1891,7 +1891,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/parameters/tallying
+https://rest-tropos.thestratos.org/gov/parameters/tallying
 ```
 Response Example:
 ```json
@@ -1912,7 +1912,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/parameters/voting
+https://rest-tropos.thestratos.org/gov/parameters/voting
 ```
 Response Example:
 ```json
@@ -1932,7 +1932,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals
+https://rest-tropos.thestratos.org/gov/proposals
 ```
 Request Body:
 ```json
@@ -2011,7 +2011,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals/param_change
+https://rest-tropos.thestratos.org/gov/proposals/param_change
 ```
 Request Body:
 ```json
@@ -2103,7 +2103,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals/1/deposits
+https://rest-tropos.thestratos.org/gov/proposals/1/deposits
 ```
 Request Body:
 ```json
@@ -2173,7 +2173,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/gov/proposals/1/votes
+https://rest-tropos.thestratos.org/gov/proposals/1/votes
 ```
 Request Body:
 ```json
@@ -2240,9 +2240,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/mint/v1beta1/params
+https://rest-tropos.thestratos.org/cosmos/mint/v1beta1/params
 or 
-http://127.0.0.1:1317/minting/parameters
+https://rest-tropos.thestratos.org/minting/parameters
 ```
 Response Example:
 ```json
@@ -2267,9 +2267,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/mint/v1beta1/inflation
+https://rest-tropos.thestratos.org/cosmos/mint/v1beta1/inflation
  or
-http://127.0.0.1:1317/minting/inflation
+https://rest-tropos.thestratos.org/minting/inflation
 ```
 Response Example:
 ```json
@@ -2286,9 +2286,9 @@ Response Example:
     Alias: /minting/annual-provisions
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/mint/v1beta1/annual_provisions
+https://rest-tropos.thestratos.org/cosmos/mint/v1beta1/annual_provisions
 or 
-http://127.0.0.1:1317/minting/annual-provisions
+https://rest-tropos.thestratos.org/minting/annual-provisions
 ```
 Response Example:
 ```json
@@ -2309,9 +2309,9 @@ Response Example:
     Alias: /slashing/signing_infos
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/slashing/v1beta1/signing_infos
+https://rest-tropos.thestratos.org/cosmos/slashing/v1beta1/signing_infos
 or 
-http://127.0.0.1:1317/slashing/signing_infos
+https://rest-tropos.thestratos.org/slashing/signing_infos
 ```
 Response Example:
 ```json
@@ -2342,9 +2342,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/slashing/v1beta1/params
+https://rest-tropos.thestratos.org/cosmos/slashing/v1beta1/params
 or
-http://127.0.0.1:1317/slashing/parameters
+https://rest-tropos.thestratos.org/slashing/parameters
 ```
 Response Example:
 ```json
@@ -2366,7 +2366,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/slashing/v1beta1/signing_infos/stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj
+https://rest-tropos.thestratos.org/cosmos/slashing/v1beta1/signing_infos/stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj
 ```
 Response Example:
 ```json
@@ -2390,7 +2390,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/unjail
+https://rest-tropos.thestratos.org/slashing/validators/stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p/unjail
 ```
 Request Body
 ```shell
@@ -2453,9 +2453,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317//cosmos/staking/v1beta1/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7
+https://rest-tropos.thestratos.org//cosmos/staking/v1beta1/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7
 or
-http://127.0.0.1:1317/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
+https://rest-tropos.thestratos.org/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
 ```
 Response Example:
 ```json
@@ -2487,7 +2487,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/delegations/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/delegations/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
 ```
 Response Example:
 ```json
@@ -2516,7 +2516,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/staking/redelegations
+https://rest-tropos.thestratos.org/staking/redelegations
 ```
 Response Example:
 ```json
@@ -2549,7 +2549,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/redelegations
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/redelegations
 ```
 Response Example:
 ```json
@@ -2600,9 +2600,9 @@ Response Example:
     
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/unbonding_delegations
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/unbonding_delegations
 or
-http://127.0.0.1:1317/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/unbonding_delegations
+https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/unbonding_delegations
 ```
 Response Example:
 ```json
@@ -2635,7 +2635,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh/unbonding_delegations/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
+https://rest-tropos.thestratos.org/staking/delegators/st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh/unbonding_delegations/stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u
 ```
 Response Example:
 ```json
@@ -2664,9 +2664,9 @@ Response Example:
     Alias: /staking/delegators/{delegatorAddr}/validators
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
 or
-http://127.0.0.1:1317/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
+https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
 ```
 Response Example:
 ```json
@@ -2717,9 +2717,9 @@ Response Example:
     Alias: /staking/delegators/{delegatorAddr}/validators/{validatorAddr}
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
 or
-http://127.0.0.1:1317/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
 ```
 Response Example:
 ```json
@@ -2765,9 +2765,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/validators
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators
 or
-http://127.0.0.1:1317/staking/validators
+https://rest-tropos.thestratos.org/staking/validators
 ```
 
 
@@ -2824,9 +2824,9 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
 or
-http://127.0.0.1:1317/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
 ```
 Response Example:
 ```json
@@ -2871,9 +2871,9 @@ Response Example:
     Alias: /staking/validators/{validatorAddr}/delegations
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations
 or
-http://127.0.0.1:1317/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations
+https://rest-tropos.thestratos.org/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations
 ```
 Response Example:
 ```json
@@ -2916,7 +2916,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7
 ```
 Response Example:
 ```json
@@ -2943,7 +2943,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/unbonding_delegation
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/unbonding_delegation
 ```
 Response Example:
 ```json
@@ -2972,9 +2972,9 @@ Response Example:
     Alias: /staking/validators/{validatorAddr}/unbonding_delegations
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/unbonding_delegations
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/unbonding_delegations
 or
-http://127.0.0.1:1317/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/unbonding_delegations
+https://rest-tropos.thestratos.org/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/unbonding_delegations
 ```
 Response Example:
 ```json
@@ -3008,9 +3008,9 @@ Response Example:
     Alias: /staking/pool
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/pool
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/pool
 or
-http://127.0.0.1:1317/staking/pool
+https://rest-tropos.thestratos.org/staking/pool
 ```
 Response Example:
 ```json
@@ -3030,9 +3030,9 @@ Response Example:
     Alias: /staking/parameters
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/params
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/params
 or
-http://127.0.0.1:1317/staking/parameters
+https://rest-tropos.thestratos.org/staking/parameters
 ```
 Response Example:
 ```json
@@ -3054,7 +3054,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/staking/v1beta1/historical_info/3810
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/historical_info/3810
 ```
 Response Example:
 ```json
@@ -3130,7 +3130,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/delegations
+https://rest-tropos.thestratos.org/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/delegations
 ```
 Request Body:
 ```json
@@ -3198,7 +3198,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/unbonding_delegations
+https://rest-tropos.thestratos.org/staking/delegators/st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2/unbonding_delegations
 ```
 Request Body:
 ```json
@@ -3266,7 +3266,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/staking/delegators/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76/redelegations
+https://rest-tropos.thestratos.org/staking/delegators/st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76/redelegations
 ```
 Request Body:
 ```json
@@ -3341,7 +3341,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/blocks/latest
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/blocks/latest
 ```
 Response Example:
 ```json
@@ -3415,7 +3415,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/blocks/4500
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/blocks/4500
 ```
 
 Response Example:
@@ -3491,7 +3491,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/node_info
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/node_info
 ```
 
 Response Example:
@@ -4165,7 +4165,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/syncing
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/syncing
 ```
 Response Example:
 ```json
@@ -4184,7 +4184,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/validatorsets/latest
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/validatorsets/latest
 ```
 Response Example:
 ```json
@@ -4217,7 +4217,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/base/tendermint/v1beta1/validatorsets/4500
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/validatorsets/4500
 ```
 Response Example:
 ```json
@@ -4253,7 +4253,7 @@ Search, encode, or broadcast transactions.
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/tx/v1beta1/txs?events=tx.height=354
+https://rest-tropos.thestratos.org/cosmos/tx/v1beta1/txs?events=tx.height=354
 ```
 Response Example:
 ```json
@@ -4561,7 +4561,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/cosmos/tx/v1beta1/txs/B706367CB128CA4F993FD2AA94729C1EF36C3172FF226D07B9FB638663BB0150
+https://rest-tropos.thestratos.org/cosmos/tx/v1beta1/txs/B706367CB128CA4F993FD2AA94729C1EF36C3172FF226D07B9FB638663BB0150
 ```
 Response Example:
 ```json
@@ -4868,7 +4868,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/staking
+https://rest-tropos.thestratos.org/register/staking
 ```
 Response Example:
 ```json
@@ -4906,7 +4906,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/params
+https://rest-tropos.thestratos.org/register/params
 ```
 Response Example:
 ```json
@@ -4929,7 +4929,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/resource-node/stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
+https://rest-tropos.thestratos.org/register/resource-node/stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
 ```
 Response Example:
 ```json
@@ -4965,7 +4965,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/meta-node/stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh9fuh
+https://rest-tropos.thestratos.org/register/meta-node/stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh9fuh
 ```
 Response Example:
 ```json
@@ -5000,7 +5000,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/staking/address/stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem
+https://rest-tropos.thestratos.org/register/staking/address/stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem
 ```
 Response Example:
 ```json
@@ -5048,7 +5048,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/staking/owner/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+https://rest-tropos.thestratos.org/register/staking/owner/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
 ```
 Response Example:
 ```json
@@ -5195,7 +5195,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/resource-count
+https://rest-tropos.thestratos.org/register/resource-count
 ```
 Response Example:
 ```json
@@ -5213,7 +5213,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/register/meta-count
+https://rest-tropos.thestratos.org/register/meta-count
 ```
 Response Example:
 ```json
@@ -5230,20 +5230,20 @@ Response Example:
 ## Proof of Traffic (PoT)
 
 <details>
-    <summary><code> GET /pot/report/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries Pot rewards info of all wallet addresses at a specific epoch</summary>
+    <summary><code> GET /pot/report/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries Pot volume report info at a specific epoch</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/report/epoch/3
+https://rest-tropos.thestratos.org/pot/report/epoch/1
 ```
 Response Example:
 ```json
 {
-    "height": "2509",
+    "height": "1358",
     "result": {
-        "reporter": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
-        "report_reference": "report for epoch 3",
-        "tx_hash": "F00EDCD38053883D0C9CB617581F352DEE7684404E662FD956247F3A58FCEA9A"
+        "reporter": "stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem",
+        "report_reference": " report for epoch 1",
+        "tx_hash": "CF404452FF47EDCA99787FD5E79355D7A3BDB0E65E6FE3A54F4914F0E9EE0DF6"
     }
 }
 ```
@@ -5256,7 +5256,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/epoch/3?wallet_address=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+https://rest-tropos.thestratos.org/pot/rewards/epoch/3?wallet_address=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
 ```
 Response Example:
 ```json
@@ -5291,7 +5291,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/wallet/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+https://rest-tropos.thestratos.org/pot/rewards/wallet/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
 ```
 Response Example:
 ```json
@@ -5323,7 +5323,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/rewards/wallet/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw?epoch=50
+https://rest-tropos.thestratos.org/pot/rewards/wallet/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw?epoch=50
 ```
 Response Example:
 ```json
@@ -5351,13 +5351,77 @@ Response Example:
 </details>
 <br>
 
+<details>
+    <summary><code> GET /pot/rewards/wallet/{walletAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current owner's Pot rewards info</summary>
+
+Request Example:
+```http request
+https://rest-tropos.thestratos.org/pot/rewards/wallet/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+```
+Response Example:
+```json
+{
+    "height": "1567",
+    "result": {
+        "wallet_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
+        "MatureTotalReward": [],
+        "ImmatureTotalReward": [
+            {
+                "denom": "ustos",
+                "amount": "3168"
+            },
+            {
+                "denom": "utros",
+                "amount": "48000000355"
+            }
+        ]
+    }
+}
+```
+</details>
+<br>
+
+
+<details>
+    <summary><code>GET /register/resource-count</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current total number of resource nodes</summary>
+
+Request Example:
+```http request
+https://rest-tropos.thestratos.org/register/resource-count
+```
+Response Example:
+```json
+{
+    "height": "1596",
+    "result": "1"
+}
+```
+</details>
+<br>
+
+<details>
+    <summary><code>GET /register/meta-count</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current total number of meta nodes</summary>
+
+Request Example:
+```http request
+https://rest-tropos.thestratos.org/register/meta-count
+```
+Response Example:
+```json
+{
+    "height": "1631",
+    "result": "4"
+}
+```
+</details>
+<br>
 
 <details>
     <summary><code>GET /pot/slashing/{walletAddress} [?height={BlockHeight}, optional]</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries owner's Pot slashing info at a specific height</summary>
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/slashing/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw?height=2650
+https://rest-tropos.thestratos.org/pot/slashing/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw?height=2650
 ```
 Response Example:
 ```json
@@ -5374,7 +5438,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/pot/params
+https://rest-tropos.thestratos.org/pot/params
 ```
 Response Example:
 ```json
@@ -5503,7 +5567,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/sds/simulatePrepay/8000000000
+https://rest-tropos.thestratos.org/sds/simulatePrepay/8000000000
 ```
 Response Example:
 ```json
@@ -5520,7 +5584,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/sds/uozPrice
+https://rest-tropos.thestratos.org/sds/uozPrice
 ```
 Response Example:
 ```json
@@ -5537,7 +5601,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/sds/uozSupply
+https://rest-tropos.thestratos.org/sds/uozSupply
 ```
 Response Example:
 ```json
@@ -5557,7 +5621,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/sds/params
+https://rest-tropos.thestratos.org/sds/params
 ```
 Response Example:
 ```json
@@ -5585,7 +5649,7 @@ Search, encode, or broadcast transactions.
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/txs/0CA946EBB823903004056BEA3CFAFE4F184EF616D72F38433763006534AA0E2E
+https://rest-tropos.thestratos.org/txs/0CA946EBB823903004056BEA3CFAFE4F184EF616D72F38433763006534AA0E2E
 ```
 Response Example:
 ```json
@@ -5696,7 +5760,7 @@ parameters
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
+https://rest-tropos.thestratos.org/txs?message.action=send&message.sender=st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s
 ```
 Response Example:
 ```json
@@ -5809,7 +5873,7 @@ Response Example:
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/txs
+https://rest-tropos.thestratos.org/txs
 ```
 The tx must be a signed StdTx. The supported broadcast modes include "block"(return after tx commit), "sync"(return afer CheckTx) and "async"(return right away).
 Request Body:
@@ -5915,7 +5979,7 @@ Response Example:
 
 Check this Tx
 ```http request
-http://127.0.0.1:1317/txs/3F96F021622ED95820D425522319FBE9C4510200FB18A2E18D75A209ABF05323
+https://rest-tropos.thestratos.org/txs/3F96F021622ED95820D425522319FBE9C4510200FB18A2E18D75A209ABF05323
 ```
 Response
 ```json
@@ -6012,7 +6076,7 @@ Response
 
 Check this block
 ```http request
-http://127.0.0.1:1317/blocks/3495
+https://rest-tropos.thestratos.org/blocks/3495
 ```
 Response
 ```json
@@ -6088,7 +6152,7 @@ Response
 
 Request Example:
 ```http request
-http://127.0.0.1:1317/txs/decode
+https://rest-tropos.thestratos.org/txs/decode
 ```
 Request Body:
 ```json
