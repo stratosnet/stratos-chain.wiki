@@ -5230,7 +5230,7 @@ Response Example:
 ## Proof of Traffic (PoT)
 
 <details>
-    <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries Pot rewards info of all wallet addresses at a specific epoch</summary>
+    <summary><code> GET /pot/report/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries Pot rewards info of all wallet addresses at a specific epoch</summary>
 
 Request Example:
 ```http request
