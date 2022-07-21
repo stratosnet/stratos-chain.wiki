@@ -20,7 +20,7 @@ In order to become a validator, First you have installed and run a Stratos-chain
 The following instructions assume you have successfully run a Stratos-chain full-node and followed our instructions by default.
 
 ## 1. Get Connected to Stratos-chain Testnet
-please refer to [Tropos Incentive Testnet](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet) to
+please refer to [Tropos Incentive Testnet](https://github.com/stratosnet/sds/wiki/Tropos-Incentive-Testnet#Topics) to
 - [x] download related files
 - [x] start your Stratos-chain full-node and catch up to the latest block height(synchronization)
 - [x] create your Stratos-chain Wallet
@@ -151,7 +151,6 @@ Where:
 Example:
 ```shell
 $ ./stchaind tx staking create-validator \
-./stchaind tx staking create-validator \
 --amount=100000000000ustos \
 --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
 --moniker="myValidator" \
@@ -263,7 +262,7 @@ We listed some examples of commonly used commands for validators
 > The current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page.
 > In the testing phase, `--keyring-backend=test`
 
-* [`staking` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part1)#staking-module)
+* [`staking` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#staking-module)
 
   responsible for the proof of stake (PoS) layer of the Stratos-chain. It contains create/edit validator as well as delegation operations.
 
@@ -340,7 +339,7 @@ We listed some examples of commonly used commands for validators
   ./stchaind query staking validators --chain-id=test-chain
   ``` 
 
-* [`distribution` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part1)#distribution-module)
+* [`distribution` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#distribution-module)
 
   responsible for distributing staking rewards between validators, delegators, and the Community Pool. It contains operations to claim rewards form a validator and specially, query all slashes of a validator. You cannot withdraw a part of reward. Every time you withdraw, all reward will be withdrawn.
 
@@ -394,7 +393,7 @@ We listed some examples of commonly used commands for validators
   ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=test-chain
   ``` 
 
-* [`slashing` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part1)#slashing-module)
+* [`slashing` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#slashing-module)
 
   responsible for enabling Stratos Chain to penalize any validator for an attributable violation of protocol rules by slashing (i.e. partially destroying) the bonded tokens. We usually use `unjail` command to un-jail a validator and Information about validator's liveness activity is tracked through `signing-info`.
 
@@ -413,9 +412,8 @@ We listed some examples of commonly used commands for validators
   ``` 
 
 You can find all detailed explanations at
-* [Stratos-chain 'stchaind' Commands(Part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60./stchaind%60-Commands(Part1))
-* [Stratos-chain 'stchaind' Commands(Part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part2))
-* [Stratos-chain 'stchaind' Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+* [Stratos-chain 'stchaind' Commands(part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1))
+* [Stratos-chain 'stchaind' Commands(part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2))
 * [Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
 ## 9. Slashing
@@ -424,7 +422,7 @@ You can find all detailed explanations at
 
 * Double-sign: occurs when a validating entity (private key) submits two signed messages for the same block. `double-sign` makes it more difficult for the network to reach consensus.
   The system will then permanently burn ("slash") that validator's total delegations (stake-backing) by the parameter `SlashFractionDoubleSign`(5% currently).
-  All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be [`tombstoned`](https://docs.cosmos.network/v0.42/modules/slashing/07_tombstone.html),
+  All delegators to an offending validator will lose 5% of all STOSs delegated to this validator. At this point the validator will be [`tombstoned`](https://docs.cosmos.network/v0.45/modules/slashing/07_tombstone.html),
   which means the validator will be permanently removed from the active validator set, and can never unjail.
 
 * Unavailability(Downtime): It occurs when a validator is unavailable to sign transactions on a blockchain for a certain period of time.
@@ -492,7 +490,7 @@ This means the validator is `jailed` and the validator status is `unbonding`.
 
 Except for `double-sign`, you have to wait for your node finishes catch-up and wait at least 10 minutes(downtime jail duration).
 
-Then, you can [unjail your validator](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(Part1)#-unjail).
+Then, you can [unjail your validator](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#-unjail).
 
 Finally, check your validator again to see if the validator's voting-power is back.
 
