@@ -105,15 +105,15 @@ pagination:
 
 
 ```shell
-./stchaind query account st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+./stchaind query account st1kz0jh90s94lx695as48udqvr2syhs7nlrc5uaz
 |
-'@type': /stratos.types.v1.EthAccount
-base_account:
-  account_number: "1"
-  address: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
-  pub_key: null
-  sequence: "0"
-code_hash: 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
+'@type': /cosmos.auth.v1beta1.BaseAccount
+account_number: "4"
+address: st1kz0jh90s94lx695as48udqvr2syhs7nlrc5uaz
+pub_key:
+  '@type': /cosmos.crypto.secp256k1.PubKey
+  key: AsDlu9nt2CVYzq6aeYSlsw6gMchAc5v2hwLxZVEoR69b
+sequence: "3"
 
 ```
 
