@@ -48,7 +48,7 @@ stchaind tx register create-resource-node --network-address=<network-address> --
 ```
 Example:
 ```shell
-stchaind tx register create-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --amount=100000ustos --pubkey=stsdspub1zcjduepqmrsput8d8c4tqeztrwzjjntg0jdgvmuyd5pur2g0chpxv5cccdsq4drddm --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=testchain_1-1 --home=node/stchaind --keyring-backend=test --moniker=resource-node0 --node-type=1 --gas=auto
+stchaind tx register create-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --amount=100000ustos --pubkey=stsdspub1zcjduepqmrsput8d8c4tqeztrwzjjntg0jdgvmuyd5pur2g0chpxv5cccdsq4drddm --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --keyring-backend=test --moniker=resource-node0 --node-type=1 --gas=auto
 ```
 
 There are three ways to check if the new resource node in the resource-node list:
@@ -214,7 +214,7 @@ stchaind tx register update-resource-node --network-address=<resourceNode_addres
 
 Example:
 ```shell
-stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=testchain_1-1 --moniker=resource-nodeupdate --home=node/stchaind --node-type=7 --keyring-backend=test --gas=auto
+stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --moniker=resource-nodeupdate --node-type=7 --keyring-backend=test --gas=auto
 ```
 
 Check if the new resource node info has been updated using the above three methods.
@@ -301,7 +301,7 @@ stchaind tx register update-resource-node-stake --network-address=<resource_node
 ```
 Example:
 ```shell
-./stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=testchain_1-1 --moniker=resource-nodeupdate --home=node/stchaind --node-type=7 --keyring-backend=test --gas=auto
+./stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --moniker=resource-nodeupdate --node-type=7 --keyring-backend=test --gas=auto
 ```
 
 </details>
@@ -344,7 +344,7 @@ stchaind tx register remove-resource-node --network-address=<resource_node_addre
 ```
 Example:
 ```shell
-./stchaind tx register remove-resource-node  --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=testchain_1-1 --home=./node/stchaind  --gas=auto
+./stchaind tx register remove-resource-node  --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=tropos-4 --gas=auto
 ```
 
 Check the status update of the resource node
@@ -436,7 +436,7 @@ stchaind tx register create-meta-node --network-address=<network-address> --amou
 ```
 Example:
 ```shell
-./stchaind tx register create-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --amount=100000ustos --pubkey=stsdspub1zcjduepqv7sj69c52rsdu5m8nk6tg4v5y8fh43w2hl9aa7mp3qgr9ym0feyshrc4wv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --home=./node/stchaind --keyring-backend=test --chain-id=testchain_1-1 --moniker=meta-nodetest --gas=auto
+./stchaind tx register create-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --amount=100000ustos --pubkey=stsdspub1zcjduepqv7sj69c52rsdu5m8nk6tg4v5y8fh43w2hl9aa7mp3qgr9ym0feyshrc4wv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=tropos-4 --moniker=meta-nodetest --gas=auto
 ```
 </details>
 <br>
@@ -484,7 +484,7 @@ stchaind tx register meta-node-reg-vote --candidate-network-address=<candidate-n
 ```
 Example:
 ```shell
-./stchaind tx register meta-node-reg-vote --candidate-network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --candidate-owner-address=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --opinion=true --voter-network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --home=./node/stchaind --keyring-backend=test --chain-id=testchain_1-1 --gas=auto
+./stchaind tx register meta-node-reg-vote --candidate-network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --candidate-owner-address=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --opinion=true --voter-network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --keyring-backend=test --chain-id=tropos-4 --gas=auto
 ```
 
 </details>
@@ -532,7 +532,7 @@ stchaind tx register update-meta-node --network-address<network-address> --from=
 ```
 Example:
 ```shell
-./stchaind tx register update-meta-node --network-address=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=testchain_1-1 --moniker=meta-node-update --home=node/stchaind --keyring-backend=test --gas=auto
+./stchaind tx register update-meta-node --network-address=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --moniker=meta-node-update --keyring-backend=test --gas=auto
 ```
 
 </details>
@@ -577,7 +577,7 @@ stchaind tx register remove-meta-node --network-address=<meta_node_address> --fr
 ```
 Example:
 ```shell
-$ ./stchaind tx register remove-meta-node  --network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --home=./node/stchaind --keyring-backend=test --chain-id=testchain_1-1 --gas=auto -y
+$ ./stchaind tx register remove-meta-node  --network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=tropos-4 --gas=auto -y
 ```
 
 Check if the meta node has been removed from the meta-node list using REST API
@@ -664,7 +664,7 @@ stchaind tx register update-meta-node-stake --network-address=<meta_node_address
 ```
 Example:
 ```shell
-./stchaind tx register update-meta-node-stake --network-address=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=testchain_1-1 --keyring-backend=test --home=./node/stchaind --gas=auto --stake-delta=100ustos --incr-stake=true
+./stchaind tx register update-meta-node-stake --network-address=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --keyring-backend=test --gas=auto --stake-delta=100ustos --incr-stake=true
 ```
 
 </details>
@@ -746,7 +746,7 @@ Flags:
 
 Example:
 ```shell
-./stchaind query register get-resource-count --home=./node/stchaind
+./stchaind query register get-resource-count
 number: "2"
 ```
 
@@ -771,7 +771,7 @@ Flags:
 
 Example:
 ```shell
-./stchaind query register get-meta-count --home=./node/stchaind
+./stchaind query register get-meta-count
 number: "4"
 ```
 
@@ -851,7 +851,7 @@ stchaind tx sds upload --file-hash=<file hash> --uploader=<file uploader, owner 
 ```
 Example:
 ```shell
- ./stchaind tx sds upload --file-hash=001A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --uploader=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --reporter=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=user0 --home=./node/stchaind --chain-id=testchain_1-1 --keyring-backend=test --gas=auto -y
+ ./stchaind tx sds upload --file-hash=001A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --uploader=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --reporter=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=user0 --chain-id=tropos-4 --keyring-backend=test --gas=auto -y
 ```
 </details>
 <br>
@@ -891,7 +891,7 @@ stchaind tx sds prepay <from_address, Name|address of private key> <coins> --cha
 ```
 Example:
 ```shell
- ./stchaind tx sds prepay user0 9000000000000ustos --home=./node/stchaind --chain-id=testchain_1-1 --keyring-backend=test --gas=auto -y
+ ./stchaind tx sds prepay user0 9000000000000ustos --chain-id=tropos-4 --keyring-backend=test --gas=auto -y
 ```
 </details>
 <br>
@@ -1022,7 +1022,7 @@ stchaind tx pot foundation-deposit --amount=<amount> --from=<from_address, Name|
 ```
 Example:
 ```shell
-$ ./stchaind tx pot foundation-deposit --amount=400000000000000ustos --from=user0 --chain-id=test-chain-localnet --keyring-backend=test --home=./node/stchaind --gas=auto
+$ ./stchaind tx pot foundation-deposit --amount=400000000000000ustos --from=user0 --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -1070,7 +1070,7 @@ Example:
 $ ./stchaind tx pot report --reporter-addr=st1fh6eayruwpq5u2r97tsvmdqwc8a25hgs6y8h60 --epoch=2017 \
 --reference=20171FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F \
 --wallet-volumes='[{"wallet_address":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz","volume":"500000"}, {"wallet_address":"st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4","volume":"500000"}]' \
- --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --chain-id=test-chain-localnet --keyring-backend=test --gas=auto -y
+ --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --chain-id=tropos-4 --keyring-backend=test --gas=auto -y
 ```
 </details>
 <br>
@@ -1115,7 +1115,7 @@ stchaind tx pot withdraw --amount=<amount to withdraw> --target-address=<wallet 
 ```
 Example:
 ```shell
-$ ./stchaind tx pot withdraw --amount=100rstos --target-address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx pot withdraw --amount=100rstos --target-address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -1166,7 +1166,7 @@ Flags:
 
 Example:
 ```shell
-./stchaind query pot params --home=./node/stchaind
+./stchaind query pot params 
 bond_denom: ustos
 mature_epoch: "2016"
 mining_reward_params:
@@ -1340,7 +1340,7 @@ stchaind keys list --chain-id=<current chain-id> --keyring-backend=<keyring's ba
 ```
 Example:
 ```shell
-$ ./stchaind keys list --home=./node/stchaind --chain-id=testchain_1-1 --keyring-backend=test
+$ ./stchaind keys list --chain-id=tropos-4 --keyring-backend=test
 - name: user0
   type: local
   address: st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
@@ -1445,8 +1445,8 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind version --chain-id=test-chain-localnet
-  v0.7.0
+$ ./stchaind version 
+  v0.8.0
 ```
 </details>
 <br>
@@ -1531,11 +1531,11 @@ Flags:
 
 Query command:
 ```shell
-stchaind query block <height> --chain-id=<current chain-id>
+stchaind query block <height> 
 ```
 Example:
 ```shell
-$ ./stchaind query block  1530 --chain-id=testchain_1-1
+$ ./stchaind query block  1530
   {
     "block_id": {
         "hash": "55F7052CC5C50C854B68436A444E0A61CB68AF9905B8EA7F176C070FBFE1AEDC",
@@ -1626,7 +1626,7 @@ $ <appd> query txs --events 'message.sender=cosmos1...&message.action=withdraw_d
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --chain-id=test-chain-localnet --limit=20
+$ ./stchaind query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --chain-id=tropos-4 --limit=20
   {
     "total_count": "2",
     "count": "2",
