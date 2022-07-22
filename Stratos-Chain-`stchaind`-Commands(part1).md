@@ -158,7 +158,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx bank send  st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 st1lkcrz3ktt2p7ppu9arglpqcn94pcdd9a9pmatf 100000000ustos --chain-id=testchain_1-1  --keyring-backend=test --gas=auto -y
+$ ./stchaind tx bank send  st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 st1lkcrz3ktt2p7ppu9arglpqcn94pcdd9a9pmatf 100000000ustos --chain-id=tropos-4  --keyring-backend=test --gas=auto -y
 ```
 </details>
 <br>
@@ -229,7 +229,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -265,7 +265,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx distribution withdraw-all-rewards --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx distribution withdraw-all-rewards --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -308,7 +308,7 @@ Flags:
   <summary><code>rewards</code>Example</summary>
 
 ```shell
-$ ./stchaind query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --height=9765
+$ ./stchaind query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --height=9765
 ```
 </details>
 <br>
@@ -374,7 +374,7 @@ Flags:
   <summary><code>slashes</code>Example</summary>
 
 ```shell
-$ ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=test-chain-localnet
+$ ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=tropos-4
 ```
 </details>
 <br>
@@ -478,7 +478,7 @@ stchaind tx gov submit-proposal --title="Test Proposal" --description="My awesom
 `submit-proposal` Tx command:
 
 ```shell
-$ ./stchaind tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000utros" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx gov submit-proposal --title="Test Proposal" --description="My awesome proposal" --type="Text" --deposit="100000000000utros" --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 
@@ -514,7 +514,7 @@ A sample of `param_change.json` could be:
 ```
 
 ```shell
-$ ./stchaind tx gov submit-proposal param-change ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx gov submit-proposal param-change ./helpers/param_change.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 
@@ -551,7 +551,7 @@ The `proposal.json` could be:
 ```
 
 ```shell
-$ ./stchaind tx gov submit-proposal community-pool-spend ./helpers/proposal.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx gov submit-proposal community-pool-spend ./helpers/proposal.json --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 
@@ -566,7 +566,7 @@ Usage:
 
 `software-upgrade` tx command:
 ```shell
-stchaind tx gov submit-proposal software-upgrade="v0.3.1" --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=100000000000utros --info=testinfo --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+stchaind tx gov submit-proposal software-upgrade="v0.3.1" --upgrade-height=1000 --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --description=test1 --title=test1 --deposit=100000000000utros --info=testinfo --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -608,7 +608,7 @@ Flags:
 
 
 ```shell
-$ ./stchaind tx gov deposit 7 100000000utros --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx gov deposit 7 100000000utros --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -643,7 +643,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx gov vote 7 yes --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx gov vote 7 yes --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -666,7 +666,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query gov proposal 7 --chain-id=test-chain-localnet
+$ ./stchaind query gov proposal 7 --chain-id=tropos-4
     content:
       title: Param-Change Staking MaxValidators to 100
       description: This is a test to update MaxValidators to 100 in staking Module
@@ -721,7 +721,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query gov proposals --chain-id=test-chain-localnet
+$ ./stchaind query gov proposals --chain-id=tropos-4
     - content:
         title: Param-Change Staking MaxValidators to 5
         description: This is a test to update MaxValidators to 5 in staking Module
@@ -787,7 +787,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query gov vote 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+$ ./stchaind query gov vote 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4
     proposal_id: 7
     voter: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
     option: 1
@@ -816,7 +816,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query gov votes 7 --chain-id=test-chain-localnet
+$ ./stchaind query gov votes 7 --chain-id=tropos-4
     - proposal_id: 7
       voter: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
       option: 1
@@ -848,7 +848,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-root@00af23eab845:/stchaind# ./stchaind query gov deposit 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+root@00af23eab845:/stchaind# ./stchaind query gov deposit 7 st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4
 proposal_id: 7
 depositor: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
 amount:
@@ -879,7 +879,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-root@00af23eab845:/stchaind# ./stchaind query gov deposits 7 --chain-id=test-chain-localnet
+root@00af23eab845:/stchaind# ./stchaind query gov deposits 7 --chain-id=tropos-4
     - proposal_id: 7
       depositor: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
       amount:
@@ -925,7 +925,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx slashing unjail --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx slashing unjail --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -947,7 +947,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc --chain-id=test-chain-localnet
+$ ./stchaind query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc --chain-id=tropos-4
     address: stvalcons1sa58sznp26ftquypx994q2eurq6qy38tfm3rn3
     start_height: 0
     index_offset: 3874
@@ -973,7 +973,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query slashing params --chain-id=test-chain-localnet
+$ ./stchaind query slashing params --chain-id=tropos-4
 signed_blocks_window: 10000
 min_signed_per_window: "0.500000000000000000"
 downtime_jail_duration: 10m0s
@@ -1019,7 +1019,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -1053,7 +1053,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx staking redelegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa 1000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet --keyring-backend=test --gas=auto
+$ ./stchaind tx staking redelegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa 1000ustos --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
 ```
 </details>
 <br>
@@ -1088,7 +1088,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --keyring-backend=test --chain-id=test-chain-localnet --gas=auto
+$ ./stchaind tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh --keyring-backend=test --chain-id=tropos-4 --gas=auto
 ```
 </details>
 <br>
@@ -1149,7 +1149,7 @@ Flags:
 --amount=100000000000ustos \
 --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
 --moniker="myValidator" \
---chain-id=testchain_1-1  --keyring-backend=test --home=./node/stchaind --gas=auto -y \
+--chain-id=tropos-4  --keyring-backend=test --gas=auto -y \
 --commission-rate=0.10 \
 --commission-max-rate=0.20 \
 --commission-max-change-rate=0.01 \
@@ -1204,7 +1204,7 @@ Flags:
 ```shell
 $ ./stchaind tx staking edit-validator \
 --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e \
---chain-id=test-chain-localnet \
+--chain-id=tropos-4 \
 --keyring-backend=test \
 --min-self-delegation=100  \
 --memo="Change 'min-self-delegation' from 1 to 100" \
@@ -1231,7 +1231,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain-localnet
+$ ./stchaind query staking delegation st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=tropos-4
     delegation:
       delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
       validator_address: stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k
@@ -1265,7 +1265,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain-localnet
+$ ./stchaind query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4
     - delegation:
         delegator_address: st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda
         validator_address: stvaloper1gtw399h9vfnekqsz3dg4n6mj0qgdpnh30x66xa
@@ -1305,7 +1305,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+$ ./stchaind query staking delegations-to stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=tropos-4
 - delegation:
     delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
     validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
@@ -1339,7 +1339,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --chain-id=test-chain
+$ ./stchaind q staking unbonding-delegations st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 --chain-id=tropos-4
 - delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
   validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
   entries:
@@ -1369,7 +1369,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+$ ./stchaind q staking unbonding-delegation st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2 stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=tropos-4
 ```
 </details>
 <br>
@@ -1395,7 +1395,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+$ ./stchaind query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=tropos-4
 - delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
   validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
   entries:
@@ -1422,7 +1422,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=test-chain-localnet
+$ ./stchaind query staking redelegation st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj stvaloper1zgqhnz69jppcwg9z27vtq3zq9r3du5v6vjqvpq  --chain-id=tropos-4
 - redelegation:
     delegator_address: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
     validator_src_address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
@@ -1462,7 +1462,7 @@ Flags:
 
 
 ```shell
-$ ./stchaind query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=test-chain-localnet
+$ ./stchaind query staking redelegations st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76 --chain-id=tropos-4
 - redelegation:
     delegator_address: st15xlpwafgnvvs5hdk8938dp2ve6cjmy4vcf4l76
     validator_src_address: stvaloper1gamc7ajhzukp08nle9z9asyfx4u4dlz53dquzj
@@ -1500,7 +1500,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=test-chain
+$ ./stchaind query staking unbonding-delegations-from stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p --chain-id=tropos-4
 - delegator_address: st1xnhfx7c0nev9me835409efjj7whd672xs6d2m2
   validator_address: stvaloper1xnhfx7c0nev9me835409efjj7whd672x8ky28p
   entries:
@@ -1534,7 +1534,7 @@ ERROR: no historical info found
 ```
 
 ```shell
-$ ./stchaind query staking historical-info 6733 --chain-id=test-chain
+$ ./stchaind query staking historical-info 6733 --chain-id=tropos-4
 ```
 </details>
 <br>
