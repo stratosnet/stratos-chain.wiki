@@ -146,7 +146,9 @@ Where:
 > * commission-max-rate: The maximum commission rate which this validator can charge. The `commission-max-change-rate` is used to measure % point change over the commission-rate, e.g., 1% to 2% is a 100% rate increase. This flags cannot be changed after create-validator is processed
 > * commission-max-change-rate: The maximum daily increase of the validator commission. This flags cannot be changed after create-validator is processed
 > * min-self-delegation: Minimum amount of tokens the validator needs to have bonded at all time. It is a strictly positive integer that represents the minimum amount of self-delegated staking token your validator must always have. A validator with a self delegation lower than this number will automatically be unbonded.
-> * The minimum amount of tokens that must be delegated to be a bonded validator is "1" = 1000000ustos.
+> * the minimum amount of tokens that must be delegated to be a bonded validator is "1" = 1000000ustos.
+> * the current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page. Currently, it is 'tropos-4'.
+> * in the testing phase, `--keyring-backend=test`
 
 Example:
 ```shell
@@ -154,7 +156,7 @@ $ ./stchaind tx staking create-validator \
 --amount=100000000000ustos \
 --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
 --moniker="myValidator" \
---chain-id=testchain_1-1  --keyring-backend=test --gas=auto -y \
+--chain-id=tropos-4  --keyring-backend=test --gas=auto -y \
 --commission-rate=0.10 \
 --commission-max-rate=0.20 \
 --commission-max-change-rate=0.01 \
@@ -275,7 +277,7 @@ We listed some examples of commonly used commands for validators
   --amount=100000000000ustos \
   --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
   --moniker="myValidator" \
-  --chain-id=testchain_1-1  --keyring-backend=test --gas=auto -y \
+  --chain-id=tropos-4  --keyring-backend=test --gas=auto -y \
   --commission-rate=0.10 \
   --commission-max-rate=0.20 \
   --commission-max-change-rate=0.01 \
@@ -289,7 +291,7 @@ We listed some examples of commonly used commands for validators
   Example:
   ```shell
   ./stchaind tx staking edit-validator \
-  --chain-id=test-chain \
+  --chain-id=tropos-4 \
   --keyring-backend=test \
   --min-self-delegation=100 \
   --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e \
@@ -302,7 +304,7 @@ We listed some examples of commonly used commands for validators
   ```shell
   ./stchaind tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos \
   --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
-  --chain-id=test-chain \
+  --chain-id=tropos-4 \
   --keyring-backend=test \
   --gas=auto
   ```
@@ -314,7 +316,7 @@ We listed some examples of commonly used commands for validators
   ./stchaind tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos \
   --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh \
   --keyring-backend=test \
-  --chain-id=test-chain \
+  --chain-id=tropos-4 \
   --gas=auto
   ```
 
@@ -322,21 +324,21 @@ We listed some examples of commonly used commands for validators
 
   Example:
   ```shell
-  ./stchaind query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain
+  ./stchaind query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4
   ```
 
     * Query details about an individual validator.
 
   Example:
   ```shell
-  ./stchaind query staking validator stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain
+  ./stchaind query staking validator stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=tropos-4
   ```
 
     * Query values for amounts stored in the staking pool.
 
   Example:
   ```shell
-  ./stchaind query staking validators --chain-id=test-chain
+  ./stchaind query staking validators --chain-id=tropos-4
   ``` 
 
 * [`distribution` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#distribution-module)
@@ -349,7 +351,7 @@ We listed some examples of commonly used commands for validators
   ```shell
   ./stchaind tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k \
   --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
-  --chain-id=test-chain \
+  --chain-id=tropos-4 \
   --keyring-backend=test \
   --gas=auto
   ```
@@ -360,7 +362,7 @@ We listed some examples of commonly used commands for validators
   ```shell
   ./stchaind tx distribution withdraw-all-rewards \
   --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
-  --chain-id=test-chain \
+  --chain-id=tropos-4 \
   --keyring-backend=test \
   --gas=auto
   ```
@@ -369,28 +371,28 @@ We listed some examples of commonly used commands for validators
 
   Example:
   ```shell
-  ./stchaind query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain --height=9765
+  ./stchaind query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --height=9765
   ```
 
     * Query distribution outstanding (un-withdrawn) rewards for a validator and all their delegations.
 
   Example:
   ```shell
-  ./stchaind query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=test-chain --height=9765
+  ./stchaind query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=tropos-4 --height=9765
   ```
 
     * Query all coins in the `community pool`.
 
   Example:
   ```shell
-  ./stchaind query distribution community-pool --chain-id=test-chain --height=9765
+  ./stchaind query distribution community-pool --chain-id=tropos-4 --height=9765
   ```
 
     * Query all slashes of a validator for a given block range.
 
   Example:
   ```shell
-  ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=test-chain
+  ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=tropos-4
   ``` 
 
 * [`slashing` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#slashing-module)
@@ -401,14 +403,14 @@ We listed some examples of commonly used commands for validators
 
   Example:
   ```shell
-  ./stchaind tx slashing unjail --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=test-chain --keyring-backend=test --gas=auto
+  ./stchaind tx slashing unjail --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
   ``` 
 
     * Use a validators' consensus public key to find the signing-info for that validator.
 
   Example:
   ```shell
-  ./stchaind query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc  --chain-id=test-chain
+  ./stchaind query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc  --chain-id=tropos-4
   ``` 
 
 You can find all detailed explanations at
@@ -516,7 +518,7 @@ There are three ways to check it:
         },
         "id": "b5f37edfa749974c6db3697753825df603750820",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "testchain_1-1",
+        "network": "tropos-4",
         "version": "0.34.19",
         "channels": "40202122233038606100",
         "moniker": "node",
@@ -566,7 +568,7 @@ There are three ways to check it:
       },
       "id": "b5f37edfa749974c6db3697753825df603750820",
       "listen_addr": "tcp://0.0.0.0:26656",
-      "network": "testchain_1-1",
+      "network": "tropos-4",
       "version": "0.34.19",
       "channels": "40202122233038606100",
       "moniker": "node",
