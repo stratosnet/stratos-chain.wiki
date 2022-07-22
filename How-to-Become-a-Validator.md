@@ -126,7 +126,7 @@ To get the node public key, run the following command under your node folder.
 ```shell
 # Make sure we are inside the home directory
 cd $HOME
-./stchaind tendermint show-validator --home=./node/stchaind
+./stchaind tendermint show-validator
 
 # expected output
 {"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}
@@ -154,7 +154,7 @@ $ ./stchaind tx staking create-validator \
 --amount=100000000000ustos \
 --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
 --moniker="myValidator" \
---chain-id=testchain_1-1  --keyring-backend=test --home=./node/stchaind --gas=auto -y \
+--chain-id=testchain_1-1  --keyring-backend=test --gas=auto -y \
 --commission-rate=0.10 \
 --commission-max-rate=0.20 \
 --commission-max-change-rate=0.01 \
@@ -275,7 +275,7 @@ We listed some examples of commonly used commands for validators
   --amount=100000000000ustos \
   --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
   --moniker="myValidator" \
-  --chain-id=testchain_1-1  --keyring-backend=test --home=./node/stchaind --gas=auto -y \
+  --chain-id=testchain_1-1  --keyring-backend=test --gas=auto -y \
   --commission-rate=0.10 \
   --commission-max-rate=0.20 \
   --commission-max-change-rate=0.01 \
