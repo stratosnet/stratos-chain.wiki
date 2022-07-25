@@ -1138,10 +1138,6 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
-Query command:
-```shell
-stchaind query pot report --epoch=<epoch>
-```
 Example:
 ```shell
 $./stchaind query pot report --epoch=1
@@ -1164,7 +1160,6 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
-Example:
 ```shell
 ./stchaind query pot params 
 bond_denom: ustos
@@ -1250,10 +1245,494 @@ reward_denom: utros
 <br>
 
 
+## [`Tendermint`](#Tendermint)
+Tendermint subcommands
+
+```shell
+Usage:
+  stchaind tendermint [command]
+
+Available Commands:
+  reset-state      Remove all the data and WAL
+  show-address     Shows this node's tendermint validator consensus address
+  show-node-id     Show this node's ID
+  show-validator   Show this node's tendermint validator info
+  unsafe-reset-all (unsafe) Remove all the data and WAL, reset this node's validator to genesis state
+  version          Print tendermint libraries' version
+```
+
+#### `show-address`
+Shows this node's tendermint validator consensus address
+
+```shell
+Usage:
+  stchaind tendermint show-address [flags]
+
+Flags:
+  -h, --help   help for show-address
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+$ ./stchaind tendermint show-address
+  stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj
+```
+</details>
+<br>
+
+#### `show-node-id`
+Show this node's ID
+
+```shell
+Usage:
+  stchaind tendermint show-node-id [flags]
+
+Flags:
+  -h, --help   help for show-node-id
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+$ ./stchaind tendermint show-node-id
+  f8e9d6c5874feb1e9441380eb8e189ba88238d80
+```
+</details>
+<br>
+
+#### `show-validator`
+Show this node's tendermint validator info
+
+```shell
+Usage:
+  stchaind tendermint show-validator [flags]
+
+Flags:
+  -h, --help   help for show-validator
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+$ ./stchaind tendermint show-validator
+  {"@type":"/cosmos.crypto.ed25519.PubKey","key":"eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="}
+```
+</details>
+<br>
+
+
+#### `version`
+Print protocols' and libraries' version numbers against which this app has been compiled
+
+```shell
+Usage:
+  stchaind tendermint version [flags]
+
+Flags:
+  -h, --help   help for version
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+$ ./stchaind tendermint version
+  tendermint: 0.34.19
+  abci: 0.17.0
+  blockprotocol: 11
+  p2pprotocol: 8
+```
+</details>
+<br>
+
+***
+
 
 ## [`Others`](#others)
 
-#### `config`
+### [`Init Stchain Nodes`](#init)
+Initialize validator's and node's configuration files.
+
+```shell
+Usage:
+  stchaind init [moniker] [flags]
+
+Flags:
+  -h, --help        help for init
+  -o, --overwrite   overwrite the genesis.json file
+      --recover     provide seed phrase to recover existing key instead of creating
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+$ ./stchaind init myNode
+{
+    "app_message": {
+        "auth": {
+            "accounts": [],
+            "params": {
+                "max_memo_characters": "256",
+                "sig_verify_cost_ed25519": "590",
+                "sig_verify_cost_secp256k1": "1000",
+                "tx_sig_limit": "7",
+                "tx_size_cost_per_byte": "10"
+            }
+        },
+        "bank": {
+            "send_enabled": true
+        },
+        "crisis": {
+            "constant_fee": {
+                "amount": "1000",
+                "denom": "stake"
+            }
+        },
+        "distribution": {
+            "delegator_starting_infos": [],
+            "delegator_withdraw_infos": [],
+            "fee_pool": {
+                "community_pool": []
+            },
+            "outstanding_rewards": [],
+            "params": {
+                "base_proposer_reward": "0.010000000000000000",
+                "bonus_proposer_reward": "0.040000000000000000",
+                "community_tax": "0.020000000000000000",
+                "withdraw_addr_enabled": true
+            },
+            "previous_proposer": "",
+            "validator_accumulated_commissions": [],
+            "validator_current_rewards": [],
+            "validator_historical_rewards": [],
+            "validator_slash_events": []
+        },
+        "evidence": {
+            "evidence": [],
+            "params": {
+                "max_evidence_age": "120000000000"
+            }
+        },
+        "genutil": {
+            "gentxs": []
+        },
+        "gov": {
+            "deposit_params": {
+                "max_deposit_period": "172800000000000",
+                "min_deposit": [
+                    {
+                        "amount": "10000000",
+                        "denom": "stake"
+                    }
+                ]
+            },
+            "deposits": null,
+            "proposals": null,
+            "starting_proposal_id": "1",
+            "tally_params": {
+                "quorum": "0.334000000000000000",
+                "threshold": "0.500000000000000000",
+                "veto": "0.334000000000000000"
+            },
+            "votes": null,
+            "voting_params": {
+                "voting_period": "172800000000000"
+            }
+        },
+        "mint": {
+            "minter": {
+                "annual_provisions": "0.000000000000000000",
+                "inflation": "0.130000000000000000"
+            },
+            "params": {
+                "blocks_per_year": "6311520",
+                "goal_bonded": "0.670000000000000000",
+                "inflation_max": "0.200000000000000000",
+                "inflation_min": "0.070000000000000000",
+                "inflation_rate_change": "0.130000000000000000",
+                "mint_denom": "stake"
+            }
+        },
+        "params": null,
+        "pot": {
+            "params": {
+                "bond_denom": "ustos",
+                "mature_epoch": "2016",
+                "mining_reward_params": [
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "2000",
+                        "mining_reward": "80000000000",
+                        "resource_node_percentage_in_ten_thousand": "6000",
+                        "total_mined_valve_end": "16819200000000000",
+                        "total_mined_valve_start": "0"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1800",
+                        "mining_reward": "40000000000",
+                        "resource_node_percentage_in_ten_thousand": "6200",
+                        "total_mined_valve_end": "25228800000000000",
+                        "total_mined_valve_start": "16819200000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1600",
+                        "mining_reward": "20000000000",
+                        "resource_node_percentage_in_ten_thousand": "6400",
+                        "total_mined_valve_end": "29433600000000000",
+                        "total_mined_valve_start": "25228800000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1400",
+                        "mining_reward": "10000000000",
+                        "resource_node_percentage_in_ten_thousand": "6600",
+                        "total_mined_valve_end": "31536000000000000",
+                        "total_mined_valve_start": "29433600000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1200",
+                        "mining_reward": "5000000000",
+                        "resource_node_percentage_in_ten_thousand": "6800",
+                        "total_mined_valve_end": "32587200000000000",
+                        "total_mined_valve_start": "31536000000000000"
+                    },
+                    {
+                        "block_chain_percentage_in_ten_thousand": "2000",
+                        "meta_node_percentage_in_ten_thousand": "1000",
+                        "mining_reward": "2500000000",
+                        "resource_node_percentage_in_ten_thousand": "7000",
+                        "total_mined_valve_end": "40000000000000000",
+                        "total_mined_valve_start": "32587200000000000"
+                    }
+                ]
+            }
+        },
+        "register": {
+            "indexing_nodes": null,
+            "initial_uoz_price": "0.001000000000000000",
+            "last_indexing_node_stakes": null,
+            "last_resource_node_stakes": null,
+            "params": {
+                "bond_denom": "ustos",
+                "max_entries": 16,
+                "unbonding_completion_time": "1209600000000000",
+                "unbonding_threashold_time": "15552000000000000"
+            },
+            "resource_nodes": null
+        },
+        "sds": {},
+        "slashing": {
+            "missed_blocks": {},
+            "params": {
+                "downtime_jail_duration": "600000000000",
+                "min_signed_per_window": "0.500000000000000000",
+                "signed_blocks_window": "100",
+                "slash_fraction_double_sign": "0.050000000000000000",
+                "slash_fraction_downtime": "0.010000000000000000"
+            },
+            "signing_infos": {}
+        },
+        "staking": {
+            "delegations": null,
+            "exported": false,
+            "last_total_power": "0",
+            "last_validator_powers": null,
+            "params": {
+                "bond_denom": "stake",
+                "historical_entries": 0,
+                "max_entries": 7,
+                "max_validators": 100,
+                "unbonding_time": "1814400000000000"
+            },
+            "redelegations": null,
+            "unbonding_delegations": null,
+            "validators": null
+        },
+        "supply": {
+            "supply": []
+        },
+        "upgrade": {}
+    },
+    "chain_id": "test-chain",
+    "gentxs_dir": "",
+    "moniker": "node",
+    "node_id": "c0e7ae38967680e8500d364ee0a84c2054e25822"
+}
+```
+</details>
+<br>
+
+***
+
+### [`Start Stchain`](#start)
+
+Run the full node application with Tendermint in or out of process. By
+default, the application will run with Tendermint in process.
+
+Pruning options can be provided via the '--pruning' flag or alternatively with '--pruning-keep-recent',
+'pruning-keep-every', and 'pruning-interval' together.
+
+For '--pruning' the options are as follows:
+
+default: the last 100 states are kept in addition to every 500th state; pruning at 10 block intervals
+nothing: all historic states will be saved, nothing will be deleted (i.e. archiving node)
+everything: all saved states will be deleted, storing only the current state; pruning at 10 block intervals
+custom: allow pruning options to be manually specified through 'pruning-keep-recent', 'pruning-keep-every', and 'pruning-interval'
+
+Node halting configurations exist in the form of two flags: '--halt-height' and '--halt-time'. During
+the ABCI Commit phase, the node will check if the current block height is greater than or equal to
+the halt-height or if the current block time is greater than or equal to the halt-time. If so, the
+node will attempt to gracefully shutdown and the block will not be committed. In addition, the node
+will not be able to commit subsequent blocks.
+
+For profiling and benchmarking purposes, CPU profiling can be enabled via the '--cpu-profile' flag
+which accepts a path for the resulting pprof file.
+
+```shell
+Usage:
+  stchaind start [flags]
+
+Flags:
+      --abci string                                     specify abci transport (socket | grpc) (default "socket")
+      --address string                                  Listen address (default "tcp://0.0.0.0:26658")
+      --api.enable                                      Defines if Cosmos-sdk REST server should be enabled
+      --api.enabled-unsafe-cors                         Defines if CORS should be enabled (unsafe - use it at your own risk)
+      --consensus.create_empty_blocks                   set this to false to only produce blocks when there are txs or when the AppHash changes (default true)
+      --consensus.create_empty_blocks_interval string   the possible interval between empty blocks (default "0s")
+      --consensus.double_sign_check_height int          how many blocks to look back to check existence of the node's consensus votes before joining consensus
+      --cpu-profile string                              Enable CPU profiling and write to the provided file
+      --db_backend string                               database backend: goleveldb | cleveldb | boltdb | rocksdb | badgerdb (default "goleveldb")
+      --db_dir string                                   database directory (default "data")
+      --evm.max-tx-gas-wanted uint                      the gas wanted for each eth tx returned in ante handler in check tx mode (default 500000)
+      --evm.tracer string                               the EVM tracer type to collect execution traces from the EVM transaction execution (json|struct|access_list|markdown)
+      --fast_sync                                       fast blockchain syncing (default true)
+      --genesis_hash bytesHex                           optional SHA-256 hash of the genesis file
+      --grpc-web.address string                         The gRPC-Web server address to listen on (default "0.0.0.0:9091")
+      --grpc-web.enable                                 Define if the gRPC-Web server should be enabled. (Note: gRPC must also be enabled.) (default true)
+      --grpc.address string                             the gRPC server address to listen on (default "0.0.0.0:9090")
+      --grpc.enable                                     Define if the gRPC server should be enabled (default true)
+      --halt-height uint                                Block height at which to gracefully halt the chain and shutdown the node
+      --halt-time uint                                  Minimum block time (in Unix seconds) at which to gracefully halt the chain and shutdown the node
+  -h, --help                                            help for start
+      --inter-block-cache                               Enable inter-block caching (default true)
+      --inv-check-period uint                           Assert registered invariants every N blocks
+      --json-rpc.address string                         the JSON-RPC server address to listen on (default "0.0.0.0:8545")
+      --json-rpc.api strings                            Defines a list of JSON-RPC namespaces that should be enabled (default [eth,net,web3])
+      --json-rpc.block-range-cap eth_getLogs            Sets the max block range allowed for eth_getLogs query (default 10000)
+      --json-rpc.enable                                 Define if the gRPC server should be enabled (default true)
+      --json-rpc.evm-timeout duration                   Sets a timeout used for eth_call (0=infinite) (default 5s)
+      --json-rpc.filter-cap int32                       Sets the global cap for total number of filters that can be created (default 200)
+      --json-rpc.gas-cap uint                           Sets a cap on gas that can be used in eth_call/estimateGas unit is ustos (0=infinite) (default 25000000)
+      --json-rpc.http-idle-timeout duration             Sets a idle timeout for json-rpc http server (0=infinite) (default 2m0s)
+      --json-rpc.http-timeout duration                  Sets a read/write timeout for json-rpc http server (0=infinite) (default 30s)
+      --json-rpc.logs-cap eth_getLogs                   Sets the max number of results can be returned from single eth_getLogs query (default 10000)
+      --json-rpc.txfee-cap float                        Sets a cap on transaction fee that can be sent via the RPC APIs (1 = default 1 ustos) (default 1)
+      --json-rpc.ws-address string                      the JSON-RPC WS server address to listen on (default "0.0.0.0:8546")
+      --min-retain-blocks uint                          Minimum block height offset during ABCI commit to prune Tendermint blocks
+      --minimum-gas-prices string                       Minimum gas prices to accept for transactions; Any fee in a tx must meet this minimum (e.g. 0.01stos)
+      --moniker string                                  node name (default "ubuntu")
+      --p2p.laddr string                                node listen address. (0.0.0.0:0 means any interface, any port) (default "tcp://0.0.0.0:26656")
+      --p2p.persistent_peers string                     comma-delimited ID@host:port persistent peers
+      --p2p.pex                                         enable/disable Peer-Exchange (default true)
+      --p2p.private_peer_ids string                     comma-delimited private peer IDs
+      --p2p.seed_mode                                   enable/disable seed mode
+      --p2p.seeds string                                comma-delimited ID@host:port seed nodes
+      --p2p.unconditional_peer_ids string               comma-delimited IDs of unconditional peers
+      --p2p.upnp                                        enable/disable UPNP port forwarding
+      --priv_validator_laddr string                     socket address to listen on for connections from external priv_validator process
+      --proxy_app string                                proxy app address, or one of: 'kvstore', 'persistent_kvstore', 'counter', 'e2e' or 'noop' for local testing. (default "tcp://127.0.0.1:26658")
+      --pruning string                                  Pruning strategy (default|nothing|everything|custom) (default "default")
+      --pruning-interval uint                           Height interval at which pruned heights are removed from disk (ignored if pruning is not 'custom')
+      --pruning-keep-every uint                         Offset heights to keep on disk after 'keep-every' (ignored if pruning is not 'custom')
+      --pruning-keep-recent uint                        Number of recent heights to keep on disk (ignored if pruning is not 'custom')
+      --rpc.grpc_laddr string                           GRPC listen address (BroadcastTx only). Port required
+      --rpc.laddr string                                RPC listen address. Port required (default "tcp://127.0.0.1:26657")
+      --rpc.pprof_laddr string                          pprof listen address (https://golang.org/pkg/net/http/pprof)
+      --rpc.unsafe                                      enabled unsafe rpc methods
+      --state-sync.snapshot-interval uint               State sync snapshot interval
+      --state-sync.snapshot-keep-recent uint32          State sync snapshot to keep (default 2)
+      --tls.certificate-path string                     the cert.pem file path for the server TLS configuration
+      --tls.key-path string                             the key.pem file path for the server TLS configuration
+      --trace-store string                              Enable KVStore tracing to an output file
+      --transport string                                Transport protocol: socket, grpc (default "socket")
+      --unsafe-skip-upgrades ints                       Skip a set of upgrade heights to continue the old binary
+      --with-tendermint                                 Run abci app embedded in-process with tendermint (default true)
+      --x-crisis-skip-assert-invariants                 Skip x/crisis invariants check on startup
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+$ ./stchaind start
+```
+Example:
+```shell
+$ ./stchaind start
+11:40AM INF Unlocking keyring
+11:40AM INF starting ABCI with Tendermint
+11:40AM INF Starting multiAppConn service impl=multiAppConn module=proxy server=node
+11:40AM INF Starting localClient service connection=query impl=localClient module=abci-client server=node
+11:40AM INF Starting localClient service connection=snapshot impl=localClient module=abci-client server=node
+11:40AM INF Starting localClient service connection=mempool impl=localClient module=abci-client server=node
+11:40AM INF Starting localClient service connection=consensus impl=localClient module=abci-client server=node
+11:40AM INF Starting EventBus service impl=EventBus module=events server=node
+11:40AM INF Starting PubSub service impl=PubSub module=pubsub server=node
+11:40AM INF Starting IndexerService service impl=IndexerService module=txindex server=node
+11:40AM INF ABCI Handshake App Info hash="r�p=W\"��\x05v\x17K�\a �A?�/�����kĭ\x17W\x14}" height=2551 module=consensus protocol-version=0 server=node software-version=v0.8.0
+11:40AM INF ABCI Replay Blocks appHeight=2551 module=consensus server=node stateHeight=2551 storeHeight=2551
+11:40AM INF Completed ABCI Handshake - Tendermint and App are synced appHash="r�p=W\"��\x05v\x17K�\a �A?�/�����kĭ\x17W\x14}" appHeight=2551 module=consensus server=node
+11:40AM INF Version info block=11 p2p=8 server=node tendermint_version=0.34.19
+11:40AM INF This node is a validator addr=EA5F7899F5CC81675EA98BF329BB93CAE294B01C module=consensus pubKey=eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I= server=node
+11:40AM INF P2P Node ID ID=f8e9d6c5874feb1e9441380eb8e189ba88238d80 file=node/stchaind/config/node_key.json module=p2p server=node
+11:40AM INF Adding persistent peers addrs=[] module=p2p server=node
+11:40AM INF Adding unconditional peer ids ids=[] module=p2p server=node
+11:40AM INF Add our address to book addr={"id":"f8e9d6c5874feb1e9441380eb8e189ba88238d80","ip":"0.0.0.0","port":26656} book=node/stchaind/config/addrbook.json module=p2p server=node
+11:40AM INF Starting Node service impl=Node server=node
+11:40AM INF Starting pprof server laddr=localhost:6060 server=node
+11:40AM INF Starting RPC HTTP server on 127.0.0.1:26657 module=rpc-server server=node
+11:40AM INF Starting P2P Switch service impl="P2P Switch" module=p2p server=node
+11:40AM INF Starting Consensus service impl=ConsensusReactor module=consensus server=node
+11:40AM INF Reactor  module=consensus server=node waitSync=false
+11:40AM INF Starting State service impl=ConsensusState module=consensus server=node
+11:40AM INF Starting baseWAL service impl=baseWAL module=consensus server=node wal=node/stchaind/data/cs.wal/wal
+11:40AM INF Starting Group service impl=Group module=consensus server=node wal=node/stchaind/data/cs.wal/wal
+11:40AM INF Starting TimeoutTicker service impl=TimeoutTicker module=consensus server=node
+11:40AM INF Searching for height height=2552 max=0 min=0 module=consensus server=node wal=node/stchaind/data/cs.wal/wal
+11:40AM INF Searching for height height=2551 max=0 min=0 module=consensus server=node wal=node/stchaind/data/cs.wal/wal
+11:40AM INF Found height=2551 index=0 module=consensus server=node wal=node/stchaind/data/cs.wal/wal
+11:40AM INF Catchup by replaying consensus messages height=2552 module=consensus server=node
+11:40AM INF Replay: New Step height=2552 module=consensus round=0 server=node step=RoundStepNewHeight
+11:40AM INF Replay: Done module=consensus server=node
+11:40AM INF Starting Evidence service impl=Evidence module=evidence server=node
+11:40AM INF Starting StateSync service impl=StateSync module=statesync server=node
+11:40AM INF Starting PEX service impl=PEX module=pex server=node
+11:40AM INF Starting AddrBook service book=node/stchaind/config/addrbook.json impl=AddrBook module=p2p server=node
+11:40AM INF Starting Mempool service impl=Mempool module=mempool server=node
+11:40AM INF Starting BlockchainReactor service impl=BlockchainReactor module=blockchain server=node
+11:40AM INF Saving AddrBook to file book=node/stchaind/config/addrbook.json module=p2p server=node size=0
+11:40AM INF Ensure peers module=pex numDialing=0 numInPeers=0 numOutPeers=0 numToDial=10 server=node
+11:40AM INF No addresses to dial. Falling back to seeds module=pex server=node
+11:40AM INF starting API server... server=api
+11:40AM INF Starting RPC HTTP server on [::]:1317 server=api
+
+...
+
+```
+</details>
+<br>
+
+*** 
+
+### [`config`](#config)
 Create or query an application CLI configuration file.
 ```shell
 Usage:
@@ -1285,10 +1764,11 @@ $ ./stchaind config keyring-backend
 
 ***
 
-#### `keys`
+### [`keys`](#keys)
 Keyring management commands. These keys may be in any format supported by the
 Tendermint crypto library and can be used by light-clients, full nodes, or any other application
 that needs to sign with a private key.
+
 ```shell
 The keyring supports the following backends:
 
@@ -1331,14 +1811,10 @@ Flags:
       --keyring-dir string   The client Keyring directory; if omitted, the default 'home' directory will be used
       --output string        Output format (text|json) (default "text")
 ```
+
 <details>
   <summary><b>Example</b></summary>
 
-Queries
-```shell
-stchaind keys list --chain-id=<current chain-id> --keyring-backend=<keyring's backend'>
-```
-Example:
 ```shell
 $ ./stchaind keys list --chain-id=tropos-4 --keyring-backend=test
 - name: user0
@@ -1372,7 +1848,7 @@ $ ./stchaind keys list --chain-id=tropos-4 --keyring-backend=test
 
 ***
 
-#### `status`
+### [`status`](#status)
 Query remote node for status.
 ```shell
 Usage:
@@ -1430,7 +1906,7 @@ $ ./stchaind status
 
 ***
 
-#### `version`
+### [`version`](#version)
 Print the application binary version information
 ```shell
 Usage:
@@ -1454,7 +1930,7 @@ $ ./stchaind version
 ***
 
 
-#### [`account`](#account)
+### [`account`](#account)
 Query for account by address.
 ```shell
 Usage:
@@ -1485,7 +1961,9 @@ code_hash: 0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
 </details>
 <br>
 
-#### [`tendermint-validator-set`](#tendermint-validator-set)
+***
+
+### [`tendermint-validator-set`](#tendermint-validator-set)
 Get the full tendermint validator set at given height
 ```shell
 Usage:
@@ -1515,7 +1993,9 @@ validators:
 </details>
 <br>
 
-#### [`block`](#block)
+***
+
+### [`block`](#block)
 Get verified data for a block at given height.
 ```shell
 Usage:
@@ -1529,11 +2009,6 @@ Flags:
 <details>
   <summary><b>Example</b></summary>
 
-Query command:
-```shell
-stchaind query block <height> 
-```
-Example:
 ```shell
 $ ./stchaind query block  1530
   {
@@ -1600,7 +2075,9 @@ $ ./stchaind query block  1530
 </details>
 <br>
 
-#### [`txs`](#txs)
+***
+
+### [`txs`](#txs)
 Search for transactions that match the exact given events where results are paginated.
 Each event takes the form of '{eventType}.{eventAttribute}={value}'. Please refer
 to each module's documentation for the full set of events to query for. Each module
@@ -1790,7 +2267,10 @@ $ ./stchaind query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdp
 </details>
 <br>
 
-#### [`tx`](#tx)
+
+***
+
+### [`tx`](#tx)
 Query for a transaction by hash in a committed block.
 ```shell
 Example:
@@ -1944,6 +2424,32 @@ tx:
   - A3kVTKfWQnnrz/gV5qWY/VYW0wQxSNsOSwo+j3l8Ub0W/N4bKzzKFzT3YCqHoizOLOhFsJakz03vhhSYo1DG/QE=
 txhash: 7024851D3A38EC07C7E7A214BDA9244CEDBD06238E7645F8FA9B764CFF9D3433
 
+```
+</details>
+<br>
+
+***
+
+### [`export`](#export)
+Export state to JSON.
+
+```shell
+Usage:
+  stchaind export [flags]
+
+Flags:
+      --for-zero-height              Export state to start at height zero (perform preproccessing)
+      --height int                   Export state from a particular height (-1 means latest height) (default -1)
+  -h, --help                         help for export
+      --jail-allowed-addrs strings   Comma-separated list of operator addresses of jailed validators to unjail
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+`export` command:
+```shell
+stchaind export > dump.json
 ```
 </details>
 <br>
