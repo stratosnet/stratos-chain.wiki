@@ -1354,7 +1354,7 @@ $ ./stchaind tendermint version
 
 ## [`Others`](#others)
 
-### [`Init Stchain Nodes`](#init)
+### [`init nodes`](#init)
 Initialize validator's and node's configuration files.
 
 ```shell
@@ -1572,7 +1572,7 @@ $ ./stchaind init myNode
 
 ***
 
-### [`Start Stchain`](#start)
+### [`start st-chain`](#start)
 
 Run the full node application with Tendermint in or out of process. By
 default, the application will run with Tendermint in process.
