@@ -88,15 +88,16 @@ $ echo $HOME
 # 'stchaind' Commands
 For ease of use, these commands have been classified by the following modules:
 
-* [`Bank`]
-* [`Distribution`]
-* [`Gov`]
-* [`Slashing`]
-* [`Staking`]
-* [`Register`]
-* [`Sds`]
-* [`Pot`]
-* [`Others`]
+* [`Bank`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#bank-module)
+* [`Distribution`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#distribution-module)
+* [`Gov`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#gov-module)
+* [`Slashing`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#slashing-module)
+* [`Staking`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#staking-module)
+* [`Register`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2)#register-module)
+* [`Sds`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2)#sds-module)
+* [`Pot`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2)#pot-module)
+* [`Tendermint`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2)#tendermint)
+* [`Others`](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2)#others)
 
 ## Global Flags
 Each command has its specific flags as well as several global flags. The specific flags will be explained along with each command,
