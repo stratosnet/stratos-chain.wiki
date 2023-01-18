@@ -148,10 +148,10 @@ Response Example:
             "block": "11",
             "app": "0"
         },
-        "id": "f8e9d6c5874feb1e9441380eb8e189ba88238d80",
+        "id": "16a0758d175cbf5c08d41dffa73eb5c0190869ed",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "testchain_1-1",
-        "version": "0.34.19",
+        "network": "test-chain",
+        "version": "0.34.21",
         "channels": "40202122233038606100",
         "moniker": "node",
         "other": {
@@ -165,7 +165,7 @@ Response Example:
         "version": "v0.8.0",
         "commit": "",
         "build_tags": "",
-        "go": "go version go1.17.6 linux/amd64",
+        "go": "go version go1.19.4 linux/amd64",
         "build_deps": [
             "filippo.io/edwards25519@v1.0.0-beta.2",
             "github.com/99designs/keyring@v1.1.6 => github.com/cosmos/keyring@v1.1.7-0.20210622111912-ef00f8ac3d76",
@@ -181,12 +181,13 @@ Response Example:
             "github.com/cenkalti/backoff/v4@v4.1.1",
             "github.com/cespare/xxhash/v2@v2.1.2",
             "github.com/coinbase/rosetta-sdk-go@v0.7.0",
-            "github.com/confio/ics23/go@v0.7.0",
+            "github.com/confio/ics23/go@v0.7.0 => github.com/cosmos/cosmos-sdk/ics23/go@v0.8.0",
             "github.com/cosmos/btcutil@v1.0.4",
-            "github.com/cosmos/cosmos-sdk@v0.45.4",
+            "github.com/cosmos/cosmos-sdk@v0.45.9",
             "github.com/cosmos/go-bip39@v1.0.0",
-            "github.com/cosmos/iavl@v0.17.3",
+            "github.com/cosmos/iavl@v0.19.3",
             "github.com/cosmos/ibc-go/v3@v3.0.0",
+            "github.com/creachadair/taskgroup@v0.3.2",
             "github.com/davecgh/go-spew@v1.1.1",
             "github.com/deckarep/golang-set@v1.8.0",
             "github.com/desertbit/timer@v0.0.0-20180107155436-c41aec40b27f",
@@ -194,10 +195,10 @@ Response Example:
             "github.com/edsrzf/mmap-go@v1.0.0",
             "github.com/ethereum/go-ethereum@v1.10.16",
             "github.com/felixge/httpsnoop@v1.0.1",
-            "github.com/fsnotify/fsnotify@v1.5.1",
+            "github.com/fsnotify/fsnotify@v1.5.4",
             "github.com/gballet/go-libpcsclite@v0.0.0-20190607065134-2772fd86a8ff",
             "github.com/go-kit/kit@v0.12.0",
-            "github.com/go-kit/log@v0.2.0",
+            "github.com/go-kit/log@v0.2.1",
             "github.com/go-logfmt/logfmt@v0.5.1",
             "github.com/go-stack/stack@v1.8.0",
             "github.com/godbus/dbus@v0.0.0-20190726142602-4481cbc300e2",
@@ -226,19 +227,20 @@ Response Example:
             "github.com/improbable-eng/grpc-web@v0.15.0",
             "github.com/ipfs/go-cid@v0.1.0",
             "github.com/jackpal/go-nat-pmp@v1.0.2",
-            "github.com/klauspost/compress@v1.13.6",
+            "github.com/klauspost/compress@v1.15.9",
             "github.com/klauspost/cpuid/v2@v2.0.4",
-            "github.com/lib/pq@v1.10.4",
-            "github.com/libp2p/go-buffer-pool@v0.0.2",
+            "github.com/lib/pq@v1.10.6",
+            "github.com/libp2p/go-buffer-pool@v0.1.0",
             "github.com/magiconair/properties@v1.8.6",
+            "github.com/mattn/go-colorable@v0.1.12",
             "github.com/mattn/go-isatty@v0.0.14",
             "github.com/mattn/go-runewidth@v0.0.9",
-            "github.com/matttproud/golang_protobuf_extensions@v1.0.1",
+            "github.com/matttproud/golang_protobuf_extensions@v1.0.2-0.20181231171920-c182affec369",
             "github.com/mimoo/StrobeGo@v0.0.0-20181016162300-f8f6d4d2b643",
             "github.com/minio/blake2b-simd@v0.0.0-20160723061019-3f5f724cb5b1",
             "github.com/minio/highwayhash@v1.0.2",
             "github.com/minio/sha256-simd@v1.0.0",
-            "github.com/mitchellh/mapstructure@v1.4.3",
+            "github.com/mitchellh/mapstructure@v1.5.0",
             "github.com/mr-tron/base58@v1.2.0",
             "github.com/mtibben/percent@v0.2.1",
             "github.com/multiformats/go-base32@v0.0.3",
@@ -247,12 +249,12 @@ Response Example:
             "github.com/multiformats/go-multihash@v0.0.15",
             "github.com/multiformats/go-varint@v0.0.6",
             "github.com/olekukonko/tablewriter@v0.0.5",
-            "github.com/pelletier/go-toml@v1.9.4",
+            "github.com/pelletier/go-toml/v2@v2.0.2",
             "github.com/pkg/errors@v0.9.1",
             "github.com/pmezard/go-difflib@v1.0.0",
-            "github.com/prometheus/client_golang@v1.12.1",
+            "github.com/prometheus/client_golang@v1.12.2",
             "github.com/prometheus/client_model@v0.2.0",
-            "github.com/prometheus/common@v0.32.1",
+            "github.com/prometheus/common@v0.34.0",
             "github.com/prometheus/procfs@v0.7.3",
             "github.com/prometheus/tsdb@v0.7.1",
             "github.com/rakyll/statik@v0.1.7",
@@ -260,41 +262,42 @@ Response Example:
             "github.com/regen-network/cosmos-proto@v0.3.1",
             "github.com/rjeczalik/notify@v0.9.1",
             "github.com/rs/cors@v1.8.2",
-            "github.com/rs/zerolog@v1.23.0",
+            "github.com/rs/zerolog@v1.27.0",
             "github.com/shirou/gopsutil@v3.21.4-0.20210419000835-c7a38de76ee5+incompatible",
             "github.com/spf13/afero@v1.8.2",
-            "github.com/spf13/cast@v1.4.1",
-            "github.com/spf13/cobra@v1.4.0",
+            "github.com/spf13/cast@v1.5.0",
+            "github.com/spf13/cobra@v1.5.0",
             "github.com/spf13/jwalterweatherman@v1.1.0",
             "github.com/spf13/pflag@v1.0.5",
-            "github.com/spf13/viper@v1.11.0",
+            "github.com/spf13/viper@v1.12.0",
             "github.com/status-im/keycard-go@v0.0.0-20200402102358-957c09536969",
-            "github.com/stretchr/testify@v1.7.1",
-            "github.com/subosito/gotenv@v1.2.0",
+            "github.com/stretchr/testify@v1.8.0",
+            "github.com/subosito/gotenv@v1.4.0",
             "github.com/syndtr/goleveldb@v1.0.1-0.20210819022825-2ae1ddf74ef7",
             "github.com/tendermint/btcd@v0.1.1",
             "github.com/tendermint/crypto@v0.0.0-20191022145703-50d29ede1e15",
             "github.com/tendermint/go-amino@v0.16.0",
-            "github.com/tendermint/tendermint@v0.34.19",
+            "github.com/tendermint/tendermint@v0.34.21",
             "github.com/tendermint/tm-db@v0.6.7",
             "github.com/tklauser/go-sysconf@v0.3.5",
             "github.com/tklauser/numcpus@v0.2.2",
             "github.com/tyler-smith/go-bip39@v1.1.0",
-            "golang.org/x/crypto@v0.0.0-20220411220226-7b82a4e95df4",
-            "golang.org/x/net@v0.0.0-20220412020605-290c469a71a5",
-            "golang.org/x/sync@v0.0.0-20210220032951-036812b2e83c",
-            "golang.org/x/sys@v0.0.0-20220412211240-33da011f77ad",
-            "golang.org/x/term@v0.0.0-20210927222741-03fcf44c2211",
+            "golang.org/x/crypto@v0.0.0-20220525230936-793ad666bf5e",
+            "golang.org/x/exp@v0.0.0-20220722155223-a9213eeb770e",
+            "golang.org/x/net@v0.0.0-20220726230323-06994584191e",
+            "golang.org/x/sync@v0.0.0-20220722155255-886fb9371eb4",
+            "golang.org/x/sys@v0.0.0-20220727055044-e65921a090b8",
+            "golang.org/x/term@v0.0.0-20220722155259-a9ba230a4035",
             "golang.org/x/text@v0.3.7",
-            "google.golang.org/genproto@v0.0.0-20220414192740-2d67ff6cf2b4",
-            "google.golang.org/grpc@v1.45.0 => google.golang.org/grpc@v1.33.2",
+            "google.golang.org/genproto@v0.0.0-20220725144611-272f38e5d71b",
+            "google.golang.org/grpc@v1.48.0 => google.golang.org/grpc@v1.33.2",
             "google.golang.org/protobuf@v1.28.0",
-            "gopkg.in/ini.v1@v1.66.4",
+            "gopkg.in/ini.v1@v1.66.6",
             "gopkg.in/yaml.v2@v2.4.0",
-            "gopkg.in/yaml.v3@v3.0.0-20210107192922-496545a6307b",
+            "gopkg.in/yaml.v3@v3.0.1",
             "nhooyr.io/websocket@v1.8.6"
         ],
-        "cosmos_sdk_version": "v0.45.4"
+        "cosmos_sdk_version": "v0.45.9"
     }
 }
 ```
@@ -333,10 +336,10 @@ Response Example:
 ```json
 {
     "block_id": {
-        "hash": "B1FD677B97A0F1F2C90FB107EA0D240710B02B573EC9ADEB445E982EE6C38044",
+        "hash": "97E6AF89C839417D1FC1B10DEFC747C14BF0F20F42ECF8116EE1EA55758556D1",
         "parts": {
             "total": 1,
-            "hash": "5A007D5E60CA24E4B19E39598D8AF2038B7C4D662809549C2127ED094492573C"
+            "hash": "4A32889C023AF838666A90D69A28238C4A62BBA692B85F8AB754A19BB0DAEC3D"
         }
     },
     "block": {
@@ -344,25 +347,25 @@ Response Example:
             "version": {
                 "block": "11"
             },
-            "chain_id": "testchain_1-1",
-            "height": "300",
-            "time": "2022-07-19T15:24:23.469033615Z",
+            "chain_id": "test-chain",
+            "height": "1101",
+            "time": "2023-01-11T02:01:16.294185637Z",
             "last_block_id": {
-                "hash": "D774143BBF760F311F3FE49082FD801A87A44698B5ED3A28BD76EA3DFBE41C8D",
+                "hash": "EF2D1E436E3DC8D60CD3F52839DBF7347FB6C37863DFF0FB8F86496F594268BF",
                 "parts": {
                     "total": 1,
-                    "hash": "2623373E1F9AB2B2B06AFD4B9B47F56BAA9B4A63A19600A1EEB29A580DD5B353"
+                    "hash": "1A05B4D2C3813E05B7742AF1B2AB6024F2E68F174698DEC8B4A570D3F5DA068B"
                 }
             },
-            "last_commit_hash": "E14DA1807D27E830C3FEB3E247A0F2F9ED00B3F615E3ABABDB8533B662A21AA7",
+            "last_commit_hash": "395C284AEB59B7B1C9EDE5D22E39281A5EFAE2864A896EB42639F6CABF49F8B7",
             "data_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-            "validators_hash": "2D55A4424C581F3819153F261B9BA97887B7C76757D09F2196DF46EC6367AB7C",
-            "next_validators_hash": "2D55A4424C581F3819153F261B9BA97887B7C76757D09F2196DF46EC6367AB7C",
+            "validators_hash": "5234BD91A3A751E055C35876578DE4A466311A80D540B59885AF68EF6D4D56DE",
+            "next_validators_hash": "5234BD91A3A751E055C35876578DE4A466311A80D540B59885AF68EF6D4D56DE",
             "consensus_hash": "048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F",
-            "app_hash": "3634FDE3F8EEDF3F06D68082015D6FC753FA799D8F7E0A4047ED31FDF5191452",
+            "app_hash": "FE115D4597A8CD9F7C508D43156778FF88CF85D95BE508D28FA55DDE5C947784",
             "last_results_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
             "evidence_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-            "proposer_address": "EA5F7899F5CC81675EA98BF329BB93CAE294B01C"
+            "proposer_address": "18A7169C1B427D994133F7B3D4504E92789DB37C"
         },
         "data": {
             "txs": []
@@ -371,21 +374,21 @@ Response Example:
             "evidence": []
         },
         "last_commit": {
-            "height": "299",
+            "height": "1100",
             "round": 0,
             "block_id": {
-                "hash": "D774143BBF760F311F3FE49082FD801A87A44698B5ED3A28BD76EA3DFBE41C8D",
+                "hash": "EF2D1E436E3DC8D60CD3F52839DBF7347FB6C37863DFF0FB8F86496F594268BF",
                 "parts": {
                     "total": 1,
-                    "hash": "2623373E1F9AB2B2B06AFD4B9B47F56BAA9B4A63A19600A1EEB29A580DD5B353"
+                    "hash": "1A05B4D2C3813E05B7742AF1B2AB6024F2E68F174698DEC8B4A570D3F5DA068B"
                 }
             },
             "signatures": [
                 {
                     "block_id_flag": 2,
-                    "validator_address": "EA5F7899F5CC81675EA98BF329BB93CAE294B01C",
-                    "timestamp": "2022-07-19T15:24:23.469033615Z",
-                    "signature": "ZwsrRJPXKd0m4tPIo8RKhISheeH9u3WOBbs3LUmcO2HVbuZvW5vBZI6Z2ZpdCP6sNeLpvb99cOZlkqy9pH8NBA=="
+                    "validator_address": "18A7169C1B427D994133F7B3D4504E92789DB37C",
+                    "timestamp": "2023-01-11T02:01:16.294185637Z",
+                    "signature": "pLQMUuJJ23T2u5oNpR5xIt4+T/73TXxe6bj/LF0ue+hg8UseqFEGTDybLeAukUUMcudPnE3BS5oQoRwB9245BA=="
                 }
             ]
         }
@@ -407,13 +410,13 @@ Response Example:
 {
     "height": "0",
     "result": {
-        "block_height": "322",
+        "block_height": "1115",
         "validators": [
             {
-                "address": "stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj",
+                "address": "stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802",
                 "pub_key": {
                     "type": "tendermint/PubKeyEd25519",
-                    "value": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+                    "value": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
                 },
                 "proposer_priority": "0",
                 "voting_power": "500000"
@@ -443,38 +446,55 @@ Response Example:
     "accounts": [
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1pzdlyeslat4kw8j9paf4e0j0lz7eaczjtj7v7s",
+            "address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+            "pub_key": {
+                "@type": "/stratos.crypto.v1.ethsecp256k1.PubKey",
+                "key": "Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke"
+            },
+            "account_number": "0",
+            "sequence": "4"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1zdv2enwn0eldmu9e2zwwz2zmgqswjzdv5w5g5j",
             "pub_key": null,
-            "account_number": "5",
+            "account_number": "6",
             "sequence": "0"
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1pwptrzhvenhz8pu8jt6x99e4r02vcz8vrw5gkd",
-            "pub_key": null,
-            "account_number": "8",
-            "sequence": "0"
-        },
-        {
-            "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1zrshmf6l0pnjam2zr6tvfeqdm863ul8pr44632",
+            "address": "st1r2gh2h8kjtz4slek6aua95ukyd8zmey2y9uatt",
             "pub_key": null,
             "account_number": "7",
             "sequence": "0"
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1yaa9gky5u740kz57wq8uamc8a3evpjlstfnzss",
+            "address": "st1rwnmgk0x2n2wry876dkxq2hhcce8k7kzspppax",
             "pub_key": null,
-            "account_number": "2",
+            "account_number": "19",
             "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.ModuleAccount",
+            "base_account": {
+                "address": "st1y0ujk7aqvuxt6t058gn6k2kq8f3pe96vzwknau",
+                "pub_key": null,
+                "account_number": "29",
+                "sequence": "0"
+            },
+            "name": "foundation_account",
+            "permissions": [
+                "minter",
+                "burner"
+            ]
         },
         {
             "@type": "/cosmos.auth.v1beta1.ModuleAccount",
             "base_account": {
                 "address": "st1yl6hdjhmkf37639730gffanpzndzdpmhjjzmk7",
                 "pub_key": null,
-                "account_number": "16",
+                "account_number": "27",
                 "sequence": "0"
             },
             "name": "transfer",
@@ -484,11 +504,25 @@ Response Example:
             ]
         },
         {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1g3wp24epahx2u8xn3jzh5ry8ugkh239l38wgrc",
+            "pub_key": null,
+            "account_number": "9",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1g54kyu2tk2e80wqq4q3t2dl4mm5ydwwyyu4pq5",
+            "pub_key": null,
+            "account_number": "8",
+            "sequence": "0"
+        },
+        {
             "@type": "/cosmos.auth.v1beta1.ModuleAccount",
             "base_account": {
                 "address": "st1fz67scxv3hjy0nxafuf0c4made74gfcf7myjqg",
                 "pub_key": null,
-                "account_number": "17",
+                "account_number": "28",
                 "sequence": "0"
             },
             "name": "meta_node_bonded_pool",
@@ -498,9 +532,9 @@ Response Example:
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
+            "address": "st1f4d2tdddwv8304sfhe39r83d4ldz2dc3z40qtk",
             "pub_key": null,
-            "account_number": "1",
+            "account_number": "12",
             "sequence": "0"
         },
         {
@@ -508,7 +542,7 @@ Response Example:
             "base_account": {
                 "address": "st1fl48vsnmsdzcv85q5d2q4z5ajdha8yu3fkaac2",
                 "pub_key": null,
-                "account_number": "12",
+                "account_number": "23",
                 "sequence": "0"
             },
             "name": "bonded_tokens_pool",
@@ -522,7 +556,7 @@ Response Example:
             "base_account": {
                 "address": "st1tygms3xhhs3yv487phx3dw4a95jn7t7lakpvw7",
                 "pub_key": null,
-                "account_number": "13",
+                "account_number": "24",
                 "sequence": "0"
             },
             "name": "not_bonded_tokens_pool",
@@ -533,20 +567,24 @@ Response Example:
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-            "pub_key": {
-                "@type": "/cosmos.crypto.secp256k1.PubKey",
-                "key": "Aj/sbA5nIEpPunm5lG3ITuuPPGVPvYWVPXBR2Rme0jYj"
-            },
-            "account_number": "0",
-            "sequence": "2"
+            "address": "st1vznztham7975ukx4hve497kxftejwatsjfw4gc",
+            "pub_key": null,
+            "account_number": "15",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1vvysda6ylqz2adauqg4djsz4rx6hv6mqv9fepp",
+            "pub_key": null,
+            "account_number": "3",
+            "sequence": "0"
         },
         {
             "@type": "/cosmos.auth.v1beta1.ModuleAccount",
             "base_account": {
                 "address": "st10d07y265gmmuvt4z0w9aw880jnsr700jx08hhw",
                 "pub_key": null,
-                "account_number": "14",
+                "account_number": "25",
                 "sequence": "0"
             },
             "name": "gov",
@@ -555,42 +593,71 @@ Response Example:
             ]
         },
         {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx",
+            "pub_key": null,
+            "account_number": "1",
+            "sequence": "0"
+        },
+        {
             "@type": "/cosmos.auth.v1beta1.ModuleAccount",
             "base_account": {
                 "address": "st1jv65s3grqf6v6jl3dp4t6c9t9rk99cd8mjswgz",
                 "pub_key": null,
-                "account_number": "11",
+                "account_number": "22",
                 "sequence": "0"
             },
             "name": "distribution",
-            "permissions": []
+            "permissions": [
+            ]
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st15msq9mkpjhpugdr22cuqq0uxrtp74tccm8v3ym",
+            "address": "st1nvh4nrjh6hhy7pxr2d9zp4zrzphg8tdccmf47x",
             "pub_key": null,
-            "account_number": "9",
+            "account_number": "11",
             "sequence": "0"
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st14d6vt45ws2fz9kgma5wlcfc283xr6pqgp3sklu",
+            "address": "st14rtmcurt5rvgy8pu3srleskfjjyry3n9a00nw9",
             "pub_key": null,
-            "account_number": "6",
+            "account_number": "5",
             "sequence": "0"
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1kq6zvzxe2ys2keyf9tmtxwslf4z25w4hdgpn0d",
+            "address": "st144ykkar9fhl8khs7lwz0s7py9vj4w9adp37kt9",
             "pub_key": null,
-            "account_number": "3",
+            "account_number": "2",
             "sequence": "0"
         },
         {
             "@type": "/cosmos.auth.v1beta1.BaseAccount",
-            "address": "st1kz0jh90s94lx695as48udqvr2syhs7nlrc5uaz",
+            "address": "st1k9hfqps9s2tpnfxch2avvevyvtry0zth39gdzc",
             "pub_key": null,
-            "account_number": "4",
+            "account_number": "18",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1kwtqfxk654urrannhsl7shsm3r7q9tyn40yq4e",
+            "pub_key": null,
+            "account_number": "16",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1ewlfmhl8j0p2jesfd2xrqp0qjeh2222gs9uefh",
+            "pub_key": null,
+            "account_number": "20",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1mgatj2a65ksmhznf6lseweq835m7gyjvzmphhm",
+            "pub_key": null,
+            "account_number": "14",
             "sequence": "0"
         },
         {
@@ -598,7 +665,7 @@ Response Example:
             "base_account": {
                 "address": "st1m3h30wlvsf8llruxtpukdvsy0km2kum85un2xa",
                 "pub_key": null,
-                "account_number": "15",
+                "account_number": "26",
                 "sequence": "0"
             },
             "name": "mint",
@@ -607,20 +674,49 @@ Response Example:
             ]
         },
         {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1uuxxf8kt5ey7rgwdgpch2l7ye2597cz5y4077n",
+            "pub_key": null,
+            "account_number": "13",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1a8ngk4tjvuxneyuvyuy9nvgehkpfa38hm8mp3x",
+            "pub_key": null,
+            "account_number": "17",
+            "sequence": "0"
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st1afcwl869ehc6m4zsqp096dj9t9m75uh5wq4qrs",
+            "pub_key": null,
+            "account_number": "10",
+            "sequence": "0"
+        },
+        {
             "@type": "/cosmos.auth.v1beta1.ModuleAccount",
             "base_account": {
                 "address": "st17xpfvakm2amg962yls6f84z3kell8c5lv5hj2q",
                 "pub_key": null,
-                "account_number": "10",
+                "account_number": "21",
                 "sequence": "0"
             },
             "name": "fee_collector",
-            "permissions": []
+            "permissions": [
+            ]
+        },
+        {
+            "@type": "/cosmos.auth.v1beta1.BaseAccount",
+            "address": "st172v4u8ysfgaphjs8uyy0svvc6d6tzl6gp07kn4",
+            "pub_key": null,
+            "account_number": "4",
+            "sequence": "0"
         }
     ],
     "pagination": {
         "next_key": null,
-        "total": "18"
+        "total": "30"
     }
 }
 ```
@@ -640,13 +736,13 @@ Response Example:
 {
     "account": {
         "@type": "/cosmos.auth.v1beta1.BaseAccount",
-        "address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
+        "address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
         "pub_key": {
-            "@type": "/cosmos.crypto.secp256k1.PubKey",
-            "key": "Aj/sbA5nIEpPunm5lG3ITuuPPGVPvYWVPXBR2Rme0jYj"
+            "@type": "/stratos.crypto.v1.ethsecp256k1.PubKey",
+            "key": "Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke"
         },
         "account_number": "0",
-        "sequence": "2"
+        "sequence": "4"
     }
 }
 ```
@@ -666,9 +762,9 @@ Response Example:
     "params": {
         "max_memo_characters": "256",
         "tx_sig_limit": "7",
-        "tx_size_cost_per_byte": "1000",
-        "sig_verify_cost_ed25519": "59000",
-        "sig_verify_cost_secp256k1": "100000"
+        "tx_size_cost_per_byte": "10",
+        "sig_verify_cost_ed25519": "590",
+        "sig_verify_cost_secp256k1": "1000"
     }
 }
 ```
@@ -716,21 +812,21 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/balances/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/balances/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 or 
-https://rest-tropos.thestratos.org/bank/balances/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/bank/balances/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 ```
 Response Example:
 ```json
 {
     "balances": [
         {
-            "denom": "ustos",
-            "amount": "989498000000000"
+            "denom": "utros",
+            "amount": "1000000000000000"
         },
         {
-            "denom": "utros",
-            "amount": "990000000000000"
+            "denom": "wei",
+            "amount": "959989996222216000000000"
         }
     ],
     "pagination": {
@@ -777,12 +873,12 @@ Response Example:
 {
     "supply": [
         {
-            "denom": "ustos",
-            "amount": "2068000000000000"
+            "denom": "utros",
+            "amount": "1000000000000000"
         },
         {
-            "denom": "utros",
-            "amount": "1980000000000000"
+            "denom": "wei",
+            "amount": "21000515645592831741552108"
         }
     ],
     "pagination": {
@@ -803,17 +899,16 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/supply/ustos
+https://rest-tropos.thestratos.org/cosmos/bank/v1beta1/supply/wei
 or
-https://rest-tropos.thestratos.org/bank/total/ustos
+https://rest-tropos.thestratos.org/bank/total/wei
 ```
 Response Example:
 ```json
 {
-    "height": "1114",
-    "result": {
-        "denom": "ustos",
-        "amount": "2068000000000000"
+    "amount": {
+        "denom": "wei",
+        "amount": "21000519539308644119443444"
     }
 }
 ```
@@ -908,11 +1003,10 @@ https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/community_pool
 Response Example:
 ```json
 {
-    "height": "2479",
-    "result": [
+    "pool": [
         {
-            "denom": "ustos",
-            "amount": "1021438537.140000000000000000"
+            "denom": "wei",
+            "amount": "10529239257213782433.160000000000000000"
         }
     ]
 }
@@ -928,31 +1022,28 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/rewards
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/rewards
 ```
 Response Example:
 ```json
 {
-  "height": "2267",
-  "result": {
     "rewards": [
-      {
-        "validator_address": "stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm",
-        "reward": [
-          {
-            "denom": "ustos",
-            "amount": "41192446491.504000000000000000"
-          }
-        ]
-      }
+        {
+            "validator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
+            "reward": [
+                {
+                    "denom": "wei",
+                    "amount": "470444828785397799437.412000000000000000"
+                }
+            ]
+        }
     ],
     "total": [
-      {
-        "denom": "ustos",
-        "amount": "41192446491.504000000000000000"
-      }
+        {
+            "denom": "wei",
+            "amount": "470444828785397799437.412000000000000000"
+        }
     ]
-  }
 }
 ```
 </details>
@@ -964,16 +1055,16 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk/rewards/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/rewards/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 ```
+
 Response Example:
 ```json
 {
-    "height": "2304",
     "rewards": [
         {
-            "denom": "string",
-            "amount": "string"
+            "denom": "wei",
+            "amount": "513182961214751918939.940000000000000000"
         }
     ]
 }
@@ -987,14 +1078,14 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/validators
 ```
 
 Response Example:
 ```json
 {
     "validators": [
-        "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a"
+        "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu"
     ]
 }
 ```
@@ -1008,14 +1099,14 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/distribution/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/withdraw_address
+https://rest-tropos.thestratos.org/cosmos/distribution/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/withdraw_address
 ```
 
 Response Example:
 ```json
 {
-    "height": "2183",
-    "result": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7"
+    "height": "1430",
+    "result": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
 }
 ```
 </details>
@@ -1026,7 +1117,7 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/commission
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/commission
 ```
 Response Example:
 ```json
@@ -1034,8 +1125,8 @@ Response Example:
     "commission": {
         "commission": [
             {
-                "denom": "string",
-                "amount": "string"
+                "denom": "wei",
+                "amount": "61811505831634070383.438000000000000000"
             }
         ]
     }
@@ -1050,26 +1141,28 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/distribution/validators/stvaloper1l76s0ukw0r77fydhqtqpexax8m64mzaqcew3nm
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 ```
 Response Example:
 ```json
 {
-    "height": "2368",
+    "height": "1544",
     "result": {
-        "operator_address": "st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s",
+        "operator_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
         "self_bond_rewards": [
             {
-                "denom": "ustos",
-                "amount": "43028052291.252000000000000000"
+                "denom": "wei",
+                "amount": "589121578147958674973.028000000000000000"
             }
         ],
-        "val_commission": [
-            {
-                "denom": "ustos",
-                "amount": "4780894699.028000000000000000"
-            }
-        ]
+        "val_commission": {
+            "commission": [
+                {
+                    "denom": "wei",
+                    "amount": "65457953127550963885.892000000000000000"
+                }
+            ]
+        }
     }
 }
 ```
@@ -1084,9 +1177,9 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/outstanding_rewards
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/outstanding_rewards
 or
-https://rest-tropos.thestratos.org/distribution/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/outstanding_rewards
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/outstanding_rewards
 ```
 Response Example:
 ```json
@@ -1094,8 +1187,8 @@ Response Example:
     "rewards": {
         "rewards": [
             {
-                "denom": "string",
-                "amount": "string"
+                "denom": "wei",
+                "amount": "664331752904189049948.100000000000000000"
             }
         ]
     }
@@ -1109,19 +1202,16 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/distribution/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/rewards
+https://rest-tropos.thestratos.org/distribution/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/rewards
 ```
 Response Example:
 ```json
-{
-    "height": "2445",
-    "result": [
-        {
-            "denom": "ustos",
-            "amount": "44427496811.796000000000000000"
-        }
-    ]
-}
+{"height":"1578","result":[
+    {
+        "denom": "wei",
+        "amount": "602096285784320679462.390000000000000000"
+    }
+]}
 ```
 </details>
 <br>
@@ -1141,9 +1231,8 @@ https://rest-tropos.thestratos.org/distribution/parameters
 Response Example:
 ```json
 {
-    "height": "2332",
-    "result": {
-        "community_tax": "0.000000000000000000",
+    "params": {
+        "community_tax": "0.020000000000000000",
         "base_proposer_reward": "0.010000000000000000",
         "bonus_proposer_reward": "0.040000000000000000",
         "withdraw_addr_enabled": true
@@ -1158,20 +1247,16 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/slashes
+https://rest-tropos.thestratos.org/cosmos/distribution/v1beta1/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/slashes
 ```
 Response Example:
 ```json
 {
     "slashes": [
-        {
-            "validator_period": "string",
-            "fraction": "string"
-        }
     ],
     "pagination": {
-        "next_key": "string",
-        "total": "string"
+        "next_key": null,
+        "total": "0"
     }
 }
 ```
@@ -1471,7 +1556,7 @@ Response Example:
             "deposit_end_time": "2022-07-21T23:37:29.577871179Z",
             "total_deposit": [
                 {
-                    "denom": "ustos",
+                    "denom": "utros",
                     "amount": "100000000000"
                 }
             ],
@@ -1505,7 +1590,7 @@ Response Example:
             "deposit_end_time": "2022-07-21T23:40:40.359241471Z",
             "total_deposit": [
                 {
-                    "denom": "ustos",
+                    "denom": "utros",
                     "amount": "1000000000000"
                 }
             ],
@@ -1570,7 +1655,7 @@ Response Example:
             "deposit_end_time": "2022-07-21T23:37:29.577871179Z",
             "total_deposit": [
                 {
-                    "denom": "ustos",
+                    "denom": "utros",
                     "amount": "100000000000"
                 }
             ],
@@ -1623,7 +1708,7 @@ Response Example:
         "deposit_end_time": "2022-07-21T23:40:40.359241471Z",
         "total_deposit": [
             {
-                "denom": "ustos",
+                "denom": "utros",
                 "amount": "1000000000000"
             }
         ],
@@ -1677,7 +1762,7 @@ Response Example:
     "deposit_params": {
         "min_deposit": [
             {
-                "denom": "ustos",
+                "denom": "utros",
                 "amount": "10000000000"
             }
         ],
@@ -1715,7 +1800,7 @@ Response Example:
             "depositor": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
             "amount": [
                 {
-                    "denom": "ustos",
+                    "denom": "utros",
                     "amount": "1000000000000"
                 }
             ]
@@ -1750,7 +1835,7 @@ Response Example:
         "depositor": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
         "amount": [
             {
-                "denom": "ustos",
+                "denom": "utros",
                 "amount": "1000000000000"
             }
         ]
@@ -1875,7 +1960,7 @@ Response Example:
     "result": {
         "min_deposit": [
             {
-                "denom": "ustos",
+                "denom": "utros",
                 "amount": "10000000000"
             }
         ],
@@ -2248,10 +2333,10 @@ Response Example:
 ```json
 {
     "params": {
-        "mint_denom": "ustos",
-        "inflation_rate_change": "0.000000000000000000",
-        "inflation_max": "0.000000000000000000",
-        "inflation_min": "0.000000000000000000",
+        "mint_denom": "wei",
+        "inflation_rate_change": "0.130000000000000000",
+        "inflation_max": "0.200000000000000000",
+        "inflation_min": "0.070000000000000000",
         "goal_bonded": "0.670000000000000000",
         "blocks_per_year": "6311520"
     }
@@ -2318,9 +2403,9 @@ Response Example:
 {
     "info": [
         {
-            "address": "stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj",
+            "address": "stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802",
             "start_height": "0",
-            "index_offset": "2995",
+            "index_offset": "2986",
             "jailed_until": "1970-01-01T00:00:00Z",
             "tombstoned": false,
             "missed_blocks_counter": "0"
@@ -2366,15 +2451,15 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/slashing/v1beta1/signing_infos/stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj
+https://rest-tropos.thestratos.org/cosmos/slashing/v1beta1/signing_infos/stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802
 ```
 Response Example:
 ```json
 {
     "val_signing_info": {
-        "address": "stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj",
+        "address": "stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802",
         "start_height": "0",
-        "index_offset": "3090",
+        "index_offset": "3004",
         "jailed_until": "1970-01-01T00:00:00Z",
         "tombstoned": false,
         "missed_blocks_counter": "0"
@@ -2453,9 +2538,9 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org//cosmos/staking/v1beta1/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegations/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 or
-https://rest-tropos.thestratos.org/staking/delegators/st1l76s0ukw0r77fydhqtqpexax8m64mzaq04830s/delegations
+https://rest-tropos.thestratos.org/staking/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/delegations
 ```
 Response Example:
 ```json
@@ -2463,13 +2548,13 @@ Response Example:
     "delegation_responses": [
         {
             "delegation": {
-                "delegator_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
-                "validator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
-                "shares": "1000.000000000000000000"
+                "delegator_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+                "validator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
+                "shares": "500000000000.000000000000000000"
             },
             "balance": {
-                "denom": "ustos",
-                "amount": "1000"
+                "denom": "wei",
+                "amount": "500000000000"
             }
         }
     ],
@@ -2492,16 +2577,16 @@ https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzz
 Response Example:
 ```json
 {
-    "height": "3473",
+    "height": "3060",
     "result": {
         "delegation": {
-            "delegator_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
-            "validator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
-            "shares": "1000.000000000000000000"
+            "delegator_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+            "validator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
+            "shares": "500000000000.000000000000000000"
         },
         "balance": {
-            "denom": "ustos",
-            "amount": "1000"
+            "denom": "wei",
+            "amount": "500000000000"
         }
     }
 }
@@ -2664,24 +2749,24 @@ Response Example:
     Alias: /staking/delegators/{delegatorAddr}/validators
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/validators
 or
-https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators
+https://rest-tropos.thestratos.org/staking/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/validators
 ```
 Response Example:
 ```json
 {
     "validators": [
         {
-            "operator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
+            "operator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
             "consensus_pubkey": {
                 "@type": "/cosmos.crypto.ed25519.PubKey",
-                "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+                "key": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
             },
             "jailed": false,
             "status": "BOND_STATUS_BONDED",
-            "tokens": "500000001000",
-            "delegator_shares": "500000001000.000000000000000000",
+            "tokens": "500000000000",
+            "delegator_shares": "500000000000.000000000000000000",
             "description": {
                 "moniker": "node",
                 "identity": "",
@@ -2697,7 +2782,7 @@ Response Example:
                     "max_rate": "0.200000000000000000",
                     "max_change_rate": "0.010000000000000000"
                 },
-                "update_time": "2022-07-13T14:28:25.798138Z"
+                "update_time": "2023-01-09T17:08:58.489050300Z"
             },
             "min_self_delegation": "1"
         }
@@ -2717,31 +2802,27 @@ Response Example:
     Alias: /staking/delegators/{delegatorAddr}/validators/{validatorAddr}
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 or
-https://rest-tropos.thestratos.org/staking/delegators/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/staking/delegators/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 ```
+
 Response Example:
 ```json
 {
-    "validator": {
-        "operator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
+    "height": "3158",
+    "result": {
+        "operator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
         "consensus_pubkey": {
-            "@type": "/cosmos.crypto.ed25519.PubKey",
-            "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+            "type": "tendermint/PubKeyEd25519",
+            "value": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
         },
-        "jailed": false,
-        "status": "BOND_STATUS_BONDED",
-        "tokens": "500000001000",
-        "delegator_shares": "500000001000.000000000000000000",
+        "status": 3,
+        "tokens": "500000000000",
+        "delegator_shares": "500000000000.000000000000000000",
         "description": {
-            "moniker": "node",
-            "identity": "",
-            "website": "",
-            "security_contact": "",
-            "details": ""
+            "moniker": "node"
         },
-        "unbonding_height": "0",
         "unbonding_time": "1970-01-01T00:00:00Z",
         "commission": {
             "commission_rates": {
@@ -2749,7 +2830,7 @@ Response Example:
                 "max_rate": "0.200000000000000000",
                 "max_change_rate": "0.010000000000000000"
             },
-            "update_time": "2022-07-13T14:28:25.798138Z"
+            "update_time": "2023-01-09T17:08:58.4890503Z"
         },
         "min_self_delegation": "1"
     }
@@ -2779,15 +2860,15 @@ Response Example:
 {
     "validators": [
         {
-            "operator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
+            "operator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
             "consensus_pubkey": {
                 "@type": "/cosmos.crypto.ed25519.PubKey",
-                "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+                "key": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
             },
             "jailed": false,
             "status": "BOND_STATUS_BONDED",
-            "tokens": "500000001000",
-            "delegator_shares": "500000001000.000000000000000000",
+            "tokens": "500000000000",
+            "delegator_shares": "500000000000.000000000000000000",
             "description": {
                 "moniker": "node",
                 "identity": "",
@@ -2803,7 +2884,7 @@ Response Example:
                     "max_rate": "0.200000000000000000",
                     "max_change_rate": "0.010000000000000000"
                 },
-                "update_time": "2022-07-13T14:28:25.798138Z"
+                "update_time": "2023-01-09T17:08:58.489050300Z"
             },
             "min_self_delegation": "1"
         }
@@ -2824,23 +2905,23 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 or
-https://rest-tropos.thestratos.org/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a
+https://rest-tropos.thestratos.org/staking/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 ```
 Response Example:
 ```json
 {
     "validator": {
-        "operator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
+        "operator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
         "consensus_pubkey": {
             "@type": "/cosmos.crypto.ed25519.PubKey",
-            "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+            "key": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
         },
         "jailed": false,
         "status": "BOND_STATUS_BONDED",
-        "tokens": "500000001000",
-        "delegator_shares": "500000001000.000000000000000000",
+        "tokens": "500000000000",
+        "delegator_shares": "500000000000.000000000000000000",
         "description": {
             "moniker": "node",
             "identity": "",
@@ -2856,7 +2937,7 @@ Response Example:
                 "max_rate": "0.200000000000000000",
                 "max_change_rate": "0.010000000000000000"
             },
-            "update_time": "2022-07-13T14:28:25.798138Z"
+            "update_time": "2023-01-09T17:08:58.489050300Z"
         },
         "min_self_delegation": "1"
     }
@@ -2871,9 +2952,9 @@ Response Example:
     Alias: /staking/validators/{validatorAddr}/delegations
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/delegations
 or
-https://rest-tropos.thestratos.org/staking/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations
+https://rest-tropos.thestratos.org/staking/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/delegations
 ```
 Response Example:
 ```json
@@ -2881,30 +2962,19 @@ Response Example:
     "delegation_responses": [
         {
             "delegation": {
-                "delegator_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
-                "validator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
-                "shares": "1000.000000000000000000"
-            },
-            "balance": {
-                "denom": "ustos",
-                "amount": "1000"
-            }
-        },
-        {
-            "delegation": {
-                "delegator_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-                "validator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
+                "delegator_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+                "validator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
                 "shares": "500000000000.000000000000000000"
             },
             "balance": {
-                "denom": "ustos",
+                "denom": "wei",
                 "amount": "500000000000"
             }
         }
     ],
     "pagination": {
         "next_key": null,
-        "total": "2"
+        "total": "1"
     }
 }
 ```
@@ -2916,20 +2986,20 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a/delegations/st1fw6tcpku363yz6le7569wzzg84val68e9eayq7
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/validators/stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu/delegations/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 ```
 Response Example:
 ```json
 {
     "delegation_response": {
         "delegation": {
-            "delegator_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
-            "validator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
-            "shares": "1000.000000000000000000"
+            "delegator_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+            "validator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
+            "shares": "500000000000.000000000000000000"
         },
         "balance": {
-            "denom": "ustos",
-            "amount": "1000"
+            "denom": "wei",
+            "amount": "500000000000"
         }
     }
 }
@@ -3015,9 +3085,10 @@ https://rest-tropos.thestratos.org/staking/pool
 Response Example:
 ```json
 {
-    "pool": {
+    "height": "3295",
+    "result": {
         "not_bonded_tokens": "0",
-        "bonded_tokens": "500000001000"
+        "bonded_tokens": "500000000000"
     }
 }
 ```
@@ -3037,12 +3108,13 @@ https://rest-tropos.thestratos.org/staking/parameters
 Response Example:
 ```json
 {
-    "params": {
-        "unbonding_time": "1814400s",
+    "height": "3306",
+    "result": {
+        "unbonding_time": "1814400000000000",
         "max_validators": 100,
         "max_entries": 7,
         "historical_entries": 10000,
-        "bond_denom": "ustos"
+        "bond_denom": "wei"
     }
 }
 ```
@@ -3054,7 +3126,7 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/historical_info/3810
+https://rest-tropos.thestratos.org/cosmos/staking/v1beta1/historical_info/3306
 ```
 Response Example:
 ```json
@@ -3065,37 +3137,37 @@ Response Example:
                 "block": "11",
                 "app": "0"
             },
-            "chain_id": "testchain_1-1",
-            "height": "3810",
-            "time": "2022-07-19T20:18:34.372825883Z",
+            "chain_id": "test-chain",
+            "height": "3306",
+            "time": "2023-01-11T16:52:59.055776222Z",
             "last_block_id": {
-                "hash": "gdIc/NBiWIzOLsOs/cnQrztZZP2h3haiKfkkkfl6ehQ=",
+                "hash": "m9Oo8OpUP0fhPJdidZlFKtAPlQhwSgEfiYKrEkqvUF8=",
                 "part_set_header": {
                     "total": 1,
-                    "hash": "Radf3zU6PZzhhZhAzhp5MAR981sYaiIQBA6CdqkNTcI="
+                    "hash": "pUakkavHHERRXfzunIB4hyPB2wPl9DeTqmgunmTsmXY="
                 }
             },
-            "last_commit_hash": "XHa42H1uK7ItDEJvtDz1aoUtGdIuDlz1DKRk+SKeNig=",
+            "last_commit_hash": "x7G3rcph4rtTJDmXOn/hdHwnq6jb3dLV9thcS2zv8fc=",
             "data_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-            "validators_hash": "LVWkQkxYHzgZFT8mG5upeIe3x2dX0J8hlt9G7GNnq3w=",
-            "next_validators_hash": "LVWkQkxYHzgZFT8mG5upeIe3x2dX0J8hlt9G7GNnq3w=",
+            "validators_hash": "UjS9kaOnUeBVw1h2V43kpGYxGoDVQLWYha9o721NVt4=",
+            "next_validators_hash": "UjS9kaOnUeBVw1h2V43kpGYxGoDVQLWYha9o721NVt4=",
             "consensus_hash": "BICRvH3cKD93v7+R1zxE2ljD34qcvIZ0Bdi389qtoi8=",
-            "app_hash": "7R51A2J5Cw9Aihb2ZbTIqIaw/JaUGqmCrjrORXUldDE=",
+            "app_hash": "I769v0BCHX/DgctOF5/Y+mnM8m+ia11goQXvUM2uto8=",
             "last_results_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
             "evidence_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-            "proposer_address": "6l94mfXMgWdeqYvzKbuTyuKUsBw="
+            "proposer_address": "GKcWnBtCfZlBM/ez1FBOknids3w="
         },
         "valset": [
             {
-                "operator_address": "stvaloper1v33vxhmu9kp9yrncfldvt0zg9qlcepc7rndg5a",
+                "operator_address": "stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu",
                 "consensus_pubkey": {
                     "@type": "/cosmos.crypto.ed25519.PubKey",
-                    "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+                    "key": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
                 },
                 "jailed": false,
                 "status": "BOND_STATUS_BONDED",
-                "tokens": "500000001000",
-                "delegator_shares": "500000001000.000000000000000000",
+                "tokens": "500000000000",
+                "delegator_shares": "500000000000.000000000000000000",
                 "description": {
                     "moniker": "node",
                     "identity": "",
@@ -3111,7 +3183,7 @@ Response Example:
                         "max_rate": "0.200000000000000000",
                         "max_change_rate": "0.010000000000000000"
                     },
-                    "update_time": "2022-07-13T14:28:25.798138Z"
+                    "update_time": "2023-01-09T17:08:58.489050300Z"
                 },
                 "min_self_delegation": "1"
             }
@@ -3347,10 +3419,10 @@ Response Example:
 ```json
 {
     "block_id": {
-        "hash": "r4XaFGE+0l0f0kIxHCe/gSY4ooGwsSESQEizdVZzrnw=",
+        "hash": "sMqrEks0H7oR/8svEPNfQNDs/ohLHMRF63VOd5nUCIo=",
         "part_set_header": {
             "total": 1,
-            "hash": "tlG8FFlcd/VnWOq2G0+oicZ0Tk4/xBC020K5D3ySJvQ="
+            "hash": "KAPRCqsANSLnnJy5SplBnGtP3c1xPZ+IUe0k2pUU8aE="
         }
     },
     "block": {
@@ -3359,25 +3431,25 @@ Response Example:
                 "block": "11",
                 "app": "0"
             },
-            "chain_id": "testchain_1-1",
-            "height": "4483",
-            "time": "2022-07-19T21:14:56.613859712Z",
+            "chain_id": "test-chain",
+            "height": "3342",
+            "time": "2023-01-11T16:55:59.811290254Z",
             "last_block_id": {
-                "hash": "1bG+KhCxeDJBJjnRl6aSrnOScireSTP/CppQoSx0TO0=",
+                "hash": "FdTnVbBsS5nnK66URj5Lv6v6/889XdJTyShJC6eREvY=",
                 "part_set_header": {
                     "total": 1,
-                    "hash": "8HcEA54RbVlUDKLYZTESvUoWEaZn00pplteqBEYbTZw="
+                    "hash": "ucD3c65YyXhsqe21apRAs9R4Ytw3TBM42yVNV1hohKg="
                 }
             },
-            "last_commit_hash": "PXhN1uTcq4g2NbxaBEsqvSXAaUsuOBjAtOKnOeDGN9I=",
+            "last_commit_hash": "/oU+N+xWq/0a1vHz9hte2BlMGn33LQcJAdNWaYOaX1s=",
             "data_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-            "validators_hash": "LVWkQkxYHzgZFT8mG5upeIe3x2dX0J8hlt9G7GNnq3w=",
-            "next_validators_hash": "LVWkQkxYHzgZFT8mG5upeIe3x2dX0J8hlt9G7GNnq3w=",
+            "validators_hash": "UjS9kaOnUeBVw1h2V43kpGYxGoDVQLWYha9o721NVt4=",
+            "next_validators_hash": "UjS9kaOnUeBVw1h2V43kpGYxGoDVQLWYha9o721NVt4=",
             "consensus_hash": "BICRvH3cKD93v7+R1zxE2ljD34qcvIZ0Bdi389qtoi8=",
-            "app_hash": "STt0gfhE2X+oY8kz2EHRk4E9AHg6uRxQvum/dGo+rpM=",
+            "app_hash": "Pgf0fbYlN8UPoOOI5c0qQZCuuL3Q32NV8swM+OJnvLo=",
             "last_results_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
             "evidence_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-            "proposer_address": "6l94mfXMgWdeqYvzKbuTyuKUsBw="
+            "proposer_address": "GKcWnBtCfZlBM/ez1FBOknids3w="
         },
         "data": {
             "txs": []
@@ -3386,21 +3458,21 @@ Response Example:
             "evidence": []
         },
         "last_commit": {
-            "height": "4482",
+            "height": "3341",
             "round": 0,
             "block_id": {
-                "hash": "1bG+KhCxeDJBJjnRl6aSrnOScireSTP/CppQoSx0TO0=",
+                "hash": "FdTnVbBsS5nnK66URj5Lv6v6/889XdJTyShJC6eREvY=",
                 "part_set_header": {
                     "total": 1,
-                    "hash": "8HcEA54RbVlUDKLYZTESvUoWEaZn00pplteqBEYbTZw="
+                    "hash": "ucD3c65YyXhsqe21apRAs9R4Ytw3TBM42yVNV1hohKg="
                 }
             },
             "signatures": [
                 {
                     "block_id_flag": "BLOCK_ID_FLAG_COMMIT",
-                    "validator_address": "6l94mfXMgWdeqYvzKbuTyuKUsBw=",
-                    "timestamp": "2022-07-19T21:14:56.613859712Z",
-                    "signature": "vDz4Dvd8WHY0jXXakp2r40momGtvfU8+6MS6lbT+aW+TXe+DE7JqCxXxsTHpdtVknkIj2pJf4ihx3SL2juN2Dg=="
+                    "validator_address": "GKcWnBtCfZlBM/ez1FBOknids3w=",
+                    "timestamp": "2023-01-11T16:55:59.811290254Z",
+                    "signature": "tspmnLBjoCTfUbfh1gv1/YTnCOlcJAjadfbguSFvWB+GwROVoxcPvGjxqHBiFbKvyG/yJTjr4FSauLXDvoBgAw=="
                 }
             ]
         }
@@ -3415,17 +3487,17 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/blocks/4500
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/blocks/latest
 ```
 
 Response Example:
 ```json
 {
     "block_id": {
-        "hash": "oSJPH5f2+uzY3xc9MlflKQ7yNNdfCO92XY9HQcDw8b8=",
+        "hash": "v3fqwUVL/XL0rwCxmO4x96Euvy2V7ZJso8+4rqohl9o=",
         "part_set_header": {
             "total": 1,
-            "hash": "PN+nIHHB2yVp/p/F97XCK5YxDd8btdiLU/tRTuFDYfY="
+            "hash": "t8wCFw2/VHBOHYAIO4k7MZNgUIzjBazvNjQS3R89NuM="
         }
     },
     "block": {
@@ -3434,48 +3506,50 @@ Response Example:
                 "block": "11",
                 "app": "0"
             },
-            "chain_id": "testchain_1-1",
-            "height": "4500",
-            "time": "2022-07-19T21:16:21.952513064Z",
+            "chain_id": "test-chain",
+            "height": "3355",
+            "time": "2023-01-11T16:57:05.012011668Z",
             "last_block_id": {
-                "hash": "Dk6c8hT0AUPfkq3hmBYFgohbD63vwMgu0zVPDgaDVi8=",
+                "hash": "IdID2P6phDleoQAdMrLwzVr2DY02Omx3VnlATf4TwKI=",
                 "part_set_header": {
                     "total": 1,
-                    "hash": "NXF8F/9w/yv0XlWoM/QZMFSGe/2A/J6z2V49WrKaQEg="
+                    "hash": "D/UcqWz7vvjUZ+yBezcVNymswrPpsYNMC0YfW5veVBM="
                 }
             },
-            "last_commit_hash": "DKS31c2RPvcAFm/qYZYysjpwB+/cFEA/XoclaC7L1Gs=",
+            "last_commit_hash": "//C9EwF2qjAPjGaykugAv4N4kRY3+DqiXJI/QRMtSfk=",
             "data_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-            "validators_hash": "LVWkQkxYHzgZFT8mG5upeIe3x2dX0J8hlt9G7GNnq3w=",
-            "next_validators_hash": "LVWkQkxYHzgZFT8mG5upeIe3x2dX0J8hlt9G7GNnq3w=",
+            "validators_hash": "UjS9kaOnUeBVw1h2V43kpGYxGoDVQLWYha9o721NVt4=",
+            "next_validators_hash": "UjS9kaOnUeBVw1h2V43kpGYxGoDVQLWYha9o721NVt4=",
             "consensus_hash": "BICRvH3cKD93v7+R1zxE2ljD34qcvIZ0Bdi389qtoi8=",
-            "app_hash": "Kzxwd9chvFDNDGaYOBZMhloOJujwdLdVatCKALCnY20=",
+            "app_hash": "vJ+axVi3DlFFnA6bPzqAaco9J3mXsObourreZUhz01M=",
             "last_results_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
             "evidence_hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
-            "proposer_address": "6l94mfXMgWdeqYvzKbuTyuKUsBw="
+            "proposer_address": "GKcWnBtCfZlBM/ez1FBOknids3w="
         },
         "data": {
-            "txs": []
+            "txs": [
+            ]
         },
         "evidence": {
-            "evidence": []
+            "evidence": [
+            ]
         },
         "last_commit": {
-            "height": "4499",
+            "height": "3354",
             "round": 0,
             "block_id": {
-                "hash": "Dk6c8hT0AUPfkq3hmBYFgohbD63vwMgu0zVPDgaDVi8=",
+                "hash": "IdID2P6phDleoQAdMrLwzVr2DY02Omx3VnlATf4TwKI=",
                 "part_set_header": {
                     "total": 1,
-                    "hash": "NXF8F/9w/yv0XlWoM/QZMFSGe/2A/J6z2V49WrKaQEg="
+                    "hash": "D/UcqWz7vvjUZ+yBezcVNymswrPpsYNMC0YfW5veVBM="
                 }
             },
             "signatures": [
                 {
                     "block_id_flag": "BLOCK_ID_FLAG_COMMIT",
-                    "validator_address": "6l94mfXMgWdeqYvzKbuTyuKUsBw=",
-                    "timestamp": "2022-07-19T21:16:21.952513064Z",
-                    "signature": "+HSRzXLm9JsL/WAHPOl7N+jNyDpX9w3LL6qSZW0F51X7HibMvooT/ga5x+NT/chxK6/XytvZFW9OjMLgDgQHDg=="
+                    "validator_address": "GKcWnBtCfZlBM/ez1FBOknids3w=",
+                    "timestamp": "2023-01-11T16:57:05.012011668Z",
+                    "signature": "dHppKwAZFYzv19VLgmngOKq/Un2zJpZ5Fg7llx0iTNo72pbXXvSPi7BSvsqOzd4AKWTtO3XgQ6X97jxOpKd0CQ=="
                 }
             ]
         }
@@ -3503,10 +3577,10 @@ Response Example:
             "block": "11",
             "app": "0"
         },
-        "default_node_id": "f8e9d6c5874feb1e9441380eb8e189ba88238d80",
+        "default_node_id": "16a0758d175cbf5c08d41dffa73eb5c0190869ed",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "testchain_1-1",
-        "version": "0.34.19",
+        "network": "test-chain",
+        "version": "0.34.21",
         "channels": "QCAhIiMwOGBhAA==",
         "moniker": "node",
         "other": {
@@ -3520,7 +3594,7 @@ Response Example:
         "version": "v0.8.0",
         "git_commit": "",
         "build_tags": "",
-        "go_version": "go version go1.17.6 linux/amd64",
+        "go_version": "go version go1.19.4 linux/amd64",
         "build_deps": [
             {
                 "path": "filippo.io/edwards25519",
@@ -3595,7 +3669,7 @@ Response Example:
             {
                 "path": "github.com/confio/ics23/go",
                 "version": "v0.7.0",
-                "sum": "h1:00d2kukk7sPoHWL4zZBZwzxnpA2pec1NPdwbSokJ5w8="
+                "sum": ""
             },
             {
                 "path": "github.com/cosmos/btcutil",
@@ -3604,8 +3678,8 @@ Response Example:
             },
             {
                 "path": "github.com/cosmos/cosmos-sdk",
-                "version": "v0.45.4",
-                "sum": "h1:eStDAhJdMY8n5arbBRe+OwpNeBSunxSBHp1g55ulfdA="
+                "version": "v0.45.9",
+                "sum": "h1:Z4s1EZL/mfM8uSSZr8WmyEbWp4hqbWVI5sAIFR432KY="
             },
             {
                 "path": "github.com/cosmos/go-bip39",
@@ -3614,13 +3688,18 @@ Response Example:
             },
             {
                 "path": "github.com/cosmos/iavl",
-                "version": "v0.17.3",
-                "sum": "h1:s2N819a2olOmiauVa0WAhoIJq9EhSXE9HDBAoR9k+8Y="
+                "version": "v0.19.3",
+                "sum": "h1:cESO0OwTTxQm5rmyESKW+zESheDUYI7CcZDWWDwnuxg="
             },
             {
                 "path": "github.com/cosmos/ibc-go/v3",
                 "version": "v3.0.0",
                 "sum": "h1:XUNplHVS51Q2gMnTFsFsH9QJ7flsovMamnltKbEgPQ4="
+            },
+            {
+                "path": "github.com/creachadair/taskgroup",
+                "version": "v0.3.2",
+                "sum": "h1:zlfutDS+5XG40AOxcHDSThxKzns8Tnr9jnr6VqkYlkM="
             },
             {
                 "path": "github.com/davecgh/go-spew",
@@ -3659,8 +3738,8 @@ Response Example:
             },
             {
                 "path": "github.com/fsnotify/fsnotify",
-                "version": "v1.5.1",
-                "sum": "h1:mZcQUHVQUQWoPXXtuf9yuEXKudkV2sx1E06UadKWpgI="
+                "version": "v1.5.4",
+                "sum": "h1:jRbGcIw6P2Meqdwuo0H1p6JVLbL5DHKAKlYndzMwVZI="
             },
             {
                 "path": "github.com/gballet/go-libpcsclite",
@@ -3674,8 +3753,8 @@ Response Example:
             },
             {
                 "path": "github.com/go-kit/log",
-                "version": "v0.2.0",
-                "sum": "h1:7i2K3eKTos3Vc0enKCfnVcgHh2olr/MyfboYq7cAcFw="
+                "version": "v0.2.1",
+                "sum": "h1:MRVx0/zhvdseW+Gza6N9rVzU/IVzaeE1SFI4raAhmBU="
             },
             {
                 "path": "github.com/go-logfmt/logfmt",
@@ -3819,8 +3898,8 @@ Response Example:
             },
             {
                 "path": "github.com/klauspost/compress",
-                "version": "v1.13.6",
-                "sum": "h1:P76CopJELS0TiO2mebmnzgWaajssP/EszplttgQxcgc="
+                "version": "v1.15.9",
+                "sum": "h1:wKRjX6JRtDdrE9qwa4b/Cip7ACOshUI4smpCQanqjSY="
             },
             {
                 "path": "github.com/klauspost/cpuid/v2",
@@ -3829,18 +3908,23 @@ Response Example:
             },
             {
                 "path": "github.com/lib/pq",
-                "version": "v1.10.4",
-                "sum": "h1:SO9z7FRPzA03QhHKJrH5BXA6HU1rS4V2nIVrrNC1iYk="
+                "version": "v1.10.6",
+                "sum": "h1:jbk+ZieJ0D7EVGJYpL9QTz7/YW6UHbmdnZWYyK5cdBs="
             },
             {
                 "path": "github.com/libp2p/go-buffer-pool",
-                "version": "v0.0.2",
-                "sum": "h1:QNK2iAFa8gjAe1SPz6mHSMuCcjs+X1wlHzeOSqcmlfs="
+                "version": "v0.1.0",
+                "sum": "h1:oK4mSFcQz7cTQIfqbe4MIj9gLW+mnanjyFtc6cdF0Y8="
             },
             {
                 "path": "github.com/magiconair/properties",
                 "version": "v1.8.6",
                 "sum": "h1:5ibWZ6iY0NctNGWo87LalDlEZ6R41TqbbDamhfG/Qzo="
+            },
+            {
+                "path": "github.com/mattn/go-colorable",
+                "version": "v0.1.12",
+                "sum": "h1:jF+Du6AlPIjs2BiUiQlKOX0rt3SujHxPnksPKZbaA40="
             },
             {
                 "path": "github.com/mattn/go-isatty",
@@ -3854,8 +3938,8 @@ Response Example:
             },
             {
                 "path": "github.com/matttproud/golang_protobuf_extensions",
-                "version": "v1.0.1",
-                "sum": "h1:4hp9jkHxhMHkqkrB3Ix0jegS5sx/RkqARlsWZ6pIwiU="
+                "version": "v1.0.2-0.20181231171920-c182affec369",
+                "sum": "h1:I0XW9+e1XWDxdcEniV4rQAIOPUGDq67JSCiRCgGCZLI="
             },
             {
                 "path": "github.com/mimoo/StrobeGo",
@@ -3879,8 +3963,8 @@ Response Example:
             },
             {
                 "path": "github.com/mitchellh/mapstructure",
-                "version": "v1.4.3",
-                "sum": "h1:OVowDSCllw/YjdLkam3/sm7wEtOy59d8ndGgCcyj8cs="
+                "version": "v1.5.0",
+                "sum": "h1:jeMsZIYE/09sWLaz43PL7Gy6RuMjD2eJVyuac5Z2hdY="
             },
             {
                 "path": "github.com/mr-tron/base58",
@@ -3923,9 +4007,9 @@ Response Example:
                 "sum": "h1:P2Ga83D34wi1o9J6Wh1mRuqd4mF/x/lgBS7N7AbDhec="
             },
             {
-                "path": "github.com/pelletier/go-toml",
-                "version": "v1.9.4",
-                "sum": "h1:tjENF6MfZAg8e4ZmZTeWaWiT2vXtsoO6+iuOjFhECwM="
+                "path": "github.com/pelletier/go-toml/v2",
+                "version": "v2.0.2",
+                "sum": "h1:+jQXlF3scKIcSEKkdHzXhCTDLPFi5r1wnK6yPS+49Gw="
             },
             {
                 "path": "github.com/pkg/errors",
@@ -3939,8 +4023,8 @@ Response Example:
             },
             {
                 "path": "github.com/prometheus/client_golang",
-                "version": "v1.12.1",
-                "sum": "h1:ZiaPsmm9uiBeaSMRznKsCDNtPCS0T3JVDGF+06gjBzk="
+                "version": "v1.12.2",
+                "sum": "h1:51L9cDoUHVrXx4zWYlcLQIZ+d+VXHgqnYKkIuq4g/34="
             },
             {
                 "path": "github.com/prometheus/client_model",
@@ -3949,8 +4033,8 @@ Response Example:
             },
             {
                 "path": "github.com/prometheus/common",
-                "version": "v0.32.1",
-                "sum": "h1:hWIdL3N2HoUx3B8j3YN9mWor0qhY/NlEKZEaXxuIRh4="
+                "version": "v0.34.0",
+                "sum": "h1:RBmGO9d/FVjqHT0yUGQwBJhkwKV+wPCn7KGpvfab0uE="
             },
             {
                 "path": "github.com/prometheus/procfs",
@@ -3989,8 +4073,8 @@ Response Example:
             },
             {
                 "path": "github.com/rs/zerolog",
-                "version": "v1.23.0",
-                "sum": "h1:UskrK+saS9P9Y789yNNulYKdARjPZuS35B8gJF2x60g="
+                "version": "v1.27.0",
+                "sum": "h1:1T7qCieN22GVc8S4Q2yuexzBb1EqjbgjSH9RohbMjKs="
             },
             {
                 "path": "github.com/shirou/gopsutil",
@@ -4004,13 +4088,13 @@ Response Example:
             },
             {
                 "path": "github.com/spf13/cast",
-                "version": "v1.4.1",
-                "sum": "h1:s0hze+J0196ZfEMTs80N7UlFt0BDuQ7Q+JDnHiMWKdA="
+                "version": "v1.5.0",
+                "sum": "h1:rj3WzYc11XZaIZMPKmwP96zkFEnnAmV8s6XbB2aY32w="
             },
             {
                 "path": "github.com/spf13/cobra",
-                "version": "v1.4.0",
-                "sum": "h1:y+wJpx64xcgO1V+RcnwW0LEHxTKRi2ZDPSBjWnrg88Q="
+                "version": "v1.5.0",
+                "sum": "h1:X+jTBEBqF0bHN+9cSMgmfuvv2VHJ9ezmFNf9Y/XstYU="
             },
             {
                 "path": "github.com/spf13/jwalterweatherman",
@@ -4024,8 +4108,8 @@ Response Example:
             },
             {
                 "path": "github.com/spf13/viper",
-                "version": "v1.11.0",
-                "sum": "h1:7OX/1FS6n7jHD1zGrZTM7WtY13ZELRyosK4k93oPr44="
+                "version": "v1.12.0",
+                "sum": "h1:CZ7eSOd3kZoaYDLbXnmzgQI5RlciuXBMA+18HwHRfZQ="
             },
             {
                 "path": "github.com/status-im/keycard-go",
@@ -4034,13 +4118,13 @@ Response Example:
             },
             {
                 "path": "github.com/stretchr/testify",
-                "version": "v1.7.1",
-                "sum": "h1:5TQK59W5E3v0r2duFAb7P95B6hEeOyEnHRa8MjYSMTY="
+                "version": "v1.8.0",
+                "sum": "h1:pSgiaMZlXftHpm5L7V1+rVB+AZJydKsMxsQBIJw4PKk="
             },
             {
                 "path": "github.com/subosito/gotenv",
-                "version": "v1.2.0",
-                "sum": "h1:Slr1R9HxAlEKefgq5jn9U+DnETlIUa6HfgEzj0g5d7s="
+                "version": "v1.4.0",
+                "sum": "h1:yAzM1+SmVcz5R4tXGsNMu1jUl2aOJXoiWUCEwwnGrvs="
             },
             {
                 "path": "github.com/syndtr/goleveldb",
@@ -4064,8 +4148,8 @@ Response Example:
             },
             {
                 "path": "github.com/tendermint/tendermint",
-                "version": "v0.34.19",
-                "sum": "h1:y0P1qI5wSa9IRuhKnTDA6IUcOrLi1hXJuALR+R7HFEk="
+                "version": "v0.34.21",
+                "sum": "h1:UiGGnBFHVrZhoQVQ7EfwSOLuCtarqCSsRf8VrklqB7s="
             },
             {
                 "path": "github.com/tendermint/tm-db",
@@ -4089,28 +4173,33 @@ Response Example:
             },
             {
                 "path": "golang.org/x/crypto",
-                "version": "v0.0.0-20220411220226-7b82a4e95df4",
-                "sum": "h1:kUhD7nTDoI3fVd9G4ORWrbV5NY0liEs/Jg2pv5f+bBA="
+                "version": "v0.0.0-20220525230936-793ad666bf5e",
+                "sum": "h1:T8NU3HyQ8ClP4SEE+KbFlg6n0NhuTsN4MyznaarGsZM="
+            },
+            {
+                "path": "golang.org/x/exp",
+                "version": "v0.0.0-20220722155223-a9213eeb770e",
+                "sum": "h1:+WEEuIdZHnUeJJmEUjyYC2gfUMj69yZXw17EnHg/otA="
             },
             {
                 "path": "golang.org/x/net",
-                "version": "v0.0.0-20220412020605-290c469a71a5",
-                "sum": "h1:bRb386wvrE+oBNdF1d/Xh9mQrfQ4ecYhW5qJ5GvTGT4="
+                "version": "v0.0.0-20220726230323-06994584191e",
+                "sum": "h1:wOQNKh1uuDGRnmgF0jDxh7ctgGy/3P4rYWQRVJD4/Yg="
             },
             {
                 "path": "golang.org/x/sync",
-                "version": "v0.0.0-20210220032951-036812b2e83c",
-                "sum": "h1:5KslGYwFpkhGh+Q16bwMP3cOontH8FOep7tGV86Y7SQ="
+                "version": "v0.0.0-20220722155255-886fb9371eb4",
+                "sum": "h1:uVc8UZUe6tr40fFVnUP5Oj+veunVezqYl9z7DYw9xzw="
             },
             {
                 "path": "golang.org/x/sys",
-                "version": "v0.0.0-20220412211240-33da011f77ad",
-                "sum": "h1:ntjMns5wyP/fN65tdBD4g8J5w8n015+iIIs9rtjXkY0="
+                "version": "v0.0.0-20220727055044-e65921a090b8",
+                "sum": "h1:dyU22nBWzrmTQxtNrr4dzVOvaw35nUYE279vF9UmsI8="
             },
             {
                 "path": "golang.org/x/term",
-                "version": "v0.0.0-20210927222741-03fcf44c2211",
-                "sum": "h1:JGgROgKl9N8DuW20oFS5gxc+lE67/N3FcwmBPMe7ArY="
+                "version": "v0.0.0-20220722155259-a9ba230a4035",
+                "sum": "h1:Q5284mrmYTpACcm+eAKjKJH48BBwSyfJqmmGDTtT8Vc="
             },
             {
                 "path": "golang.org/x/text",
@@ -4119,12 +4208,12 @@ Response Example:
             },
             {
                 "path": "google.golang.org/genproto",
-                "version": "v0.0.0-20220414192740-2d67ff6cf2b4",
-                "sum": "h1:myaecH64R0bIEDjNORIel4iXubqzaHU1K2z8ajBwWcM="
+                "version": "v0.0.0-20220725144611-272f38e5d71b",
+                "sum": "h1:SfSkJugek6xm7lWywqth4r2iTrYLpD8lOj1nMIIhMNM="
             },
             {
                 "path": "google.golang.org/grpc",
-                "version": "v1.45.0",
+                "version": "v1.48.0",
                 "sum": ""
             },
             {
@@ -4134,8 +4223,8 @@ Response Example:
             },
             {
                 "path": "gopkg.in/ini.v1",
-                "version": "v1.66.4",
-                "sum": "h1:SsAcf+mM7mRZo2nJNGt8mZCjG8ZRaNGMURJw7BsIST4="
+                "version": "v1.66.6",
+                "sum": "h1:LATuAqN/shcYAOkv3wl2L4rkaKqkcgTBQjOyYDvcPKI="
             },
             {
                 "path": "gopkg.in/yaml.v2",
@@ -4144,8 +4233,8 @@ Response Example:
             },
             {
                 "path": "gopkg.in/yaml.v3",
-                "version": "v3.0.0-20210107192922-496545a6307b",
-                "sum": "h1:h8qDotaEPuJATrMmW04NCwg7v22aHH28wwpauUhK9Oo="
+                "version": "v3.0.1",
+                "sum": "h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA="
             },
             {
                 "path": "nhooyr.io/websocket",
@@ -4153,7 +4242,7 @@ Response Example:
                 "sum": "h1:s+C3xAMLwGmlI31Nyn/eAehUlZPwfYZu2JXM621Q5/k="
             }
         ],
-        "cosmos_sdk_version": "v0.45.4"
+        "cosmos_sdk_version": "v0.45.9"
     }
 }
 ```
@@ -4189,13 +4278,13 @@ https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/validatorsets/
 Response Example:
 ```json
 {
-    "block_height": "4588",
+    "block_height": "3392",
     "validators": [
         {
-            "address": "stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj",
+            "address": "stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802",
             "pub_key": {
                 "@type": "/cosmos.crypto.ed25519.PubKey",
-                "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+                "key": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
             },
             "voting_power": "500000",
             "proposer_priority": "0"
@@ -4217,18 +4306,18 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/validatorsets/4500
+https://rest-tropos.thestratos.org/cosmos/base/tendermint/v1beta1/validatorsets/1000
 ```
 Response Example:
 ```json
 {
-    "block_height": "4500",
+    "block_height": "1000",
     "validators": [
         {
-            "address": "stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj",
+            "address": "stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802",
             "pub_key": {
                 "@type": "/cosmos.crypto.ed25519.PubKey",
-                "key": "eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="
+                "key": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
             },
             "voting_power": "500000",
             "proposer_priority": "0"
@@ -4253,7 +4342,7 @@ Search, encode, or broadcast transactions.
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/tx/v1beta1/txs?events=tx.height=354
+https://rest-tropos.thestratos.org/cosmos/tx/v1beta1/txs?events=tx.height=611
 ```
 Response Example:
 ```json
@@ -4264,12 +4353,12 @@ Response Example:
                 "messages": [
                     {
                         "@type": "/cosmos.bank.v1beta1.MsgSend",
-                        "from_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-                        "to_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
+                        "from_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+                        "to_address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx",
                         "amount": [
                             {
-                                "denom": "ustos",
-                                "amount": "2000000000"
+                                "denom": "wei",
+                                "amount": "1000000000"
                             }
                         ]
                     }
@@ -4283,37 +4372,42 @@ Response Example:
                 "signer_infos": [
                     {
                         "public_key": {
-                            "@type": "/cosmos.crypto.secp256k1.PubKey",
-                            "key": "Aj/sbA5nIEpPunm5lG3ITuuPPGVPvYWVPXBR2Rme0jYj"
+                            "@type": "/stratos.crypto.v1.ethsecp256k1.PubKey",
+                            "key": "Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke"
                         },
                         "mode_info": {
                             "single": {
                                 "mode": "SIGN_MODE_DIRECT"
                             }
                         },
-                        "sequence": "1"
+                        "sequence": "3"
                     }
                 ],
                 "fee": {
-                    "amount": [],
-                    "gas_limit": "495055",
+                    "amount": [
+                        {
+                            "denom": "wei",
+                            "amount": "200000000000000"
+                        }
+                    ],
+                    "gas_limit": "200000",
                     "payer": "",
                     "granter": ""
                 }
             },
             "signatures": [
-                "XZUWBWuRt6S8VFY93jayU2DhZB3PbkAFkxfOEhJkPgg6GNpyww69gE9GBwn0VSiwyyXC459SxW12eTP2m3z+Jg=="
+                "7FmgB+sTnP5Kk4q121YyVdJJkdEq3Gioydu8fTP+pxoMC/Tl77uJlCRBanSP7jx1xEjwTxt3znGL9KNQLRAA2QA="
             ]
         }
     ],
     "tx_responses": [
         {
-            "height": "354",
-            "txhash": "B706367CB128CA4F993FD2AA94729C1EF36C3172FF226D07B9FB638663BB0150",
+            "height": "611",
+            "txhash": "AB0EF3761603145EDC1B4121C91B51001249186E1362E7148C82E7DB12F7BDF0",
             "codespace": "",
             "code": 0,
             "data": "0A1E0A1C2F636F736D6F732E62616E6B2E763162657461312E4D736753656E64",
-            "raw_log": "[{\"events\":[{\"type\":\"coin_received\",\"attributes\":[{\"key\":\"receiver\",\"value\":\"st1fw6tcpku363yz6le7569wzzg84val68e9eayq7\"},{\"key\":\"amount\",\"value\":\"2000000000ustos\"}]},{\"type\":\"coin_spent\",\"attributes\":[{\"key\":\"spender\",\"value\":\"st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk\"},{\"key\":\"amount\",\"value\":\"2000000000ustos\"}]},{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"/cosmos.bank.v1beta1.MsgSend\"},{\"key\":\"sender\",\"value\":\"st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk\"},{\"key\":\"module\",\"value\":\"bank\"}]},{\"type\":\"transfer\",\"attributes\":[{\"key\":\"recipient\",\"value\":\"st1fw6tcpku363yz6le7569wzzg84val68e9eayq7\"},{\"key\":\"sender\",\"value\":\"st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk\"},{\"key\":\"amount\",\"value\":\"2000000000ustos\"}]}]}]",
+            "raw_log": "[{\"events\":[{\"type\":\"coin_received\",\"attributes\":[{\"key\":\"receiver\",\"value\":\"st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx\"},{\"key\":\"amount\",\"value\":\"1000000000wei\"}]},{\"type\":\"coin_spent\",\"attributes\":[{\"key\":\"spender\",\"value\":\"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh\"},{\"key\":\"amount\",\"value\":\"1000000000wei\"}]},{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"/cosmos.bank.v1beta1.MsgSend\"},{\"key\":\"sender\",\"value\":\"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh\"},{\"key\":\"module\",\"value\":\"bank\"}]},{\"type\":\"transfer\",\"attributes\":[{\"key\":\"recipient\",\"value\":\"st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx\"},{\"key\":\"sender\",\"value\":\"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh\"},{\"key\":\"amount\",\"value\":\"1000000000wei\"}]}]}]",
             "logs": [
                 {
                     "msg_index": 0,
@@ -4324,11 +4418,11 @@ Response Example:
                             "attributes": [
                                 {
                                     "key": "receiver",
-                                    "value": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7"
+                                    "value": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx"
                                 },
                                 {
                                     "key": "amount",
-                                    "value": "2000000000ustos"
+                                    "value": "1000000000wei"
                                 }
                             ]
                         },
@@ -4337,11 +4431,11 @@ Response Example:
                             "attributes": [
                                 {
                                     "key": "spender",
-                                    "value": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk"
+                                    "value": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
                                 },
                                 {
                                     "key": "amount",
-                                    "value": "2000000000ustos"
+                                    "value": "1000000000wei"
                                 }
                             ]
                         },
@@ -4354,7 +4448,7 @@ Response Example:
                                 },
                                 {
                                     "key": "sender",
-                                    "value": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk"
+                                    "value": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
                                 },
                                 {
                                     "key": "module",
@@ -4367,15 +4461,15 @@ Response Example:
                             "attributes": [
                                 {
                                     "key": "recipient",
-                                    "value": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7"
+                                    "value": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx"
                                 },
                                 {
                                     "key": "sender",
-                                    "value": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk"
+                                    "value": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
                                 },
                                 {
                                     "key": "amount",
-                                    "value": "2000000000ustos"
+                                    "value": "1000000000wei"
                                 }
                             ]
                         }
@@ -4383,20 +4477,20 @@ Response Example:
                 }
             ],
             "info": "",
-            "gas_wanted": "495055",
-            "gas_used": "451533",
+            "gas_wanted": "200000",
+            "gas_used": "88709",
             "tx": {
                 "@type": "/cosmos.tx.v1beta1.Tx",
                 "body": {
                     "messages": [
                         {
                             "@type": "/cosmos.bank.v1beta1.MsgSend",
-                            "from_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-                            "to_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
+                            "from_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+                            "to_address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx",
                             "amount": [
                                 {
-                                    "denom": "ustos",
-                                    "amount": "2000000000"
+                                    "denom": "wei",
+                                    "amount": "1000000000"
                                 }
                             ]
                         }
@@ -4410,36 +4504,106 @@ Response Example:
                     "signer_infos": [
                         {
                             "public_key": {
-                                "@type": "/cosmos.crypto.secp256k1.PubKey",
-                                "key": "Aj/sbA5nIEpPunm5lG3ITuuPPGVPvYWVPXBR2Rme0jYj"
+                                "@type": "/stratos.crypto.v1.ethsecp256k1.PubKey",
+                                "key": "Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke"
                             },
                             "mode_info": {
                                 "single": {
                                     "mode": "SIGN_MODE_DIRECT"
                                 }
                             },
-                            "sequence": "1"
+                            "sequence": "3"
                         }
                     ],
                     "fee": {
-                        "amount": [],
-                        "gas_limit": "495055",
+                        "amount": [
+                            {
+                                "denom": "wei",
+                                "amount": "200000000000000"
+                            }
+                        ],
+                        "gas_limit": "200000",
                         "payer": "",
                         "granter": ""
                     }
                 },
                 "signatures": [
-                    "XZUWBWuRt6S8VFY93jayU2DhZB3PbkAFkxfOEhJkPgg6GNpyww69gE9GBwn0VSiwyyXC459SxW12eTP2m3z+Jg=="
+                    "7FmgB+sTnP5Kk4q121YyVdJJkdEq3Gioydu8fTP+pxoMC/Tl77uJlCRBanSP7jx1xEjwTxt3znGL9KNQLRAA2QA="
                 ]
             },
-            "timestamp": "2022-07-19T15:28:55Z",
+            "timestamp": "2023-01-11T01:20:11Z",
             "events": [
+                {
+                    "type": "coin_spent",
+                    "attributes": [
+                        {
+                            "key": "c3BlbmRlcg==",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
+                            "index": true
+                        },
+                        {
+                            "key": "YW1vdW50",
+                            "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                            "index": true
+                        }
+                    ]
+                },
+                {
+                    "type": "coin_received",
+                    "attributes": [
+                        {
+                            "key": "cmVjZWl2ZXI=",
+                            "value": "c3QxN3hwZnZha20yYW1nOTYyeWxzNmY4NHoza2VsbDhjNWx2NWhqMnE=",
+                            "index": true
+                        },
+                        {
+                            "key": "YW1vdW50",
+                            "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                            "index": true
+                        }
+                    ]
+                },
+                {
+                    "type": "transfer",
+                    "attributes": [
+                        {
+                            "key": "cmVjaXBpZW50",
+                            "value": "c3QxN3hwZnZha20yYW1nOTYyeWxzNmY4NHoza2VsbDhjNWx2NWhqMnE=",
+                            "index": true
+                        },
+                        {
+                            "key": "c2VuZGVy",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
+                            "index": true
+                        },
+                        {
+                            "key": "YW1vdW50",
+                            "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                            "index": true
+                        }
+                    ]
+                },
+                {
+                    "type": "message",
+                    "attributes": [
+                        {
+                            "key": "c2VuZGVy",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
+                            "index": true
+                        }
+                    ]
+                },
                 {
                     "type": "tx",
                     "attributes": [
                         {
                             "key": "ZmVl",
-                            "value": null,
+                            "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                            "index": true
+                        },
+                        {
+                            "key": "ZmVlX3BheWVy",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                             "index": true
                         }
                     ]
@@ -4449,7 +4613,7 @@ Response Example:
                     "attributes": [
                         {
                             "key": "YWNjX3NlcQ==",
-                            "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2svMQ==",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamgvMw==",
                             "index": true
                         }
                     ]
@@ -4459,7 +4623,7 @@ Response Example:
                     "attributes": [
                         {
                             "key": "c2lnbmF0dXJl",
-                            "value": "WFpVV0JXdVJ0NlM4VkZZOTNqYXlVMkRoWkIzUGJrQUZreGZPRWhKa1BnZzZHTnB5d3c2OWdFOUdCd24wVlNpd3l5WEM0NTlTeFcxMmVUUDJtM3orSmc9PQ==",
+                            "value": "N0ZtZ0Irc1RuUDVLazRxMTIxWXlWZEpKa2RFcTNHaW95ZHU4ZlRQK3B4b01DL1RsNzd1SmxDUkJhblNQN2p4MXhFandUeHQzem5HTDlLTlFMUkFBMlFBPQ==",
                             "index": true
                         }
                     ]
@@ -4479,12 +4643,12 @@ Response Example:
                     "attributes": [
                         {
                             "key": "c3BlbmRlcg==",
-                            "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2s=",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                             "index": true
                         },
                         {
                             "key": "YW1vdW50",
-                            "value": "MjAwMDAwMDAwMHVzdG9z",
+                            "value": "MTAwMDAwMDAwMHdlaQ==",
                             "index": true
                         }
                     ]
@@ -4494,12 +4658,12 @@ Response Example:
                     "attributes": [
                         {
                             "key": "cmVjZWl2ZXI=",
-                            "value": "c3QxZnc2dGNwa3UzNjN5ejZsZTc1Njl3enpnODR2YWw2OGU5ZWF5cTc=",
+                            "value": "c3Qxc3F6c2s4bXBsdjUyNDhneDZkZGR6enh3ZXF2ZXc4cnRzdDk2Zng=",
                             "index": true
                         },
                         {
                             "key": "YW1vdW50",
-                            "value": "MjAwMDAwMDAwMHVzdG9z",
+                            "value": "MTAwMDAwMDAwMHdlaQ==",
                             "index": true
                         }
                     ]
@@ -4509,17 +4673,17 @@ Response Example:
                     "attributes": [
                         {
                             "key": "cmVjaXBpZW50",
-                            "value": "c3QxZnc2dGNwa3UzNjN5ejZsZTc1Njl3enpnODR2YWw2OGU5ZWF5cTc=",
+                            "value": "c3Qxc3F6c2s4bXBsdjUyNDhneDZkZGR6enh3ZXF2ZXc4cnRzdDk2Zng=",
                             "index": true
                         },
                         {
                             "key": "c2VuZGVy",
-                            "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2s=",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                             "index": true
                         },
                         {
                             "key": "YW1vdW50",
-                            "value": "MjAwMDAwMDAwMHVzdG9z",
+                            "value": "MTAwMDAwMDAwMHdlaQ==",
                             "index": true
                         }
                     ]
@@ -4529,7 +4693,7 @@ Response Example:
                     "attributes": [
                         {
                             "key": "c2VuZGVy",
-                            "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2s=",
+                            "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                             "index": true
                         }
                     ]
@@ -4561,7 +4725,7 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/cosmos/tx/v1beta1/txs/B706367CB128CA4F993FD2AA94729C1EF36C3172FF226D07B9FB638663BB0150
+https://rest-tropos.thestratos.org/cosmos/tx/v1beta1/txs/AB0EF3761603145EDC1B4121C91B51001249186E1362E7148C82E7DB12F7BDF0
 ```
 Response Example:
 ```json
@@ -4571,12 +4735,12 @@ Response Example:
             "messages": [
                 {
                     "@type": "/cosmos.bank.v1beta1.MsgSend",
-                    "from_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-                    "to_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
+                    "from_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+                    "to_address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx",
                     "amount": [
                         {
-                            "denom": "ustos",
-                            "amount": "2000000000"
+                            "denom": "wei",
+                            "amount": "1000000000"
                         }
                     ]
                 }
@@ -4590,35 +4754,40 @@ Response Example:
             "signer_infos": [
                 {
                     "public_key": {
-                        "@type": "/cosmos.crypto.secp256k1.PubKey",
-                        "key": "Aj/sbA5nIEpPunm5lG3ITuuPPGVPvYWVPXBR2Rme0jYj"
+                        "@type": "/stratos.crypto.v1.ethsecp256k1.PubKey",
+                        "key": "Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke"
                     },
                     "mode_info": {
                         "single": {
                             "mode": "SIGN_MODE_DIRECT"
                         }
                     },
-                    "sequence": "1"
+                    "sequence": "3"
                 }
             ],
             "fee": {
-                "amount": [],
-                "gas_limit": "495055",
+                "amount": [
+                    {
+                        "denom": "wei",
+                        "amount": "200000000000000"
+                    }
+                ],
+                "gas_limit": "200000",
                 "payer": "",
                 "granter": ""
             }
         },
         "signatures": [
-            "XZUWBWuRt6S8VFY93jayU2DhZB3PbkAFkxfOEhJkPgg6GNpyww69gE9GBwn0VSiwyyXC459SxW12eTP2m3z+Jg=="
+            "7FmgB+sTnP5Kk4q121YyVdJJkdEq3Gioydu8fTP+pxoMC/Tl77uJlCRBanSP7jx1xEjwTxt3znGL9KNQLRAA2QA="
         ]
     },
     "tx_response": {
-        "height": "354",
-        "txhash": "B706367CB128CA4F993FD2AA94729C1EF36C3172FF226D07B9FB638663BB0150",
+        "height": "611",
+        "txhash": "AB0EF3761603145EDC1B4121C91B51001249186E1362E7148C82E7DB12F7BDF0",
         "codespace": "",
         "code": 0,
         "data": "0A1E0A1C2F636F736D6F732E62616E6B2E763162657461312E4D736753656E64",
-        "raw_log": "[{\"events\":[{\"type\":\"coin_received\",\"attributes\":[{\"key\":\"receiver\",\"value\":\"st1fw6tcpku363yz6le7569wzzg84val68e9eayq7\"},{\"key\":\"amount\",\"value\":\"2000000000ustos\"}]},{\"type\":\"coin_spent\",\"attributes\":[{\"key\":\"spender\",\"value\":\"st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk\"},{\"key\":\"amount\",\"value\":\"2000000000ustos\"}]},{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"/cosmos.bank.v1beta1.MsgSend\"},{\"key\":\"sender\",\"value\":\"st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk\"},{\"key\":\"module\",\"value\":\"bank\"}]},{\"type\":\"transfer\",\"attributes\":[{\"key\":\"recipient\",\"value\":\"st1fw6tcpku363yz6le7569wzzg84val68e9eayq7\"},{\"key\":\"sender\",\"value\":\"st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk\"},{\"key\":\"amount\",\"value\":\"2000000000ustos\"}]}]}]",
+        "raw_log": "[{\"events\":[{\"type\":\"coin_received\",\"attributes\":[{\"key\":\"receiver\",\"value\":\"st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx\"},{\"key\":\"amount\",\"value\":\"1000000000wei\"}]},{\"type\":\"coin_spent\",\"attributes\":[{\"key\":\"spender\",\"value\":\"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh\"},{\"key\":\"amount\",\"value\":\"1000000000wei\"}]},{\"type\":\"message\",\"attributes\":[{\"key\":\"action\",\"value\":\"/cosmos.bank.v1beta1.MsgSend\"},{\"key\":\"sender\",\"value\":\"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh\"},{\"key\":\"module\",\"value\":\"bank\"}]},{\"type\":\"transfer\",\"attributes\":[{\"key\":\"recipient\",\"value\":\"st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx\"},{\"key\":\"sender\",\"value\":\"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh\"},{\"key\":\"amount\",\"value\":\"1000000000wei\"}]}]}]",
         "logs": [
             {
                 "msg_index": 0,
@@ -4629,11 +4798,11 @@ Response Example:
                         "attributes": [
                             {
                                 "key": "receiver",
-                                "value": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7"
+                                "value": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx"
                             },
                             {
                                 "key": "amount",
-                                "value": "2000000000ustos"
+                                "value": "1000000000wei"
                             }
                         ]
                     },
@@ -4642,11 +4811,11 @@ Response Example:
                         "attributes": [
                             {
                                 "key": "spender",
-                                "value": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk"
+                                "value": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
                             },
                             {
                                 "key": "amount",
-                                "value": "2000000000ustos"
+                                "value": "1000000000wei"
                             }
                         ]
                     },
@@ -4659,7 +4828,7 @@ Response Example:
                             },
                             {
                                 "key": "sender",
-                                "value": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk"
+                                "value": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
                             },
                             {
                                 "key": "module",
@@ -4672,15 +4841,15 @@ Response Example:
                         "attributes": [
                             {
                                 "key": "recipient",
-                                "value": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7"
+                                "value": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx"
                             },
                             {
                                 "key": "sender",
-                                "value": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk"
+                                "value": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"
                             },
                             {
                                 "key": "amount",
-                                "value": "2000000000ustos"
+                                "value": "1000000000wei"
                             }
                         ]
                     }
@@ -4688,20 +4857,20 @@ Response Example:
             }
         ],
         "info": "",
-        "gas_wanted": "495055",
-        "gas_used": "451533",
+        "gas_wanted": "200000",
+        "gas_used": "88709",
         "tx": {
             "@type": "/cosmos.tx.v1beta1.Tx",
             "body": {
                 "messages": [
                     {
                         "@type": "/cosmos.bank.v1beta1.MsgSend",
-                        "from_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-                        "to_address": "st1fw6tcpku363yz6le7569wzzg84val68e9eayq7",
+                        "from_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+                        "to_address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx",
                         "amount": [
                             {
-                                "denom": "ustos",
-                                "amount": "2000000000"
+                                "denom": "wei",
+                                "amount": "1000000000"
                             }
                         ]
                     }
@@ -4715,36 +4884,106 @@ Response Example:
                 "signer_infos": [
                     {
                         "public_key": {
-                            "@type": "/cosmos.crypto.secp256k1.PubKey",
-                            "key": "Aj/sbA5nIEpPunm5lG3ITuuPPGVPvYWVPXBR2Rme0jYj"
+                            "@type": "/stratos.crypto.v1.ethsecp256k1.PubKey",
+                            "key": "Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke"
                         },
                         "mode_info": {
                             "single": {
                                 "mode": "SIGN_MODE_DIRECT"
                             }
                         },
-                        "sequence": "1"
+                        "sequence": "3"
                     }
                 ],
                 "fee": {
-                    "amount": [],
-                    "gas_limit": "495055",
+                    "amount": [
+                        {
+                            "denom": "wei",
+                            "amount": "200000000000000"
+                        }
+                    ],
+                    "gas_limit": "200000",
                     "payer": "",
                     "granter": ""
                 }
             },
             "signatures": [
-                "XZUWBWuRt6S8VFY93jayU2DhZB3PbkAFkxfOEhJkPgg6GNpyww69gE9GBwn0VSiwyyXC459SxW12eTP2m3z+Jg=="
+                "7FmgB+sTnP5Kk4q121YyVdJJkdEq3Gioydu8fTP+pxoMC/Tl77uJlCRBanSP7jx1xEjwTxt3znGL9KNQLRAA2QA="
             ]
         },
-        "timestamp": "2022-07-19T15:28:55Z",
+        "timestamp": "2023-01-11T01:20:11Z",
         "events": [
+            {
+                "type": "coin_spent",
+                "attributes": [
+                    {
+                        "key": "c3BlbmRlcg==",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
+                        "index": true
+                    },
+                    {
+                        "key": "YW1vdW50",
+                        "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                        "index": true
+                    }
+                ]
+            },
+            {
+                "type": "coin_received",
+                "attributes": [
+                    {
+                        "key": "cmVjZWl2ZXI=",
+                        "value": "c3QxN3hwZnZha20yYW1nOTYyeWxzNmY4NHoza2VsbDhjNWx2NWhqMnE=",
+                        "index": true
+                    },
+                    {
+                        "key": "YW1vdW50",
+                        "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                        "index": true
+                    }
+                ]
+            },
+            {
+                "type": "transfer",
+                "attributes": [
+                    {
+                        "key": "cmVjaXBpZW50",
+                        "value": "c3QxN3hwZnZha20yYW1nOTYyeWxzNmY4NHoza2VsbDhjNWx2NWhqMnE=",
+                        "index": true
+                    },
+                    {
+                        "key": "c2VuZGVy",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
+                        "index": true
+                    },
+                    {
+                        "key": "YW1vdW50",
+                        "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                        "index": true
+                    }
+                ]
+            },
+            {
+                "type": "message",
+                "attributes": [
+                    {
+                        "key": "c2VuZGVy",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
+                        "index": true
+                    }
+                ]
+            },
             {
                 "type": "tx",
                 "attributes": [
                     {
                         "key": "ZmVl",
-                        "value": null,
+                        "value": "MjAwMDAwMDAwMDAwMDAwd2Vp",
+                        "index": true
+                    },
+                    {
+                        "key": "ZmVlX3BheWVy",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                         "index": true
                     }
                 ]
@@ -4754,7 +4993,7 @@ Response Example:
                 "attributes": [
                     {
                         "key": "YWNjX3NlcQ==",
-                        "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2svMQ==",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamgvMw==",
                         "index": true
                     }
                 ]
@@ -4764,7 +5003,7 @@ Response Example:
                 "attributes": [
                     {
                         "key": "c2lnbmF0dXJl",
-                        "value": "WFpVV0JXdVJ0NlM4VkZZOTNqYXlVMkRoWkIzUGJrQUZreGZPRWhKa1BnZzZHTnB5d3c2OWdFOUdCd24wVlNpd3l5WEM0NTlTeFcxMmVUUDJtM3orSmc9PQ==",
+                        "value": "N0ZtZ0Irc1RuUDVLazRxMTIxWXlWZEpKa2RFcTNHaW95ZHU4ZlRQK3B4b01DL1RsNzd1SmxDUkJhblNQN2p4MXhFandUeHQzem5HTDlLTlFMUkFBMlFBPQ==",
                         "index": true
                     }
                 ]
@@ -4784,12 +5023,12 @@ Response Example:
                 "attributes": [
                     {
                         "key": "c3BlbmRlcg==",
-                        "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2s=",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                         "index": true
                     },
                     {
                         "key": "YW1vdW50",
-                        "value": "MjAwMDAwMDAwMHVzdG9z",
+                        "value": "MTAwMDAwMDAwMHdlaQ==",
                         "index": true
                     }
                 ]
@@ -4799,12 +5038,12 @@ Response Example:
                 "attributes": [
                     {
                         "key": "cmVjZWl2ZXI=",
-                        "value": "c3QxZnc2dGNwa3UzNjN5ejZsZTc1Njl3enpnODR2YWw2OGU5ZWF5cTc=",
+                        "value": "c3Qxc3F6c2s4bXBsdjUyNDhneDZkZGR6enh3ZXF2ZXc4cnRzdDk2Zng=",
                         "index": true
                     },
                     {
                         "key": "YW1vdW50",
-                        "value": "MjAwMDAwMDAwMHVzdG9z",
+                        "value": "MTAwMDAwMDAwMHdlaQ==",
                         "index": true
                     }
                 ]
@@ -4814,17 +5053,17 @@ Response Example:
                 "attributes": [
                     {
                         "key": "cmVjaXBpZW50",
-                        "value": "c3QxZnc2dGNwa3UzNjN5ejZsZTc1Njl3enpnODR2YWw2OGU5ZWF5cTc=",
+                        "value": "c3Qxc3F6c2s4bXBsdjUyNDhneDZkZGR6enh3ZXF2ZXc4cnRzdDk2Zng=",
                         "index": true
                     },
                     {
                         "key": "c2VuZGVy",
-                        "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2s=",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                         "index": true
                     },
                     {
                         "key": "YW1vdW50",
-                        "value": "MjAwMDAwMDAwMHVzdG9z",
+                        "value": "MTAwMDAwMDAwMHdlaQ==",
                         "index": true
                     }
                 ]
@@ -4834,7 +5073,7 @@ Response Example:
                 "attributes": [
                     {
                         "key": "c2VuZGVy",
-                        "value": "c3QxdjMzdnhobXU5a3A5eXJuY2ZsZHZ0MHpnOXFsY2VwYzc1bHlnZ2s=",
+                        "value": "c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=",
                         "index": true
                     }
                 ]
@@ -4873,26 +5112,26 @@ https://rest-tropos.thestratos.org/register/staking
 Response Example:
 ```json
 {
-    "height": "43",
+    "height": "3573",
     "result": {
         "resource_nodes_total_stake": {
-            "denom": "ustos",
-            "amount": "100000"
+            "denom": "wei",
+            "amount": "0"
         },
         "meta_nodes_total_stake": {
-            "denom": "ustos",
-            "amount": "4000000000000"
+            "denom": "wei",
+            "amount": "100000000000000000000"
         },
         "total_bonded_stake": {
-            "denom": "ustos",
-            "amount": "4000000100000"
+            "denom": "wei",
+            "amount": "100000000000000000000"
         },
         "total_unbonded_stake": {
-            "denom": "ustos",
+            "denom": "wei",
             "amount": "0"
         },
         "total_unbonding_stake": {
-            "denom": "ustos",
+            "denom": "wei",
             "amount": "0"
         }
     }
@@ -4911,12 +5150,13 @@ https://rest-tropos.thestratos.org/register/params
 Response Example:
 ```json
 {
-    "height": "114",
+    "height": "3588",
     "result": {
-        "bond_denom": "ustos",
+        "bond_denom": "wei",
         "unbonding_threashold_time": "15552000000000000",
         "unbonding_completion_time": "1209600000000000",
-        "max_entries": 16
+        "max_entries": 16,
+        "resource_node_reg_enabled": true
     }
 }
 ```
@@ -4934,7 +5174,7 @@ https://rest-tropos.thestratos.org/register/resource-node/stsds1gl9ywg6jdfdgcja7
 Response Example:
 ```json
 {
-    "height": "11",
+    "height": "3712",
     "result": {
         "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
         "pubkey": {
@@ -4943,8 +5183,8 @@ Response Example:
         },
         "suspend": true,
         "status": 3,
-        "tokens": "100000",
-        "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
+        "tokens": "10000000000000000000",
+        "owner_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
         "description": {
             "moniker": "resource-node0",
             "identity": "",
@@ -4952,7 +5192,7 @@ Response Example:
             "security_contact": "",
             "details": ""
         },
-        "creation_time": "2022-06-23T17:19:23.89589694Z",
+        "creation_time": "2023-01-11T17:26:06.410263787Z",
         "node_type": 1
     }
 }
@@ -4965,30 +5205,30 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/register/meta-node/stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh9fuh
+https://rest-tropos.thestratos.org/register/meta-node/stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64
 ```
 Response Example:
 ```json
 {
-    "height": "41",
+    "height": "3731",
     "result": {
-        "network_address": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
+        "network_address": "stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64",
         "pubkey": {
             "type": "tendermint/PubKeyEd25519",
-            "value": "EgDaa0Bs5VtPr6PkKj6M7uV0fNgLchBhdh5Q1eoTNvU="
+            "value": "ltODy8zL5IjJwCutlIexqlBb3GH0+aHZOrpT7f/aKnQ="
         },
         "suspend": false,
         "status": 3,
-        "tokens": "1000000000000",
-        "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
+        "tokens": "100000000000000000000",
+        "owner_address": "st1a8ngk4tjvuxneyuvyuy9nvgehkpfa38hm8mp3x",
         "description": {
-            "moniker": "stMetaNode0",
+            "moniker": "snode://stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64@127.0.0.1:8888",
             "identity": "",
             "website": "",
             "security_contact": "",
             "details": ""
         },
-        "creation_time": "0001-01-01T00:00:00Z"
+        "creation_time": "1970-01-01T00:00:00Z"
     }
 }
 ```
@@ -5000,41 +5240,41 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/register/staking/address/stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem
+https://rest-tropos.thestratos.org/register/staking/address/stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
 ```
 Response Example:
 ```json
 {
-    "height": "1453",
+    "height": "3749",
     "result": {
-        "network_address": "stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem",
+        "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
         "pubkey": {
             "type": "tendermint/PubKeyEd25519",
-            "value": "vcP8DnaZaF8idz+IUUL5fZMD+SzaxyCQFb5BLAntv9c="
+            "value": "2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="
         },
-        "suspend": false,
+        "suspend": true,
         "status": 3,
-        "tokens": "1000000000000",
-        "owner_address": "st1mqkeahqhhtwz5crrk32vrk8pantjlle2hzur0c",
+        "tokens": "10000000000000000000",
+        "owner_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
         "description": {
-            "moniker": "stMetaNode2",
+            "moniker": "resource-node0",
             "identity": "",
             "website": "",
             "security_contact": "",
             "details": ""
         },
-        "creation_time": "0001-01-01T00:00:00Z",
-        "node_type": 0,
+        "creation_time": "2023-01-11T17:26:06.410263787Z",
+        "node_type": 1,
         "bonded_stake": {
-            "denom": "ustos",
-            "amount": "1000000000000"
+            "denom": "wei",
+            "amount": "10000000000000000000"
         },
         "un_bonding_stake": {
-            "denom": "ustos",
+            "denom": "wei",
             "amount": "0"
         },
         "un_bonded_stake": {
-            "denom": "ustos",
+            "denom": "wei",
             "amount": "0"
         }
     }
@@ -5048,12 +5288,12 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/register/staking/owner/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+https://rest-tropos.thestratos.org/register/staking/owner/st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 ```
 Response Example:
 ```json
 {
-    "height": "73",
+    "height": "3765",
     "result": [
         {
             "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
@@ -5063,8 +5303,8 @@ Response Example:
             },
             "suspend": true,
             "status": 3,
-            "tokens": "100000",
-            "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
+            "tokens": "10000000000000000000",
+            "owner_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
             "description": {
                 "moniker": "resource-node0",
                 "identity": "",
@@ -5072,114 +5312,18 @@ Response Example:
                 "security_contact": "",
                 "details": ""
             },
-            "creation_time": "2022-06-23T17:25:22.543999943Z",
+            "creation_time": "2023-01-11T17:26:06.410263787Z",
             "node_type": 1,
             "bonded_stake": {
-                "denom": "ustos",
-                "amount": "100000"
+                "denom": "wei",
+                "amount": "10000000000000000000"
             },
             "un_bonding_stake": {
-                "denom": "ustos",
+                "denom": "wei",
                 "amount": "0"
             },
             "un_bonded_stake": {
-                "denom": "ustos",
-                "amount": "0"
-            }
-        },
-        {
-            "network_address": "stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem",
-            "pubkey": {
-                "type": "tendermint/PubKeyEd25519",
-                "value": "vcP8DnaZaF8idz+IUUL5fZMD+SzaxyCQFb5BLAntv9c="
-            },
-            "suspend": false,
-            "status": 3,
-            "tokens": "1000000000000",
-            "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-            "description": {
-                "moniker": "stMetaNode2",
-                "identity": "",
-                "website": "",
-                "security_contact": "",
-                "details": ""
-            },
-            "creation_time": "0001-01-01T00:00:00Z",
-            "node_type": 0,
-            "bonded_stake": {
-                "denom": "ustos",
-                "amount": "1000000000000"
-            },
-            "un_bonding_stake": {
-                "denom": "ustos",
-                "amount": "0"
-            },
-            "un_bonded_stake": {
-                "denom": "ustos",
-                "amount": "0"
-            }
-        },
-        {
-            "network_address": "stsds15sya4n40da64z6n6hvk0p9f7sx72hqpjjnrf9y",
-            "pubkey": {
-                "type": "tendermint/PubKeyEd25519",
-                "value": "Ckbz5Zu3otWn3G6KFzRT/UzUoubVtNJxDg2VK4AHK8g="
-            },
-            "suspend": false,
-            "status": 3,
-            "tokens": "1000000000000",
-            "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-            "description": {
-                "moniker": "stMetaNode3",
-                "identity": "",
-                "website": "",
-                "security_contact": "",
-                "details": ""
-            },
-            "creation_time": "0001-01-01T00:00:00Z",
-            "node_type": 0,
-            "bonded_stake": {
-                "denom": "ustos",
-                "amount": "1000000000000"
-            },
-            "un_bonding_stake": {
-                "denom": "ustos",
-                "amount": "0"
-            },
-            "un_bonded_stake": {
-                "denom": "ustos",
-                "amount": "0"
-            }
-        },
-        {
-            "network_address": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
-            "pubkey": {
-                "type": "tendermint/PubKeyEd25519",
-                "value": "EgDaa0Bs5VtPr6PkKj6M7uV0fNgLchBhdh5Q1eoTNvU="
-            },
-            "suspend": false,
-            "status": 3,
-            "tokens": "1000000000000",
-            "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-            "description": {
-                "moniker": "stMetaNode0",
-                "identity": "",
-                "website": "",
-                "security_contact": "",
-                "details": ""
-            },
-            "creation_time": "0001-01-01T00:00:00Z",
-            "node_type": 0,
-            "bonded_stake": {
-                "denom": "ustos",
-                "amount": "1000000000000"
-            },
-            "un_bonding_stake": {
-                "denom": "ustos",
-                "amount": "0"
-            },
-            "un_bonded_stake": {
-                "denom": "ustos",
+                "denom": "wei",
                 "amount": "0"
             }
         }
@@ -5291,23 +5435,32 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/pot/rewards/wallet/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg/3877
 ```
 Response Example:
 ```json
 {
-    "height": "2489",
+    "height": "3877",
     "result": {
-        "wallet_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-        "MatureTotalReward": [],
-        "ImmatureTotalReward": [
-            {
-                "denom": "ustos",
-                "amount": "600"
-            },
+        "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
+        "MatureTotalReward": [
             {
                 "denom": "utros",
-                "amount": "96000001420"
+                "amount": "1696408013053"
+            },
+            {
+                "denom": "wei",
+                "amount": "3576778"
+            }
+        ],
+        "ImmatureTotalReward": [
+            {
+                "denom": "utros",
+                "amount": "872451398"
+            },
+            {
+                "denom": "wei",
+                "amount": "278865"
             }
         ]
     }
@@ -5323,7 +5476,7 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/pot/rewards/wallet/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw?epoch=50
+https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg?epoch=50
 ```
 Response Example:
 ```json
@@ -5331,7 +5484,7 @@ Response Example:
     "height": "4471",
     "result": [
         {
-            "wallet_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
+            "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
             "reward_from_mining_pool": [
                 {
                     "denom": "utros",
@@ -5340,8 +5493,8 @@ Response Example:
             ],
             "reward_from_traffic_pool": [
                 {
-                    "denom": "ustos",
-                    "amount": "300"
+                    "denom": "wei",
+                    "amount": "2918"
                 }
             ]
         }
@@ -5352,27 +5505,36 @@ Response Example:
 <br>
 
 <details>
-    <summary><code> GET /pot/rewards/wallet/{walletAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current owner's Pot rewards info</summary>
+    <summary><code> GET /pot/rewards/wallet/{walletAddress}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries latest owner's Pot rewards info</summary>
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/pot/rewards/wallet/st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk
+https://rest-tropos.thestratos.org/pot/rewards/wallet/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg
 ```
 Response Example:
 ```json
 {
-    "height": "1567",
+    "height": "3877",
     "result": {
-        "wallet_address": "st1v33vxhmu9kp9yrncfldvt0zg9qlcepc75lyggk",
-        "MatureTotalReward": [],
-        "ImmatureTotalReward": [
-            {
-                "denom": "ustos",
-                "amount": "3168"
-            },
+        "wallet_address": "st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg",
+        "MatureTotalReward": [
             {
                 "denom": "utros",
-                "amount": "48000000355"
+                "amount": "1696408013053"
+            },
+            {
+                "denom": "wei",
+                "amount": "3576778"
+            }
+        ],
+        "ImmatureTotalReward": [
+            {
+                "denom": "utros",
+                "amount": "872451398"
+            },
+            {
+                "denom": "wei",
+                "amount": "278865"
             }
         ]
     }
@@ -5387,12 +5549,12 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/pot/slashing/st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw?height=2650
+https://rest-tropos.thestratos.org/pot/slashing/st1am40hqkacscgwvvsjcxzxk49r8cuamgyrcgppg?height=3877
 ```
 Response Example:
 ```json
 {
-    "height": "2650",
+    "height": "3877",
     "result": 0
 }
 ```
@@ -5409,9 +5571,9 @@ https://rest-tropos.thestratos.org/pot/params
 Response Example:
 ```json
 {
-    "height": "819",
+    "height": "3997",
     "result": {
-        "bond_denom": "ustos",
+        "bond_denom": "wei",
         "reward_denom": "utros",
         "mature_epoch": "2016",
         "mining_reward_params": [
@@ -5517,7 +5679,8 @@ Response Example:
                 "resource_node_percentage_in_ten_thousand": "7000",
                 "meta_node_percentage_in_ten_thousand": "1000"
             }
-        ]
+        ],
+        "community_tax": "0.020000000000000000"
     }
 }
 ```
@@ -5538,44 +5701,44 @@ https://rest-tropos.thestratos.org/sds/simulatePrepay/8000000000
 Response Example:
 ```json
 {
-    "height": "808",
-    "result": "756930665152"
+    "height": "4036",
+    "result": "8799"
 }
 ```
 </details>
 <br>
 
 <details>
-    <summary><code> GET /sds/uozPrice</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current uozPrice </summary>
+    <summary><code> GET /sds/nozPrice</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current nozPrice </summary>
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/sds/uozPrice
+https://rest-tropos.thestratos.org/sds/nozPrice
 ```
 Response Example:
 ```json
 {
-    "height": "825",
-    "result": "0.010562499735937503"
+    "height": "4088",
+    "result": "909090.909090909090909091"
 }
 ```
 </details>
 <br>
 
 <details>
-    <summary><code> GET /sds/uozSupply</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current uozSupply </summary>
+    <summary><code> GET /sds/nozSupply</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries current nozSupply </summary>
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/sds/uozSupply
+https://rest-tropos.thestratos.org/sds/nozSupply
 ```
 Response Example:
 ```json
 {
-    "height": "837",
+    "height": "4078",
     "result": {
-        "Remaining": "1230769261538462",
-        "Total": "3692307784615386"
+        "Remaining": "110000000000000",
+        "Total": "110000000000000"
     }
 }
 ```
@@ -5592,9 +5755,9 @@ https://rest-tropos.thestratos.org/sds/params
 Response Example:
 ```json
 {
-    "height": "1058",
+    "height": "4055",
     "result": {
-        "bond_denom": "ustos"
+        "bond_denom": "wei"
     }
 }
 ```
