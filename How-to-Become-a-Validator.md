@@ -38,8 +38,6 @@ After the node has finished sync, your Stratos-chain wallet has been created and
 │   ├── client.toml
 │   ├── config.toml
 │   ├── genesis.json
-│   ├── genesis.json.bak
-│   ├── genesis.json.work
 │   ├── node_key.json
 │   └── priv_validator_key.json
 ├── data
@@ -91,29 +89,28 @@ echo $HOME
 
 ## 3. Check your wallet account balance and account type
 ```shell
-./stchaind query bank balances st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+./stchaind query bank balances st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 balances:
-- amount: "990000000000000"
-  denom: ustos
-- amount: "990000000000000"
+- amount: "1000000000000000"
   denom: utros
+- amount: "959999999522216000000000"
+  denom: wei
 pagination:
   next_key: null
   total: "0"
-
 ```
 
 
 ```shell
-./stchaind query account st1kz0jh90s94lx695as48udqvr2syhs7nlrc5uaz
+./stchaind query account st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 |
 '@type': /cosmos.auth.v1beta1.BaseAccount
-account_number: "4"
-address: st1kz0jh90s94lx695as48udqvr2syhs7nlrc5uaz
+account_number: "0"
+address: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 pub_key:
-  '@type': /cosmos.crypto.secp256k1.PubKey
-  key: AsDlu9nt2CVYzq6aeYSlsw6gMchAc5v2hwLxZVEoR69b
-sequence: "3"
+  '@type': /stratos.crypto.v1.ethsecp256k1.PubKey
+  key: Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke
+sequence: "4"
 
 ```
 
@@ -129,7 +126,7 @@ cd $HOME
 ./stchaind tendermint show-validator
 
 # expected output
-{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}
+{"@type":"/cosmos.crypto.ed25519.PubKey","key":"69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="}
 ```
 
 ## 5. Create a new validator
@@ -146,23 +143,22 @@ Where:
 > * commission-max-rate: The maximum commission rate which this validator can charge. The `commission-max-change-rate` is used to measure % point change over the commission-rate, e.g., 1% to 2% is a 100% rate increase. This flags cannot be changed after create-validator is processed
 > * commission-max-change-rate: The maximum daily increase of the validator commission. This flags cannot be changed after create-validator is processed
 > * min-self-delegation: Minimum amount of tokens the validator needs to have bonded at all time. It is a strictly positive integer that represents the minimum amount of self-delegated staking token your validator must always have. A validator with a self delegation lower than this number will automatically be unbonded.
-> * the minimum amount of tokens that must be delegated to be a bonded validator is "1" = 1000000ustos.
-> * the current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page. Currently, it is 'tropos-4'.
+> * the minimum amount of tokens that must be delegated to be a bonded validator is "1".
+> * the current `chain-id` can be found on the [`Stratos Explorer`](https://explorer-tropos.thestratos.org/) right next to the search bar at the top of the page. Currently, it is 'tropos-5'.
 > * in the testing phase, `--keyring-backend=test`
 
 Example:
 ```shell
 $ ./stchaind tx staking create-validator \
---amount=100000000000ustos \
+--amount=100stos \
 --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
 --moniker="myValidator" \
---chain-id=tropos-4  --keyring-backend=test --gas=auto -y \
 --commission-rate=0.10 \
 --commission-max-rate=0.20 \
 --commission-max-change-rate=0.01 \
 --min-self-delegation=1 \
 --from=st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 \
---gas=auto -y
+--chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
 ## 6. Different Validator States
@@ -192,16 +188,19 @@ In the response of `query staking validators` command in Step7, the value of `ja
 ```shell
 $ ./stchaind query staking validators
 - |
-  validators:
+pagination:
+  next_key: null
+  total: "0"
+validators:
 - commission:
     commission_rates:
       max_change_rate: "0.010000000000000000"
       max_rate: "0.200000000000000000"
       rate: "0.100000000000000000"
-    update_time: "2022-05-26T20:09:19.421726829Z"
+    update_time: "2023-01-09T17:08:58.489050300Z"
   consensus_pubkey:
     '@type': /cosmos.crypto.ed25519.PubKey
-    key: JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg=
+    key: 69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo=
   delegator_shares: "500000000000.000000000000000000"
   description:
     details: ""
@@ -211,12 +210,11 @@ $ ./stchaind query staking validators
     website: ""
   jailed: false
   min_self_delegation: "1"
-  operator_address: stvaloper16uzr20lx072gexwjuvg94hz3t8y73u40sce9v9
+  operator_address: stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
   status: BOND_STATUS_BONDED
   tokens: "500000000000"
   unbonding_height: "0"
   unbonding_time: "1970-01-01T00:00:00Z"
-
 ```
 
 ### View a specific validator
@@ -226,17 +224,17 @@ $ ./stchaind query staking validators
 ```
 
 ```shell
-./stchaind query staking validator stvaloper16uzr20lx072gexwjuvg94hz3t8y73u40sce9v9
+./stchaind query staking validator stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 |
 commission:
   commission_rates:
     max_change_rate: "0.010000000000000000"
     max_rate: "0.200000000000000000"
     rate: "0.100000000000000000"
-  update_time: "2022-05-26T20:09:19.421726829Z"
+  update_time: "2023-01-09T17:08:58.489050300Z"
 consensus_pubkey:
   '@type': /cosmos.crypto.ed25519.PubKey
-  key: JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg=
+  key: 69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo=
 delegator_shares: "500000000000.000000000000000000"
 description:
   details: ""
@@ -246,12 +244,11 @@ description:
   website: ""
 jailed: false
 min_self_delegation: "1"
-operator_address: stvaloper16uzr20lx072gexwjuvg94hz3t8y73u40sce9v9
+operator_address: stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
 status: BOND_STATUS_BONDED
 tokens: "500000000000"
 unbonding_height: "0"
 unbonding_time: "1970-01-01T00:00:00Z"
-
 ```
 > As an active validator, the value of status should be `BOND_STATUS_BONDED` and `jailed` is false.
 
@@ -273,17 +270,15 @@ We listed some examples of commonly used commands for validators
   Example:
   ```shell
   ./stchaind tx staking create-validator \
-  ./stchaind tx staking create-validator \
-  --amount=100000000000ustos \
+  --amount=100stos \
   --pubkey='{"@type":"/cosmos.crypto.ed25519.PubKey","key":"JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="}' \
   --moniker="myValidator" \
-  --chain-id=tropos-4  --keyring-backend=test --gas=auto -y \
   --commission-rate=0.10 \
   --commission-max-rate=0.20 \
   --commission-max-change-rate=0.01 \
   --min-self-delegation=1 \
   --from=st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0 \
-  --gas=auto -y
+  --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
   ```
 
     * Edit(modify) an existing validator Info(params). You can add more information to the validator, such as `--website`, or `--memo`.
@@ -291,59 +286,54 @@ We listed some examples of commonly used commands for validators
   Example:
   ```shell
   ./stchaind tx staking edit-validator \
-  --chain-id=tropos-4 \
+  --from=user0 \
   --keyring-backend=test \
-  --min-self-delegation=100 \
-  --from=st1gamc7ajhzukp08nle9z9asyfx4u4dlz5xpfu7e \
-  --memo="Change min-self-delegation to 100" \
-  --gas=auto
+  --min-self-delegation=100  \
+  --memo="Change 'min-self-delegation' from 1 to 100" \
+  --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
   ```
     * Delegate an amount of liquid coins to a validator from your wallet.
 
   Example:
   ```shell
-  ./stchaind tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000ustos \
-  --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
-  --chain-id=tropos-4 \
-  --keyring-backend=test \
-  --gas=auto
+  ./stchaind tx staking delegate stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k 1000gwei \
+  --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
+  --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei
   ```
 
     * Unbond an amount of bonded shares from a validator.
 
   Example:
   ```shell
-  ./stchaind tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000ustos \
-  --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh \
-  --keyring-backend=test \
-  --chain-id=tropos-4 \
-  --gas=auto
+  $ ./stchaind tx staking unbond stvaloper12adksjsd7gcsn23h5jmvdygzx2lfw5q4pyf57u 10000gwei \
+  --from=st12adksjsd7gcsn23h5jmvdygzx2lfw5q4kgq5zh 
+  --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
   ```
 
     * Query delegations for an individual delegator on all validators.
 
   Example:
   ```shell
-  ./stchaind query staking delegations st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4
+  ./stchaind query staking delegations st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
   ```
 
     * Query details about an individual validator.
 
   Example:
   ```shell
-  ./stchaind query staking validator stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=tropos-4
+  ./stchaind query staking validator stvaloper1pvyjzlhwrpgklu0044at4t6qh7m23k3k5xpswu
   ```
 
     * Query values for amounts stored in the staking pool.
 
   Example:
   ```shell
-  ./stchaind query staking validators --chain-id=tropos-4
+  ./stchaind query staking pool
   ``` 
 
 * [`distribution` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#distribution-module)
 
-  responsible for distributing staking rewards between validators, delegators, and the Community Pool. It contains operations to claim rewards form a validator and specially, query all slashes of a validator. You cannot withdraw a part of reward. Every time you withdraw, all reward will be withdrawn.
+  Responsible for distributing staking rewards between validators, delegators, and the Community Pool. It contains operations to claim rewards form a validator and specially, query all slashes of a validator. You cannot withdraw a part of reward. Every time you withdraw, all reward will be withdrawn.
 
     * Withdraw rewards from a given delegation address and optionally withdraw validator's commission if the delegation address given is a validator operator.
 
@@ -351,72 +341,71 @@ We listed some examples of commonly used commands for validators
   ```shell
   ./stchaind tx distribution withdraw-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k \
   --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
-  --chain-id=tropos-4 \
-  --keyring-backend=test \
-  --gas=auto
+  --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
   ```
 
     * Withdraw all delegation rewards for a delegator.
 
   Example:
   ```shell
+  
   ./stchaind tx distribution withdraw-all-rewards \
   --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
-  --chain-id=tropos-4 \
-  --keyring-backend=test \
-  --gas=auto
+  --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
   ```
 
     * Query all rewards earned by a delegator, optionally restrict to reward from a single validator.
 
   Example:
   ```shell
-  ./stchaind query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --height=9765
+  ./stchaind query distribution rewards st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --height=9765
   ```
 
     * Query distribution outstanding (un-withdrawn) rewards for a validator and all their delegations.
 
   Example:
   ```shell
-  ./stchaind query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --chain-id=tropos-4 --height=9765
+  ./stchaind query distribution validator-outstanding-rewards stvaloper1fmdh9vf262qxe5ehmp9jvgkqzaeye4qmxjrr3k --height=9765
   ```
 
     * Query all coins in the `community pool`.
 
   Example:
   ```shell
-  ./stchaind query distribution community-pool --chain-id=tropos-4 --height=9765
+  ./stchaind query distribution community-pool --height=9765
   ```
 
     * Query all slashes of a validator for a given block range.
 
   Example:
   ```shell
-  ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 5000 --chain-id=tropos-4
+  ./stchaind query distribution slashes stvaloper1095s2f3m60qz48spy3wr52gw8xmy7xqywnxnrq 0 500
   ``` 
 
 * [`slashing` module](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1)#slashing-module)
 
-  responsible for enabling Stratos Chain to penalize any validator for an attributable violation of protocol rules by slashing (i.e. partially destroying) the bonded tokens. We usually use `unjail` command to un-jail a validator and Information about validator's liveness activity is tracked through `signing-info`.
+  Responsible for enabling Stratos Chain to penalize any validator for an attributable violation of protocol rules by slashing (i.e. partially destroying) the bonded tokens. We usually use `unjail` command to un-jail a validator and Information about validator's liveness activity is tracked through `signing-info`.
 
     * Unjail a jailed validator.
 
   Example:
   ```shell
-  ./stchaind tx slashing unjail --from st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda --chain-id=tropos-4 --keyring-backend=test --gas=auto
+  $ ./stchaind tx slashing unjail --from=st1fmdh9vf262qxe5ehmp9jvgkqzaeye4qm372rda \
+  --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
   ``` 
 
     * Use a validators' consensus public key to find the signing-info for that validator.
 
   Example:
   ```shell
-  ./stchaind query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc  --chain-id=tropos-4
+    ./stchaind query slashing signing-info stvalconspub1zcjduepqsnwlx7rv0ghyvh9tm99zle39df99jt8hccwt8jdrvjs26zqrzh9shdmgyc
   ``` 
 
 You can find all detailed explanations at
 * [Stratos-chain 'stchaind' Commands(part1)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part1))
 * [Stratos-chain 'stchaind' Commands(part2)](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands(part2))
 * [Stratos-chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+* [Stratos-Chain gRPC Queries](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-gRPC-Queries)
 
 ## 9. Slashing
 
@@ -452,8 +441,6 @@ Although this validator has been created, it will not show in the validator set.
 
 You need to delegate more tokens to this validator until the amount of stake is more than `min-self-delegation`.
 
-> Note, min-self-delegation=1 means the minimum amount of stake is 1000000ustos.
-
 In addition, since we limited the number of active validators to the most staked 100 candidates, if your validator's total stake less than that of the 100th validator, your validator will lose its validator privileges and will not display in the `active` validator set.
 The minimum stake of an `active` validator(stake of the 100th validator) can can be found at [`Stratos Exporer`](https://explorer-tropos.thestratos.org/).
 
@@ -463,7 +450,7 @@ To solve this problem, you can get more tokens delegated until the total stake o
 --from=<name|address of private key> \
 --chain-id=<current chain-id> \
 --keyring-backend=<keyring's backend'> \
---gas=auto
+--gas=auto --gas-prices=1000000000wei
 ```
 
 ### Why my validator is `jailed` and inactive?
@@ -504,6 +491,7 @@ There are three ways to check it:
 * [Stratos Explorer](https://explorer-tropos.thestratos.org/validators)
 
 * `status` Command
+
   ```shell
   $ ./stchaind status
   ```
@@ -516,10 +504,10 @@ There are three ways to check it:
             "block": "11",
             "app": "0"
         },
-        "id": "b5f37edfa749974c6db3697753825df603750820",
+        "id": "16a0758d175cbf5c08d41dffa73eb5c0190869ed",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "tropos-4",
-        "version": "0.34.19",
+        "network": "tropos-5",
+        "version": "0.34.21",
         "channels": "40202122233038606100",
         "moniker": "node",
         "other": {
@@ -528,27 +516,27 @@ There are three ways to check it:
         }
     },
     "SyncInfo": {
-        "latest_block_hash": "29D5FD3DDE1885519C40BACC2C23D98B0860A57CDDB40B8F5BCCAC3A10C44C92",
-        "latest_app_hash": "F794A685008D922E311FD160E3C84EA6B9B761CECE8E1A9650F02DB5BDC678F0",
-        "latest_block_height": "1044",
-        "latest_block_time": "2022-06-28T21:54:25.9805976Z",
-        "earliest_block_hash": "AC57C9FB621B8F2C5BE1869FC8C1793CF247A2B6833734F0120F87262B899706",
+        "latest_block_hash": "4A1AA4808B4199B2247B5DEA1B94B016FA60691EFF8B191AED556978C5981673",
+        "latest_app_hash": "DCD79CCD19F078615BD073D9420D3368D768674EEB80361FAB0AA143BBDCC65C",
+        "latest_block_height": "1026",
+        "latest_block_time": "2023-01-11T01:54:59.009329495Z",
+        "earliest_block_hash": "139676534FECFA507D56A06B03BD528E70ACA6D4DB6560219707011966613DE4",
         "earliest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
         "earliest_block_height": "1",
-        "earliest_block_time": "2022-05-26T20:09:19.421726829Z",
+        "earliest_block_time": "2023-01-09T17:08:58.4890503Z",
         "catching_up": false
     },
     "ValidatorInfo": {
-        "Address": "9C9810AF31EA8D8A413120423405147D5BC7DF1E",
+        "Address": "18A7169C1B427D994133F7B3D4504E92789DB37C",
         "PubKey": {
             "type": "tendermint/PubKeyEd25519",
-            "value": "JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="
+            "value": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
         },
         "VotingPower": "500000"
     }
-}
-    }
+  }
   ```
+  
 * API
     ```shell
     curl localhost:26657/status
@@ -556,7 +544,7 @@ There are three ways to check it:
   Response
 
   ```json
-    {
+   {
   "jsonrpc": "2.0",
   "id": -1,
   "result": {
@@ -566,10 +554,10 @@ There are three ways to check it:
         "block": "11",
         "app": "0"
       },
-      "id": "b5f37edfa749974c6db3697753825df603750820",
+      "id": "16a0758d175cbf5c08d41dffa73eb5c0190869ed",
       "listen_addr": "tcp://0.0.0.0:26656",
-      "network": "tropos-4",
-      "version": "0.34.19",
+      "network": "tropos-5",
+      "version": "0.34.21",
       "channels": "40202122233038606100",
       "moniker": "node",
       "other": {
@@ -578,34 +566,34 @@ There are three ways to check it:
       }
     },
     "sync_info": {
-      "latest_block_hash": "6243D20E9D388D6C5903A29FCEA47FCAD1B9B49CFB1078EA67DD22C894520888",
-      "latest_app_hash": "F73F50A544BD57FD7274A335E02F81482A66E424E0D599AE57E0C44FDE1DA1E0",
-      "latest_block_height": "1058",
-      "latest_block_time": "2022-06-28T21:55:36.308897848Z",
-      "earliest_block_hash": "AC57C9FB621B8F2C5BE1869FC8C1793CF247A2B6833734F0120F87262B899706",
+      "latest_block_hash": "0B67BB5EF1CB8DB944E9A09D2E5E9A69CFCF3CF28510EC36775A6DE16087C4D7",
+      "latest_app_hash": "97C730F39277540A16363B9B25D0283FE139A1BB894F3BBD744CC6785733C204",
+      "latest_block_height": "1035",
+      "latest_block_time": "2023-01-11T01:55:44.25650962Z",
+      "earliest_block_hash": "139676534FECFA507D56A06B03BD528E70ACA6D4DB6560219707011966613DE4",
       "earliest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
       "earliest_block_height": "1",
-      "earliest_block_time": "2022-05-26T20:09:19.421726829Z",
+      "earliest_block_time": "2023-01-09T17:08:58.4890503Z",
       "catching_up": false
     },
     "validator_info": {
-      "address": "9C9810AF31EA8D8A413120423405147D5BC7DF1E",
+      "address": "18A7169C1B427D994133F7B3D4504E92789DB37C",
       "pub_key": {
         "type": "tendermint/PubKeyEd25519",
-        "value": "JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="
+        "value": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
       },
       "voting_power": "500000"
     }
+   }
   }
+
   ```
 
 ### Is there any minimum amount of stake to delegate to a validator? and is there a minimum amount of STOS that must be delegated to be an active (bonded) validator?
 
 There's no limitation for delegating the validator, but a tiny amount of delegation may be ignored by the algorithm when distributing rewards.
 
-When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 100 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100,000,000,000ustos (100STOS) when you create your validator.
-
-     `--min-self-delegation=1` means `1000,000ustos`
+When you use `create-validator` transaction to create a validator, the flag `--min-self-delegation` defines the minimum amount of stake. If a validator's bonded stake goes below the limit that it predefined, this validator and all of its delegators will unbond. In testing phase, the system takes only the top 100 validators with the highest weight(voting power) into the `active` list. The more bonded stake a validator has, the more possible to be an `active` one. We recommend 100stos when you create your validator.
 
 ### What is self-delegation? How can I increase my self-delegation?
 `Self-delegation` is a delegation of stake from a validator to itself. The delegated amount can be increased by sending a `delegate` transaction from your validator's wallet address.
