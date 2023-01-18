@@ -59,14 +59,14 @@ Flags:
 
 
 ```shell
-stchaind tx register create-resource-node --network-address=<network-address> --amount=<amount> --pubkey=<pubkey of resource node> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of resource node> --node-type=<resource node type, int 1~7> --gas=auto
+stchaind tx register create-resource-node --network-address=<network-address> --amount=<amount> --pubkey=<pubkey of resource node> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of resource node> --node-type=<resource node type, int 1~7>
 ```
 Example:
 ```shell
-stchaind tx register create-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --amount=100000ustos --pubkey=stsdspub1zcjduepqmrsput8d8c4tqeztrwzjjntg0jdgvmuyd5pur2g0chpxv5cccdsq4drddm --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --keyring-backend=test --moniker=resource-node0 --node-type=1 --gas=auto
+ ./stchaind tx register create-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --amount=10stos --pubkey=stsdspub1zcjduepqmrsput8d8c4tqeztrwzjjntg0jdgvmuyd5pur2g0chpxv5cccdsq4drddm --from=user0 --moniker=resource-node0 --node-type=1 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
-There are three ways to check if the new resource node in the resource-node list:
+There are three ways to check if the new resource node is in the resource-node list:
 * Client Command
 * REST API
 * GRPC Command
@@ -74,12 +74,12 @@ There are three ways to check if the new resource node in the resource-node list
 Client Command
 
 ```http request
-stchaind query register get-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
+./stchaind query register get-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
 ```
 
 Response:
 ```shell
-creation_time: "2022-06-15T14:27:21.985289548Z"
+creation_time: "2023-01-10T16:48:24.591781632Z"
 description:
   details: ""
   identity: ""
@@ -88,15 +88,13 @@ description:
   website: ""
 network_address: stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
 node_type: 1
-owner_address: st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
+owner_address: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
 pubkey:
   '@type': /cosmos.crypto.ed25519.PubKey
   key: 2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A=
 status: BOND_STATUS_BONDED
 suspend: true
-tokens: "100000"
-
-}
+tokens: "10000000000000000000"
 ```
 
 REST API
@@ -106,46 +104,42 @@ http://127.0.0.1:1317/register/staking/address/stsds1gl9ywg6jdfdgcja70ffum4ectq4
 
 Response:
 ```shell
-{
-    "height": "141",
-    "result": {
-        "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
-        "pubkey": {
-            "type": "tendermint/PubKeyEd25519",
-            "value": "2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="
-        },
-        "suspend": true,
-        "status": 3,
-        "tokens": "100000",
-        "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-        "description": {
-            "moniker": "resource-node0",
-            "identity": "",
-            "website": "",
-            "security_contact": "",
-            "details": ""
-        },
-        "creation_time": "2022-06-15T14:27:21.985289548Z",
-        "node_type": 1,
-        "bonded_stake": {
-            "denom": "ustos",
-            "amount": "100000"
-        },
-        "un_bonding_stake": {
-            "denom": "ustos",
-            "amount": "0"
-        },
-        "un_bonded_stake": {
-            "denom": "ustos",
-            "amount": "0"
-        }
-    }
-}
+{"height":"7","result":{
+  "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
+  "pubkey": {
+    "type": "tendermint/PubKeyEd25519",
+    "value": "2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="
+  },
+  "suspend": true,
+  "status": 3,
+  "tokens": "10000000000000000000",
+  "owner_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
+  "description": {
+    "moniker": "resource-node0",
+    "identity": "",
+    "website": "",
+    "security_contact": "",
+    "details": ""
+  },
+  "creation_time": "2023-01-10T16:48:24.591781632Z",
+  "node_type": 1,
+  "bonded_stake": {
+    "denom": "wei",
+    "amount": "10000000000000000000"
+  },
+  "un_bonding_stake": {
+    "denom": "wei",
+    "amount": "0"
+  },
+  "un_bonded_stake": {
+    "denom": "wei",
+    "amount": "0"
+  }
 ```
 
 GRPC Command
 ```http request
-grpcurl -plaintext -d '{"acc_addr":"stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv","query_type":"0" }' 127.0.0.1:9090 stratos.register.v1.Query.StakeByNode
+grpcurl -plaintext -d '{"network_addr":"stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv","query_type":"0" }' 127.0.0.1:9090 stratos.register.v1.Query.StakeByNode
 ```
 Note:
 ```shell
@@ -161,27 +155,28 @@ Response:
     "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="},
     "suspend": true,
     "status": "BOND_STATUS_BONDED",
-    "tokens": "100000",
-    "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
+    "tokens": "10000000000000000000",
+    "ownerAddress": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
     "description": {
       "moniker": "resource-node0"
     },
-    "creationTime": "2022-06-15T14:27:21.985289548Z",
+    "creationTime": "2023-01-10T18:16:14.738068297Z",
     "nodeType": 1,
     "bondedStake": {
-      "denom": "ustos",
-      "amount": "100000"
+      "denom": "wei",
+      "amount": "10000000000000000000"
     },
     "unBondingStake": {
-      "denom": "ustos",
+      "denom": "wei",
       "amount": "0"
     },
     "unBondedStake": {
-      "denom": "ustos",
+      "denom": "wei",
       "amount": "0"
     }
   }
 }
+
 ```
 </details>
 <br>
@@ -224,56 +219,37 @@ Flags:
 
 
 ```shell
-stchaind tx register update-resource-node --network-address=<resourceNode_address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of resource node> --node-type=<resource node type, int 1~7> --gas=auto
+stchaind tx register update-resource-node --network-address=<resourceNode_address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of resource node> --node-type=<resource node type, int 1~7>
 ```
 
 Example:
 ```shell
-stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --moniker=resource-nodeupdate --node-type=7 --keyring-backend=test --gas=auto
+stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=user0 --moniker=resource-nodeupdate --node-type=7 --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
-Check if the new resource node info has been updated using the above three methods.
+Check if the new resource node info has been updated.
 
 ```http request
-http://127.0.0.1:1317/register/staking/address/stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
+./stchaind query register get-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
 ```
 Response:
 ```shell
-{
-    "height": "741",
-    "result": {
-        "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
-        "pubkey": {
-            "type": "tendermint/PubKeyEd25519",
-            "value": "2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="
-        },
-        "suspend": true,
-        "status": 3,
-        "tokens": "100000",
-        "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-        "description": {
-            "moniker": "resource-nodeupdate",
-            "identity": "",
-            "website": "",
-            "security_contact": "",
-            "details": ""
-        },
-        "creation_time": "2022-06-15T14:27:21.985289548Z",
-        "node_type": 7,
-        "bonded_stake": {
-            "denom": "ustos",
-            "amount": "100000"
-        },
-        "un_bonding_stake": {
-            "denom": "ustos",
-            "amount": "0"
-        },
-        "un_bonded_stake": {
-            "denom": "ustos",
-            "amount": "0"
-        }
-    }
-}
+creation_time: "2023-01-10T18:16:14.738068297Z"
+description:
+  details: ""
+  identity: ""
+  moniker: resource-nodeupdate
+  security_contact: ""
+  website: ""
+network_address: stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv
+node_type: 7
+owner_address: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
+pubkey:
+  '@type': /cosmos.crypto.ed25519.PubKey
+  key: 2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A=
+status: BOND_STATUS_BONDED
+suspend: true
+tokens: "10000000000000000000"
 ```
 </details>
 <br>
@@ -300,7 +276,7 @@ Flags:
   -o, --output string            Output format (text|json) (default "json")
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --sign-mode string         Choose sign mode (direct|amino-json), this is an advanced feature
-      --stake-delta string       Stake change of coins to be made (always positive like 100000ustos)
+      --stake-delta string       Stake change of coins to be made (always positive like 100000gwei)
       --timeout-height uint      Set a block timeout height to prevent the tx from being committed past a certain height
   -y, --yes                      Skip tx broadcasting prompt confirmation
 
@@ -312,11 +288,11 @@ Flags:
 
 
 ```shell
-stchaind tx register update-resource-node-stake --network-address=<resource_node_address> --from=<owner_address> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --stake-delta=<delta_amount> --incr-stake=<bool> --gas=auto
+stchaind tx register update-resource-node-stake --network-address=<resource_node_address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --stake-delta=<delta_amount> --incr-stake=<bool> --gas=auto
 ```
 Example:
 ```shell
-./stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --moniker=resource-nodeupdate --node-type=7 --keyring-backend=test --gas=auto
+./stchaind tx register update-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=user0 --moniker=resource-nodeupdate --node-type=7 --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei
 ```
 
 </details>
@@ -355,11 +331,11 @@ Flags:
 
 
 ```shell
-stchaind tx register remove-resource-node --network-address=<resource_node_address> --from=<owner_address> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
+stchaind tx register remove-resource-node --network-address=<resource_node_address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
 Example:
 ```shell
-./stchaind tx register remove-resource-node  --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=tropos-4 --gas=auto
+./stchaind tx register remove-resource-node --network-address=stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv --from=user0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
 Check the status update of the resource node
@@ -368,8 +344,8 @@ http://127.0.0.1:1317/register/staking/address/stsds1gl9ywg6jdfdgcja70ffum4ectq4
 ```
 Response:
 ```json
-{
-    "height": "1038",
+    {
+    "height": "173",
     "result": {
         "network_address": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
         "pubkey": {
@@ -378,8 +354,8 @@ Response:
         },
         "suspend": true,
         "status": 2,
-        "tokens": "100000",
-        "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
+        "tokens": "10000000000000000000",
+        "owner_address": "st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh",
         "description": {
             "moniker": "resource-nodeupdate",
             "identity": "",
@@ -387,18 +363,18 @@ Response:
             "security_contact": "",
             "details": ""
         },
-        "creation_time": "2022-06-15T14:27:21.985289548Z",
+        "creation_time": "2023-01-10T18:16:14.738068297Z",
         "node_type": 7,
         "bonded_stake": {
-            "denom": "ustos",
+            "denom": "wei",
             "amount": "0"
         },
         "un_bonding_stake": {
-            "denom": "ustos",
-            "amount": "100000"
+            "denom": "wei",
+            "amount": "10000000000000000000"
         },
         "un_bonded_stake": {
-            "denom": "ustos",
+            "denom": "wei",
             "amount": "0"
         }
     }
@@ -447,11 +423,12 @@ Flags:
 
 
 ```shell
-stchaind tx register create-meta-node --network-address=<network-address> --amount=<amount> --pubkey=<pubkey of meta node> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of resource node --gas=auto
+stchaind tx register create-meta-node --network-address=<network-address> --amount=<amount> --pubkey=<pubkey of meta node> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of resource node>
 ```
 Example:
 ```shell
-./stchaind tx register create-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --amount=100000ustos --pubkey=stsdspub1zcjduepqv7sj69c52rsdu5m8nk6tg4v5y8fh43w2hl9aa7mp3qgr9ym0feyshrc4wv --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=tropos-4 --moniker=meta-nodetest --gas=auto
+./stchaind tx register create-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --amount=10stos --pubkey=stsdspub1zcjduepqv7sj69c52rsdu5m8nk6tg4v5y8fh43w2hl9aa7mp3qgr9ym0feyshrc4wv --from=user0 --moniker=meta-node0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
+
 ```
 </details>
 <br>
@@ -495,11 +472,11 @@ Flags:
 
 
 ```shell
-stchaind tx register meta-node-reg-vote --candidate-network-address=<candidate-network-address> --candidate-owner-address=<candidate-owner-address> --opinion=<true|false> --voter-network-address=<voter-network-address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
+stchaind tx register meta-node-reg-vote --candidate-network-address=<candidate-network-address> --candidate-owner-address=<candidate-owner-address> --opinion=<true|false> --voter-network-address=<voter-network-address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
 Example:
 ```shell
-./stchaind tx register meta-node-reg-vote --candidate-network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --candidate-owner-address=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --opinion=true --voter-network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --keyring-backend=test --chain-id=tropos-4 --gas=auto
+./stchaind tx register meta-node-reg-vote --candidate-network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh --candidate-owner-address=st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh --opinion=true --voter-network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei
 ```
 
 </details>
@@ -543,11 +520,11 @@ Flags:
 
 
 ```shell
-stchaind tx register update-meta-node --network-address<network-address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of meta node> --gas=auto
+stchaind tx register update-meta-node --network-address<network-address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --moniker=<name of meta node>
 ```
 Example:
 ```shell
-./stchaind tx register update-meta-node --network-address=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --moniker=meta-node-update --keyring-backend=test --gas=auto
+./stchaind tx register update-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh --moniker=meta-node --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
 </details>
@@ -564,11 +541,11 @@ Flags:
   -a, --account-number uint      The account number of the signing account (offline mode only)
   -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
       --dry-run                  ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-      --fees string              Fees to pay along with transaction; eg: 10ustos
+      --fees string              Fees to pay along with transaction; eg: 10gwei
       --from string              Name or address of private key with which to sign
       --gas string               gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
       --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
-      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10ustos)
+      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10gwei)
       --generate-only            Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
   -h, --help                     help for remove-meta-node
       --indent                   Add indent to JSON response
@@ -592,50 +569,31 @@ stchaind tx register remove-meta-node --network-address=<meta_node_address> --fr
 ```
 Example:
 ```shell
-$ ./stchaind tx register remove-meta-node  --network-address=stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --keyring-backend=test --chain-id=tropos-4 --gas=auto -y
+./stchaind tx register remove-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
 Check if the meta node has been removed from the meta-node list using REST API
 ```http request
-http://127.0.0.1:1317/register/address/stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem
+./stchaind query register get-meta-node --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca
 ```
 Response:
-```json
-{
-    "height": "78",
-    "result": {
-        "network_address": "stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem",
-        "pubkey": {
-            "type": "tendermint/PubKeyEd25519",
-            "value": "vcP8DnaZaF8idz+IUUL5fZMD+SzaxyCQFb5BLAntv9c="
-        },
-        "suspend": false,
-        "status": 2,
-        "tokens": "1000000000000",
-        "owner_address": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-        "description": {
-            "moniker": "stMetaNode2",
-            "identity": "",
-            "website": "",
-            "security_contact": "",
-            "details": ""
-        },
-        "creation_time": "0001-01-01T00:00:00Z",
-        "node_type": 0,
-        "bonded_stake": {
-            "denom": "ustos",
-            "amount": "0"
-        },
-        "un_bonding_stake": {
-            "denom": "ustos",
-            "amount": "1000000000000"
-        },
-        "un_bonded_stake": {
-            "denom": "ustos",
-            "amount": "0"
-        }
-    }
-}
+```shell
+    node:
+        creation_time: "2023-01-10T19:45:09.674241234Z"
+        description:
+        details: ""
+        identity: ""
+        moniker: meta-node0
+        security_contact: ""
+        website: ""
+        network_address: stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca
+        owner_address: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
+        pubkey:
+        '@type': /cosmos.crypto.ed25519.PubKey
+        key: Z6EtFxRQ4N5TZ520tFWUIdN6xcq/y977YYgQMpNvTkk=
+        status: BOND_STATUS_UNBONDING
+        suspend: false
+        tokens: "10000000000000000000"
 ```
 </details>
 <br>
@@ -662,7 +620,7 @@ Flags:
   -o, --output string            Output format (text|json) (default "json")
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --sign-mode string         Choose sign mode (direct|amino-json), this is an advanced feature
-      --stake-delta string       Stake change of coins to be made (always positive like 100000ustos)
+      --stake-delta string       Stake change of coins to be made (always positive like 100000gwei)
       --timeout-height uint      Set a block timeout height to prevent the tx from being committed past a certain height
   -y, --yes                      Skip tx broadcasting prompt confirmation
 
@@ -675,11 +633,11 @@ Flags:
 
 
 ```shell
-stchaind tx register update-meta-node-stake --network-address=<meta_node_address> --from=<owner_address> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --stake-delta=<delta_amount> --incr-stake=<true|false> --gas=auto
+stchaind tx register update-meta-node-stake --network-address=<meta_node_address> --from=<owner_address> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --stake-delta=<delta_amount> --incr-stake=<true|false>
 ```
 Example:
 ```shell
-./stchaind tx register update-meta-node-stake --network-address=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --chain-id=tropos-4 --keyring-backend=test --gas=auto --stake-delta=100ustos --incr-stake=true
+./stchaind tx register update-meta-node-stake --network-address=stsds1faej5w4q6hgnt0ft598dlm408g4p747y4krwca --from=st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh --stake-delta=100gwei --incr-stake=true --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 
 </details>
@@ -812,10 +770,11 @@ Flags:
 Example:
 ```shell
 ./stchaind query register params
-bond_denom: ustos
+bond_denom: wei
 max_entries: 16
-unbonding_completion_time: 60s
-unbonding_threashold_time: 180s
+resource_node_reg_enabled: true
+unbonding_completion_time: 1209600s
+unbonding_threashold_time: 15552000s
 ```
 
 </details>
@@ -862,11 +821,11 @@ Flags:
 
 
 ```shell
-stchaind tx sds upload --file-hash=<file hash> --uploader=<file uploader, owner address of resource node> --reporter=<file reporter, meta node address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
+stchaind tx sds upload --file-hash=<file hash> --uploader=<file uploader, owner address of resource node> --reporter=<file reporter, meta node address> --from=<Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
 Example:
 ```shell
- ./stchaind tx sds upload --file-hash=001A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --uploader=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --reporter=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=user0 --chain-id=tropos-4 --keyring-backend=test --gas=auto -y
+ ./stchaind tx sds upload --file-hash=001A1FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F --uploader=st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw --reporter=stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh --from=user0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 </details>
 <br>
@@ -906,7 +865,7 @@ stchaind tx sds prepay <from_address, Name|address of private key> <coins> --cha
 ```
 Example:
 ```shell
- ./stchaind tx sds prepay user0 9000000000000ustos --chain-id=tropos-4 --keyring-backend=test --gas=auto -y
+ ./stchaind tx sds prepay user0 10stos --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 </details>
 <br>
@@ -946,31 +905,53 @@ Example:
 <br>
 
 
-#### [`prepay`](#prepay)
-Query balance of prepayment in volume Pool
-```shell
-Usage:
-  stchaind query sds prepay [acct_addr] [flags]
+[//]: # (#### [`prepay`]&#40;#prepay&#41;)
 
-Flags:
-      --height int      Use a specific height to query state at (this can error if the node is pruning state)
-  -h, --help            help for prepay
-  -o, --output string   Output format (text|json) (default "text")
-```
+[//]: # (Query balance of prepayment in volume Pool)
 
-<details>
-  <summary><b>Example</b></summary>
+[//]: # (```shell)
 
-Query command:
-```shell
-stchaind query sds prepay <acct_addr>
-```
-Example:
-```shell
-./stchaind query sds prepay st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
-```
-</details>
-<br>
+[//]: # (Usage:)
+
+[//]: # (  stchaind query sds prepay [acct_addr] [flags])
+
+[//]: # ()
+[//]: # (Flags:)
+
+[//]: # (      --height int      Use a specific height to query state at &#40;this can error if the node is pruning state&#41;)
+
+[//]: # (  -h, --help            help for prepay)
+
+[//]: # (  -o, --output string   Output format &#40;text|json&#41; &#40;default "text"&#41;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (<details>)
+
+[//]: # (  <summary><b>Example</b></summary>)
+
+[//]: # ()
+[//]: # (Query command:)
+
+[//]: # (```shell)
+
+[//]: # (stchaind query sds prepay <acct_addr>)
+
+[//]: # (```)
+
+[//]: # (Example:)
+
+[//]: # (```shell)
+
+[//]: # (./stchaind query sds prepay st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw)
+
+[//]: # (```)
+
+[//]: # (</details>)
+
+[//]: # (<br>)
+
 
 #### [`sds-params`](#sds-params)
 Query values set as sds parameters
@@ -990,7 +971,7 @@ Flags:
 Example:
 ```shell
 ./stchaind query sds params
-bond_denom: ustos
+bond_denom: wei
 ```
 
 </details>
@@ -1033,11 +1014,11 @@ Flags:
 
 
 ```shell
-stchaind tx pot foundation-deposit --amount=<amount> --from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
+stchaind tx pot foundation-deposit --amount=<amount> --from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
 Example:
 ```shell
-$ ./stchaind tx pot foundation-deposit --amount=400000000000000ustos --from=user0 --chain-id=tropos-4 --keyring-backend=test --gas=auto
+$ ./stchaind tx pot foundation-deposit --amount=40000stos --from=user0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei
 ```
 </details>
 <br>
@@ -1077,15 +1058,18 @@ Flags:
 
 
 ```shell
-stchaind tx pot report --reporter-addr=<reporter-address, meta node> --epoch=<epoch> --reference=<reference> --wallet-volumes='[{"wallet_address":<wallet_address1>,"volume":<value1>}, {"wallet_address":<wallet_address2>,"volume":<value2>}, ...]' \ 
---from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto -y
+stchaind tx pot report --reporter-addr=<reporter-address, meta node> --epoch=<epoch> --reference=<reference> \
+--wallet-volumes='[{"wallet_address":<wallet_address1>,"volume":<value1>}, {"wallet_address":<wallet_address2>,"volume":<value2>}, ...]' \ 
+--bls-signature={"pub_keys":["<pub_keys>"], "signature":"<bls-signature>", "tx_data":"<data>"}
+--from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
 Example:
 ```shell
-$ ./stchaind tx pot report --reporter-addr=st1fh6eayruwpq5u2r97tsvmdqwc8a25hgs6y8h60 --epoch=2017 \
+$ ./stchaind tx pot report --reporter-addr=stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64 --epoch=1 \
 --reference=20171FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F \
---wallet-volumes='[{"wallet_address":"st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz","volume":"500000"}, {"wallet_address":"st1se0hwymfz353xqj4nmxhrqz6g3qzeng5d9mjf4","volume":"500000"}]' \
- --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --chain-id=tropos-4 --keyring-backend=test --gas=auto -y
+--wallet-volumes='[{"wallet_address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx", "volume": "500000"}]' \
+--bls-signature='{"pub_keys":["aaa"], "signature":"bbb", "tx_data":"ccc"}' \
+--from=user0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 </details>
 <br>
@@ -1102,11 +1086,11 @@ Flags:
       --amount string            Amount of coins to withdraw
   -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
       --dry-run                  ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-      --fees string              Fees to pay along with transaction; eg: 10ustos
+      --fees string              Fees to pay along with transaction; eg: 10gwei
       --from string              Name or address of private key with which to sign
       --gas string               gas limit to set per-transaction; set to "auto" to calculate required gas automatically (default 200000) (default "200000")
       --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
-      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10ustos)
+      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10gwei)
       --generate-only            Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible and the node operates offline)
   -h, --help                     help for withdraw
       --indent                   Add indent to JSON response
@@ -1126,11 +1110,56 @@ Flags:
 
 
 ```shell
-stchaind tx pot withdraw --amount=<amount to withdraw> --target-address=<wallet address of reciever> --from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend> --gas=auto
+stchaind tx pot withdraw --amount=<amount to withdraw> --target-address=<wallet address of reciever> --from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
 Example:
 ```shell
-$ ./stchaind tx pot withdraw --amount=100rstos --target-address=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --from=st19nsx80gtknyukzy6p8z8009c3xptftgy2drxaz --chain-id=tropos-4 --keyring-backend=test --gas=auto
+$ ./stchaind tx pot withdraw --amount=100utros --target-address=st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx --from=user0 --chain-id=tropos-5  --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
+```
+</details>
+<br>
+
+
+#### -[`legacy-withdraw`](#-legacy-withdraw)
+Temporarily used to withdraw POT reward recorded by legacy wallet address
+
+```shell
+
+Usage:
+  stchaind tx pot legacy-withdraw [flags]
+
+Flags:
+  -a, --account-number uint     The account number of the signing account (offline mode only)
+      --amount string           Amount of coins to withdraw
+      --dry-run                 ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
+      --fee-account string      Fee account pays fees for the transaction instead of deducting from the signer
+      --gas string              gas limit to set per-transaction; set to "auto" to calculate sufficient gas automatically (default 200000)
+      --generate-only           Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible)
+  -h, --help                    help for legacy-withdraw
+      --keyring-dir string      The client Keyring directory; if omitted, the default 'home' directory will be used
+      --ledger                  Use a connected Ledger device
+      --note string             Note to add a description to the transaction (previously --memo)
+      --offline                 Offline mode (does not allow any online functionality
+  -o, --output string           Output format (text|json) (default "json")
+  -s, --sequence uint           The sequence number of the signing account (offline mode only)
+      --sign-mode string        Choose sign mode (direct|amino-json), this is an advanced feature
+      --target-address string   The target wallet address to deposit into after withdrawing
+      --timeout-height uint     Set a block timeout height to prevent the tx from being committed past a certain height
+  -y, --yes                     Skip tx broadcasting prompt confirmation
+
+  
+  In testing phase, --keyring-backend="test"
+```
+<details>
+  <summary><b>Example</b></summary>
+
+
+```shell
+stchaind tx pot legacy-withdraw --amount=<amount to withdraw> --target-address=<wallet address of reciever> --from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
+```
+Example:
+```shell
+$ ./stchaind tx pot legacy-withdraw --amount=100utros --target-address=st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx --from=user0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
 ```
 </details>
 <br>
@@ -1177,7 +1206,8 @@ Flags:
 
 ```shell
 ./stchaind query pot params 
-bond_denom: ustos
+bond_denom: wei
+community_tax: "0.020000000000000000"
 mature_epoch: "2016"
 mining_reward_params:
 - block_chain_percentage_in_ten_thousand: "2000"
@@ -1253,7 +1283,6 @@ mining_reward_params:
     amount: "32587200000000000"
     denom: utros
 reward_denom: utros
-
 ```
 
 </details>
@@ -1274,6 +1303,24 @@ Available Commands:
   show-validator   Show this node's tendermint validator info
   unsafe-reset-all (unsafe) Remove all the data and WAL, reset this node's validator to genesis state
   version          Print tendermint libraries' version
+
+Flags:
+  -h, --help   help for tendermint
+
+Global Flags:
+  -b, --broadcast-mode string    Transaction broadcasting mode (sync|async|block) (default "sync")
+      --chain-id string          Specify Chain ID for sending Tx (default "testnet")
+      --fees string              Fees to pay along with transaction; eg: 10wei
+      --from string              Name or address of private key with which to sign
+      --gas-adjustment float     adjustment factor to be multiplied against the estimate returned by the tx simulation; if the gas limit is set manually this flag is ignored  (default 1)
+      --gas-prices string        Gas prices to determine the transaction fee (e.g. 10wei)
+      --home string              directory for config and data (default "/home/hong/.stchaind")
+      --keyring-backend string   Select keyring's backend (default "os")
+      --log_format string        The logging format (json|plain) (default "plain")
+      --log_level string         The logging level (trace|debug|info|warn|error|fatal|panic) (default "info")
+      --node string              <host>:<port> to tendermint rpc interface for this chain (default "tcp://localhost:26657")
+      --trace                    print out full stack trace on errors
+
 ```
 
 #### `show-address`
@@ -1291,8 +1338,8 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tendermint show-address
-  stvalcons1af0h3x04ejqkwh4f30ejnwunet3ffvqu942xvj
+  ./stchaind tendermint show-address
+  stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802
 ```
 </details>
 <br>
@@ -1313,7 +1360,7 @@ Flags:
 
 ```shell
 $ ./stchaind tendermint show-node-id
-  f8e9d6c5874feb1e9441380eb8e189ba88238d80
+  d3875ac126c90fa293f0591ad99cd587b6b5c6cc
 ```
 </details>
 <br>
@@ -1333,8 +1380,8 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tendermint show-validator
-  {"@type":"/cosmos.crypto.ed25519.PubKey","key":"eYVLsz4XOB5HiadCpXxeUP48FTYrmFUGIe+hYv92E7I="}
+  ./stchaind tendermint show-validator
+  {"@type":"/cosmos.crypto.ed25519.PubKey","key":"69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="}
 ```
 </details>
 <br>
@@ -1355,11 +1402,11 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind tendermint version
-  tendermint: 0.34.19
-  abci: 0.17.0
-  blockprotocol: 11
-  p2pprotocol: 8
+  ./stchaind tendermint version
+    tendermint: 0.34.21
+    abci: 0.17.0
+    blockprotocol: 11
+    p2pprotocol: 8
 ```
 </details>
 <br>
@@ -1382,207 +1429,6 @@ Flags:
       --recover     provide seed phrase to recover existing key instead of creating
 ```
 
-<details>
-  <summary><b>Example</b></summary>
-
-```shell
-$ ./stchaind init myNode
-{
-    "app_message": {
-        "auth": {
-            "accounts": [],
-            "params": {
-                "max_memo_characters": "256",
-                "sig_verify_cost_ed25519": "590",
-                "sig_verify_cost_secp256k1": "1000",
-                "tx_sig_limit": "7",
-                "tx_size_cost_per_byte": "10"
-            }
-        },
-        "bank": {
-            "send_enabled": true
-        },
-        "crisis": {
-            "constant_fee": {
-                "amount": "1000",
-                "denom": "stake"
-            }
-        },
-        "distribution": {
-            "delegator_starting_infos": [],
-            "delegator_withdraw_infos": [],
-            "fee_pool": {
-                "community_pool": []
-            },
-            "outstanding_rewards": [],
-            "params": {
-                "base_proposer_reward": "0.010000000000000000",
-                "bonus_proposer_reward": "0.040000000000000000",
-                "community_tax": "0.020000000000000000",
-                "withdraw_addr_enabled": true
-            },
-            "previous_proposer": "",
-            "validator_accumulated_commissions": [],
-            "validator_current_rewards": [],
-            "validator_historical_rewards": [],
-            "validator_slash_events": []
-        },
-        "evidence": {
-            "evidence": [],
-            "params": {
-                "max_evidence_age": "120000000000"
-            }
-        },
-        "genutil": {
-            "gentxs": []
-        },
-        "gov": {
-            "deposit_params": {
-                "max_deposit_period": "172800000000000",
-                "min_deposit": [
-                    {
-                        "amount": "10000000",
-                        "denom": "stake"
-                    }
-                ]
-            },
-            "deposits": null,
-            "proposals": null,
-            "starting_proposal_id": "1",
-            "tally_params": {
-                "quorum": "0.334000000000000000",
-                "threshold": "0.500000000000000000",
-                "veto": "0.334000000000000000"
-            },
-            "votes": null,
-            "voting_params": {
-                "voting_period": "172800000000000"
-            }
-        },
-        "mint": {
-            "minter": {
-                "annual_provisions": "0.000000000000000000",
-                "inflation": "0.130000000000000000"
-            },
-            "params": {
-                "blocks_per_year": "6311520",
-                "goal_bonded": "0.670000000000000000",
-                "inflation_max": "0.200000000000000000",
-                "inflation_min": "0.070000000000000000",
-                "inflation_rate_change": "0.130000000000000000",
-                "mint_denom": "stake"
-            }
-        },
-        "params": null,
-        "pot": {
-            "params": {
-                "bond_denom": "ustos",
-                "mature_epoch": "2016",
-                "mining_reward_params": [
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "2000",
-                        "mining_reward": "80000000000",
-                        "resource_node_percentage_in_ten_thousand": "6000",
-                        "total_mined_valve_end": "16819200000000000",
-                        "total_mined_valve_start": "0"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1800",
-                        "mining_reward": "40000000000",
-                        "resource_node_percentage_in_ten_thousand": "6200",
-                        "total_mined_valve_end": "25228800000000000",
-                        "total_mined_valve_start": "16819200000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1600",
-                        "mining_reward": "20000000000",
-                        "resource_node_percentage_in_ten_thousand": "6400",
-                        "total_mined_valve_end": "29433600000000000",
-                        "total_mined_valve_start": "25228800000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1400",
-                        "mining_reward": "10000000000",
-                        "resource_node_percentage_in_ten_thousand": "6600",
-                        "total_mined_valve_end": "31536000000000000",
-                        "total_mined_valve_start": "29433600000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1200",
-                        "mining_reward": "5000000000",
-                        "resource_node_percentage_in_ten_thousand": "6800",
-                        "total_mined_valve_end": "32587200000000000",
-                        "total_mined_valve_start": "31536000000000000"
-                    },
-                    {
-                        "block_chain_percentage_in_ten_thousand": "2000",
-                        "meta_node_percentage_in_ten_thousand": "1000",
-                        "mining_reward": "2500000000",
-                        "resource_node_percentage_in_ten_thousand": "7000",
-                        "total_mined_valve_end": "40000000000000000",
-                        "total_mined_valve_start": "32587200000000000"
-                    }
-                ]
-            }
-        },
-        "register": {
-            "indexing_nodes": null,
-            "initial_uoz_price": "0.001000000000000000",
-            "last_indexing_node_stakes": null,
-            "last_resource_node_stakes": null,
-            "params": {
-                "bond_denom": "ustos",
-                "max_entries": 16,
-                "unbonding_completion_time": "1209600000000000",
-                "unbonding_threashold_time": "15552000000000000"
-            },
-            "resource_nodes": null
-        },
-        "sds": {},
-        "slashing": {
-            "missed_blocks": {},
-            "params": {
-                "downtime_jail_duration": "600000000000",
-                "min_signed_per_window": "0.500000000000000000",
-                "signed_blocks_window": "100",
-                "slash_fraction_double_sign": "0.050000000000000000",
-                "slash_fraction_downtime": "0.010000000000000000"
-            },
-            "signing_infos": {}
-        },
-        "staking": {
-            "delegations": null,
-            "exported": false,
-            "last_total_power": "0",
-            "last_validator_powers": null,
-            "params": {
-                "bond_denom": "stake",
-                "historical_entries": 0,
-                "max_entries": 7,
-                "max_validators": 100,
-                "unbonding_time": "1814400000000000"
-            },
-            "redelegations": null,
-            "unbonding_delegations": null,
-            "validators": null
-        },
-        "supply": {
-            "supply": []
-        },
-        "upgrade": {}
-    },
-    "chain_id": "test-chain",
-    "gentxs_dir": "",
-    "moniker": "node",
-    "node_id": "c0e7ae38967680e8500d364ee0a84c2054e25822"
-}
-```
-</details>
 <br>
 
 ***
@@ -1645,11 +1491,11 @@ Flags:
       --json-rpc.enable                                 Define if the gRPC server should be enabled (default true)
       --json-rpc.evm-timeout duration                   Sets a timeout used for eth_call (0=infinite) (default 5s)
       --json-rpc.filter-cap int32                       Sets the global cap for total number of filters that can be created (default 200)
-      --json-rpc.gas-cap uint                           Sets a cap on gas that can be used in eth_call/estimateGas unit is ustos (0=infinite) (default 25000000)
+      --json-rpc.gas-cap uint                           Sets a cap on gas that can be used in eth_call/estimateGas unit is gwei (0=infinite) (default 25000000)
       --json-rpc.http-idle-timeout duration             Sets a idle timeout for json-rpc http server (0=infinite) (default 2m0s)
       --json-rpc.http-timeout duration                  Sets a read/write timeout for json-rpc http server (0=infinite) (default 30s)
       --json-rpc.logs-cap eth_getLogs                   Sets the max number of results can be returned from single eth_getLogs query (default 10000)
-      --json-rpc.txfee-cap float                        Sets a cap on transaction fee that can be sent via the RPC APIs (1 = default 1 ustos) (default 1)
+      --json-rpc.txfee-cap float                        Sets a cap on transaction fee that can be sent via the RPC APIs (1 = default 1 gwei) (default 1)
       --json-rpc.ws-address string                      the JSON-RPC WS server address to listen on (default "0.0.0.0:8546")
       --min-retain-blocks uint                          Minimum block height offset during ABCI commit to prune Tendermint blocks
       --minimum-gas-prices string                       Minimum gas prices to accept for transactions; Any fee in a tx must meet this minimum (e.g. 0.01stos)
@@ -1831,7 +1677,7 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind keys list --chain-id=tropos-4 --keyring-backend=test
+$ ./stchaind keys list --keyring-backend=test
 - name: user0
   type: local
   address: st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw
@@ -1877,17 +1723,17 @@ Flags:
 
 ```shell
 $ ./stchaind status
-    {
+{
     "NodeInfo": {
         "protocol_version": {
             "p2p": "8",
             "block": "11",
             "app": "0"
         },
-        "id": "b5f37edfa749974c6db3697753825df603750820",
+        "id": "16a0758d175cbf5c08d41dffa73eb5c0190869ed",
         "listen_addr": "tcp://0.0.0.0:26656",
-        "network": "testchain_1-1",
-        "version": "0.34.19",
+        "network": "test-chain",
+        "version": "0.34.21",
         "channels": "40202122233038606100",
         "moniker": "node",
         "other": {
@@ -1896,21 +1742,21 @@ $ ./stchaind status
         }
     },
     "SyncInfo": {
-        "latest_block_hash": "6D663CB07A14400D6405FDE8C3DB628BBEAE02B94DDF13DD2995EC8A90963C4B",
-        "latest_app_hash": "47647D02C17A2B517A561AFB42A5867140B8B743C1E11BB00FF3F1564291489D",
-        "latest_block_height": "1461",
-        "latest_block_time": "2022-06-26T16:16:35.029985578Z",
-        "earliest_block_hash": "AC57C9FB621B8F2C5BE1869FC8C1793CF247A2B6833734F0120F87262B899706",
+        "latest_block_hash": "697A2DB243E5191C6D85285A2ADD4924526924969C6C70FE71827C9FE41D4373",
+        "latest_app_hash": "E978F87BB23D351B853F5F0CF9FBBBA4464FF5D7CE3746BF3E2357F28CBCE041",
+        "latest_block_height": "497",
+        "latest_block_time": "2023-01-11T01:10:37.562405326Z",
+        "earliest_block_hash": "139676534FECFA507D56A06B03BD528E70ACA6D4DB6560219707011966613DE4",
         "earliest_app_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
         "earliest_block_height": "1",
-        "earliest_block_time": "2022-05-26T20:09:19.421726829Z",
+        "earliest_block_time": "2023-01-09T17:08:58.4890503Z",
         "catching_up": false
     },
     "ValidatorInfo": {
-        "Address": "9C9810AF31EA8D8A413120423405147D5BC7DF1E",
+        "Address": "18A7169C1B427D994133F7B3D4504E92789DB37C",
         "PubKey": {
             "type": "tendermint/PubKeyEd25519",
-            "value": "JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg="
+            "value": "69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo="
         },
         "VotingPower": "500000"
     }
@@ -1998,12 +1844,13 @@ $ ./stchaind query tendermint-validator-set 1
 block_height: "1"
 total: "1"
 validators:
-- address: stvalcons1njvppte3a2xc5sf3ypprgpg504du0hc72cgt7a
+- address: stvalcons1rzn3d8qmgf7ejsfn77eag5zwjfufmvmu7sn802
   proposer_priority: "0"
   pub_key:
     type: tendermint/PubKeyEd25519
-    value: JwtmYzaX0b+zjuDypUI2+qy8wa/LFtUUUg0+vr11tpg=
+    value: 69gothWTE9FJBZ5gBjjSNhg8y/5SsI1hBaD81Dum7lo=
   voting_power: "500000"
+
 ```
 </details>
 <br>
@@ -2025,13 +1872,13 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query block  1530
-  {
+$ ./stchaind query block  150
+{
     "block_id": {
-        "hash": "55F7052CC5C50C854B68436A444E0A61CB68AF9905B8EA7F176C070FBFE1AEDC",
+        "hash": "74E410DF477CB2B54265160FE75B48E096BCF60A29F47B825EB017FAE1BB0263",
         "parts": {
             "total": 1,
-            "hash": "B85C71EC7FDA3799687A60477CB2B7294150207AD37ED7993C9046DBF9B2C90C"
+            "hash": "9870B5AAC0D6207850D7AC4D3072D5AC17C6AF120D50EB667E054D5613B12C6D"
         }
     },
     "block": {
@@ -2039,25 +1886,25 @@ $ ./stchaind query block  1530
             "version": {
                 "block": "11"
             },
-            "chain_id": "testchain_1-1",
-            "height": "1530",
-            "time": "2022-06-26T16:22:21.710064031Z",
+            "chain_id": "test-chain",
+            "height": "150",
+            "time": "2023-01-10T22:19:55.918496162Z",
             "last_block_id": {
-                "hash": "C2232E1584929E9CEFD5F7C4132F82FB9C6531B5C088D07CD4A6A5F33CD54999",
+                "hash": "56676AC4975414BD2BF86C29CBCC9124A97AF84E1654AC41862B520595E0E6A7",
                 "parts": {
                     "total": 1,
-                    "hash": "5E5593F3C1B539EB2887153B7AAA38D015A7EB65DC9CEEEB68CD018C677E5EE5"
+                    "hash": "B919897435939A560885651505D570FE93A77EA695F0E6A24F294E507F9F1BC9"
                 }
             },
-            "last_commit_hash": "7175FA8B17325A619E9ABD397EAF79CB22CABB81F4AAF7BD1FCA5D08DF7A8D2F",
+            "last_commit_hash": "3435730FE67F2F8D2092DC384C42FBD4026DF749EE49DEEBBD4042F67B96911B",
             "data_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-            "validators_hash": "2AB492CD7AD9DCFB6CA7CE4431F1B76E1B3BA1B465BEF272CCE79F1E69786170",
-            "next_validators_hash": "2AB492CD7AD9DCFB6CA7CE4431F1B76E1B3BA1B465BEF272CCE79F1E69786170",
+            "validators_hash": "5234BD91A3A751E055C35876578DE4A466311A80D540B59885AF68EF6D4D56DE",
+            "next_validators_hash": "5234BD91A3A751E055C35876578DE4A466311A80D540B59885AF68EF6D4D56DE",
             "consensus_hash": "048091BC7DDC283F77BFBF91D73C44DA58C3DF8A9CBC867405D8B7F3DAADA22F",
-            "app_hash": "017A92D035B9F7F56C551824295296DEB21913C750779C5486B13C596E4D50E1",
+            "app_hash": "724DAFFA7A2B129A8E956D531DF4F24616E76D03976ED899F4DFBBE1FBF53B39",
             "last_results_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
             "evidence_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-            "proposer_address": "9C9810AF31EA8D8A413120423405147D5BC7DF1E"
+            "proposer_address": "18A7169C1B427D994133F7B3D4504E92789DB37C"
         },
         "data": {
             "txs": null
@@ -2066,21 +1913,21 @@ $ ./stchaind query block  1530
             "evidence": null
         },
         "last_commit": {
-            "height": "1529",
+            "height": "149",
             "round": 0,
             "block_id": {
-                "hash": "C2232E1584929E9CEFD5F7C4132F82FB9C6531B5C088D07CD4A6A5F33CD54999",
+                "hash": "56676AC4975414BD2BF86C29CBCC9124A97AF84E1654AC41862B520595E0E6A7",
                 "parts": {
                     "total": 1,
-                    "hash": "5E5593F3C1B539EB2887153B7AAA38D015A7EB65DC9CEEEB68CD018C677E5EE5"
+                    "hash": "B919897435939A560885651505D570FE93A77EA695F0E6A24F294E507F9F1BC9"
                 }
             },
             "signatures": [
                 {
                     "block_id_flag": 2,
-                    "validator_address": "9C9810AF31EA8D8A413120423405147D5BC7DF1E",
-                    "timestamp": "2022-06-26T16:22:21.710064031Z",
-                    "signature": "scbK97iJW8522SiyMkzqq78v7AL9u30CpWTH9G7DDp2nN++pnXGd2FHmGjw2HtBv37ZtaQ8zq88qkSnzxMc9DA=="
+                    "validator_address": "18A7169C1B427D994133F7B3D4504E92789DB37C",
+                    "timestamp": "2023-01-10T22:19:55.918496162Z",
+                    "signature": "otYHnEyBJBM09TrcpX9CqwYGmgiJMErteqA5jUPFeplqGmIvZY7gHIzFfZh8RQKkN1umR1C0IyQypRvDQ2zJAw=="
                 }
             ]
         }
@@ -2118,7 +1965,7 @@ $ <appd> query txs --events 'message.sender=cosmos1...&message.action=withdraw_d
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --chain-id=tropos-4 --limit=20
+$ ./stchaind query txs --events 'message.sender=st1gtw399h9vfnekqsz3dg4n6mj0qgdpnh3c2n66k' --chain-id=tropos-5 --limit=20
   {
     "total_count": "2",
     "count": "2",
@@ -2307,25 +2154,60 @@ Flags:
   <summary><b>Example</b></summary>
 
 ```shell
-$ ./stchaind query tx 7024851D3A38EC07C7E7A214BDA9244CEDBD06238E7645F8FA9B764CFF9D3433
+$ ./stchaind query tx AB0EF3761603145EDC1B4121C91B51001249186E1362E7148C82E7DB12F7BDF0
 code: 0
 codespace: ""
 data: 0A1E0A1C2F636F736D6F732E62616E6B2E763162657461312E4D736753656E64
 events:
 - attributes:
   - index: true
+    key: c3BlbmRlcg==
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
+  - index: true
+    key: YW1vdW50
+    value: MjAwMDAwMDAwMDAwMDAwd2Vp
+  type: coin_spent
+- attributes:
+  - index: true
+    key: cmVjZWl2ZXI=
+    value: c3QxN3hwZnZha20yYW1nOTYyeWxzNmY4NHoza2VsbDhjNWx2NWhqMnE=
+  - index: true
+    key: YW1vdW50
+    value: MjAwMDAwMDAwMDAwMDAwd2Vp
+  type: coin_received
+- attributes:
+  - index: true
+    key: cmVjaXBpZW50
+    value: c3QxN3hwZnZha20yYW1nOTYyeWxzNmY4NHoza2VsbDhjNWx2NWhqMnE=
+  - index: true
+    key: c2VuZGVy
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
+  - index: true
+    key: YW1vdW50
+    value: MjAwMDAwMDAwMDAwMDAwd2Vp
+  type: transfer
+- attributes:
+  - index: true
+    key: c2VuZGVy
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
+  type: message
+- attributes:
+  - index: true
     key: ZmVl
-    value: null
+    value: MjAwMDAwMDAwMDAwMDAwd2Vp
+  - index: true
+    key: ZmVlX3BheWVy
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
   type: tx
 - attributes:
   - index: true
     key: YWNjX3NlcQ==
-    value: c3QxZHoyMGRtaGprdWMydHVyM2FtZ2w4dDQ1dzgwN2E2NDBsZWg4cDAvMA==
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamgvMw==
   type: tx
 - attributes:
   - index: true
     key: c2lnbmF0dXJl
-    value: QTNrVlRLZldRbm5yei9nVjVxV1kvVllXMHdReFNOc09Td28rajNsOFViMFcvTjRiS3p6S0Z6VDNZQ3FIb2l6T0xPaEZzSmFrejAzdmhoU1lvMURHL1FFPQ==
+    value: N0ZtZ0Irc1RuUDVLazRxMTIxWXlWZEpKa2RFcTNHaW95ZHU4ZlRQK3B4b01DL1RsNzd1SmxDUkJhblNQN2p4MXhFandUeHQzem5HTDlLTlFMUkFBMlFBPQ==
   type: tx
 - attributes:
   - index: true
@@ -2335,84 +2217,86 @@ events:
 - attributes:
   - index: true
     key: c3BlbmRlcg==
-    value: c3QxZHoyMGRtaGprdWMydHVyM2FtZ2w4dDQ1dzgwN2E2NDBsZWg4cDA=
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
   - index: true
     key: YW1vdW50
-    value: MTAwMDAwMDAwdXN0b3M=
+    value: MTAwMDAwMDAwMHdlaQ==
   type: coin_spent
 - attributes:
   - index: true
     key: cmVjZWl2ZXI=
-    value: c3QxMjN3dW41bG53ZXJkcnQwbWsydXh0dXNnYXdwZnIyMjhhMHNzZWc=
+    value: c3Qxc3F6c2s4bXBsdjUyNDhneDZkZGR6enh3ZXF2ZXc4cnRzdDk2Zng=
   - index: true
     key: YW1vdW50
-    value: MTAwMDAwMDAwdXN0b3M=
+    value: MTAwMDAwMDAwMHdlaQ==
   type: coin_received
 - attributes:
   - index: true
     key: cmVjaXBpZW50
-    value: c3QxMjN3dW41bG53ZXJkcnQwbWsydXh0dXNnYXdwZnIyMjhhMHNzZWc=
+    value: c3Qxc3F6c2s4bXBsdjUyNDhneDZkZGR6enh3ZXF2ZXc4cnRzdDk2Zng=
   - index: true
     key: c2VuZGVy
-    value: c3QxZHoyMGRtaGprdWMydHVyM2FtZ2w4dDQ1dzgwN2E2NDBsZWg4cDA=
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
   - index: true
     key: YW1vdW50
-    value: MTAwMDAwMDAwdXN0b3M=
+    value: MTAwMDAwMDAwMHdlaQ==
   type: transfer
 - attributes:
   - index: true
     key: c2VuZGVy
-    value: c3QxZHoyMGRtaGprdWMydHVyM2FtZ2w4dDQ1dzgwN2E2NDBsZWg4cDA=
+    value: c3QxcHZ5anpsaHdycGdrbHUwMDQ0YXQ0dDZxaDdtMjNrM2tyMmdzamg=
   type: message
 - attributes:
   - index: true
     key: bW9kdWxl
     value: YmFuaw==
   type: message
-gas_used: "400592"
-gas_wanted: "443096"
-height: "1619"
+gas_used: "88709"
+gas_wanted: "200000"
+height: "611"
 info: ""
 logs:
 - events:
   - attributes:
     - key: receiver
-      value: st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg
+      value: st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx
     - key: amount
-      value: 100000000ustos
+      value: 1000000000wei
     type: coin_received
   - attributes:
     - key: spender
-      value: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+      value: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
     - key: amount
-      value: 100000000ustos
+      value: 1000000000wei
     type: coin_spent
   - attributes:
     - key: action
       value: /cosmos.bank.v1beta1.MsgSend
     - key: sender
-      value: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+      value: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
     - key: module
       value: bank
     type: message
   - attributes:
     - key: recipient
-      value: st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg
+      value: st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx
     - key: sender
-      value: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
+      value: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
     - key: amount
-      value: 100000000ustos
+      value: 1000000000wei
     type: transfer
   log: ""
   msg_index: 0
-raw_log: '[{"events":[{"type":"coin_received","attributes":[{"key":"receiver","value":"st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg"},{"key":"amount","value":"100000000ustos"}]},{"type":"coin_spent","attributes":[{"key":"spender","value":"st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0"},{"key":"amount","value":"100000000ustos"}]},{"type":"message","attributes":[{"key":"action","value":"/cosmos.bank.v1beta1.MsgSend"},{"key":"sender","value":"st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0"},{"key":"module","value":"bank"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg"},{"key":"sender","value":"st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0"},{"key":"amount","value":"100000000ustos"}]}]}]'
-timestamp: "2022-06-26T16:29:49Z"
+raw_log: '[{"events":[{"type":"coin_received","attributes":[{"key":"receiver","value":"st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx"},{"key":"amount","value":"1000000000wei"}]},{"type":"coin_spent","attributes":[{"key":"spender","value":"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"},{"key":"amount","value":"1000000000wei"}]},{"type":"message","attributes":[{"key":"action","value":"/cosmos.bank.v1beta1.MsgSend"},{"key":"sender","value":"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"},{"key":"module","value":"bank"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx"},{"key":"sender","value":"st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh"},{"key":"amount","value":"1000000000wei"}]}]}]'
+timestamp: "2023-01-11T01:20:11Z"
 tx:
   '@type': /cosmos.tx.v1beta1.Tx
   auth_info:
     fee:
-      amount: []
-      gas_limit: "443096"
+      amount:
+      - amount: "200000000000000"
+        denom: wei
+      gas_limit: "200000"
       granter: ""
       payer: ""
     signer_infos:
@@ -2421,24 +2305,23 @@ tx:
           mode: SIGN_MODE_DIRECT
       public_key:
         '@type': /stratos.crypto.v1.ethsecp256k1.PubKey
-        key: AgnhB5EkHL8+jD0/zRDR11nIpfOirTRrjgCX6uibhmDW
-      sequence: "0"
+        key: Agkwb1xacHBqeqGBIqRacXgf0qKTnEBPCEtH2vTE01Ke
+      sequence: "3"
   body:
     extension_options: []
     memo: ""
     messages:
     - '@type': /cosmos.bank.v1beta1.MsgSend
       amount:
-      - amount: "100000000"
-        denom: ustos
-      from_address: st1dz20dmhjkuc2tur3amgl8t45w807a640leh8p0
-      to_address: st123wun5lnwerdrt0mk2uxtusgawpfr228a0sseg
+      - amount: "1000000000"
+        denom: wei
+      from_address: st1pvyjzlhwrpgklu0044at4t6qh7m23k3kr2gsjh
+      to_address: st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx
     non_critical_extension_options: []
     timeout_height: "0"
   signatures:
-  - A3kVTKfWQnnrz/gV5qWY/VYW0wQxSNsOSwo+j3l8Ub0W/N4bKzzKFzT3YCqHoizOLOhFsJakz03vhhSYo1DG/QE=
-txhash: 7024851D3A38EC07C7E7A214BDA9244CEDBD06238E7645F8FA9B764CFF9D3433
-
+  - 7FmgB+sTnP5Kk4q121YyVdJJkdEq3Gioydu8fTP+pxoMC/Tl77uJlCRBanSP7jx1xEjwTxt3znGL9KNQLRAA2QA=
+txhash: AB0EF3761603145EDC1B4121C91B51001249186E1362E7148C82E7DB12F7BDF0
 ```
 </details>
 <br>
