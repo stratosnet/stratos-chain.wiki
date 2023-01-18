@@ -127,28 +127,28 @@ Request:
 Response:
 ```shell
 {
-  "totalStakes": {
-    "resourceNodesTotalStake": {
-      "denom": "ustos",
-      "amount": "100000"
-    },
-    "metaNodesTotalStake": {
-      "denom": "ustos",
-      "amount": "0"
-    },
-    "totalBondedStake": {
-      "denom": "ustos",
-      "amount": "100000"
-    },
-    "totalUnbondedStake": {
-      "denom": "ustos",
-      "amount": "0"
-    },
-    "totalUnbondingStake": {
-      "denom": "ustos",
-      "amount": "0"
+    "totalStakes": {
+        "resourceNodesTotalStake": {
+            "denom": "wei",
+            "amount": "0"
+        },
+        "metaNodesTotalStake": {
+            "denom": "wei",
+            "amount": "100000000000000000000"
+        },
+        "totalBondedStake": {
+            "denom": "wei",
+            "amount": "100000000000000000000"
+        },
+        "totalUnbondedStake": {
+            "denom": "wei",
+            "amount": "0"
+        },
+        "totalUnbondingStake": {
+            "denom": "wei",
+            "amount": "0"
+        }
     }
-  }
 }
 ```
 </details>
@@ -166,12 +166,13 @@ grpcurl -plaintext 127.0.0.1:9090 stratos.register.v1.Query.Params
 Response:
 ```json
 {
-    "params": {
-        "bondDenom": "ustos",
-        "unbondingThreasholdTime": "15552000s",
-        "unbondingCompletionTime": "1209600s",
-        "maxEntries": 16
-    }
+ "params": {
+  "bondDenom": "wei",
+  "unbondingThreasholdTime": "15552000s",
+  "unbondingCompletionTime": "1209600s",
+  "maxEntries": 16,
+  "resourceNodeRegEnabled": true
+ }
 }
 ```
 </details>
@@ -184,24 +185,26 @@ Response:
 
 Request:
 ```http request
-grpcurl -plaintext -d '{"network_addr":"stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv"}' 127.0.0.1:9090 stratos.register.v1.Query.ResourceNode
+grpcurl -plaintext -d '{"network_addr":"stsds1xg2jzku8gptq6sjpjd9zus8qec7a39phcj8md9"}' 127.0.0.1:9090 stratos.register.v1.Query.ResourceNode
 ```
 Response:
 ```json
 {
-    "node": {
-        "networkAddress": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
-        "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="},
-        "suspend": true,
-        "status": "BOND_STATUS_BONDED",
-        "tokens": "100000",
-        "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-        "description": {
-            "moniker": "resource-node0"
-        },
-        "creationTime": "2022-06-23T17:25:22.543999943Z",
-        "nodeType": 1
-    }
+ "node": {
+  "networkAddress": "stsds1xg2jzku8gptq6sjpjd9zus8qec7a39phcj8md9",
+  "pubkey": {
+   "@type": "/cosmos.crypto.ed25519.PubKey",
+   "key": "JZhVcpSQU7rXzlaiqjpSW4u2n6lE/Q+xHG2GFaUkFkA="
+  },
+  "status": "BOND_STATUS_BONDED",
+  "tokens": "2000000000000000000",
+  "ownerAddress": "st1vvysda6ylqz2adauqg4djsz4rx6hv6mqv9fepp",
+  "description": {
+   "moniker": "stsds1xg2jzku8gptq6sjpjd9zus8qec7a39phcj8md9"
+  },
+  "creationTime": "2023-01-14T00:28:21.819038836Z",
+  "nodeType": 4
+ }
 }
 ```
 </details>
@@ -215,22 +218,25 @@ Response:
 
 Request:
 ```http request
-grpcurl -plaintext -d '{"network_addr":"stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh"}' 127.0.0.1:9090 stratos.register.v1.Query.MetaNode
+grpcurl -plaintext -d '{"network_addr":"stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64"}' 127.0.0.1:9090 stratos.register.v1.Query.MetaNode
 ```
 Response:
 ```json
 {
-  "node": {
-    "networkAddress": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
-    "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"EgDaa0Bs5VtPr6PkKj6M7uV0fNgLchBhdh5Q1eoTNvU="},
-    "status": "BOND_STATUS_BONDED",
-    "tokens": "1000000000000",
-    "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-    "description": {
-      "moniker": "stMetaNode0"
-    },
-    "creationTime": "0001-01-01T00:00:00Z"
-  }
+ "node": {
+  "networkAddress": "stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64",
+  "pubkey": {
+   "@type": "/cosmos.crypto.ed25519.PubKey",
+   "key": "ltODy8zL5IjJwCutlIexqlBb3GH0+aHZOrpT7f/aKnQ="
+  },
+  "status": "BOND_STATUS_BONDED",
+  "tokens": "100000000000000000000",
+  "ownerAddress": "st1a8ngk4tjvuxneyuvyuy9nvgehkpfa38hm8mp3x",
+  "description": {
+   "moniker": "snode://stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64@127.0.0.1:8888"
+  },
+  "creationTime": "0001-01-01T00:00:00Z"
+ }
 }
 ```
 </details>
@@ -243,31 +249,34 @@ Response:
 
 Request:
 ```http request
-grpcurl -plaintext -d '{"network_addr":"stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh","query_type": 1 }' 127.0.0.1:9090 stratos.register.v1.Query.StakeByNode
+grpcurl -plaintext -d '{"network_addr":"stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64","query_type": 1 }' 127.0.0.1:9090 stratos.register.v1.Query.StakeByNode
 ```
 Response:
 ```json
 {
  "stakingInfo": {
-  "networkAddress": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
-  "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"EgDaa0Bs5VtPr6PkKj6M7uV0fNgLchBhdh5Q1eoTNvU="},
+  "networkAddress": "stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64",
+  "pubkey": {
+   "@type": "/cosmos.crypto.ed25519.PubKey",
+   "key": "ltODy8zL5IjJwCutlIexqlBb3GH0+aHZOrpT7f/aKnQ="
+  },
   "status": "BOND_STATUS_BONDED",
-  "tokens": "1000000000000",
-  "ownerAddress": "st19xj99y6tq97kakz2mldr6awmn4s9kqx7t8qvrs",
+  "tokens": "100000000000000000000",
+  "ownerAddress": "st1a8ngk4tjvuxneyuvyuy9nvgehkpfa38hm8mp3x",
   "description": {
-   "moniker": "stMetaNode0"
+   "moniker": "snode://stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64@127.0.0.1:8888"
   },
   "creationTime": "0001-01-01T00:00:00Z",
   "bondedStake": {
-   "denom": "ustos",
-   "amount": "1000000000000"
+   "denom": "wei",
+   "amount": "100000000000000000000"
   },
   "unBondingStake": {
-   "denom": "ustos",
+   "denom": "wei",
    "amount": "0"
   },
   "unBondedStake": {
-   "denom": "ustos",
+   "denom": "wei",
    "amount": "0"
   }
  }
@@ -283,111 +292,43 @@ Response:
 
 Request:
 ```http request
-grpcurl -plaintext -d '{"owner_addr":"st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw", "pagination": {"limit":20}}' 127.0.0.1:9090 stratos.register.v1.Query.StakeByOwner
+grpcurl -plaintext -d '{"owner_addr":"st1a8ngk4tjvuxneyuvyuy9nvgehkpfa38hm8mp3x", "pagination": {"limit":20}}' 127.0.0.1:9090 stratos.register.v1.Query.StakeByOwner
 ```
 
 Response:
 ```json
 {
-  "stakingInfos": [
-    {
-      "networkAddress": "stsds1gl9ywg6jdfdgcja70ffum4ectq4fmt26ay4znv",
-      "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"2OAeLO0+KrBkSxuFKU1ofJqGb4RtA8GpD8XCZlMYw2A="},
-      "suspend": true,
-      "status": "BOND_STATUS_BONDED",
-      "tokens": "100000",
-      "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-      "description": {
-        "moniker": "resource-node0"
-      },
-      "creationTime": "2022-06-23T17:25:22.543999943Z",
-      "nodeType": 1,
-      "bondedStake": {
-        "denom": "ustos",
-        "amount": "100000"
-      },
-      "unBondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "unBondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    },
-    {
-      "networkAddress": "stsds13yakj2xgzzdfcw7kd5gtfcfv2k6sn5eg4vdfem",
-      "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"vcP8DnaZaF8idz+IUUL5fZMD+SzaxyCQFb5BLAntv9c="},
-      "status": "BOND_STATUS_BONDED",
-      "tokens": "1000000000000",
-      "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-      "description": {
-        "moniker": "stMetaNode2"
-      },
-      "creationTime": "0001-01-01T00:00:00Z",
-      "bondedStake": {
-        "denom": "ustos",
-        "amount": "1000000000000"
-      },
-      "unBondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "unBondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    },
-    {
-      "networkAddress": "stsds15sya4n40da64z6n6hvk0p9f7sx72hqpjjnrf9y",
-      "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"Ckbz5Zu3otWn3G6KFzRT/UzUoubVtNJxDg2VK4AHK8g="},
-      "status": "BOND_STATUS_BONDED",
-      "tokens": "1000000000000",
-      "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-      "description": {
-        "moniker": "stMetaNode3"
-      },
-      "creationTime": "0001-01-01T00:00:00Z",
-      "bondedStake": {
-        "denom": "ustos",
-        "amount": "1000000000000"
-      },
-      "unBondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "unBondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    },
-    {
-      "networkAddress": "stsds14c3em44vlh276cujnr2ez802uyjyeqrrsu9fuh",
-      "pubkey": {"@type":"/cosmos.crypto.ed25519.PubKey","key":"EgDaa0Bs5VtPr6PkKj6M7uV0fNgLchBhdh5Q1eoTNvU="},
-      "status": "BOND_STATUS_BONDED",
-      "tokens": "1000000000000",
-      "ownerAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
-      "description": {
-        "moniker": "stMetaNode0"
-      },
-      "creationTime": "0001-01-01T00:00:00Z",
-      "bondedStake": {
-        "denom": "ustos",
-        "amount": "1000000000000"
-      },
-      "unBondingStake": {
-        "denom": "ustos",
-        "amount": "0"
-      },
-      "unBondedStake": {
-        "denom": "ustos",
-        "amount": "0"
-      }
-    }
-  ],
-  "pagination": {
-    "total": "4"
+ "stakingInfos": [
+  {
+   "networkAddress": "stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64",
+   "pubkey": {
+    "@type": "/cosmos.crypto.ed25519.PubKey",
+    "key": "ltODy8zL5IjJwCutlIexqlBb3GH0+aHZOrpT7f/aKnQ="
+   },
+   "status": "BOND_STATUS_BONDED",
+   "tokens": "100000000000000000000",
+   "ownerAddress": "st1a8ngk4tjvuxneyuvyuy9nvgehkpfa38hm8mp3x",
+   "description": {
+    "moniker": "snode://stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64@127.0.0.1:8888"
+   },
+   "creationTime": "0001-01-01T00:00:00Z",
+   "bondedStake": {
+    "denom": "wei",
+    "amount": "100000000000000000000"
+   },
+   "unBondingStake": {
+    "denom": "wei",
+    "amount": "0"
+   },
+   "unBondedStake": {
+    "denom": "wei",
+    "amount": "0"
+   }
   }
+ ],
+ "pagination": {
+  "total": "1"
+ }
 }
 ```
 </details>
@@ -490,7 +431,7 @@ Response:
 ```shell
 {
   "params": {
-    "bondDenom": "ustos"
+    "bondDenom": "wei"
   }
 }
 ```
@@ -603,115 +544,116 @@ Request:
 Response:
 ```json
 {
-  "params": {
-    "bondDenom": "ustos",
-    "rewardDenom": "utros",
-    "matureEpoch": "2016",
-    "miningRewardParams": [
-      {
-        "totalMinedValveStart": {
-          "denom": "utros",
-          "amount": "0"
-        },
-        "totalMinedValveEnd": {
-          "denom": "utros",
-          "amount": "16819200000000000"
-        },
-        "miningReward": {
-          "denom": "utros",
-          "amount": "80000000000"
-        },
-        "blockChainPercentageInTenThousand": "2000",
-        "resourceNodePercentageInTenThousand": "6000",
-        "metaNodePercentageInTenThousand": "2000"
-      },
-      {
-        "totalMinedValveStart": {
-          "denom": "utros",
-          "amount": "16819200000000000"
-        },
-        "totalMinedValveEnd": {
-          "denom": "utros",
-          "amount": "25228800000000000"
-        },
-        "miningReward": {
-          "denom": "utros",
-          "amount": "40000000000"
-        },
-        "blockChainPercentageInTenThousand": "2000",
-        "resourceNodePercentageInTenThousand": "6200",
-        "metaNodePercentageInTenThousand": "1800"
-      },
-      {
-        "totalMinedValveStart": {
-          "denom": "utros",
-          "amount": "25228800000000000"
-        },
-        "totalMinedValveEnd": {
-          "denom": "utros",
-          "amount": "29433600000000000"
-        },
-        "miningReward": {
-          "denom": "utros",
-          "amount": "20000000000"
-        },
-        "blockChainPercentageInTenThousand": "2000",
-        "resourceNodePercentageInTenThousand": "6400",
-        "metaNodePercentageInTenThousand": "1600"
-      },
-      {
-        "totalMinedValveStart": {
-          "denom": "utros",
-          "amount": "29433600000000000"
-        },
-        "totalMinedValveEnd": {
-          "denom": "utros",
-          "amount": "31536000000000000"
-        },
-        "miningReward": {
-          "denom": "utros",
-          "amount": "10000000000"
-        },
-        "blockChainPercentageInTenThousand": "2000",
-        "resourceNodePercentageInTenThousand": "6600",
-        "metaNodePercentageInTenThousand": "1400"
-      },
-      {
-        "totalMinedValveStart": {
-          "denom": "utros",
-          "amount": "31536000000000000"
-        },
-        "totalMinedValveEnd": {
-          "denom": "utros",
-          "amount": "32587200000000000"
-        },
-        "miningReward": {
-          "denom": "utros",
-          "amount": "5000000000"
-        },
-        "blockChainPercentageInTenThousand": "2000",
-        "resourceNodePercentageInTenThousand": "6800",
-        "metaNodePercentageInTenThousand": "1200"
-      },
-      {
-        "totalMinedValveStart": {
-          "denom": "utros",
-          "amount": "32587200000000000"
-        },
-        "totalMinedValveEnd": {
-          "denom": "utros",
-          "amount": "40000000000000000"
-        },
-        "miningReward": {
-          "denom": "utros",
-          "amount": "2500000000"
-        },
-        "blockChainPercentageInTenThousand": "2000",
-        "resourceNodePercentageInTenThousand": "7000",
-        "metaNodePercentageInTenThousand": "1000"
-      }
-    ]
-  }
+ "params": {
+  "bondDenom": "wei",
+  "rewardDenom": "utros",
+  "matureEpoch": "2016",
+  "miningRewardParams": [
+   {
+    "totalMinedValveStart": {
+     "denom": "utros",
+     "amount": "0"
+    },
+    "totalMinedValveEnd": {
+     "denom": "utros",
+     "amount": "16819200000000000"
+    },
+    "miningReward": {
+     "denom": "utros",
+     "amount": "80000000000"
+    },
+    "blockChainPercentageInTenThousand": "2000",
+    "resourceNodePercentageInTenThousand": "6000",
+    "metaNodePercentageInTenThousand": "2000"
+   },
+   {
+    "totalMinedValveStart": {
+     "denom": "utros",
+     "amount": "16819200000000000"
+    },
+    "totalMinedValveEnd": {
+     "denom": "utros",
+     "amount": "25228800000000000"
+    },
+    "miningReward": {
+     "denom": "utros",
+     "amount": "40000000000"
+    },
+    "blockChainPercentageInTenThousand": "2000",
+    "resourceNodePercentageInTenThousand": "6200",
+    "metaNodePercentageInTenThousand": "1800"
+   },
+   {
+    "totalMinedValveStart": {
+     "denom": "utros",
+     "amount": "25228800000000000"
+    },
+    "totalMinedValveEnd": {
+     "denom": "utros",
+     "amount": "29433600000000000"
+    },
+    "miningReward": {
+     "denom": "utros",
+     "amount": "20000000000"
+    },
+    "blockChainPercentageInTenThousand": "2000",
+    "resourceNodePercentageInTenThousand": "6400",
+    "metaNodePercentageInTenThousand": "1600"
+   },
+   {
+    "totalMinedValveStart": {
+     "denom": "utros",
+     "amount": "29433600000000000"
+    },
+    "totalMinedValveEnd": {
+     "denom": "utros",
+     "amount": "31536000000000000"
+    },
+    "miningReward": {
+     "denom": "utros",
+     "amount": "10000000000"
+    },
+    "blockChainPercentageInTenThousand": "2000",
+    "resourceNodePercentageInTenThousand": "6600",
+    "metaNodePercentageInTenThousand": "1400"
+   },
+   {
+    "totalMinedValveStart": {
+     "denom": "utros",
+     "amount": "31536000000000000"
+    },
+    "totalMinedValveEnd": {
+     "denom": "utros",
+     "amount": "32587200000000000"
+    },
+    "miningReward": {
+     "denom": "utros",
+     "amount": "5000000000"
+    },
+    "blockChainPercentageInTenThousand": "2000",
+    "resourceNodePercentageInTenThousand": "6800",
+    "metaNodePercentageInTenThousand": "1200"
+   },
+   {
+    "totalMinedValveStart": {
+     "denom": "utros",
+     "amount": "32587200000000000"
+    },
+    "totalMinedValveEnd": {
+     "denom": "utros",
+     "amount": "40000000000000000"
+    },
+    "miningReward": {
+     "denom": "utros",
+     "amount": "2500000000"
+    },
+    "blockChainPercentageInTenThousand": "2000",
+    "resourceNodePercentageInTenThousand": "7000",
+    "metaNodePercentageInTenThousand": "1000"
+   }
+  ],
+  "communityTax": "20000000000000000"
+ }
 }
 ```
 </details>
@@ -757,7 +699,7 @@ Response:
   "walletAddress": "st16uzr20lx072gexwjuvg94hz3t8y73u4085s9sw",
   "ImmatureTotalReward": [
    {
-    "denom": "ustos",
+    "denom": "wei",
     "amount": "900"
    },
    {
@@ -817,7 +759,7 @@ Response:
    ],
    "rewardFromTrafficPool": [
     {
-     "denom": "ustos",
+     "denom": "wei",
      "amount": "300"
     }
    ]
