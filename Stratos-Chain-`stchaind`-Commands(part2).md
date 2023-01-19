@@ -1023,38 +1023,6 @@ $ ./stchaind tx pot foundation-deposit --amount=40000stos --from=user0 --chain-i
 </details>
 <br>
 
-#### -[`report`](#-report)
-Create and sign a pot volume report tx
-```shell
-Usage:
-  stchaind tx pot report [flags]
-
-Flags:
-  -a, --account-number uint     The account number of the signing account (offline mode only)
-      --dry-run                 ignore the --gas flag and perform a simulation of a transaction, but don't broadcast it
-      --epoch string            the epoch when this PoT message reported.
-      --fee-account string      Fee account pays fees for the transaction instead of deducting from the signer
-      --gas string              gas limit to set per-transaction; set to "auto" to calculate sufficient gas automatically (default 200000)
-      --generate-only           Build an unsigned transaction and write it to STDOUT (when enabled, the local Keybase is not accessible)
-  -h, --help                    help for report
-      --keyring-dir string      The client Keyring directory; if omitted, the default 'home' directory will be used
-      --ledger                  Use a connected Ledger device
-      --note string             Note to add a description to the transaction (previously --memo)
-      --offline                 Offline mode (does not allow any online functionality
-  -o, --output string           Output format (text|json) (default "json")
-      --reference string         the hash used as a reference to this PoT report
-      --reporter-addr string    the node address of reporter
-  -s, --sequence uint           The sequence number of the signing account (offline mode only)
-      --sign-mode string        Choose sign mode (direct|amino-json), this is an advanced feature
-      --timeout-height uint     Set a block timeout height to prevent the tx from being committed past a certain height
-      --wallet-volumes string   a string of KEY-VALUE pairs. The KEY is 'wallet-volumes' and the VALUE is the proof of traffic of this wallet`
-  -y, --yes                     Skip tx broadcasting prompt confirmation
-  
-  In testing phase, --keyring-backend="test"
-```
-
-<br>
-
 #### -[`withdraw`](#-withdraw)
 withdraw POT reward
 ```shell
