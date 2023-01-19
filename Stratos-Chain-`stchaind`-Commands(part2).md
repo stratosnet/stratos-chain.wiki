@@ -1063,14 +1063,7 @@ stchaind tx pot report --reporter-addr=<reporter-address, meta node> --epoch=<ep
 --bls-signature={"pub_keys":["<pub_keys>"], "signature":"<bls-signature>", "tx_data":"<data>"}
 --from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
 ```
-Example:
-```shell
-$ ./stchaind tx pot report --reporter-addr=stsds1cw8qhgsxddak8hh8gs7veqmy5ku8f8za6qlq64 --epoch=1 \
---reference=20171FC0B82DD3B0353B59E90388EEA2B73DEECA872955B414EBC99ECD3E3C1F \
---wallet-volumes='[{"wallet_address": "st1sqzsk8mplv5248gx6dddzzxweqvew8rtst96fx", "volume": "500000"}]' \
---bls-signature='{"pub_keys":["secret"], "signature":"secret", "tx_data":"secret"}' \
---from=user0 --chain-id=tropos-5 --keyring-backend=test --gas=auto --gas-prices=1000000000wei -y
-```
+
 </details>
 <br>
 
