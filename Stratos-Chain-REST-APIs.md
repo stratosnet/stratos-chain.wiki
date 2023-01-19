@@ -5543,6 +5543,54 @@ Response Example:
 </details>
 <br>
 
+<details>
+    <summary><code> GET /pot/rewards/epoch/{epoch}</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries all rewards info at a specific epoch</summary>
+
+Request Example:
+```http request
+https://rest-tropos.thestratos.org/pot/rewards/epoch/1
+```
+Response Example:
+```json
+{
+    "height": "4404",
+    "result": [
+        {
+            "wallet_address": "st19cpsaw2q2dcmc5s7vu09xntqacakfcfdw8dg8m",
+            "reward_from_mining_pool": [
+                {
+                    "denom": "utros",
+                    "amount": "2003083802"
+                }
+            ],
+            "reward_from_traffic_pool": [
+                {
+                    "denom": "wei",
+                    "amount": "3863162732376"
+                }
+            ]
+        },
+        {
+            "wallet_address": "st1xlhwxzexp4fjnf2xt8zsd6jh7y3ap0sgddaf4r",
+            "reward_from_mining_pool": [
+                {
+                    "denom": "utros",
+                    "amount": "2003083802"
+                }
+            ],
+            "reward_from_traffic_pool": [
+                {
+                    "denom": "wei",
+                    "amount": "3863162732376"
+                }
+            ]
+        }
+    ]
+}
+```
+</details>
+<br>
+
 
 <details>
     <summary><code>GET /pot/slashing/{walletAddress} [?height={BlockHeight}, optional]</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; queries owner's Pot slashing info at a specific height</summary>
