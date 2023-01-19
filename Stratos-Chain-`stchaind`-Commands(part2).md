@@ -1053,18 +1053,6 @@ Flags:
   In testing phase, --keyring-backend="test"
 ```
 
-<details>
-  <summary><b>Example</b></summary>
-
-
-```shell
-stchaind tx pot report --reporter-addr=<reporter-address, meta node> --epoch=<epoch> --reference=<reference> \
---wallet-volumes='[{"wallet_address":<wallet_address1>,"volume":<value1>}, {"wallet_address":<wallet_address2>,"volume":<value2>}, ...]' \ 
---bls-signature={"pub_keys":["<pub_keys>"], "signature":"<bls-signature>", "tx_data":"<data>"}
---from=<from_address, Name|address of private key> --chain-id=<current chain-id> --keyring-backend=<keyring's backend>
-```
-
-</details>
 <br>
 
 #### -[`withdraw`](#-withdraw)
