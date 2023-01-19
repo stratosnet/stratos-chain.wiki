@@ -5548,7 +5548,7 @@ Response Example:
 
 Request Example:
 ```http request
-https://rest-tropos.thestratos.org/pot/rewards/epoch/1
+https://rest-tropos.thestratos.org/pot/rewards/epoch/1?page=1
 ```
 Response Example:
 ```json
