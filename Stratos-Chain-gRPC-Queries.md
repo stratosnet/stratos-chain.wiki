@@ -495,6 +495,7 @@ Response:
  |RewardsByOwner	| QueryRewardsByOwnerRequest  fields: {"wallet_address": string}                                                                   | 	QueryRewardsByOwnerResponse fields: {"rewards": RewardByOwner,"height":int64}   | Get pot reward by owner        |
  |SlashingByOwner	| QuerySlashingByOwnerRequest  fields: {"wallet_address": string}                                                                  | 	QuerySlashingByOwnerResponse fields: {"slashing": string, "height":int64}                      | Get pot slashing by owner      |
  |VolumeReport	| QueryVolumeReportRequest  fields: {"epoch":int64}                                                                                   | 	QueryVolumeReportResponse fields: {"report_info": ReportInfo,"height":int64 }       | Get pot volume report by epoch | 
+|TotalMinedToken|QueryTotalMinedTokenRequest fields: {}|QueryTotalMinedTokenResponse fields: {"total_mined_token": cosmos.base.v1beta1.Coin}|
 
 RewardByOwner:
 
