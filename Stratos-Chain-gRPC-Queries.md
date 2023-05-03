@@ -502,9 +502,9 @@ RewardByOwner:
 
 |Field	| Type                              | Label |
 |-----------------------------|-----------------------------------|------|
-|wallet_address	| string                            | 	    |
-|MatureTotalReward	| cosmos.base.v1beta1.Coin         |repeated  |
-|ImmatureTotalReward	| cosmos.base.v1beta1.Coin     | repeated    |
+|wallet_address	|string | |
+|mature_total_reward |cosmos.base.v1beta1.Coin |repeated |
+|immature_total_reward |cosmos.base.v1beta1.Coin |repeated |
 
 ReportInfo:
 
