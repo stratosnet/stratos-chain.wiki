@@ -490,13 +490,13 @@ Response:
 
  |Method Name	| Request Type                                                                                                                        | Response Type	         | Description         |
  |-------------------------------------------------------------------------------------------------------------------------------------|-----------------|--------------------------------|-------------------|
-|RewardsByEpoch |QueryRewardsByEpochRequest fields:{"epoch":int64,"wallet_address":string,pagination":cosmos.base.query.v1beta1.PageResponse} |QueryRewardsByEpochResponse fields:{"rewards":[]Reward,"height":int64,"pagination":cosmos.base.query.v1beta1.PageRequest} |Query pot reward by epoch |
-|Params |QueryParamsRequest fields:{} |QueryParamsResponse fields:{"params":Params} |Get params of POT Module|
-|RewardsByOwner |QueryRewardsByOwnerRequest fields:{"wallet_address":string} |QueryRewardsByOwnerResponse fields:{"rewards":RewardByOwner,"height":int64} |Get pot reward by owner |
-|SlashingByOwner |QuerySlashingByOwnerRequest fields:{"wallet_address":string} | QuerySlashingByOwnerResponse fields:{"slashing":string,"height":int64} |Get pot slashing by owner |
-|VolumeReport |QueryVolumeReportRequest fields:{"epoch":int64} |QueryVolumeReportResponse fields:{"report_info":ReportInfo,"height":int64 } |Get pot volume report by epoch |
-|TotalMinedToken |QueryTotalMinedTokenRequest fields:{} |QueryTotalMinedTokenResponse fields:{"total_mined_token": cosmos.base.v1beta1.Coin} |Get total mined token |
-|CirculationSupply |QueryCirculationSupplyRequest fields:{} |QueryCirculationSupplyResponse <br>fields:{"circulation_supply":[]cosmos.base.v1beta1.Coin} |Get circulation supply |
+|RewardsByEpoch |QueryRewardsByEpochRequest <br>fields:{"epoch":int64,"wallet_address":string,<br>pagination":cosmos.base.query.v1beta1.PageResponse} |QueryRewardsByEpochResponse <br>fields:{"rewards":[]Reward,"height":int64,<br>"pagination":cosmos.base.query.v1beta1.PageRequest} |Query pot reward by epoch |
+|Params |QueryParamsRequest <br>fields:{} |QueryParamsResponse <br>fields:{"params":Params} |Get params of POT Module|
+|RewardsByOwner |QueryRewardsByOwnerRequest <br>fields:{"wallet_address":string} |QueryRewardsByOwnerResponse <br>fields:{"rewards":RewardByOwner,"height":int64} |Get pot reward by owner |
+|SlashingByOwner |QuerySlashingByOwnerRequest <br>fields:{"wallet_address":string} | QuerySlashingByOwnerResponse <br>fields:{"slashing":string,"height":int64} |Get pot slashing by owner |
+|VolumeReport |QueryVolumeReportRequest <br>fields:{"epoch":int64} |QueryVolumeReportResponse <br>fields:{"report_info":ReportInfo,"height":int64 } |Get pot volume report by epoch |
+|TotalMinedToken |QueryTotalMinedTokenRequest <br>fields:{} |QueryTotalMinedTokenResponse <br>fields:{"total_mined_token": cosmos.base.v1beta1.Coin} |Get total mined token |
+|CirculationSupply |QueryCirculationSupplyRequest <br>fields:{} |QueryCirculationSupplyResponse <br>fields:{"circulation_supply":[]cosmos.base.v1beta1.Coin} |Get circulation supply |
 
 RewardByOwner:
 
