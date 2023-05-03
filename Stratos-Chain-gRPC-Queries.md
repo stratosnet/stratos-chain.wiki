@@ -490,13 +490,13 @@ Response:
 
  |Method Name	| Request Type                                                                                                                        | Response Type	         | Description         |
  |-------------------------------------------------------------------------------------------------------------------------------------|-----------------|--------------------------------|-------------------|
- |PotRewardsByEpoch	| QueryPotRewardsByEpochRequest  fields: {"epoch":int64, "wallet_address":string, pagination":cosmos.base.query.v1beta1.PageResponse} | 	QueryPotRewardsByEpochResponse fields: {"rewards": []Reward, "height":int64, "pagination":cosmos.base.query.v1beta1.PageRequest} | Query pot reward by epoch      |
+ |RewardsByEpoch	| QueryRewardsByEpochRequest  fields: {"epoch":int64, "wallet_address":string, pagination":cosmos.base.query.v1beta1.PageResponse} | 	QueryRewardsByEpochResponse fields: {"rewards": []Reward, "height":int64, "pagination":cosmos.base.query.v1beta1.PageRequest} | Query pot reward by epoch      |
  |Params	| QueryParamsRequest  fields: {}                                                                                                      | 	QueryParamsResponse fields: {"params": Params}   | Get params of POT Module       |
- |PotRewardsByOwner	| QueryPotRewardsByOwnerRequest  fields: {"wallet_address": string}                                                                   | 	QueryPotRewardsByOwnerResponse fields: {"rewards": PotRewardByOwner,"height":int64}   | Get pot reward by owner        |
- |PotSlashingByOwner	| QueryPotSlashingByOwnerRequest  fields: {"wallet_address": string}                                                                  | 	QueryPotSlashingByOwnerResponse fields: {"slashing": string, "height":int64}                      | Get pot slashing by owner      |
+ |RewardsByOwner	| QueryRewardsByOwnerRequest  fields: {"wallet_address": string}                                                                   | 	QueryRewardsByOwnerResponse fields: {"rewards": RewardByOwner,"height":int64}   | Get pot reward by owner        |
+ |SlashingByOwner	| QuerySlashingByOwnerRequest  fields: {"wallet_address": string}                                                                  | 	QuerySlashingByOwnerResponse fields: {"slashing": string, "height":int64}                      | Get pot slashing by owner      |
  |VolumeReport	| QueryVolumeReportRequest  fields: {"epoch":int64}                                                                                   | 	QueryVolumeReportResponse fields: {"report_info": ReportInfo,"height":int64 }       | Get pot volume report by epoch | 
 
-PotRewardByOwner:
+RewardByOwner:
 
 |Field	| Type                              | Label |
 |-----------------------------|-----------------------------------|------|
