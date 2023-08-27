@@ -1,15 +1,13 @@
-# Stratos Chain Wiki
-
-## 1️⃣ Introduction
+# Introduction
 
 - The Stratos blockchain effectively enables all transactions and decentralized ledger functionalities, thereby providing settlement services and associated financial payment solutions to both network providers and users with efficiency, equity, and transparency.
 
 - The Stratos-chain full-nodes are dedicated servers with sufficient computing power that participate in block generation cycle. It is necessary in order to be a validator.
 
 
-## 2️⃣ Installation
+# Installation
 
-### Full-Chain Node
+## Full-Chain Node
 
 
 Running a full-node only implies running a non-compromised and up-to-date version of the software with low network latency and without downtime. 
@@ -20,7 +18,7 @@ It is encouraged to run a full-node even if you do not plan to be a validator fo
 
 ---
 
-### Become a Validator
+## Become a Validator
 
 The Stratos-chain validator is a full-node that participates in the Stratos Chain block generation cycle and also voting for the validity of a block proposed.
 
@@ -30,7 +28,7 @@ It generates revenue by charging a commission to delegators and by receiving 20%
 
 ---
 
-### Using StateSync to Join the Network
+## Using StateSync to Join the Network
 
 State sync allows a new node to join a network by fetching a snapshot of the application state at a recent height instead of fetching and replaying all historical blocks.
 
@@ -42,9 +40,9 @@ Joining a network using StateSync is only available for newly created nodes.
 
 ---
 
-## 3️⃣ Operating
+# Operating
 
-### stchaind Commands List
+## stchaind Commands List
 
 The following documents explain in detail each command that can be used with the `stchaind` binary, with examples. 
 
@@ -56,7 +54,7 @@ Using the `stchaind` binary requires an up-to-date installation of a Full-Chain 
 
 ---
 
-### gRPC Queries
+## gRPC Queries
 
 gRPC (Remote Procedure Call over HTTP/2) is an open-source framework for building efficient and robust communication between distributed systems. 
 
@@ -66,7 +64,7 @@ It is used to enable communication and interaction between software applications
 
 ---
 
-### REST APIs
+## REST APIs
 
 REST API (Representational State Transfer Application Programming Interface) is a widely used architectural style for designing networked applications. 
 
